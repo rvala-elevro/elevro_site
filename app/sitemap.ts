@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { services, industries, resourceGroups } from "@/lib/elevro-data";
+import { resourceDetails } from "@/lib/resource-details";
+import { siteConfig } from "@/lib/site-config";
+
+// Generate canonical URLs from page data; omit unknown modification dates.
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages: MetadataRoute.Sitemap = [
+    ...["/", "/about-us", "/careers", "/contact-us", "/services", "/industries"].map((path) => ({ url: new URL(path, siteConfig.url).href })),
+    ...services.map(({ slug }) => ({ url: new URL(`/services/${slug}`, siteConfig.url).href })),
+    ...industries.map(({ slug }) => ({ url: new URL(`/industries/${slug}`, siteConfig.url).href })),
+    ...Object.keys(resourceGroups).map((type) => ({ url: new URL(`/resources/${type}`, siteConfig.url).href })),
+    ...resourceDetails.map(({ type, slug, dateModified, datePublished }) => {
+      const lastModified = dateModified ?? datePublished;
+      return {
+        url: new URL(`/resources/${type}/${slug}`, siteConfig.url).href,
+        ...(lastModified && Number.isFinite(Date.parse(lastModified)) ? { lastModified } : {}),
+      };
+    }),
+  ];
+  return [...new Map(pages.map((page) => [page.url, page])).values()];
+}

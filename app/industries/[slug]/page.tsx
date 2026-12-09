@@ -1,11 +1,14 @@
 // app/industries/[slug]/page.tsx
 
 import { notFound } from "next/navigation";
+import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { CheckCircle2, Layers3 } from "lucide-react";
 import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
 import Card from "@/components/Card";
 import { industries } from "@/lib/elevro-data";
 import { seoPages } from "@/lib/site-config";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return industries.map((industry) => ({
@@ -20,6 +23,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
+  if (!industry) notFound();
   const seo = seoPages.industries[slug as keyof typeof seoPages.industries];
 
   return {
@@ -158,6 +162,7 @@ export default async function IndustryDetailPage({
         </div>
       </section>
 
+      <RelatedCaseStudies industrySlug={slug} />
       <PageCTA />
     </main>
   );

@@ -72,9 +72,9 @@ export const navItems = [
     label: "About Us",
     href: "/about-us",
     children: [
-      { label: "Overview", href: "/about-us/overview" },
-      { label: "Careers", href: "/about-us/careers" },
-      { label: "Partnerships", href: "/about-us/partnerships" },
+      { label: "Overview", href: "/about-us" },
+      { label: "Careers", href: "/careers" },
+      { label: "Partnerships", href: "/about-us" },
     ],
   },
   { label: "Contact Us", href: "/contact-us" },
