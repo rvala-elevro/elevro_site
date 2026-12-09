@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Square,
   CircleAlert,
   ShieldCheck,
   Power,
@@ -78,13 +79,14 @@ export async function generateMetadata({
     height: 630,
     alt: resource.title,
   };
+  const metadataAuthor = resource.author ?? resource.articleSeo?.organization;
 
   return {
     title: resource.metaTitle,
     description: resource.metaDescription,
     keywords: resource.keywords,
-    ...(resource.author && {
-      authors: [{ name: resource.author.name, url: new URL(resource.author.url, siteUrl).href }],
+    ...(metadataAuthor && {
+      authors: [{ name: metadataAuthor.name, url: new URL(metadataAuthor.url, siteUrl).href }],
     }),
     alternates: {
       canonical: canonicalPath,
@@ -96,6 +98,7 @@ export async function generateMetadata({
       description: resource.metaDescription,
       url: `${siteUrl}${canonicalPath}`,
       siteName: "Elevro",
+      ...(resource.articleSeo && { section: resource.articleSeo.section, locale: "en_US" }),
       images: [socialImage],
       ...(resource.datePublished && { publishedTime: resource.datePublished }),
       ...(resource.dateModified && { modifiedTime: resource.dateModified }),
@@ -106,7 +109,9 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: resource.metaTitle,
       description: resource.metaDescription,
-      images: [socialImage.url],
+      images: resource.articleSeo
+        ? [{ url: socialImage.url, alt: socialImage.alt }]
+        : [socialImage.url],
     },
   };
 }
@@ -117,18 +122,17 @@ function ResourceStructuredData({
 }) {
   const articleUrl = `https://www.elevro.com/resources/${resource.type}/${resource.slug}`;
   const isBlogPosting = resource.type === "blogs" && Boolean(resource.author);
+  const organization = resource.articleSeo?.organization;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": isBlogPosting ? "BlogPosting" : "Article",
-    ...(isBlogPosting && {
-      "@id": `${articleUrl}#article`,
-      inLanguage: "en",
-    }),
+    ...(isBlogPosting && { "@id": `${articleUrl}#article` }),
+    ...((isBlogPosting || organization) && { inLanguage: "en" }),
     headline: resource.title,
     description: resource.answerSummary?.definition ?? resource.excerpt,
     url: articleUrl,
-    mainEntityOfPage: isBlogPosting
+    mainEntityOfPage: isBlogPosting || organization
       ? { "@type": "WebPage", "@id": articleUrl }
       : articleUrl,
     ...(resource.socialImage && {
@@ -136,7 +140,7 @@ function ResourceStructuredData({
     }),
     ...(resource.datePublished && { datePublished: resource.datePublished }),
     ...(resource.dateModified && { dateModified: resource.dateModified }),
-    ...(resource.author && {
+    ...(resource.author ? {
       author: {
         "@type": "Person",
         name: resource.author.name,
@@ -144,11 +148,20 @@ function ResourceStructuredData({
         url: new URL(resource.author.url, siteUrl).href,
         ...(resource.author.linkedinUrl && { sameAs: [resource.author.linkedinUrl] }),
       },
+    } : organization && {
+      author: {
+        "@type": "Organization",
+        name: organization.name,
+        url: organization.url,
+      },
     }),
     publisher: {
       "@type": "Organization",
-      name: isBlogPosting ? "Elevro Solutions" : "Elevro",
-      url: isBlogPosting ? `${siteUrl}/` : siteUrl,
+      name: organization?.name ?? (isBlogPosting ? "Elevro Solutions" : "Elevro"),
+      url: organization?.url ?? (isBlogPosting ? `${siteUrl}/` : siteUrl),
+      ...(organization && {
+        logo: { "@type": "ImageObject", url: new URL(organization.logo, siteUrl).href },
+      }),
     },
   };
 
@@ -249,6 +262,7 @@ function RichContent({ content }: { content: RichText }) {
   return (
     <>
       {content.map((part, index) => {
+        const text = part.strong ? <strong className="font-semibold">{part.text}</strong> : part.text;
         if (part.href) {
           return (
             <Link
@@ -256,12 +270,12 @@ function RichContent({ content }: { content: RichText }) {
               href={part.href}
               className="font-medium text-[#d79088] underline decoration-[#d79088]/30 underline-offset-4 transition hover:text-white hover:decoration-white/40"
             >
-              {part.text}
+              {text}
             </Link>
           );
         }
 
-        return <span key={`${part.text}-${index}`}>{part.text}</span>;
+        return <span key={`${part.text}-${index}`}>{text}</span>;
       })}
     </>
   );
@@ -372,7 +386,7 @@ function ResourceHero({
             <span>Published <time dateTime={resource.datePublished}>{resource.publishedAt}</time></span>
           ) : <span>{resource.publishedAt}</span>}
 
-          {resource.dateModified && (
+          {resource.dateModified && resource.dateModified !== resource.datePublished && (
             <>
               <span aria-hidden="true">•</span>
               <span>Last updated <time dateTime={resource.dateModified}>{formatArticleDate(resource.dateModified)}</time></span>
@@ -397,21 +411,28 @@ function ResourceHero({
           </div>
         )}
         {resource.heroImage && (
-          <div className="surface-panel mt-12 overflow-hidden rounded-[2rem] border border-white/10 p-2 shadow-soft md:p-3">
-            <div
-              className="relative aspect-[2/1] overflow-hidden rounded-[1.6rem]"
-              style={{ aspectRatio: resource.heroImageAspectRatio }}
-            >
-              <Image
-                src={resource.heroImage}
-                alt={resource.heroImageAlt ?? resource.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1087px) calc(100vw - 88px), 1000px"
-              />
+          <figure className="mt-12">
+            <div className="surface-panel overflow-hidden rounded-[2rem] border border-white/10 p-2 shadow-soft md:p-3">
+              <div
+                className="relative aspect-[2/1] overflow-hidden rounded-[1.6rem]"
+                style={{ aspectRatio: resource.heroImageAspectRatio }}
+              >
+                <Image
+                  src={resource.heroImage}
+                  alt={resource.heroImageAlt ?? resource.title}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1087px) calc(100vw - 88px), 1000px"
+                />
+              </div>
             </div>
-          </div>
+            {resource.heroImageCaption && (
+              <figcaption className="mt-4 text-center text-sm italic leading-6 text-cream/45">
+                {resource.heroImageCaption}
+              </figcaption>
+            )}
+          </figure>
         )}
       </div>
     </section>
@@ -847,9 +868,54 @@ function RenderSection({
   switch (section.type) {
     case "group":
       return (
-        <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={section.id} label={label} title={section.title} headingLevel={headingLevel}>
           <ArticleSections sections={section.sections} headingLevel={3} />
         </ArticleSection>
+      );
+    case "contents":
+      return (
+        <nav aria-label="Table of contents" className="surface-panel mb-12 rounded-3xl border border-white/10 px-6 py-5 md:px-8 md:py-6">
+          <p className="font-medium text-white">Table of contents</p>
+          <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-cream/75 sm:grid-cols-2">
+            {section.items.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} className="underline decoration-[#d79088]/40 underline-offset-4 transition hover:text-white">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      );
+    case "table":
+      return (
+        <div
+          role="region"
+          aria-label={section.caption}
+          tabIndex={0}
+          className="surface-panel my-8 overflow-x-auto rounded-2xl border border-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d79088]"
+        >
+          <table className="w-full min-w-[36rem] border-collapse text-left text-sm leading-6">
+            <caption className="sr-only">{section.caption}</caption>
+            <thead className="bg-secondary/25 text-white">
+              <tr>
+                {section.headers.map((header) => (
+                  <th key={header} scope="col" className="px-4 py-3 font-semibold">{header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="text-cream/75">
+              {section.rows.map(([name, ...values]) => (
+                <tr key={name} className="border-t border-white/10 even:bg-white/[0.035]">
+                  <th scope="row" className="px-4 py-4 align-top font-semibold text-white">{name}</th>
+                  {values.map((value, index) => (
+                    <td key={section.headers[index + 1]} className="px-4 py-4 align-top">{value}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     case "text":
       return (
@@ -879,13 +945,14 @@ function RenderSection({
         </div>
       );
 
-    case "bullets":
+    case "bullets": {
+      const Marker = section.checklist ? Square : CheckCircle2;
       return (
         <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
           <ul className="space-y-4">
             {section.items.map((item, itemIndex) => (
               <li key={itemIndex} className="flex gap-3">
-                <CheckCircle2 className="mt-1.5 h-4 w-4 shrink-0 text-[#d79088]" />
+                <Marker className="mt-1.5 h-4 w-4 shrink-0 text-[#d79088]" />
 
                 <span>
                   <RichContent content={item} />
@@ -895,6 +962,7 @@ function RenderSection({
           </ul>
         </ArticleSection>
       );
+    }
 
     case "steps":
       return (
@@ -951,7 +1019,7 @@ function RenderSection({
       );
     case "faq":
       return (
-        <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={section.id} label={label} title={section.title} headingLevel={headingLevel}>
           <div className="space-y-3">
             {section.items.map((faq) => (
               <details
@@ -989,11 +1057,13 @@ function RenderSection({
 /* -------------------------------------------------------------------------- */
 
 function ArticleSection({
+  id,
   label,
   title,
   children,
   headingLevel = 2,
 }: {
+  id?: string;
   label?: string;
   title?: RichText;
   children: React.ReactNode;
@@ -1001,7 +1071,7 @@ function ArticleSection({
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <section className="border-t border-white/8 py-12 first:border-t-0 first:pt-0">
+    <section id={id} className={`border-t border-white/8 py-12 first:border-t-0 first:pt-0${id ? " scroll-mt-28" : ""}`}>
       {title && (
         <div className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3">
           <span className="text-sm font-medium tabular-nums text-[#d79088]">
