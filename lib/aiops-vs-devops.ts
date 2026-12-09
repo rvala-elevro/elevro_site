@@ -48,6 +48,13 @@ export const aiOpsVsDevOps: ResourceDetail = {
   "publishedAt": "9 December 2026",
   "datePublished": "2026-12-09",
   "dateModified": "2026-12-09",
+  "author": {
+    "name": "Rahul Vala",
+    "role": "Founder & CEO, Elevro Solutions",
+    "url": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+    "linkedinUrl": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+    "bio": []
+  },
   "readTime": "9 min read",
   "breadcrumbs": [
     {
