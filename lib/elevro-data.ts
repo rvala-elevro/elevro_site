@@ -570,6 +570,11 @@ export const resourcePreview = [
 export const resourceGroups = {
   blogs: [
     {
+      title: "CI/CD Pipeline Best Practices for Faster and More Reliable Releases",
+      summary: "Learn CI/CD pipeline best practices to ship faster and safer. See how CI CD automation services and DevOps engineering help you scale releases.",
+      icon: Rocket,
+    },
+    {
       title: "Continuous Testing in DevOps: A Practical Guide for Faster Releases",
       summary: "A practical guide to integrating continuous testing into CI/CD pipelines, from automated validation and QAOps to quality gates, connected products, and AI-assisted testing.",
       icon: Rocket,

@@ -1,6 +1,9 @@
+import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
+
 export type RichTextPart = {
   text: string;
   href?: string;
+  strong?: boolean;
 };
 
 export type RichText = string | RichTextPart[];
@@ -12,6 +15,7 @@ export type ResourceSection =
   | {
       type: "group";
       title: RichText;
+      id?: string;
       sections: ResourceSection[];
     }
   | {
@@ -27,7 +31,18 @@ export type ResourceSection =
   | {
       type: "bullets";
       title?: RichText;
+      checklist?: boolean;
       items: RichText[];
+    }
+  | {
+      type: "contents";
+      items: { id: string; label: string }[];
+    }
+  | {
+      type: "table";
+      caption: string;
+      headers: string[];
+      rows: string[][];
     }
   | {
       type: "steps";
@@ -52,6 +67,7 @@ export type ResourceSection =
   | {
       type: "faq";
       title?: RichText;
+      id?: string;
       items: ResourceFaq[];
     }
   | {
@@ -71,6 +87,10 @@ export type ResourceDetail = {
   metaTitle: string;
   metaDescription: string;
   keywords?: string[];
+  articleSeo?: {
+    section: string;
+    organization: { name: string; url: string; logo: string };
+  };
 
   publishedAt: string;
   datePublished?: string;
@@ -93,6 +113,7 @@ export type ResourceDetail = {
   heroImage?: string;
   heroImageAlt?: string;
   heroImageAspectRatio?: string;
+  heroImageCaption?: string;
   socialImage?: {
     url: string;
     width: number;
@@ -103,6 +124,7 @@ export type ResourceDetail = {
   sections: ResourceSection[];
 };
 export const resourceDetails: ResourceDetail[] = [
+  ciCdPipelineBestPractices,
   {
     "type": "blogs",
     "slug": "continuous-testing-in-devops",
