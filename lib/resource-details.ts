@@ -1,3 +1,4 @@
+import { aiOpsVsDevOps } from "./aiops-vs-devops";
 import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
 
 export type RichTextPart = {
@@ -89,6 +90,7 @@ export type ResourceDetail = {
   keywords?: string[];
   articleSeo?: {
     section: string;
+    schemaType?: "Article" | "BlogPosting";
     organization: { name: string; url: string; logo: string };
   };
 
@@ -103,6 +105,7 @@ export type ResourceDetail = {
     linkedinUrl?: string;
   };
   showBreadcrumbs?: boolean;
+  breadcrumbs?: { name: string; item: string }[];
   answerSummary?: {
     definition: string;
     takeaways: string[];
@@ -124,6 +127,7 @@ export type ResourceDetail = {
   sections: ResourceSection[];
 };
 export const resourceDetails: ResourceDetail[] = [
+  aiOpsVsDevOps,
   ciCdPipelineBestPractices,
   {
     "type": "blogs",
