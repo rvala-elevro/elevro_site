@@ -1,3 +1,4 @@
+import { caseStudyDetails } from "./case-studies";
 import { aiOpsVsDevOps } from "./aiops-vs-devops";
 import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
 
@@ -127,6 +128,7 @@ export type ResourceDetail = {
   sections: ResourceSection[];
 };
 export const resourceDetails: ResourceDetail[] = [
+  ...caseStudyDetails,
   aiOpsVsDevOps,
   ciCdPipelineBestPractices,
   {

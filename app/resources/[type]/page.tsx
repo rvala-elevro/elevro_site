@@ -34,6 +34,8 @@ const resourceSeo = {
 
 type ResourceType = keyof typeof resourceGroups;
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return Object.keys(resourceGroups).map((type) => ({
     type,
@@ -47,8 +49,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { type } = await params;
 
-  if (!(type in resourceGroups)) {
-    return {};
+  if (!Object.prototype.hasOwnProperty.call(resourceGroups, type)) {
+    notFound();
   }
 
   const resourceType = type as ResourceType;
@@ -86,13 +88,18 @@ export default async function ResourceTypePage({
   params: Promise<{ type: string }>;
 }) {
   const { type } = await params;
-  const items = resourceGroups[type as ResourceType];
-
-  if (!items) notFound();
+  if (!Object.prototype.hasOwnProperty.call(resourceGroups, type)) notFound();
+  const resourceType = type as ResourceType;
+  const items = resourceGroups[resourceType];
 
   return (
     <main className="soft-section min-h-screen px-4 pb-24 pt-32 md:px-8 md:pb-28 md:pt-40">
       <div className="mx-auto max-w-7xl">
+        <header className="mb-12 max-w-3xl">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">Resources</p>
+          <h1 className="mt-4 text-4xl font-medium tracking-tight text-white md:text-6xl">{labels[resourceType]}</h1>
+          <p className="mt-5 text-lg leading-8 text-cream/65">{resourceSeo[resourceType].description}</p>
+        </header>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => {
             const Icon = item.icon;
@@ -104,7 +111,7 @@ export default async function ResourceTypePage({
 
             const content = (
               <article
-                id={type === "case-studies" ? item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : undefined}
+                id={type === "case-studies" ? (detail?.slug === "ble-module-sdk-validation" ? "fda-approved-ble-module-sdk-validation" : item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) : undefined}
                 className="flex h-full scroll-mt-28 flex-col"
               >
                 <span className="grid h-16 w-16 place-items-center rounded-3xl bg-secondary/30">

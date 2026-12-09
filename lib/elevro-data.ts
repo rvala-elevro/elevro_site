@@ -678,7 +678,7 @@ export const resourceGroups = {
       icon: Smartphone,
     },
     {
-      title: "FDA Approved BLE Module & SDK Validation",
+      title: "BLE Module & SDK Validation for Connected Health Devices",
       summary:
         "Raspberry Pi GPIO test bed, unit tests, Android/iOS interoperability, execution reporting, and approval workflows.",
       icon: Activity,
