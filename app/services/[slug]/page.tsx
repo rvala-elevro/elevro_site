@@ -1,10 +1,13 @@
 // app/services/[slug]/page.tsx
 import { notFound } from "next/navigation";
+import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
 import { services } from "@/lib/elevro-data";
 import Card from "@/components/Card";
 import { seoPages } from "@/lib/site-config";
 import Link from "next/link";
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return services.map((service) => ({
     slug: service.slug,
@@ -18,6 +21,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
+  if (!service) notFound();
   const seo = seoPages.services[slug as keyof typeof seoPages.services];
 
   return {
@@ -94,7 +98,7 @@ export default async function ServiceDetailPage({
     <main>
       <PageHero
         eyebrow="Service"
-        title={seo.h1 ?? service.title}
+        title={seo?.h1 ?? service.title}
         text={service.hero}
       />
 
@@ -186,6 +190,7 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      <RelatedCaseStudies serviceSlug={slug} />
       <PageCTA />
     </main>
   );

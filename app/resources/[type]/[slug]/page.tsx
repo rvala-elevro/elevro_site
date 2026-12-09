@@ -58,6 +58,8 @@ function getResourceBreadcrumbs(resource: ResourceDetail) {
 /* STATIC PARAMS                                                              */
 /* -------------------------------------------------------------------------- */
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return resourceDetails.map((resource) => ({
     type: resource.type,
@@ -319,7 +321,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
 
               <AuthorBio resource={resource} />
               <RelatedPosts resource={resource} />
-              {resource.type === "blogs" && <TalkToElevro />}
+              {(resource.type === "blogs" || resource.type === "case-studies") && <TalkToElevro />}
             </div>
 
             {/* Sidebar */}

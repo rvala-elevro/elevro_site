@@ -72,9 +72,9 @@ export const navItems = [
     label: "About Us",
     href: "/about-us",
     children: [
-      { label: "Overview", href: "/about-us/overview" },
-      { label: "Careers", href: "/about-us/careers" },
-      { label: "Partnerships", href: "/about-us/partnerships" },
+      { label: "Overview", href: "/about-us" },
+      { label: "Careers", href: "/careers" },
+      { label: "Partnerships", href: "/about-us" },
     ],
   },
   { label: "Contact Us", href: "/contact-us" },
@@ -678,7 +678,7 @@ export const resourceGroups = {
       icon: Smartphone,
     },
     {
-      title: "FDA Approved BLE Module & SDK Validation",
+      title: "BLE Module & SDK Validation for Connected Health Devices",
       summary:
         "Raspberry Pi GPIO test bed, unit tests, Android/iOS interoperability, execution reporting, and approval workflows.",
       icon: Activity,

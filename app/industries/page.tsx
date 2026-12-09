@@ -272,19 +272,22 @@ const caseStudies = [
   {
     category: "Automotive & Infotainment",
     title: "Android Auto Test Automation",
-    image: "/industries/case-studies/android-auto.webp",
+    href: "/resources/case-studies/android-auto-automation",
+    image: "/industries/automotive-infotainment.png",
     text: "Automated connectivity, user interface, media playback and call workflow validation to support reliable in-vehicle experiences.",
   },
   {
     category: "Smart Home & IoT",
     title: "Matter IoT Test Automation Framework",
-    image: "/industries/case-studies/matter-iot.webp",
+    href: "/resources/case-studies/matter-iot-test-automation-framework",
+    image: "/industries/smart-home-iot-matter.png",
     text: "Automation for device provisioning, mobile interactions, voice commands and interoperability testing across connected ecosystems.",
   },
   {
     category: "Consumer Electronics",
     title: "Smart Audio Device Test Automation",
-    image: "/industries/case-studies/smart-audio.webp",
+    href: "/resources/case-studies/smart-audio-device-test-automation",
+    image: "/industries/consumer-electronics.png",
     text: "Automated validation across Bluetooth, Wi-Fi, audio interfaces, voice integrations and firmware workflows.",
   },
 ];
@@ -724,6 +727,9 @@ export default function IndustriesPage() {
                   </h3>
 
                   <p className="mt-4 leading-7 text-cream/56">{study.text}</p>
+                  <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white" aria-label={`Read ${study.title}`}>
+                    Read Case Study <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
               </article>
             ))}
