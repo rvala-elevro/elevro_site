@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { Fragment } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,6 +40,19 @@ type PageProps = {
 };
 
 const siteUrl = "https://www.elevro.com";
+
+function getResourceBreadcrumbs(resource: ResourceDetail) {
+  if (resource.breadcrumbs) return resource.breadcrumbs;
+  if (!resource.showBreadcrumbs) return [];
+
+  const resourceUrl = `${siteUrl}/resources/${resource.type}`;
+  return [
+    { name: "Home", item: siteUrl },
+    { name: "Resources", item: `${siteUrl}/#resources` },
+    { name: formatResourceType(resource.type), item: resourceUrl },
+    { name: resource.title, item: `${resourceUrl}/${resource.slug}` },
+  ];
+}
 
 /* -------------------------------------------------------------------------- */
 /* STATIC PARAMS                                                              */
@@ -120,13 +134,15 @@ function ResourceStructuredData({
 }: {
   resource: ResourceDetail;
 }) {
-  const articleUrl = `https://www.elevro.com/resources/${resource.type}/${resource.slug}`;
-  const isBlogPosting = resource.type === "blogs" && Boolean(resource.author);
+  const articleUrl = `${siteUrl}/resources/${resource.type}/${resource.slug}`;
+  const schemaType = resource.articleSeo?.schemaType
+    ?? (resource.type === "blogs" && resource.author ? "BlogPosting" : "Article");
+  const isBlogPosting = schemaType === "BlogPosting";
   const organization = resource.articleSeo?.organization;
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": isBlogPosting ? "BlogPosting" : "Article",
+    "@type": schemaType,
     ...(isBlogPosting && { "@id": `${articleUrl}#article` }),
     ...((isBlogPosting || organization) && { inLanguage: "en" }),
     headline: resource.title,
@@ -180,16 +196,16 @@ function ResourceStructuredData({
       }
     : null;
 
-  const breadcrumbSchema = resource.showBreadcrumbs
+  const breadcrumbs = getResourceBreadcrumbs(resource);
+  const breadcrumbSchema = breadcrumbs.length
     ? {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { name: "Home", item: siteUrl },
-          { name: "Resources", item: `${siteUrl}/#resources` },
-          { name: formatResourceType(resource.type), item: `${siteUrl}/resources/${resource.type}` },
-          { name: resource.title, item: articleUrl },
-        ].map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item })),
+        itemListElement: breadcrumbs.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          ...item,
+        })),
       }
     : null;
 
@@ -329,6 +345,7 @@ function ResourceHero({
 }: {
   resource: ResourceDetail;
 }) {
+  const breadcrumbs = getResourceBreadcrumbs(resource);
   return (
     <section className="hero-soft-bg relative overflow-hidden px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
       <div className="pointer-events-none absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-secondary/20 blur-[130px]" />
@@ -336,16 +353,21 @@ function ResourceHero({
       <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-[#6f4b83]/25 blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-5xl">
-        {resource.showBreadcrumbs && (
+        {breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-7 text-sm leading-6 text-cream/55">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li aria-hidden="true">›</li>
-              <li><Link href="/#resources" className="hover:text-white">Resources</Link></li>
-              <li aria-hidden="true">›</li>
-              <li><Link href={`/resources/${resource.type}`} className="hover:text-white">{formatResourceType(resource.type)}</Link></li>
-              <li aria-hidden="true">›</li>
-              <li aria-current="page" className="text-cream/75">{resource.title}</li>
+              {breadcrumbs.map(({ name, item }, index) => {
+                const url = new URL(item);
+                const href = url.origin === siteUrl ? url.pathname + url.search + url.hash : item;
+                return (
+                  <Fragment key={item}>
+                    {index > 0 && <li aria-hidden="true">›</li>}
+                    {index === breadcrumbs.length - 1
+                      ? <li aria-current="page" className="text-cream/75">{name}</li>
+                      : <li><Link href={href} className="hover:text-white">{name}</Link></li>}
+                  </Fragment>
+                );
+              })}
             </ol>
           </nav>
         )}

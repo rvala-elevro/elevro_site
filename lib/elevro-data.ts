@@ -570,6 +570,11 @@ export const resourcePreview = [
 export const resourceGroups = {
   blogs: [
     {
+      title: "AIOps vs DevOps: What's the Difference and When Do You Need Both?",
+      summary: "AIOps vs DevOps explained: key differences, use cases and when you need both. See how AIOps services and continuous integration services work together.",
+      icon: BrainCircuit,
+    },
+    {
       title: "CI/CD Pipeline Best Practices for Faster and More Reliable Releases",
       summary: "Learn CI/CD pipeline best practices to ship faster and safer. See how CI CD automation services and DevOps engineering help you scale releases.",
       icon: Rocket,
