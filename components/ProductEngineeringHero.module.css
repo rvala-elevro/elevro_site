@@ -87,7 +87,9 @@
   align-items: center;
   text-align: center;
 }
-.coreVisual { width: 100%; max-width: 176px; transform: translate3d(0,0,0); animation: coreFloat 5.6s cubic-bezier(.45,0,.55,1) infinite; will-change: transform; }
+.coreVisual { width: 100%; max-width: 176px; }
+.corePort { fill: #fff; stroke: #a87792; stroke-width: 1.25; }
+.stackMotion { animation: coreFloat 5.6s cubic-bezier(.45,0,.55,1) infinite; }
 .stackSvg { display: block; width: 100%; height: auto; overflow: visible; }
 @keyframes coreFloat {
   0%, 100% { transform: translate3d(0,0,0); }
@@ -161,8 +163,7 @@
   .stepArrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .coreVisual, .stepDot::after { animation: none !important; }
-  .coreVisual { will-change: auto; }
+  .stackMotion, .stepDot::after { animation: none !important; }
   .traceSignal { display: none; }
   .card { transition: none; }
 }
