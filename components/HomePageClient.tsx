@@ -521,9 +521,6 @@ function CTA() {
         <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-primary/[0.1] blur-3xl lg:animate-pulse motion-reduce:!animate-none" />
 
         <div className="relative z-10 max-w-3xl">
-          <p className="mb-4 font-bold uppercase tracking-[0.32em] text-primary">
-            Call to Action
-          </p>
           <h2 className="text-3xl font-medium leading-tight text-primary sm:text-4xl md:leading-tight">
             Build intelligent, scalable products with confidence—from concept to production.
           </h2>
