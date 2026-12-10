@@ -8,7 +8,11 @@ import { motion } from "motion/react";
 // 1. Add these icons in your lucide-react import
 
 import {
+  ArrowDown,
   ArrowRight,
+  Lightbulb,
+  ShieldCheck,
+  TrendingUp,
   BrainCircuit,
   BriefcaseBusiness,
   CheckCircle2,
@@ -355,58 +359,89 @@ function Services() {
   );
 }
 
+const lifecycleStages = [
+  {
+    title: "Conceptualize & Architect",
+    text: "Define product requirements, architecture, technology choices and proof of concept.",
+    icon: Lightbulb,
+    capabilities: ["Product Architecture & Prototyping"],
+  },
+  {
+    title: "Design & Develop",
+    text: "Engineer hardware, firmware, applications, APIs and cloud platforms.",
+    icon: Cpu,
+    capabilities: ["Embedded, IoT & Wireless Engineering", "Web, Mobile & Cloud Development"],
+  },
+  {
+    title: "Validate & Release",
+    text: "Integrate AI-powered quality engineering, test automation, CI/CD and production readiness.",
+    icon: ShieldCheck,
+    capabilities: ["AI, Quality Engineering & DevOps"],
+  },
+  {
+    title: "Operate & Scale",
+    text: "Enable reliable CloudOps, monitoring and continuous product evolution.",
+    icon: TrendingUp,
+    capabilities: ["CloudOps & Continuous Improvement"],
+  },
+];
+
 function Evolution() {
   return (
-    <section className="soft-section relative overflow-hidden px-4 py-12 md:px-8">
-      <div className="reveal surface-panel relative mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 overflow-hidden rounded-4xl border border-primary/10 shadow-soft lg:grid-cols-2">
-        <div className="min-w-0 p-5 sm:p-8 md:p-12">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-secondary">
-            HOW WE ENABLE
+    <section aria-labelledby="product-lifecycle-heading" className="soft-section relative px-4 py-12 md:px-8">
+      <div className="reveal surface-panel mx-auto w-full min-w-0 max-w-7xl rounded-4xl border border-primary/10 p-5 shadow-soft sm:p-8 md:p-12">
+        <header className="max-w-3xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-secondary">
+            Elevro — Complete Product Engineering
           </p>
-          <h2 className="text-3xl font-medium tracking-tight leading-tight sm:text-4xl md:text-5xl">
+          <h2 id="product-lifecycle-heading" className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl md:text-5xl">
             From product concept to production.
           </h2>
-          <ContentDetails label="How we work"><p>
+          <p className="mt-3 text-sm leading-relaxed text-body sm:text-base">
             Elevro takes ownership of product architecture, development, integration, AI-powered quality engineering, automation, CI/CD and cloud operations—from firmware and connected devices to applications, APIs and cloud platforms.
-          </p></ContentDetails>
-          <div className="mt-9 space-y-4">
-            {[
-              ["Conceptualize & Architect", "Define product requirements, architecture, technology choices and proof of concept."],
-              ["Design & Develop", "Engineer hardware, firmware, applications, APIs and cloud platforms."],
-              ["Validate & Release", "Integrate AI-powered quality engineering, test automation, CI/CD and production readiness."],
-              ["Operate & Scale", "Enable reliable CloudOps, monitoring and continuous product evolution."],
-            ].map(([title, text], index) => (
-              <div key={title} className="compact-feature">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-secondary/10 text-xs font-semibold text-secondary">{String(index + 1).padStart(2,"0")}</span>
-                <div className="min-w-0 flex-1"><p className="font-semibold text-primary">{title}</p><ContentDetails label="Details"><p>{text}</p></ContentDetails></div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="relative min-w-0 bg-surface p-5 sm:p-8 md:p-8">
-          <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(43,20,56,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(43,20,56,0.045)_1px,transparent_1px)] bg-size-[44px_44px]" />
-          <div className="relative grid gap-5">
-            {[
-              "Product Architecture & Prototyping",
-              "Embedded, IoT & Wireless Engineering",
-              "Web, Mobile & Cloud Development",
-              "AI, Quality Engineering & DevOps",
-            ].map((capability, index) => (
+          </p>
+        </header>
+        <ol className="mt-8 grid min-w-0 list-none grid-cols-1 gap-7 lg:grid-cols-4">
+          {lifecycleStages.map(({ title, text, icon: Icon, capabilities }, index) => (
+            <li key={title} className="relative min-w-0">
               <motion.div
                 data-home-reveal
-                key={capability}
                 initial={false}
-                whileInView={{ opacity: 1, x: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className="compact-feature"
+                transition={{ duration: 0.45, delay: index * 0.07 }}
+                className="flex h-full min-w-0 flex-col rounded-2xl border border-primary/10 bg-white p-4 sm:p-5"
               >
-                <span className="compact-meta">0{index + 1}</span>
-                <p className="font-medium text-primary">{capability}</p>
+                <div className="flex items-start gap-4 lg:flex-col lg:gap-4">
+                  <span className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-secondary/15 bg-secondary/10 text-primary" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" className="pointer-events-none absolute inset-0 h-full w-full text-secondary opacity-25" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="32" r="25" stroke="currentColor" strokeDasharray="2 5" />
+                      <path d="M8 32h8m32 0h8M32 8v8m0 32v8" stroke="currentColor" strokeLinecap="round" />
+                    </svg>
+                    <Icon className="relative h-8 w-8" strokeWidth={1.65} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-lg font-semibold leading-snug tracking-tight text-primary">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-body">{text}</p>
+                  </div>
+                </div>
+                <div className="mt-auto pt-4">
+                  <ul className="flex flex-wrap gap-1.5" aria-label={`${title} capabilities`}>
+                    {capabilities.map((capability) => (
+                      <li key={capability} className="rounded-lg bg-primary/[0.05] px-2.5 py-1.5 text-xs leading-snug text-body">{capability}</li>
+                    ))}
+                  </ul>
+                </div>
               </motion.div>
-            ))}
-          </div>
-        </div>
+              {index < lifecycleStages.length - 1 && (
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-7 left-1/2 z-10 grid h-7 w-7 -translate-x-1/2 place-items-center text-secondary lg:-right-7 lg:bottom-auto lg:left-auto lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-0">
+                  <ArrowDown className="h-5 w-5 lg:hidden" strokeWidth={1.7} />
+                  <ArrowRight className="hidden h-5 w-5 lg:block" strokeWidth={1.7} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
