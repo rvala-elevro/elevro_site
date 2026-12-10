@@ -150,7 +150,7 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="bg-[#180B1F] px-4 py-24 md:px-8">
+      <section className="bg-surface px-4 py-24 md:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           <div>
             <SectionTitle
