@@ -173,37 +173,37 @@ const industries = [
   {
     title: "Consumer Electronics",
     href: "/industries/consumer-electronics",
-    image: "/services/industries/consumer-electronics.webp",
+    image: "/industries/consumer-electronics.png",
     text: "Testing and validation for smart devices, embedded firmware, wireless connectivity and connected consumer products.",
   },
   {
     title: "Healthcare & MedTech",
     href: "/industries/healthcare-medtech",
-    image: "/services/industries/healthcare-medtech.webp",
+    image: "/industries/healthcare-medtech.png",
     text: "Quality engineering for healthcare applications, medical technology platforms and connected health solutions.",
   },
   {
     title: "eCommerce & Retail",
     href: "/industries/ecommerce-retail",
-    image: "/services/industries/ecommerce-retail.webp",
+    image: "/industries/ecommerce-retail.png",
     text: "Validation of eCommerce platforms, customer journeys, payment workflows and backend integrations.",
   },
   {
     title: "Automotive & Infotainment",
     href: "/industries/automotive-infotainment",
-    image: "/services/industries/automotive-infotainment.webp",
+    image: "/industries/automotive-infotainment.png",
     text: "Testing for in-vehicle systems, infotainment platforms, wireless connectivity and digital automotive experiences.",
   },
   {
     title: "Smart Home, IoT & Matter",
     href: "/industries/smart-home-iot-matter",
-    image: "/services/industries/smart-home-iot-matter.webp",
+    image: "/industries/smart-home-iot-matter.png",
     text: "End-to-end testing for connected devices, Matter ecosystems, communication protocols and interoperability.",
   },
   {
     title: "Cloud & SaaS Platforms",
     href: "/industries/cloud-saas-platforms",
-    image: "/services/industries/cloud-saas.webp",
+    image: "/industries/cloud-saas-platforms.png",
     text: "Quality engineering and automation for cloud-native applications, APIs, SaaS platforms and scalable infrastructure.",
   },
 ];
