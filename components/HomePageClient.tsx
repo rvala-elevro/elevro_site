@@ -23,7 +23,7 @@ import {
   Smartphone,
   TestTubeDiagonal,
 } from "lucide-react";
-import HeroCanvas from "@/components/HeroCanvas";
+import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import LogoPreloader from "@/components/LogoPreloader";
 import { fadeUp } from "@/lib/animation-variants";
 
@@ -143,35 +143,30 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
 
     gsap.registerPlugin(ScrollTrigger);
 
-    let removeHeroMouseEvents: (() => void) | undefined;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      gsap.from(".nav-animate", {
-        y: -24,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-
-      gsap.from(".hero-copy > *", {
-        y: 90,
-        opacity: 0,
-        duration: 1.05,
-        stagger: 0.12,
-        ease: "back.out(1.35)",
-        delay: 0.1,
-      });
-
-      gsap.from(".hero-visual", {
-        y: 130,
-        opacity: 0,
-        scale: 0.96,
-        duration: 1.35,
-        ease: "elastic.out(1, 0.72)",
-        delay: 0.25,
-      });
+      if (!reduceMotion) {
+        const entrance = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.65 } });
+        entrance.from(".nav-animate", { y: -12, opacity: 0 }, 0);
+        entrance.from(".hero-copy > *", {
+          y: 18,
+          opacity: 0,
+          stagger: 0.055,
+          clearProps: "transform,opacity",
+        }, 0.06);
+        entrance.from(".hero-visual", {
+          y: 12,
+          opacity: 0,
+          clearProps: "transform,opacity",
+        }, 0.12);
+      }
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+        if (reduceMotion) {
+          gsap.set(el, { opacity: 1, y: 0 });
+          return;
+        }
         gsap.to(el, {
           opacity: 1,
           y: 0,
@@ -183,6 +178,8 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
           },
         });
       });
+
+      if (reduceMotion) return;
 
       gsap.utils.toArray<HTMLElement>(".stack-card").forEach((card) => {
         gsap.to(card, {
@@ -233,51 +230,9 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
         });
       });
 
-      const hero = document.querySelector<HTMLElement>(".hero-parallax");
-
-      if (hero) {
-        const layers = gsap.utils.toArray<HTMLElement>(".mouse-parallax");
-
-        const moveLayers = (event: MouseEvent) => {
-          const rect = hero.getBoundingClientRect();
-          const x = event.clientX - rect.left - rect.width / 2;
-          const y = event.clientY - rect.top - rect.height / 2;
-
-          layers.forEach((layer) => {
-            const depth = Number(layer.dataset.depth || 0.04);
-
-            gsap.to(layer, {
-              x: x * depth,
-              y: y * depth,
-              duration: 0.8,
-              ease: "power3.out",
-            });
-          });
-        };
-
-        const resetLayers = () => {
-          layers.forEach((layer) => {
-            gsap.to(layer, {
-              x: 0,
-              y: 0,
-              duration: 0.8,
-              ease: "power3.out",
-            });
-          });
-        };
-
-        hero.addEventListener("mousemove", moveLayers);
-        hero.addEventListener("mouseleave", resetLayers);
-
-        removeHeroMouseEvents = () => {
-          hero.removeEventListener("mousemove", moveLayers);
-          hero.removeEventListener("mouseleave", resetLayers);
-        };
-      }
     });
 
     return () => {
-      removeHeroMouseEvents?.();
       ctx.revert();
     };
   }, [showLoader]);
@@ -289,7 +244,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       </AnimatePresence>
 
       <main
-        className={`min-h-screen overflow-hidden flex flex-col text-cream transition-opacity duration-700 ${
+        className={`min-h-screen overflow-hidden flex flex-col text-body ${
           showLoader ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
@@ -312,34 +267,31 @@ function Hero() {
       className="hero-parallax hero-soft-bg relative min-h-screen overflow-hidden px-4 flex flex-col items-center justify-center   pt-28 pb-16 lg:pt-0 lg:pb-0 lg:px-8"
     >
       <div
-        data-parallax="-0.12"
-        className="pointer-events-none absolute -left-32 top-28 h-95 w-95 rounded-full bg-[#6f4b83]/25 blur-[120px]"
+        className="pointer-events-none absolute -left-32 top-28 h-95 w-95 rounded-full bg-secondary/5 blur-[120px]"
       />
 
       <div
-        data-parallax="0.14"
-        className="pointer-events-none absolute -right-32 top-28 h-120 w-120 rounded-full bg-[#a25858]/20 blur-[130px]"
+        className="pointer-events-none absolute -right-32 top-28 h-120 w-120 rounded-full bg-secondary/5 blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
         {/* Hero Text Content Container */}
         <div
-          data-parallax="-0.04"
           className="hero-copy mx-auto max-w-3xl lg:mx-0 w-full text-center lg:text-left flex flex-col items-center lg:items-start"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.07] px-4 py-2 text-sm font-normal text-cream/75 backdrop-blur">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.07] px-4 py-2 text-sm font-normal text-body backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-secondary" />
             AI-led engineering for modern enterprises
           </div>
 
-          <h1 className="max-w-4xl text-[2.35rem] font-medium leading-tight tracking-[-0.04em] text-white/90 sm:text-[2.65rem] md:text-6xl">
+          <h1 className="max-w-4xl text-[2.35rem] font-medium leading-tight tracking-[-0.04em] text-primary sm:text-[2.65rem] md:text-6xl">
             AI-Powered Digital Product{" "}
             <span className="soft-gradient-text font-medium block sm:inline">
               Engineering Company
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base font-normal leading-7 text-cream/68 md:text-lg md:leading-8">
+          <p className="mt-6 max-w-2xl text-base font-normal leading-7 text-body md:text-lg md:leading-8">
             We enable modern product engineering with AI-powered Quality
             Engineering, automation, DevOps, CloudOps, and release
             enablement—building confidence across every stage of product
@@ -349,7 +301,7 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-4 w-full sm:w-auto sm:flex-row justify-center lg:justify-start">
             <Link
               href="/contact-us"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#9d4038]"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand shadow-soft transition hover:-translate-y-0.5 hover:bg-primary"
             >
               Discuss Your Roadmap
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -357,22 +309,16 @@ function Hero() {
 
             <Link
               href="#services"
-              className="inline-flex items-center justify-center rounded-full border border-white/[0.14] bg-white/4 px-6 py-3.5 text-sm font-semibold text-white/85 transition hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-full border border-primary/[0.14] bg-primary/[0.04] px-6 py-3.5 text-sm font-semibold text-primary transition hover:bg-primary/[0.1]"
             >
               Explore Services
             </Link>
           </div>
         </div>
 
-        {/* Hero Visual Container */}
-        <div className="hero-visual relative h-145 min-h-100">
-          {/* Horizontally centered canvas viewport */}
-          <div
-            data-depth="-0.03"
-            className="mouse-parallax absolute inset-0 z-0"
-          >
-            <HeroCanvas variant="orb" />
-          </div>
+        {/* Product engineering ecosystem: crisp SVG and CSS motion, no WebGL canvas. */}
+        <div className="hero-visual relative mx-auto w-full max-w-[660px] min-w-0">
+          <ProductEngineeringHero />
         </div>
       </div>
     </section>
@@ -381,8 +327,8 @@ function Hero() {
 
 function LogoStrip() {
   return (
-    <section className="relative border-y border-white/10 bg-[#1b0d21] py-6">
-      <div className="mx-auto mb-4 max-w-7xl px-4 text-sm uppercase tracking-[0.32em] text-cream/45 md:px-8">
+    <section className="relative border-y border-primary/10 bg-surface py-6">
+      <div className="mx-auto mb-4 max-w-7xl px-4 text-sm uppercase tracking-[0.32em] text-body md:px-8">
         Trusted Delivery Mindset through IOT, Embedded, Cloud and End to End AI
         Teams.
       </div>
@@ -391,7 +337,7 @@ function LogoStrip() {
           {[...clients, ...clients].map((client, index) => (
             <span
               key={`${client}-${index}`}
-              className="rounded-full border border-white/10 bg-white/5 px-8 py-3 text-sm font-bold text-cream/70"
+              className="rounded-full border border-primary/10 bg-primary/[0.05] px-8 py-3 text-sm font-bold text-body"
             >
               {client}
             </span>
@@ -423,21 +369,21 @@ function Services() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ delay: index * 0.07, duration: 0.55 }}
                 whileHover={{ y: -10, scale: 1.02 }}
-                className="group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/5.5 p-6 shadow-soft"
+                className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.055] p-6 shadow-soft"
               >
-                <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/25 blur-2xl transition group-hover:bg-secondary/45" />
+                <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
 
                 {/* Container must have h-full and flex-col */}
                 <div className="relative flex flex-col gap-4 h-full">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/35 text-white flex-shrink-0">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/[0.14] text-primary flex-shrink-0">
                     <Icon className="h-6 w-6" />
                   </span>
 
                   <div className="flex flex-col gap-2">
-                    <h3 className="text-lg font-medium leading-tight text-white/90">
+                    <h3 className="text-lg font-medium leading-tight text-primary">
                       {service.title}
                     </h3>
-                    <p className="text-sm leading-6 text-cream/62">
+                    <p className="text-sm leading-6 text-body">
                       {service.text}
                     </p>
                   </div>
@@ -445,7 +391,7 @@ function Services() {
                   {/* Adding mt-auto pushes this element to the very bottom */}
                   <Link
                     href={service.href}
-                    className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-white self-start"
+                    className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-primary self-start"
                   >
                     Know More <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -464,21 +410,21 @@ function Evolution() {
     <section className="soft-section relative overflow-hidden px-4 py-12 md:px-8">
       <div
         data-parallax="-0.12"
-        className="pointer-events-none absolute left-10 top-10 h-72 w-72 rounded-full bg-secondary/20 blur-[100px]"
+        className="pointer-events-none absolute left-10 top-10 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]"
       />
       <div
         data-parallax="0.14"
-        className="pointer-events-none absolute bottom-20 right-10 h-96 w-96 rounded-full bg-white/10 blur-[120px]"
+        className="pointer-events-none absolute bottom-20 right-10 h-96 w-96 rounded-full bg-primary/[0.1] blur-[120px]"
       />
-      <div className="reveal surface-panel relative mx-auto grid max-w-7xl overflow-hidden rounded-4xl border border-white/10 shadow-soft lg:grid-cols-2">
+      <div className="reveal surface-panel relative mx-auto grid max-w-7xl overflow-hidden rounded-4xl border border-primary/10 shadow-soft lg:grid-cols-2">
         <div className="p-8 md:p-12">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-[#d79088]">
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-secondary">
             HOW WE ENABLE
           </p>
           <h2 className="text-4xl font-medium tracking-tight leading-tight md:text-5xl">
             From product complexity to engineering confidence.
           </h2>
-          <p className="mt-6 text-lg leading-8 text-cream/68">
+          <p className="mt-6 text-lg leading-8 text-body">
             Elevro connects quality engineering, automation, CI/CD, cloud
             infrastructure and AI-driven intelligence across the complete
             product ecosystem—from firmware and connected devices to
@@ -492,16 +438,16 @@ function Evolution() {
             ].map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-3 rounded-2xl bg-white/5 p-4"
+                className="flex items-start gap-3 rounded-2xl bg-primary/[0.05] p-4"
               >
                 <CheckCircle2 className="mt-0.5 h-5 w-5 text-secondary" />
-                <p className="text-cream/78">{item}</p>
+                <p className="text-body">{item}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="relative min-h-115 bg-[radial-gradient(circle_at_50%_30%,rgba(119,36,29,0.65),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.01))] p-8 md:p-12">
-          <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[44px_44px]" />
+        <div className="relative min-h-115 bg-surface p-8 md:p-12">
+          <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(43,20,56,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(43,20,56,0.045)_1px,transparent_1px)] bg-size-[44px_44px]" />
           <div className="relative grid gap-5">
             {services.slice(0, 4).map((service, index) => (
               <motion.div
@@ -512,7 +458,7 @@ function Evolution() {
                 transition={{ delay: index * 0.08 }}
                 className="glass rounded-3xl p-5"
               >
-                <p className="text-sm text-cream/45">0{index + 1}</p>
+                <p className="text-sm text-body">0{index + 1}</p>
                 <p className="mt-1 font-meduim">{service.title}</p>
               </motion.div>
             ))}
@@ -531,12 +477,12 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
     >
       <div
         data-parallax="-0.08"
-        className="pointer-events-none absolute right-20 top-10 h-80 w-80 rounded-full bg-secondary/20 blur-[100px]"
+        className="pointer-events-none absolute right-20 top-10 h-80 w-80 rounded-full bg-secondary/[0.14] blur-[100px]"
       />
 
       <div
         data-parallax="0.12"
-        className="pointer-events-none absolute left-10 bottom-10 h-72 w-72 rounded-full bg-white/10 blur-[100px]"
+        className="pointer-events-none absolute left-10 bottom-10 h-72 w-72 rounded-full bg-primary/[0.1] blur-[100px]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -555,18 +501,18 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ delay: index * 0.07, duration: 0.55 }}
               whileHover={{ y: -10, scale: 1.02 }}
-              className="group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/5.5 p-6 shadow-soft"
+              className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.055] p-6 shadow-soft"
             >
-              <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/25 blur-2xl transition group-hover:bg-secondary/45" />
+              <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
               <div className="relative flex h-full flex-col items-start gap-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-secondary/25 px-4 py-2 text-sm font-bold text-white">
+                <span className="inline-flex items-center gap-2 rounded-full bg-secondary/[0.14] px-4 py-2 text-sm font-bold text-primary">
                   <FileText className="h-4 w-4" /> Blog
                 </span>
-                <p className="text-sm text-cream/55">{resource.publishedAt}</p>
+                <p className="text-sm text-body">{resource.publishedAt}</p>
                 <h3 className="text-2xl font-medium leading-tight">
-                  <Link href={resource.href} className="transition hover:text-white">{resource.title}</Link>
+                  <Link href={resource.href} className="transition hover:text-primary">{resource.title}</Link>
                 </h3>
-                <p className="text-sm leading-6 text-cream/62">{resource.excerpt}</p>
+                <p className="text-sm leading-6 text-body">{resource.excerpt}</p>
                 <Link
                   href={resource.href}
                   aria-label={`Read ${resource.title}`}
@@ -579,7 +525,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
           ))}
         </div>
         <div className="mt-8 text-center">
-          <Link href="/resources/blogs" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+          <Link href="/resources/blogs" className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.05] px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary/[0.1]">
             View All Blogs <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -591,9 +537,9 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
 function About() {
   return (
     <section id="about" className="px-4 py-12 md:px-8">
-      <div className="reveal surface-panel mx-auto grid max-w-7xl gap-8 rounded-4xl border border-white/10 p-8 shadow-soft md:p-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="reveal surface-panel mx-auto grid max-w-7xl gap-8 rounded-4xl border border-primary/10 p-8 shadow-soft md:p-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-[#d79088]">
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-secondary">
             About Us
           </p>
           <h2 className="text-4xl leading-tight font-medium md:text-5xl">
@@ -619,11 +565,11 @@ function About() {
             <Link
               key={title}
               href={href ?? `/about-us`}
-              className="rounded-3xl bg-white/5 p-6 transition hover:bg-secondary/25"
+              className="rounded-3xl bg-primary/[0.05] p-6 transition hover:bg-secondary/[0.14]"
             >
               <BriefcaseBusiness className="mb-8 h-7 w-7 text-secondary" />
               <h3 className="text-xl font-medium">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-cream/62">{text}</p>
+              <p className="mt-3 text-sm leading-6 text-body">{text}</p>
             </Link>
           ))}
         </div>
@@ -635,21 +581,21 @@ function About() {
 function CTA() {
   return (
     <section className="px-4 pb-24 md:px-8">
-      <div className="reveal relative mx-auto max-w-7xl overflow-hidden rounded-4xl bg-secondary p-8 shadow-soft md:p-14">
+      <div className="reveal relative mx-auto max-w-7xl overflow-hidden rounded-4xl brand-panel p-8 shadow-soft md:p-14">
         {/* Subtle background glow element to draw the eyes downward */}
-        <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-white/10 blur-3xl animate-pulse" />
+        <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-primary/[0.1] blur-3xl animate-pulse" />
 
         <div className="relative z-10 max-w-3xl">
-          <p className="mb-4 font-bold uppercase tracking-[0.32em] text-white/65">
+          <p className="mb-4 font-bold uppercase tracking-[0.32em] text-primary">
             Call to Action
           </p>
-          <h2 className="text-4xl font-medium leading-tight text-white/85 md:leading-tight">
+          <h2 className="text-4xl font-medium leading-tight text-primary md:leading-tight">
             Deliver confident product with robust End to End coverage and
             gatekeepers backed by Cognitive Intelligence.
           </h2>
 
-          <div className="mt-8 rounded-2xl border border-white/25 bg-white/12 px-5 py-4 shadow-[0_20px_60px_rgba(255,255,255,0.12)] backdrop-blur-sm">
-            <p className="text-xl font-semibold leading-8 text-white md:text-2xl">
+          <div className="mt-8 rounded-2xl border border-primary/25 bg-primary/[0.12] px-5 py-4 shadow-card backdrop-blur-sm">
+            <p className="text-xl font-semibold leading-8 text-primary md:text-2xl">
               Share us a problem you are facing and let&apos;s discuss the
               solutions!!
             </p>
@@ -665,7 +611,7 @@ function CTA() {
           >
             <motion.a
               href="/contact-us"
-              className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-white via-cream to-white px-8 py-4.5 font-medium text-secondary shadow-xl backdrop-blur-sm"
+              className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-primary via-secondary to-primary px-8 py-4.5 font-medium text-on-brand shadow-xl backdrop-blur-sm"
               whileHover={{
                 scale: 1.05,
                 boxShadow: "0px 20px 40px rgba(255, 255, 255, 0.25)",
@@ -716,15 +662,15 @@ function SectionHeader({
 }) {
   return (
     <div className="reveal max-w-3xl">
-      <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-[#d79088]">
+      <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
         {eyebrow}
       </p>
 
-      <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-white/90 md:text-5xl">
+      <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-primary md:text-5xl">
         {title}
       </h2>
 
-      <p className="mt-5 text-base font-normal leading-8 text-cream/62 md:text-lg">
+      <p className="mt-5 text-base font-normal leading-8 text-body md:text-lg">
         {text}
       </p>
     </div>
@@ -734,7 +680,7 @@ function SectionHeader({
 function HomeLoader() {
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] grid place-items-center overflow-hidden bg-[#2b1438]"
+      className="fixed inset-0 z-[9999] grid place-items-center overflow-hidden bg-surface"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
@@ -762,9 +708,9 @@ function HomeLoader() {
       >
         <LogoPreloader />
 
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/15">
+        <div className="h-[3px] w-full overflow-hidden rounded-full bg-primary/[0.12]">
           <motion.div
-            className="h-full rounded-full bg-white"
+            className="h-full rounded-full bg-secondary"
             initial={{ width: "0%" }}
             animate={{ width: "100%" }}
             transition={{
@@ -775,7 +721,7 @@ function HomeLoader() {
           />
         </div>
 
-        <p className="text-center text-xs font-normal uppercase tracking-[0.35em] text-white/55">
+        <p className="text-center text-xs font-normal uppercase tracking-[0.35em] text-primary">
           Intelligent Product Enablement
         </p>
       </motion.div>
@@ -790,8 +736,8 @@ function Industries() {
       id="industries"
       className="soft-section relative overflow-hidden px-4 py-24 md:px-8"
     >
-      <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-[#6f4b83]/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-20 h-[30rem] w-[30rem] rounded-full bg-[#a25858]/16 blur-[130px]" />
+      <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-20 h-[30rem] w-[30rem] rounded-full bg-secondary/5 blur-[130px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
@@ -840,28 +786,28 @@ function Industries() {
                   y: -10,
                   scale: 1.015,
                 }}
-                className="group relative min-h-[330px] overflow-hidden rounded-4xl border border-white/10 bg-white/[0.055] p-7 shadow-soft"
+                className="group relative min-h-[330px] overflow-hidden rounded-4xl border border-primary/10 bg-primary/[0.055] p-7 shadow-soft"
               >
-                <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary/20 blur-2xl transition group-hover:bg-secondary/35" />
+                <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
 
-                <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
 
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="flex items-start justify-between gap-5">
-                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/30 text-white">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/[0.14] text-primary">
                       <Icon className="h-6 w-6" />
                     </span>
 
-                    <span className="text-5xl font-medium text-white/[0.06]">
+                    <span className="text-5xl font-medium text-primary/10">
                       0{index + 1}
                     </span>
                   </div>
 
-                  <h3 className="mt-10 text-2xl font-medium leading-tight tracking-[-0.02em] text-white/90">
+                  <h3 className="mt-10 text-2xl font-medium leading-tight tracking-[-0.02em] text-primary">
                     {industry.title}
                   </h3>
 
-                  <p className="mt-5 text-base font-normal leading-8 text-cream/62">
+                  <p className="mt-5 text-base font-normal leading-8 text-body">
                     {industry.text}
                   </p>
                 </div>
@@ -875,14 +821,14 @@ function Industries() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-120px" }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="surface-panel mt-12 grid gap-8 rounded-4xl border border-white/10 p-8 shadow-soft md:grid-cols-[0.9fr_1.1fr] md:p-10"
+          className="surface-panel mt-12 grid gap-8 rounded-4xl border border-primary/10 p-8 shadow-soft md:grid-cols-[0.9fr_1.1fr] md:p-10"
         >
           <div>
-            <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-[#d79088]">
+            <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
               Section Overview
             </p>
 
-            <h3 className="text-3xl font-medium tracking-[-0.03em] text-white/90 md:text-5xl">
+            <h3 className="text-3xl font-medium tracking-[-0.03em] text-primary md:text-5xl">
               Validate deeper, automate smarter, release with confidence.
             </h3>
           </div>
@@ -896,9 +842,9 @@ function Industries() {
             ].map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-cream/70"
+                className="flex items-center gap-3 rounded-2xl border border-primary/10 bg-primary/[0.05] p-4 text-body"
               >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#d79088]" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-secondary" />
                 <span className="text-sm font-medium">{item}</span>
               </div>
             ))}

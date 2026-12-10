@@ -66,7 +66,7 @@ function FloatingBadge({
 }) {
   return (
     <div
-      className={`absolute rounded-full border border-cyan-300/20 bg-white/[0.04] px-4 py-2 text-xs font-medium text-cyan-50/80 shadow-[0_0_30px_rgba(34,211,238,0.12)] backdrop-blur-md ${className}`}
+      className={`absolute rounded-full border border-secondary/20 bg-primary/[0.04] px-4 py-2 text-xs font-medium text-secondary shadow-card backdrop-blur-md ${className}`}
     >
       {children}
     </div>
@@ -146,7 +146,7 @@ function QualityIntelligenceCore() {
       transparent: true,
       opacity: 0.95,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       vertexColors: true,
     });
 
@@ -156,7 +156,7 @@ function QualityIntelligenceCore() {
     scene.add(sphere);
 
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: "#4ee7ff",
+      color: "#90536f",
       transparent: true,
       opacity: 0.18,
       depthWrite: false,
@@ -187,11 +187,11 @@ function QualityIntelligenceCore() {
     scene.add(ringGroup);
 
     const scannerMaterial = new THREE.MeshBasicMaterial({
-      color: "#7cf9ff",
+      color: "#90536f",
       transparent: true,
       opacity: 0.9,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     // const scannerRing = new THREE.Mesh(
@@ -201,11 +201,11 @@ function QualityIntelligenceCore() {
     // scannerRing.rotation.x = Math.PI / 2;
 
     const verificationMaterial = new THREE.MeshBasicMaterial({
-      color: "#9bffcf",
+      color: "#327455",
       transparent: true,
       opacity: 0,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     const verificationRing = new THREE.Mesh(
@@ -214,10 +214,10 @@ function QualityIntelligenceCore() {
     );
     // scene.add(verificationRing);
 
-    const baseColor = new THREE.Color("#dff8ff");
-    const accentColor = new THREE.Color("#4ee7ff");
-    const correctionColor = new THREE.Color("#9bffcf");
-    const defectColor = new THREE.Color("#ffbf69");
+    const baseColor = new THREE.Color("#4b2859");
+    const accentColor = new THREE.Color("#90536f");
+    const correctionColor = new THREE.Color("#327455");
+    const defectColor = new THREE.Color("#b86727");
 
     let animationFrameId = 0;
     const start = performance.now();
@@ -358,7 +358,7 @@ export default function HeroCanvas({ variant }: HeroSectionProps) {
     const core = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.35, 4),
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color("#77241D"),
+        color: new THREE.Color("#70334f"),
         roughness: 0.28,
         metalness: 0.52,
         transparent: true,
@@ -370,7 +370,7 @@ export default function HeroCanvas({ variant }: HeroSectionProps) {
     const wire = new THREE.Mesh(
       new THREE.TorusKnotGeometry(1.72, 0.012, 240, 12),
       new THREE.MeshBasicMaterial({
-        color: "#F7EEE8",
+        color: "#a17b9e",
         transparent: true,
         opacity: 0.54,
       }),
@@ -396,7 +396,7 @@ export default function HeroCanvas({ variant }: HeroSectionProps) {
     const particles = new THREE.Points(
       particleGeo,
       new THREE.PointsMaterial({
-        color: "#D6B8AD",
+        color: "#4b2859",
         size: 0.022,
         transparent: true,
         opacity: 0.8,
@@ -406,10 +406,10 @@ export default function HeroCanvas({ variant }: HeroSectionProps) {
 
     const ambient = new THREE.AmbientLight("#ffffff", 1.3);
     scene.add(ambient);
-    const warmLight = new THREE.PointLight("#C75542", 5, 12);
+    const warmLight = new THREE.PointLight("#a36a8a", 5, 12);
     warmLight.position.set(2.4, 2.2, 3.8);
     scene.add(warmLight);
-    const coolLight = new THREE.PointLight("#F7EEE8", 2.2, 10);
+    const coolLight = new THREE.PointLight("#a17b9e", 2.2, 10);
     coolLight.position.set(-3, -1.8, 2.5);
     scene.add(coolLight);
 

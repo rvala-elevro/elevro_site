@@ -63,14 +63,14 @@ function CapabilityText({
             href={part.href}
             className="
               font-medium
-              text-[#d79088]
+              text-secondary
               underline
-              decoration-[#d79088]/35
+              decoration-secondary/35
               underline-offset-4
               transition
               duration-200
-              hover:text-white
-              hover:decoration-white/50
+              hover:text-primary
+              hover:decoration-primary/50
             "
           >
             {part.text}
@@ -111,8 +111,8 @@ export default async function ServiceDetailPage({
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[0.95fr_2fr] lg:items-start">
             {/* Delivery Stack Card */}
-            <div className="rounded-4xl border border-white/10 bg-[#17091e] p-8 shadow-card lg:sticky lg:top-28">
-              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-secondary/30">
+            <div className="rounded-4xl border border-primary/10 bg-surface p-8 shadow-card lg:sticky lg:top-28">
+              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-secondary/[0.14]">
                 <Icon className="h-9 w-9" />
               </span>
 
@@ -122,7 +122,7 @@ export default async function ServiceDetailPage({
                 {service.stack.map((item) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-cream/75"
+                    className="rounded-2xl border border-primary/10 bg-primary/[0.05] px-4 py-3 text-body"
                   >
                     {item}
                   </div>
@@ -140,7 +140,7 @@ export default async function ServiceDetailPage({
 
                   <h3 className="mt-10 text-2xl font-medium">{item.title}</h3>
 
-                  <p className="mt-5 leading-8 text-cream/65">
+                  <p className="mt-5 leading-8 text-body">
                     <CapabilityText text={item.text} />
                   </p>
                 </Card>
@@ -150,7 +150,7 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="bg-[#180B1F] px-4 py-24 md:px-8">
+      <section className="bg-surface px-4 py-24 md:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
           <div>
             <SectionTitle
@@ -162,7 +162,7 @@ export default async function ServiceDetailPage({
               {service.outcomes.map((item) => (
                 <div
                   key={item}
-                  className="rounded-3xl border border-white/10 bg-primary/70 p-5 text-lg font-bold"
+                  className="rounded-3xl border border-primary/10 bg-primary/70 p-5 text-lg font-bold"
                 >
                   {item}
                 </div>
@@ -180,7 +180,7 @@ export default async function ServiceDetailPage({
               {service.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-white/10 bg-white/5.5 px-5 py-3 text-sm font-bold text-cream/75"
+                  className="rounded-full border border-primary/10 bg-primary/[0.055] px-5 py-3 text-sm font-bold text-body"
                 >
                   {tech}
                 </span>

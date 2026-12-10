@@ -32,13 +32,13 @@ const PageCard = ({ cards, page }: { cards: Cards[]; page: string }) => {
           <motion.div
             key={item.title}
             variants={fadeUp}
-            className="rounded-4xl border border-white/10 bg-white/5 p-5 shadow-soft"
+            className="rounded-4xl border border-primary/10 bg-primary/[0.05] p-5 shadow-soft"
           >
-            <Icon className="h-7 w-7 text-[#d79088]" />
-            <h3 className="mt-5 text-2xl font-medium text-white/90">
+            <Icon className="h-7 w-7 text-secondary" />
+            <h3 className="mt-5 text-2xl font-medium text-primary">
               {item.title}
             </h3>
-            <p className="mt-3 leading-7 text-cream/62">{item.text}</p>
+            <p className="mt-3 leading-7 text-body">{item.text}</p>
           </motion.div>
         );
       })}

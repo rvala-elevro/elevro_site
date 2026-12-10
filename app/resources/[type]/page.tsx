@@ -96,9 +96,9 @@ export default async function ResourceTypePage({
     <main className="soft-section min-h-screen px-4 pb-24 pt-32 md:px-8 md:pb-28 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <header className="mb-12 max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">Resources</p>
-          <h1 className="mt-4 text-4xl font-medium tracking-tight text-white md:text-6xl">{labels[resourceType]}</h1>
-          <p className="mt-5 text-lg leading-8 text-cream/65">{resourceSeo[resourceType].description}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">Resources</p>
+          <h1 className="mt-4 text-4xl font-medium tracking-tight text-primary md:text-6xl">{labels[resourceType]}</h1>
+          <p className="mt-5 text-lg leading-8 text-body">{resourceSeo[resourceType].description}</p>
         </header>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => {
@@ -114,19 +114,19 @@ export default async function ResourceTypePage({
                 id={type === "case-studies" ? (detail?.slug === "ble-module-sdk-validation" ? "fda-approved-ble-module-sdk-validation" : item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) : undefined}
                 className="flex h-full scroll-mt-28 flex-col"
               >
-                <span className="grid h-16 w-16 place-items-center rounded-3xl bg-secondary/30">
+                <span className="grid h-16 w-16 place-items-center rounded-3xl bg-secondary/[0.14]">
                   <Icon className="h-7 w-7" />
                 </span>
 
-                <h2 className="mt-8 text-2xl font-medium leading-tight text-white/90">
+                <h2 className="mt-8 text-2xl font-medium leading-tight text-primary">
                   {item.title}
                 </h2>
 
-                <p className="mt-4 leading-7 text-cream/65">{item.summary}</p>
+                <p className="mt-4 leading-7 text-body">{item.summary}</p>
 
                 {detail && (
                   <div className="mt-auto pt-8">
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition group-hover:text-white">
+                    <span className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition group-hover:text-primary">
                       {type === "blogs"
                         ? "Read Insight"
                         : type === "whitepapers"
