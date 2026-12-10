@@ -23,7 +23,7 @@ import {
   Smartphone,
   TestTubeDiagonal,
 } from "lucide-react";
-import HeroCanvas from "@/components/HeroCanvas";
+import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import LogoPreloader from "@/components/LogoPreloader";
 import { fadeUp } from "@/lib/animation-variants";
 
@@ -162,14 +162,15 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
         delay: 0.1,
       });
 
-      gsap.from(".hero-visual", {
-        y: 130,
-        opacity: 0,
-        scale: 0.96,
-        duration: 1.35,
-        ease: "elastic.out(1, 0.72)",
-        delay: 0.25,
-      });
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.from(".hero-visual", {
+          y: 20,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          delay: 0.12,
+        });
+      }
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
         gsap.to(el, {
@@ -364,15 +365,9 @@ function Hero() {
           </div>
         </div>
 
-        {/* Hero Visual Container */}
-        <div className="hero-visual relative h-145 min-h-100">
-          {/* Horizontally centered canvas viewport */}
-          <div
-            data-depth="-0.03"
-            className="mouse-parallax absolute inset-0 z-0"
-          >
-            <HeroCanvas variant="orb" />
-          </div>
+        {/* Product engineering ecosystem: crisp SVG and CSS motion, no WebGL canvas. */}
+        <div className="hero-visual relative mx-auto w-full max-w-[660px] min-w-0">
+          <ProductEngineeringHero />
         </div>
       </div>
     </section>
