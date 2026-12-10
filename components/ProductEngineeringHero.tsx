@@ -38,7 +38,25 @@ export default function ProductEngineeringHero() {
           {connections.map((d, index) => (
             <g key={d}>
               <path d={d} className={styles.trace} />
-              <path d={d} className={styles.traceSignal} pathLength="100" style={{ animationDelay: `${index * -0.58}s` }} />
+              <g className={styles.traceSignal}>
+                <circle r="3.2" fill="#70334f" opacity="0">
+                  <animateMotion
+                    path={d}
+                    dur="5.6s"
+                    begin={`${index * 0.42}s`}
+                    repeatCount="indefinite"
+                    calcMode="paced"
+                  />
+                  <animate
+                    attributeName="opacity"
+                    values="0;0.9;0.9;0"
+                    keyTimes="0;0.16;0.84;1"
+                    dur="5.6s"
+                    begin={`${index * 0.42}s`}
+                    repeatCount="indefinite"
+                  />
+                </circle>
+              </g>
             </g>
           ))}
           {[57,165,273].map(y => (
@@ -85,8 +103,8 @@ export default function ProductEngineeringHero() {
           <div className={styles.ready}><CheckCircle2 size={13} aria-hidden="true" /> Release readiness</div>
         </div>
 
-        {capabilities.map(({ id, number, title, detail, icon: Icon }, index) => (
-          <div key={id} className={`${styles.card} ${styles[id]}`} style={{ animationDelay: `${index * 0.75}s` }}>
+        {capabilities.map(({ id, number, title, detail, icon: Icon }) => (
+          <div key={id} className={`${styles.card} ${styles[id]}`}>
             <div className={styles.cardTop}>
               <span className={styles.icon}><Icon size={19} strokeWidth={1.75} aria-hidden="true" /></span>
               <span className={styles.number}>{number}</span>
@@ -103,7 +121,7 @@ export default function ProductEngineeringHero() {
           {["Concept", "Engineer", "Validate", "Deploy & Scale"].map((step, index) => (
             <div className={styles.stepGroup} key={step}>
               {index > 0 && <ArrowRight className={styles.stepArrow} size={13} strokeWidth={1.8} aria-hidden="true" />}
-              <span className={styles.step}><span className={styles.stepDot} style={{ animationDelay: `${index * 1.25}s` }} />{step}</span>
+              <span className={styles.step}><span className={styles.stepDot} style={{ animationDelay: `${index * 1.4}s` }} />{step}</span>
             </div>
           ))}
         </div>

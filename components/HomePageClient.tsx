@@ -143,36 +143,30 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
 
     gsap.registerPlugin(ScrollTrigger);
 
-    let removeHeroMouseEvents: (() => void) | undefined;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      gsap.from(".nav-animate", {
-        y: -24,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-
-      gsap.from(".hero-copy > *", {
-        y: 90,
-        opacity: 0,
-        duration: 1.05,
-        stagger: 0.12,
-        ease: "back.out(1.35)",
-        delay: 0.1,
-      });
-
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.from(".hero-visual", {
-          y: 20,
+      if (!reduceMotion) {
+        const entrance = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.65 } });
+        entrance.from(".nav-animate", { y: -12, opacity: 0 }, 0);
+        entrance.from(".hero-copy > *", {
+          y: 18,
           opacity: 0,
-          duration: 0.65,
-          ease: "power2.out",
-          delay: 0.12,
-        });
+          stagger: 0.055,
+          clearProps: "transform,opacity",
+        }, 0.06);
+        entrance.from(".hero-visual", {
+          y: 12,
+          opacity: 0,
+          clearProps: "transform,opacity",
+        }, 0.12);
       }
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+        if (reduceMotion) {
+          gsap.set(el, { opacity: 1, y: 0 });
+          return;
+        }
         gsap.to(el, {
           opacity: 1,
           y: 0,
@@ -184,6 +178,8 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
           },
         });
       });
+
+      if (reduceMotion) return;
 
       gsap.utils.toArray<HTMLElement>(".stack-card").forEach((card) => {
         gsap.to(card, {
@@ -234,51 +230,9 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
         });
       });
 
-      const hero = document.querySelector<HTMLElement>(".hero-parallax");
-
-      if (hero) {
-        const layers = gsap.utils.toArray<HTMLElement>(".mouse-parallax");
-
-        const moveLayers = (event: MouseEvent) => {
-          const rect = hero.getBoundingClientRect();
-          const x = event.clientX - rect.left - rect.width / 2;
-          const y = event.clientY - rect.top - rect.height / 2;
-
-          layers.forEach((layer) => {
-            const depth = Number(layer.dataset.depth || 0.04);
-
-            gsap.to(layer, {
-              x: x * depth,
-              y: y * depth,
-              duration: 0.8,
-              ease: "power3.out",
-            });
-          });
-        };
-
-        const resetLayers = () => {
-          layers.forEach((layer) => {
-            gsap.to(layer, {
-              x: 0,
-              y: 0,
-              duration: 0.8,
-              ease: "power3.out",
-            });
-          });
-        };
-
-        hero.addEventListener("mousemove", moveLayers);
-        hero.addEventListener("mouseleave", resetLayers);
-
-        removeHeroMouseEvents = () => {
-          hero.removeEventListener("mousemove", moveLayers);
-          hero.removeEventListener("mouseleave", resetLayers);
-        };
-      }
     });
 
     return () => {
-      removeHeroMouseEvents?.();
       ctx.revert();
     };
   }, [showLoader]);
@@ -290,7 +244,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       </AnimatePresence>
 
       <main
-        className={`min-h-screen overflow-hidden flex flex-col text-body transition-opacity duration-700 ${
+        className={`min-h-screen overflow-hidden flex flex-col text-body ${
           showLoader ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
@@ -313,19 +267,16 @@ function Hero() {
       className="hero-parallax hero-soft-bg relative min-h-screen overflow-hidden px-4 flex flex-col items-center justify-center   pt-28 pb-16 lg:pt-0 lg:pb-0 lg:px-8"
     >
       <div
-        data-parallax="-0.12"
         className="pointer-events-none absolute -left-32 top-28 h-95 w-95 rounded-full bg-secondary/5 blur-[120px]"
       />
 
       <div
-        data-parallax="0.14"
         className="pointer-events-none absolute -right-32 top-28 h-120 w-120 rounded-full bg-secondary/5 blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
         {/* Hero Text Content Container */}
         <div
-          data-parallax="-0.04"
           className="hero-copy mx-auto max-w-3xl lg:mx-0 w-full text-center lg:text-left flex flex-col items-center lg:items-start"
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.07] px-4 py-2 text-sm font-normal text-body backdrop-blur">

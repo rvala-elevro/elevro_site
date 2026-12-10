@@ -67,15 +67,14 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .94fr) minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(100px, auto));
+  grid-template-rows: repeat(3, minmax(100px, 1fr));
   align-items: stretch;
   gap: 9px 13px;
 }
 .connections { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; overflow: visible; }
 .trace { fill: none; stroke: #cdb5c8; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.traceSignal { fill: none; stroke: #70334f; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 13 87; stroke-dashoffset: 100; vector-effect: non-scaling-stroke; animation: transfer 4.6s linear infinite; }
+.traceSignal { pointer-events: none; }
 .terminal { fill: #fff; stroke: #a87792; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-@keyframes transfer { to { stroke-dashoffset: 0; } }
 .core {
   grid-column: 2;
   grid-row: 1 / 4;
@@ -88,14 +87,12 @@
   align-items: center;
   text-align: center;
 }
-.coreVisual { width: 100%; max-width: 176px; }
-.stackSvg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 7px 7px rgba(43,20,56,.1)); }
-.stackTop { animation: layerTop 5.5s ease-in-out infinite; }
-.stackMiddle { animation: layerMiddle 5.5s ease-in-out infinite; }
-.stackBottom { animation: layerBottom 5.5s ease-in-out infinite; }
-@keyframes layerTop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes layerMiddle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
-@keyframes layerBottom { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+.coreVisual { width: 100%; max-width: 176px; transform: translate3d(0,0,0); animation: coreFloat 5.6s cubic-bezier(.45,0,.55,1) infinite; will-change: transform; }
+.stackSvg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes coreFloat {
+  0%, 100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(0,-5px,0); }
+}
 .coreLabel { margin: 6px 0 0; font-size: 11px; line-height: 1.3; letter-spacing: .075em; font-weight: 800; }
 .coreDescription { margin: 5px 0 0; color: var(--hero-muted); font-size: 10px; line-height: 1.4; }
 .ready { display: inline-flex; gap: 4px; align-items: center; justify-content: center; margin-top: 10px; padding: 5px 7px; border-radius: 999px; color: var(--hero-plum); background: #fff; border: 1px solid var(--hero-border); font-size: 9px; font-weight: 600; line-height: 1.2; }
@@ -109,13 +106,10 @@
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 4px 12px rgba(43,20,56,.045);
-  animation: domainFocus 6.8s ease-in-out infinite;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
+  transition: border-color .24s ease, box-shadow .24s ease;
 }
-.card:hover { border-color: #a87792; box-shadow: 0 8px 20px rgba(43,20,56,.1); transform: translateY(-2px); }
-@keyframes domainFocus {
-  0%, 100%, 29% { border-color: #e4d9e3; }
-  13% { border-color: #a87792; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { border-color: #a87792; box-shadow: 0 8px 20px rgba(43,20,56,.1); }
 }
 .cardTop { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
 .icon { width: 32px; height: 32px; display: grid; place-items: center; color: var(--hero-plum); background: #f4eaf1; border-radius: 8px; flex-shrink: 0; }
@@ -133,12 +127,16 @@
 .steps { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
 .stepGroup { display: flex; align-items: center; gap: clamp(4px, .7vw, 10px); }
 .step { display: flex; align-items: center; gap: 5px; color: var(--hero-purple); font-weight: 600; white-space: nowrap; font-size: 11px; }
-.stepDot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #c5a9bd; animation: lifecycleFocus 5s ease-in-out infinite; }
+.stepDot { position: relative; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #c5a9bd; }
+.stepDot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #70334f; opacity: 0; transform: scale(.8); animation: lifecycleFocus 5.6s ease-in-out infinite; animation-delay: inherit; }
 .stepArrow { color: #a48b9f; flex-shrink: 0; }
-@keyframes lifecycleFocus { 0%, 100%, 36% { background: #c5a9bd; box-shadow: none; } 18% { background: #70334f; box-shadow: 0 0 0 3px #f0e4ee; } }
+@keyframes lifecycleFocus {
+  0%, 100%, 40% { opacity: 0; transform: scale(.8); }
+  18% { opacity: 1; transform: scale(1.3); }
+}
 @media (min-width: 1300px) {
   .ecosystem { padding: 26px 23px 21px; }
-  .diagram { gap: 11px 15px; grid-template-rows: repeat(3,minmax(108px,auto)); }
+  .diagram { gap: 11px 15px; grid-template-rows: repeat(3,minmax(108px,1fr)); }
   .card { padding: 13px 12px; }
   .cardDetail { font-size: 11px; }
 }
@@ -163,8 +161,8 @@
   .stepArrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .traceSignal, .stackTop, .stackMiddle, .stackBottom, .card, .stepDot { animation: none !important; }
+  .coreVisual, .stepDot::after { animation: none !important; }
+  .coreVisual { will-change: auto; }
   .traceSignal { display: none; }
   .card { transition: none; }
-  .card:hover { transform: none; }
 }
