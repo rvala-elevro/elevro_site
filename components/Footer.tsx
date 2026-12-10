@@ -94,8 +94,7 @@ const Footer = () => {
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-7 text-body">
-            AI-led product, cloud and quality engineering for teams that want
-            automation with measurable impact.
+            AI-powered, end-to-end product engineering across embedded, IoT, mobile, web and cloud—from concept to production.
           </p>
         </div>
         <FooterColumn
@@ -128,9 +127,10 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro LinkedIn"
-            className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-primary/[0.05] text-body transition hover:-translate-y-0.5 hover:bg-secondary/[0.14] hover:text-primary"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A66C2]"
+            style={{ backgroundColor: "#0A66C2" }}
           >
-            <LinkedIn className="h-5 w-5" />
+            <LinkedIn className="h-6 w-6" aria-hidden="true" />
           </a>
 
           <a
@@ -138,9 +138,10 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro Instagram"
-            className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-primary/[0.05] text-body transition hover:-translate-y-0.5 hover:bg-secondary/[0.14] hover:text-primary"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C13584]"
+            style={{ background: "radial-gradient(circle at 25% 110%, #FEDA75 0%, #FA7E1E 24%, #D62976 48%, #962FBF 72%, #4F5BD5 100%)" }}
           >
-            <Instagram className="h-5 w-5" />
+            <Instagram className="h-6 w-6" aria-hidden="true" />
           </a>
         </div>
       </div>

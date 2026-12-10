@@ -159,9 +159,7 @@ function AboutHero() {
           </motion.h1>
 
           <p className="mt-4 text-base leading-relaxed text-body">Product engineering. Quality by design.</p><ContentDetails label="Our story"><p>
-            Elevro was built from a simple belief: great products deserve more
-            than testing at the end. They deserve quality, automation,
-            intelligence, and operational confidence from the very beginning.
+            Elevro was built on the belief that great products need complete engineering ownership from concept and architecture through development, integration, validation and production, with AI and quality built in from the start.
           </p></ContentDetails>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
@@ -240,15 +238,10 @@ function StorySection() {
             <div><Rocket className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Release confidence</p></div>
           </div>
           <ContentDetails label="Read our full company story"><p>
-            We are an AI-led product engineering and quality engineering company
-            helping teams build, validate, automate, release, and scale modern
-            digital products with confidence.
+            We are an AI-powered product engineering company taking end-to-end ownership of conceptualization, architecture, development, validation, release and scaling across embedded, IoT, mobile, web and cloud products.
           </p>
             <p>
-            Our work brings together quality architects, DevOps engineers, cloud
-            specialists, automation experts, and AI engineers to solve one of
-            the most important challenges in product delivery: how to move fast
-            without losing reliability.
+            Our work brings together product architects, embedded and software engineers, quality architects, DevOps engineers, cloud specialists, automation experts and AI engineers to deliver complete products without compromising reliability.
           </p>
             <p>
             Elevro’s foundation comes from years of hands-on experience in
@@ -409,8 +402,8 @@ function ApproachSection() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <ScrollTitle
           eyebrow="Our Approach"
-          title="Quality should be designed, automated, measured, and continuously improved."
-          text="We start with business workflows, product risks, release bottlenecks, and engineering constraints. Then we design automation frameworks, CI/CD pipelines, test strategies, AI-assisted validation systems, and dashboards."
+          title="Engineer the complete product lifecycle with quality built in."
+          text="We start with product vision, architecture, business workflows and engineering constraints. We design and develop integrated products, supported by automation frameworks, CI/CD, AI-assisted validation and release readiness."
         />
 
         <motion.div
@@ -442,7 +435,7 @@ function WhyChoose() {
         <ScrollTitle
           eyebrow=""
           title="Why Choose Elevro?"
-          text="Your trusted partner in quality engineering excellence"
+          text="Your trusted partner for end-to-end product engineering."
         />
 
         <motion.div
@@ -542,10 +535,7 @@ function WhoWeAreSection() {
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-body">
-            Our team understands automation frameworks, product validation,
-            CI/CD, embedded systems, cloud platforms, mobile applications, AI
-            testing, API validation, performance, observability, and release
-            operations.
+            Our team understands product architecture, embedded and IoT systems, firmware, web and mobile applications, cloud platforms, APIs, AI, automation frameworks, product validation, CI/CD, performance, observability and release operations.
           </p>
 
           <p className="mt-4 text-base leading-relaxed text-body">

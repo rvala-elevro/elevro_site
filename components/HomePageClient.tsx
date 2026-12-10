@@ -57,7 +57,7 @@ const services = [
     title: "Digital Engineering",
     href: "/services/digital-engineering",
     icon: Cpu,
-    text: "Engineer resilient web, mobile, backend and data platforms that scale across teams, customers and markets.",
+    text: "Design and develop embedded, IoT, web, mobile, backend and data platforms that scale.",
   },
 ];
 
@@ -66,32 +66,32 @@ const industries = [
   {
     title: "Consumer Electronics",
     icon: Smartphone,
-    text: "Reliable validation for smart, embedded, and connected consumer products across firmware, mobile apps, wireless protocols, cloud workflows, and automation pipelines.",
+    text: "Design, develop and validate smart devices, embedded firmware, wireless connectivity, mobile apps and cloud integrations.",
   },
   {
     title: "Healthcare & MedTech",
     icon: HeartPulse,
-    text: "Precision-driven QA and automation for healthcare platforms, connected health devices, data workflows, APIs, portals, and critical user journeys.",
+    text: "Engineer connected health devices, healthcare platforms, APIs and secure data workflows with quality built in.",
   },
   {
     title: "eCommerce & Retail",
     icon: ShoppingCart,
-    text: "End-to-end validation of commerce workflows including catalog, pricing, inventory, checkout, order management, seller operations, and backend systems.",
+    text: "Build and validate commerce platforms across catalog, pricing, inventory, checkout, orders and backend systems.",
   },
   {
     title: "Automotive & Infotainment",
     icon: Car,
-    text: "Automation and validation for Android Auto, AAOS, infotainment systems, connectivity, vehicle interfaces, and in-car digital experiences.",
+    text: "Engineer and validate infotainment, Android Auto, AAOS, vehicle interfaces, connectivity and in-car experiences.",
   },
   {
     title: "Smart Home, IoT & Matter",
     icon: House,
-    text: "Comprehensive testing for Matter devices, BLE/Wi-Fi modules, hubs, mobile apps, voice assistants, firmware, provisioning, and interoperability.",
+    text: "Develop and validate connected devices, Matter ecosystems, BLE/Wi-Fi firmware, hubs, mobile apps and interoperability.",
   },
   {
     title: "Cloud & SaaS Platforms",
     icon: CloudCog,
-    text: "Quality engineering for SaaS platforms across frontend, backend, APIs, security workflows, performance, CI/CD, and release readiness.",
+    text: "Build scalable SaaS platforms, frontends, backends and APIs with security, performance, CI/CD and release readiness.",
   },
 ];
 export type HomeBlogPreview = {
@@ -239,19 +239,14 @@ function Hero() {
           </div>
 
           <h1 className="max-w-full text-[clamp(1.85rem,8.3vw,2.35rem)] font-medium leading-tight tracking-[-0.04em] text-primary sm:text-[2.65rem] md:text-5xl xl:text-6xl">
-            AI-Powered Digital Product{" "}
+            AI-Powered Product{" "}
             <span className="soft-gradient-text font-medium block sm:inline">
               Engineering Company
             </span>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-body md:text-lg">From concept to production — embedded, IoT, mobile, web and cloud.</p>
-          <div className="w-full max-w-xl text-left"><ContentDetails label="Our engineering expertise"><p>
-            We enable modern product engineering with AI-powered Quality
-            Engineering, automation, DevOps, CloudOps, and release
-            enablement—building confidence across every stage of product
-            delivery.
-          </p></ContentDetails></div>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-body sm:text-base">We take end-to-end ownership of product engineering—from conceptualization, architecture, and development to AI-powered Quality Engineering, test automation, DevOps, CloudOps, and release enablement—delivering intelligent, scalable, and reliable products across the entire product lifecycle.</p>
 
           <div className="mt-8 flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
             <Link
@@ -309,8 +304,8 @@ function Services() {
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Our Services"
-          title="Everything required to engineer intelligent, reliable digital products."
-          text="Explore our comprehensive service offerings spanning End-to-End Product Engineering, Intelligent Quality Engineering, Product Enablement, Artificial Intelligence, Cloud Engineering and Digital Engineering — empowering businesses to conceptualize, design, develop, validate, deploy and scale innovative products across embedded, IoT, mobile, web and cloud ecosystems."
+          title="Everything required to engineer intelligent, reliable products."
+          text="From concept and architecture to development, validation and production, we combine embedded, IoT, web, mobile, cloud, AI and automation expertise to deliver complete products."
         />
         <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {services.map((service, index) => {
@@ -369,19 +364,17 @@ function Evolution() {
             HOW WE ENABLE
           </p>
           <h2 className="text-3xl font-medium tracking-tight leading-tight sm:text-4xl md:text-5xl">
-            From product complexity to engineering confidence.
+            From product concept to production.
           </h2>
           <ContentDetails label="How we work"><p>
-            Elevro connects quality engineering, automation, CI/CD, cloud
-            infrastructure and AI-driven intelligence across the complete
-            product ecosystem—from firmware and connected devices to
-            applications, APIs and cloud platforms.
+            Elevro takes ownership of product architecture, development, integration, AI-powered quality engineering, automation, CI/CD and cloud operations—from firmware and connected devices to applications, APIs and cloud platforms.
           </p></ContentDetails>
           <div className="mt-9 space-y-4">
             {[
-              ["Understand", "Understand the product ecosystem Map workflows, dependencies and quality risks"],
-              ["Build", "Build the engineering foundation Engineer automation, validation and delivery systems"],
-              ["Enable", "Enable intelligent operations Turn engineering signals into release intelligence"],
+              ["Conceptualize & Architect", "Define product requirements, architecture, technology choices and proof of concept."],
+              ["Design & Develop", "Engineer hardware, firmware, applications, APIs and cloud platforms."],
+              ["Validate & Release", "Integrate AI-powered quality engineering, test automation, CI/CD and production readiness."],
+              ["Operate & Scale", "Enable reliable CloudOps, monitoring and continuous product evolution."],
             ].map(([title, text], index) => (
               <div key={title} className="compact-feature">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-secondary/10 text-xs font-semibold text-secondary">{String(index + 1).padStart(2,"0")}</span>
@@ -393,10 +386,15 @@ function Evolution() {
         <div className="relative min-w-0 bg-surface p-5 sm:p-8 md:p-8">
           <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(43,20,56,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(43,20,56,0.045)_1px,transparent_1px)] bg-size-[44px_44px]" />
           <div className="relative grid gap-5">
-            {services.slice(0, 4).map((service, index) => (
+            {[
+              "Product Architecture & Prototyping",
+              "Embedded, IoT & Wireless Engineering",
+              "Web, Mobile & Cloud Development",
+              "AI, Quality Engineering & DevOps",
+            ].map((capability, index) => (
               <motion.div
                 data-home-reveal
-                key={service.title}
+                key={capability}
                 initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -404,7 +402,7 @@ function Evolution() {
                 className="compact-feature"
               >
                 <span className="compact-meta">0{index + 1}</span>
-                <p className="font-medium text-primary">{service.title}</p>
+                <p className="font-medium text-primary">{capability}</p>
               </motion.div>
             ))}
           </div>
@@ -424,7 +422,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
         <SectionHeader
           eyebrow="Resources"
           title="Engineering insights for modern product teams."
-          text="Explore our latest blogs on product engineering, intelligent automation, connected technologies and modern software delivery."
+          text="Explore practical engineering insights across product architecture, connected technologies, AI, automation and modern software delivery."
         />
         <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {blogs.map((resource, index) => (
@@ -448,6 +446,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
                 <h3 className="text-lg font-semibold leading-snug">
                   <Link href={resource.href} className="transition hover:text-primary">{resource.title}</Link>
                 </h3>
+                <p className="text-sm leading-relaxed text-body">{resource.excerpt}</p>
 
                 <Link
                   href={resource.href}
@@ -465,7 +464,6 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
             View All Blogs <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      <DescriptionIndex items={blogs.map(({title, excerpt}) => ({title, text: excerpt}))} label="Blog summaries" />
       </div>
     </section>
   );
@@ -480,23 +478,23 @@ function About() {
             About Us
           </p>
           <h2 className="text-3xl leading-tight font-medium sm:text-4xl md:text-5xl">
-            Quality Architects, DevOps engineers and AI Engineers under one roof
+            Product architects, engineers and AI specialists under one roof.
           </h2>
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             [
               "Overview",
-              "A delivery partner focused on measurable automation outcomes.",
+              "An engineering partner owning products from concept to production.",
             ],
             [
               "Careers",
-              "Build with teams solving AI, cloud and quality challenges.",
+              "Build with teams solving complex product engineering challenges.",
               "https://www.elevro.com/careers",
             ],
             [
               "Partnerships",
-              "Co-create accelerators and platform integrations.",
+              "Co-create products, engineering solutions and technology integrations.",
             ],
           ].map(([title, text, href]) => (
             <Link
@@ -527,14 +525,12 @@ function CTA() {
             Call to Action
           </p>
           <h2 className="text-3xl font-medium leading-tight text-primary sm:text-4xl md:leading-tight">
-            Deliver confident product with robust End to End coverage and
-            gatekeepers backed by Cognitive Intelligence.
+            Build intelligent, scalable products with confidence—from concept to production.
           </h2>
 
           <ContentDetails label="Discuss your requirements">
             <p className="text-sm leading-relaxed text-body">
-              Share us a problem you are facing and let&apos;s discuss the
-              solutions!!
+              Share your product vision or engineering challenge. Let&apos;s build the right solution together.
             </p>
           </ContentDetails>
 
@@ -622,8 +618,8 @@ function Industries() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Industries We Serve"
-          title="Specialized engineering for complex digital, connected and cloud-native ecosystems."
-          text="Elevro brings specialized quality engineering, automation, DevOps, and product validation expertise across consumer devices, healthcare platforms, automotive systems, Matter-enabled IoT, eCommerce workflows, and SaaS products."
+          title="End-to-end engineering across connected, digital and cloud-native products."
+          text="Elevro brings product development, system integration, AI, quality engineering, automation and DevOps expertise to complex industry-specific products."
         />
 
         <motion.div
@@ -688,6 +684,7 @@ function Industries() {
                   <h3 className="mt-4 text-xl font-semibold leading-tight tracking-[-0.02em] text-primary">
                     {industry.title}
                   </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-body">{industry.text}</p>
 
 
                 </div>
@@ -710,16 +707,16 @@ function Industries() {
             </p>
 
             <h3 className="text-xl font-semibold tracking-tight text-primary md:text-2xl">
-              Validate deeper, automate smarter, release with confidence.
+              Conceptualize, build, validate and scale with confidence.
             </h3>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              "Connected products",
-              "Cloud-native systems",
-              "Critical user journeys",
-              "Release-ready automation",
+              "Product architecture & development",
+              "Connected & cloud-native systems",
+              "System integration & validation",
+              "Production readiness & scale",
             ].map((item) => (
               <div
                 key={item}
@@ -731,7 +728,6 @@ function Industries() {
             ))}
           </div>
         </motion.div>
-      <DescriptionIndex items={industries} label="Explore our industry expertise" />
       </div>
     </section>
   );
