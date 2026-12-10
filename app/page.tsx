@@ -1,5 +1,9 @@
 import HomePageClient, { type HomeBlogPreview } from "@/components/HomePageClient";
 import { resourceDetails, type ResourceDetail } from "@/lib/resource-details";
+import { resourceGroups } from "@/lib/elevro-data";
+
+// Use the same concise card copy as the blog listing, without changing article metadata.
+const blogSummaries = new Map(resourceGroups.blogs.map(({ title, summary }) => [title, summary]));
 
 // Keep full article content on the server and send only the three card summaries.
 function publicationTimestamp(post: ResourceDetail): number {
@@ -18,7 +22,7 @@ export default function HomePage() {
       title,
       href: `/resources/blogs/${slug}`,
       publishedAt,
-      excerpt,
+      excerpt: blogSummaries.get(title) ?? excerpt,
     }));
 
   return <HomePageClient latestBlogs={latestBlogs} />;

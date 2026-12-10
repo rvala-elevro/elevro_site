@@ -14,10 +14,10 @@ export const siteConfig = {
 export const seoPages = {
   home: {
     path: "/",
-    metaTitle: "Digital Product Engineering Company | Elevro",
+    metaTitle: "AI-Powered Product Engineering Company | Elevro",
     metaDescription:
-      "Elevro is a product engineering company delivering AI-powered quality engineering, digital engineering, cloud, DevOps and product development solutions.",
-    h1: "AI-Powered Digital Product Engineering Company",
+      "Elevro delivers end-to-end product engineering across embedded, IoT, mobile, web and cloud, with AI-powered quality engineering, test automation and DevOps.",
+    h1: "AI-Powered Product Engineering Company",
   },
 
   services: {

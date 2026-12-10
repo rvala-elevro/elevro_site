@@ -65,7 +65,7 @@ const industries = [
     href: "/industries/consumer-electronics",
     image: "/industries/consumer-electronics.png",
     icon: Smartphone,
-    text: "Deliver reliable connected experiences with quality engineering for smart devices, wearables, embedded firmware and wireless products. We support device-to-app connectivity, protocol testing, firmware validation and automated testing across complex consumer technology ecosystems.",
+    text: "Design, develop and validate smart devices, wearables, embedded firmware, wireless products and device-to-app connectivity with automated protocol testing.",
     capabilities: [
       "Embedded Firmware Testing",
       "BLE & Wi-Fi Validation",
@@ -80,7 +80,7 @@ const industries = [
     href: "/industries/healthcare-medtech",
     image: "/industries/healthcare-medtech.png",
     icon: HeartPulse,
-    text: "Support accurate and reliable healthcare technology with specialised software testing and quality engineering. Elevro helps validate connected health devices, healthcare applications, patient-facing platforms, APIs and complex data workflows.",
+    text: "Engineer and validate connected health devices, healthcare applications, patient-facing platforms, APIs and complex data workflows.",
     capabilities: [
       "Healthcare Application Testing",
       "Connected Medical Device Validation",
@@ -95,7 +95,7 @@ const industries = [
     href: "/industries/ecommerce-retail",
     image: "/industries/ecommerce-retail.png",
     icon: ShoppingCart,
-    text: "Create seamless digital commerce experiences with end-to-end quality assurance and automated testing. We help businesses validate product catalogues, pricing, inventory, checkout journeys, order management and backend workflows.",
+    text: "Develop and validate commerce platforms across catalogues, pricing, inventory, checkout, order management and backend workflows.",
     capabilities: [
       "eCommerce QA",
       "Checkout Testing",
@@ -111,7 +111,7 @@ const industries = [
     href: "/industries/automotive-infotainment",
     image: "/industries/automotive-infotainment.png",
     icon: Car,
-    text: "Strengthen automotive software quality with automated validation for infotainment systems, Android Auto, Android Automotive OS and connected vehicle interfaces.",
+    text: "Engineer and validate infotainment systems, Android Auto, Android Automotive OS and connected vehicle interfaces with automated testing.",
     capabilities: [
       "Android Auto Testing",
       "AAOS Validation",
@@ -126,7 +126,7 @@ const industries = [
     href: "/industries/smart-home-iot-matter",
     image: "/industries/smart-home-iot-matter.png",
     icon: House,
-    text: "Enable reliable connectivity and interoperability across smart home ecosystems with specialised IoT testing and automation. We validate Matter-enabled devices, wireless protocols, hubs, mobile applications, firmware and voice assistant integrations.",
+    text: "Develop and validate Matter-enabled IoT devices, wireless protocols, hubs, mobile applications, firmware and voice assistant integrations for reliable interoperability.",
     capabilities: [
       "Matter Testing",
       "IoT Test Automation",
@@ -141,7 +141,7 @@ const industries = [
     href: "/industries/cloud-saas-platforms",
     image: "/industries/cloud-saas-platforms.png",
     icon: CloudCog,
-    text: "Support scalable cloud-native applications with intelligent quality engineering, automation and continuous delivery solutions. Elevro helps validate SaaS workflows, APIs, backend systems and cloud infrastructure.",
+    text: "Build and validate cloud-native applications, SaaS workflows, APIs, backend systems and infrastructure with quality engineering and continuous delivery.",
     capabilities: [
       "SaaS Application Testing",
       "Cloud QA",
@@ -473,7 +473,7 @@ export default function IndustriesPage() {
           <SectionTitle
             eyebrow="Industries We Serve"
             title="Explore Our Industry Expertise"
-            text="Discover how Elevro applies specialised engineering, automation and quality assurance capabilities to support the technology needs of different industries."
+            text="Discover industry-specific product development, system integration, intelligent automation and quality engineering from concept to production."
           />
 
           <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -510,11 +510,9 @@ export default function IndustriesPage() {
                     <h3 className="text-lg font-semibold tracking-[-0.02em] text-primary">
                       {industry.title}
                     </h3>
-
-                    
-
+                    <p className="mt-2 text-sm leading-relaxed text-body">{industry.text}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
-                      {industry.capabilities.slice(0, 3).map((capability) => (
+                      {industry.capabilities.map((capability) => (
                         <span
                           key={capability}
                           className="rounded-full border border-primary/10 bg-primary/[0.045] px-2.5 py-1 text-xs text-body"
@@ -533,7 +531,6 @@ export default function IndustriesPage() {
               );
             })}
           </div>
-        <DescriptionIndex items={industries.map(({title,text,capabilities}) => ({title,text,capabilities:capabilities.slice(3)}))} label="Full industry capabilities" />
         </div>
       </section>
 

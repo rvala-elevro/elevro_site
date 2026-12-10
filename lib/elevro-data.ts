@@ -571,40 +571,40 @@ export const resourceGroups = {
   blogs: [
     {
       title: "AIOps vs DevOps: What's the Difference and When Do You Need Both?",
-      summary: "AIOps vs DevOps explained: key differences, use cases and when you need both. See how AIOps services and continuous integration services work together.",
+      summary: "AIOps and DevOps: differences, use cases and how they work together.",
       icon: BrainCircuit,
     },
     {
       title: "CI/CD Pipeline Best Practices for Faster and More Reliable Releases",
-      summary: "Learn CI/CD pipeline best practices to ship faster and safer. See how CI CD automation services and DevOps engineering help you scale releases.",
+      summary: "CI/CD practices for faster, safer and scalable releases.",
       icon: Rocket,
     },
     {
       title: "Continuous Testing in DevOps: A Practical Guide for Faster Releases",
-      summary: "A practical guide to integrating continuous testing into CI/CD pipelines, from automated validation and QAOps to quality gates, connected products, and AI-assisted testing.",
+      summary: "Integrate automated testing and quality gates into CI/CD.",
       icon: Rocket,
     },
     {
       title: "How Generative AI Is Transforming Software Quality Assurance",
-      summary: "From test generation and synthetic IoT data to agentic QA, AI-code validation and governed end-to-end product testing.",
+      summary: "Generative AI for test generation, IoT data and intelligent QA.",
       icon: BrainCircuit,
     },
     {
       title: "AI Based Testing for Modern Product Teams",
       summary:
-        "How to connect change impact, cross-product validation and release evidence.",
+        "AI-driven change analysis, validation and release confidence.",
       icon: BrainCircuit,
     },
     {
       title: "Protocol Automation for Connected Devices",
       summary:
-        "How to validate communication, product behaviour and recovery across wireless and serial interfaces.",
+        "Automate wireless and serial protocol validation.",
       icon: Wifi,
     },
     {
       title: "Building CI/CD Quality Gates for Embedded SDKs",
       summary:
-        "How daily builds, Coverity, MISRA compliance, and automated regression reduce release risk.",
+        "Embedded SDK quality gates, compliance and automated regression.",
       icon: CircuitBoard,
     },
   ],

@@ -131,7 +131,7 @@ export default async function ResourceTypePage({
                   {item.title}
                 </h2>
 
-                {(!detail || type === "case-studies") && <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>}
+                {(!detail || type === "case-studies" || type === "blogs") && <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>}
 
                 {detail && (
                   <div className="mt-auto pt-5">
@@ -166,7 +166,7 @@ export default async function ResourceTypePage({
             );
           })}
         </div>
-        {type !== "case-studies" && <DescriptionIndex items={items.filter(item => resourceDetails.some(resource => resource.type === type && resource.title === item.title)).map(({title,summary}) => ({title,text:summary}))} label="Resource summaries" />}
+        {type === "whitepapers" && <DescriptionIndex items={items.filter(item => resourceDetails.some(resource => resource.type === type && resource.title === item.title)).map(({title,summary}) => ({title,text:summary}))} label="Resource summaries" />}
       </div>
     </main>
   );

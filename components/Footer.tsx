@@ -1,8 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
-import LinkedIn from "./icons/LinkedIn";
-import Instagram from "./icons/Instagram";
 
 function FooterColumn({
   title,
@@ -94,8 +92,7 @@ const Footer = () => {
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-7 text-body">
-            AI-led product, cloud and quality engineering for teams that want
-            automation with measurable impact.
+            AI-powered, end-to-end product engineering across embedded, IoT, mobile, web and cloud—from concept to production.
           </p>
         </div>
         <FooterColumn
@@ -128,9 +125,9 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro LinkedIn"
-            className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-primary/[0.05] text-body transition hover:-translate-y-0.5 hover:bg-secondary/[0.14] hover:text-primary"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]"
           >
-            <LinkedIn className="h-5 w-5" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" referrerPolicy="no-referrer" />
           </a>
 
           <a
@@ -138,9 +135,9 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro Instagram"
-            className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-primary/[0.05] text-body transition hover:-translate-y-0.5 hover:bg-secondary/[0.14] hover:text-primary"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C13584]"
           >
-            <Instagram className="h-5 w-5" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" referrerPolicy="no-referrer" />
           </a>
         </div>
       </div>

@@ -22,6 +22,7 @@ import { fadeUp, staggerParent } from "@/lib/animation-variants";
 import PageCard from "./PageCard";
 import ContentDetails from "./ContentDetails";
 import DescriptionIndex from "./DescriptionIndex";
+import { founderProfile } from "@/lib/founder-profile";
 
 const services = [
   {
@@ -122,6 +123,7 @@ export default function AboutOverviewContent() {
   return (
     <main className="min-h-screen overflow-hidden text-body">
       <AboutHero />
+      <FounderSection />
       <StorySection />
       <WhyStartedSection />
       <WhatWeDoSection />
@@ -159,9 +161,7 @@ function AboutHero() {
           </motion.h1>
 
           <p className="mt-4 text-base leading-relaxed text-body">Product engineering. Quality by design.</p><ContentDetails label="Our story"><p>
-            Elevro was built from a simple belief: great products deserve more
-            than testing at the end. They deserve quality, automation,
-            intelligence, and operational confidence from the very beginning.
+            Elevro was built on the belief that great products need complete engineering ownership from concept and architecture through development, integration, validation and production, with AI and quality built in from the start.
           </p></ContentDetails>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
@@ -218,6 +218,53 @@ function AboutHero() {
   );
 }
 
+function FounderSection() {
+  return (
+    <section id="founder" aria-labelledby="founder-heading" className="scroll-mt-28 bg-white px-4 py-10 md:px-8 md:py-14">
+      <div className="mx-auto max-w-7xl">
+        <header className="mb-5">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Founder & Engineering Leadership</p>
+          <h2 id="founder-heading" className="text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl md:text-4xl">Built on hands-on engineering experience.</h2>
+        </header>
+        <div className="grid min-w-0 overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-soft lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="relative min-w-0 overflow-hidden bg-surface p-6 sm:p-8 md:p-10">
+            <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full border border-secondary/10" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-8 -top-8 h-44 w-44 rounded-full border border-secondary/10" aria-hidden="true" />
+            <div className="relative">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">{founderProfile.role}</p>
+              <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl">{founderProfile.name}</h3>
+              <p className="mt-2 max-w-sm text-base font-medium leading-snug text-primary">{founderProfile.title}</p>
+              <div className="mt-7 border-t border-primary/10 pt-6">
+                <p className="text-4xl font-semibold leading-none tracking-tight text-secondary sm:text-5xl">{founderProfile.experience}</p>
+                <p className="mt-2 text-sm text-body">Industry experience</p>
+              </div>
+              <a href={founderProfile.linkedin} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/[0.05]">
+                LinkedIn profile <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="min-w-0 p-6 sm:p-8 md:p-10">
+            <h4 className="text-xl font-semibold leading-tight tracking-tight text-primary sm:text-2xl">From product vision to real-world delivery.</h4>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-body sm:text-base">{founderProfile.bio}</p>
+            <div className="mt-6 space-y-3">
+              {founderProfile.strengths.map(strength => (
+                <div key={strength} className="flex items-center gap-3">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                  <p className="text-sm font-medium text-primary">{strength}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 border-t border-primary/10 pt-5">
+              <Link href="/resources/case-studies" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">Explore engineering experience <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/contact-us" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">Discuss your product roadmap <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function StorySection() {
   return (
     <section className="soft-section px-4 py-12 md:px-8 md:py-16">
@@ -240,15 +287,10 @@ function StorySection() {
             <div><Rocket className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Release confidence</p></div>
           </div>
           <ContentDetails label="Read our full company story"><p>
-            We are an AI-led product engineering and quality engineering company
-            helping teams build, validate, automate, release, and scale modern
-            digital products with confidence.
+            We are an AI-powered product engineering company taking end-to-end ownership of conceptualization, architecture, development, validation, release and scaling across embedded, IoT, mobile, web and cloud products.
           </p>
             <p>
-            Our work brings together quality architects, DevOps engineers, cloud
-            specialists, automation experts, and AI engineers to solve one of
-            the most important challenges in product delivery: how to move fast
-            without losing reliability.
+            Our work brings together product architects, embedded and software engineers, quality architects, DevOps engineers, cloud specialists, automation experts and AI engineers to deliver complete products without compromising reliability.
           </p>
             <p>
             Elevro’s foundation comes from years of hands-on experience in
@@ -329,14 +371,14 @@ function WhyStartedSection() {
           <Sparkles className="h-10 w-10 text-secondary" />
 
           <h3 className="mt-8 text-3xl font-medium text-primary">
-            We do not just write scripts. We design systems.
+            We do not just provide services. We engineer complete products.
           </h3>
 
           <div className="mt-8 space-y-4">
             {[
-              "We do not just report defects. We help teams prevent them.",
-              "We do not just automate tasks. We create delivery confidence.",
-              "We bring structure, intelligence, and ownership into product quality.",
+              "We design solutions around the product, not just individual tasks.",
+              "We build in quality, intelligence and automation from the start.",
+              "We take ownership of integration, production readiness and delivery.",
             ].map((item) => (
               <div
                 key={item}
@@ -409,8 +451,8 @@ function ApproachSection() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <ScrollTitle
           eyebrow="Our Approach"
-          title="Quality should be designed, automated, measured, and continuously improved."
-          text="We start with business workflows, product risks, release bottlenecks, and engineering constraints. Then we design automation frameworks, CI/CD pipelines, test strategies, AI-assisted validation systems, and dashboards."
+          title="Engineer the complete product lifecycle with quality built in."
+          text="We start with product vision, architecture, business workflows and engineering constraints. We design and develop integrated products, supported by automation frameworks, CI/CD, AI-assisted validation and release readiness."
         />
 
         <motion.div
@@ -442,7 +484,7 @@ function WhyChoose() {
         <ScrollTitle
           eyebrow=""
           title="Why Choose Elevro?"
-          text="Your trusted partner in quality engineering excellence"
+          text="Your trusted partner for end-to-end product engineering."
         />
 
         <motion.div
@@ -542,10 +584,7 @@ function WhoWeAreSection() {
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-body">
-            Our team understands automation frameworks, product validation,
-            CI/CD, embedded systems, cloud platforms, mobile applications, AI
-            testing, API validation, performance, observability, and release
-            operations.
+            Our team understands product architecture, embedded and IoT systems, firmware, web and mobile applications, cloud platforms, APIs, AI, automation frameworks, product validation, CI/CD, performance, observability and release operations.
           </p>
 
           <p className="mt-4 text-base leading-relaxed text-body">

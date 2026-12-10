@@ -3,17 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Layers3, CircuitBoard, Smartphone, CloudCog, BrainCircuit,
-  ShieldCheck, ArrowRight, CheckCircle2,
+  ShieldCheck,
 } from "lucide-react";
 import styles from "./ProductEngineeringHero.module.css";
 
 const capabilities = [
-  { id: "architecture", number: "01", title: "Product Architecture", detail: "Concept • Design • PoC", icon: Layers3 },
-  { id: "embedded", number: "02", title: "Embedded & IoT", detail: "Hardware • Firmware • Wireless", icon: CircuitBoard },
-  { id: "applications", number: "03", title: "Web & Mobile", detail: "Applications • UX • Platforms", icon: Smartphone },
-  { id: "cloud", number: "04", title: "Cloud & APIs", detail: "Backend • Data • Integration", icon: CloudCog },
-  { id: "intelligence", number: "05", title: "AI & Automation", detail: "Intelligence • Engineering workflows", icon: BrainCircuit },
-  { id: "delivery", number: "06", title: "Quality & DevOps", detail: "Validation • CI/CD • Release", icon: ShieldCheck },
+  { id: "architecture", title: "Product Architecture", detail: "Concept • Design • PoC", icon: Layers3 },
+  { id: "embedded", title: "Embedded & IoT", detail: "Hardware • Firmware • Wireless", icon: CircuitBoard },
+  { id: "applications", title: "Web & Mobile", detail: "Applications • UX • Platforms", icon: Smartphone },
+  { id: "cloud", title: "Cloud & APIs", detail: "Backend • Data • Integration", icon: CloudCog },
+  { id: "intelligence", title: "AI & Automation", detail: "Intelligence • Engineering workflows", icon: BrainCircuit },
+  { id: "delivery", title: "Quality & DevOps", detail: "Validation • CI/CD • Release", icon: ShieldCheck },
 ] as const;
 
 type Connection = {
@@ -113,14 +113,6 @@ export default function ProductEngineeringHero() {
 
   return (
     <figure className={styles.ecosystem} aria-label="End-to-end product engineering ecosystem, from concept through production">
-      <div className={styles.heading}>
-        <div>
-          <p className={styles.eyebrow}>PRODUCT ENGINEERING</p>
-          <p className={styles.headingTitle}>Connected capabilities. Complete delivery.</p>
-        </div>
-        <span className={styles.systemBadge}><span className={styles.statusDot} /> 06 CORE DOMAINS</span>
-      </div>
-
       <div className={styles.diagram} ref={diagramRef}>
         {layout && (
         <svg className={styles.connections} viewBox={`0 0 ${layout.width} ${layout.height}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -191,14 +183,12 @@ export default function ProductEngineeringHero() {
           </div>
           <p className={styles.coreLabel}>PRODUCT CORE</p>
           <p className={styles.coreDescription}>Hardware · Software · Intelligence</p>
-          <div className={styles.ready}><CheckCircle2 size={13} aria-hidden="true" /> Release readiness</div>
         </div>
 
-        {capabilities.map(({ id, number, title, detail, icon: Icon }) => (
+        {capabilities.map(({ id, title, detail, icon: Icon }) => (
           <div key={id} data-domain={id} className={`${styles.card} ${styles[id]}`}>
             <div className={styles.cardTop}>
               <span className={styles.icon}><Icon size={19} strokeWidth={1.75} aria-hidden="true" /></span>
-              <span className={styles.number}>{number}</span>
             </div>
             <p className={styles.cardTitle}>{title}</p>
             <p className={styles.cardDetail}>{detail}</p>
@@ -206,21 +196,6 @@ export default function ProductEngineeringHero() {
         ))}
       </div>
 
-      <figcaption className={styles.lifecycle}>
-        <p className={styles.lifecycleLabel}>FULL PRODUCT LIFECYCLE</p>
-        <div className={styles.steps}>
-          {["Concept", "Engineer", "Validate", "Deploy & Scale"].map((step, index) => (
-            <div className={styles.stepGroup} key={step}>
-              {index > 0 && (
-                <span className={styles.stepArrowWrap} aria-hidden="true">
-                  <ArrowRight className={styles.stepArrow} size={16} strokeWidth={2.4} />
-                </span>
-              )}
-              <span className={styles.step}><span className={styles.stepDot} style={{ animationDelay: `${index * 1.4}s` }} />{step}</span>
-            </div>
-          ))}
-        </div>
-      </figcaption>
     </figure>
   );
 }
