@@ -23,6 +23,7 @@ import {
 
 import Card from "@/components/Card";
 import ContentDetails from "@/components/ContentDetails";
+import { caseStudyImage } from "@/lib/case-study-artwork";
 import DescriptionIndex from "@/components/DescriptionIndex";
 import { SectionTitle } from "@/components/PageBlocks";
 import { resourceDetails } from "@/lib/resource-details";
@@ -275,21 +276,21 @@ const caseStudies = [
     category: "Automotive & Infotainment",
     title: "Android Auto Test Automation",
     href: "/resources/case-studies/android-auto-automation",
-    image: "/industries/automotive-infotainment.png",
+    image: caseStudyImage("android-auto-automation"),
     text: "Automated connectivity, user interface, media playback and call workflow validation to support reliable in-vehicle experiences.",
   },
   {
     category: "Smart Home & IoT",
     title: "Matter IoT Test Automation Framework",
     href: "/resources/case-studies/matter-iot-test-automation-framework",
-    image: "/industries/smart-home-iot-matter.png",
+    image: caseStudyImage("matter-iot-test-automation-framework"),
     text: "Automation for device provisioning, mobile interactions, voice commands and interoperability testing across connected ecosystems.",
   },
   {
     category: "Consumer Electronics",
     title: "Smart Audio Device Test Automation",
     href: "/resources/case-studies/smart-audio-device-test-automation",
-    image: "/industries/consumer-electronics.png",
+    image: caseStudyImage("smart-audio-device-test-automation"),
     text: "Automated validation across Bluetooth, Wi-Fi, audio interfaces, voice integrations and firmware workflows.",
   },
 ];

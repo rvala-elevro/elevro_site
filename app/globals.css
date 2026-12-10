@@ -942,3 +942,10 @@ body {
 .compact-feature svg { flex-shrink: 0; color: var(--secondary); }
 .compact-feature h3 { font-size: .9375rem; line-height: 1.4; font-weight: 600; color: var(--primary); }
 .compact-meta { color: var(--secondary); font-size: .75rem; font-weight: 600; }
+
+/* One- and two-sentence explanations stay visible, without a disclosure control. */
+.content-inline { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: var(--cream); max-width: 76ch; }
+.content-inline > * + * { margin-top: .35rem; }
+.content-inline > p { margin-top: 0; font-size: inherit; line-height: inherit; }
+.content-inline > p + p { margin-top: .35rem; }
+.content-inline .description-index { margin-top: 0; }
