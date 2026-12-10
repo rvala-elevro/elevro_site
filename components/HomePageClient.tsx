@@ -16,6 +16,9 @@ import {
   BrainCircuit,
   BriefcaseBusiness,
   CheckCircle2,
+  CircuitBoard,
+  Globe,
+  Layers3,
   CloudCog,
   Cpu,
   FileText,
@@ -25,47 +28,70 @@ import {
   ShoppingCart,
   Car,
   Smartphone,
-  TestTubeDiagonal,
 } from "lucide-react";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import ContentDetails from "@/components/ContentDetails";
-import DescriptionIndex from "@/components/DescriptionIndex";
 import { fadeUp } from "@/lib/animation-variants";
 
 const services = [
   {
-    title: "Intelligent Quality Engineering",
-    href: "/services/intelligent-quality-engineering",
-    icon: TestTubeDiagonal,
-    text: "Elevate quality with AI-assisted testing, automation frameworks, observability and release confidence dashboards.",
+    title: "Product Architecture & Prototyping",
+    href: "/services/product-enablement",
+    linkLabel: "Product Enablement",
+    icon: Layers3,
+    text: "Conceptualization, technology selection, solution architecture, PoC and prototype development.",
   },
   {
-    title: "Product Enablement",
-    href: "/services/product-enablement",
-    icon: Rocket,
-    text: "Integrate Robust CI/CD Across different Stages of the product lifecycle to deliver with confidence.",
+    title: "Embedded, IoT & Wireless",
+    href: "/services/digital-engineering",
+    linkLabel: "Digital Engineering",
+    icon: CircuitBoard,
+    text: "Hardware, firmware, connected devices, industrial IoT, audio systems, BLE, Wi-Fi, Matter and LoRaWAN.",
+  },
+  {
+    title: "Enterprise Web & Platforms",
+    href: "/services/digital-engineering",
+    linkLabel: "Digital Engineering",
+    icon: Globe,
+    text: "Scalable web applications, enterprise platforms, backend systems, data and APIs.",
+  },
+  {
+    title: "Mobile Application Engineering",
+    href: "/services/digital-engineering",
+    linkLabel: "Digital Engineering",
+    icon: Smartphone,
+    text: "End-to-end iOS, Android and connected mobile application development and integration.",
+  },
+  {
+    title: "Cloud Engineering & CloudOps",
+    href: "/services/cloud-engineering",
+    linkLabel: "Cloud Engineering",
+    icon: CloudCog,
+    text: "Secure cloud architecture, infrastructure automation, observability and scalable platform operations.",
   },
   {
     title: "Artificial Intelligence",
     href: "/services/artificial-intelligence",
+    linkLabel: "AI Engineering",
     icon: BrainCircuit,
-    text: "Build intelligent systems that classify, predict, recommend and automate decisions with measurable business value.",
+    text: "Intelligent products, AI/ML integration, generative AI, predictive insights and engineering automation.",
   },
   {
-    title: "Cloud Engineering",
-    href: "/services/cloud-engineering",
-    icon: CloudCog,
-    text: "Design secure cloud foundations, DevOps pipelines, infrastructure automation and cost-aware platform operations.",
+    title: "Intelligent Quality Engineering",
+    href: "/services/intelligent-quality-engineering",
+    linkLabel: "Quality Engineering",
+    icon: ShieldCheck,
+    text: "AI-powered testing, automation frameworks, hardware and software validation, and release confidence.",
   },
   {
-    title: "Digital Engineering",
-    href: "/services/digital-engineering",
-    icon: Cpu,
-    text: "Design and develop embedded, IoT, web, mobile, backend and data platforms that scale.",
+    title: "DevOps & Product Enablement",
+    href: "/services/product-enablement",
+    linkLabel: "Product Enablement",
+    icon: Rocket,
+    text: "CI/CD, QAOps, DevSecOps, AIOps and release engineering for production-ready products.",
   },
 ];
 
-// 2. Add this data after clients array
 const industries = [
   {
     title: "Consumer Electronics",
@@ -304,56 +330,47 @@ function LogoStrip() {
 
 function Services() {
   return (
-    <section id="services" className="soft-section px-4 py-12 md:px-8">
+    <section id="services" aria-labelledby="engineering-capabilities-heading" className="soft-section px-4 py-12 md:px-8">
       <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          eyebrow="Our Services"
-          title="Everything required to engineer intelligent, reliable products."
-          text="From concept and architecture to development, validation and production, we combine embedded, IoT, web, mobile, cloud, AI and automation expertise to deliver complete products."
-        />
-        <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                data-home-reveal
-                key={service.title}
-                variants={fadeUp}
-                initial={false}
-                whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ delay: index * 0.07, duration: 0.55 }}
-                whileHover={{ y: -3 }}
-                className="clean-card group relative min-w-0 rounded-2xl border border-primary/10 bg-white p-5"
+        <header className="reveal max-w-3xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-secondary">
+            Our Engineering Capabilities
+          </p>
+          <h2 id="engineering-capabilities-heading" className="text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl md:text-4xl">
+            End-to-end product engineering
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-body sm:text-base">
+            From concept and architecture to development, validation and production, we bring together the expertise required to deliver complete products.
+          </p>
+        </header>
+        <div className="mt-6 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {services.map(({ title, href, linkLabel, icon: Icon, text }, index) => (
+            <motion.article
+              data-home-reveal
+              key={title}
+              variants={fadeUp}
+              initial={false}
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ delay: index * 0.055, duration: 0.45 }}
+              whileHover={{ y: -3 }}
+              className="clean-card group relative flex h-full min-w-0 flex-col rounded-2xl border border-primary/10 bg-white p-5"
+            >
+              <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-secondary/10 bg-secondary/[0.12] text-primary" aria-hidden="true">
+                <Icon className="h-7 w-7" strokeWidth={1.65} />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold leading-tight tracking-tight text-primary">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-body">{text}</p>
+              <Link
+                href={href}
+                aria-label={`Explore ${title} — ${linkLabel} services`}
+                className="mt-auto inline-flex items-center gap-2 self-start pt-4 text-sm font-semibold text-primary transition-colors hover:text-secondary"
               >
-                
-
-                {/* Container must have h-full and flex-col */}
-                <div className="relative flex flex-col gap-4 h-full">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/[0.14] text-primary flex-shrink-0">
-                    <Icon className="h-6 w-6" />
-                  </span>
-
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-lg font-medium leading-tight text-primary">
-                      {service.title}
-                    </h3>
-
-                  </div>
-
-                  {/* Adding mt-auto pushes this element to the very bottom */}
-                  <Link
-                    href={service.href}
-                    className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-primary self-start"
-                  >
-                    Know More <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </motion.div>
-            );
-          })}
+                {linkLabel} <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </motion.article>
+          ))}
         </div>
-      <DescriptionIndex items={services} label="Explore all service capabilities" />
       </div>
     </section>
   );
