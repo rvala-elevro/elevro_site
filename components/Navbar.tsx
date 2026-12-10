@@ -148,12 +148,12 @@ export default function Navbar() {
   };
 
   return (
-    <header className="nav-animate fixed left-0 right-0 top-0 z-50 px-4 py-4 md:px-8">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-primary/12 bg-white px-4 py-3 shadow-soft backdrop-blur-xl md:px-6">
+    <header className="nav-animate fixed left-0 right-0 top-0 z-50 px-3 py-3 sm:px-4 sm:py-4 md:px-8">
+      <nav className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-3 rounded-full border border-primary/12 bg-white px-3 py-2.5 shadow-soft backdrop-blur-xl sm:px-4 sm:py-3 md:px-6">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center"
+          className="flex min-w-0 items-center"
           onClick={closeAllMenus}
         >
           <Image
@@ -161,7 +161,7 @@ export default function Navbar() {
             alt="Elevro"
             width={230}
             height={50}
-            className="h-7 w-auto object-contain"
+            className="h-auto max-h-7 w-[125px] max-w-full object-contain sm:h-7 sm:w-auto"
             priority
           />
         </Link>
@@ -321,7 +321,7 @@ export default function Navbar() {
         {/* Mobile trigger */}
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-full bg-primary/[0.1] text-primary lg:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/[0.1] text-primary lg:hidden"
           onClick={() => setIsOpen((open) => !open)}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
@@ -342,7 +342,7 @@ export default function Navbar() {
         <div className="relative mx-auto mt-3 max-w-7xl overflow-hidden rounded-[1.6rem] border border-primary/10 bg-white p-5 shadow-soft backdrop-blur-xl lg:hidden">
           <div className="pointer-events-none absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl" />
 
-          <div className="relative z-10 flex max-h-[calc(100vh-180px)] flex-col gap-1 overflow-y-auto pr-1">
+          <div className="relative z-10 flex max-h-[calc(100dvh-150px)] min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain pr-1">
             {navItems.map((item) => {
               const hasChildren = Boolean(item.children?.length);
               const submenuOpen =
