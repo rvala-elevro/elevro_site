@@ -1,8 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
-import LinkedIn from "./icons/LinkedIn";
-import Instagram from "./icons/Instagram";
 
 function FooterColumn({
   title,
@@ -127,10 +125,9 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro LinkedIn"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A66C2]"
-            style={{ backgroundColor: "#0A66C2" }}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]"
           >
-            <LinkedIn className="h-6 w-6" aria-hidden="true" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" referrerPolicy="no-referrer" />
           </a>
 
           <a
@@ -138,10 +135,9 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro Instagram"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C13584]"
-            style={{ background: "radial-gradient(circle at 25% 110%, #FEDA75 0%, #FA7E1E 24%, #D62976 48%, #962FBF 72%, #4F5BD5 100%)" }}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C13584]"
           >
-            <Instagram className="h-6 w-6" aria-hidden="true" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" referrerPolicy="no-referrer" />
           </a>
         </div>
       </div>
