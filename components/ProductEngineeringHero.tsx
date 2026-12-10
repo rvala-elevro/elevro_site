@@ -207,7 +207,11 @@ export default function ProductEngineeringHero() {
         <div className={styles.steps}>
           {["Concept", "Engineer", "Validate", "Deploy & Scale"].map((step, index) => (
             <div className={styles.stepGroup} key={step}>
-              {index > 0 && <ArrowRight className={styles.stepArrow} size={13} strokeWidth={1.8} aria-hidden="true" />}
+              {index > 0 && (
+                <span className={styles.stepArrowWrap} aria-hidden="true">
+                  <ArrowRight className={styles.stepArrow} size={16} strokeWidth={2.4} />
+                </span>
+              )}
               <span className={styles.step}><span className={styles.stepDot} style={{ animationDelay: `${index * 1.4}s` }} />{step}</span>
             </div>
           ))}
