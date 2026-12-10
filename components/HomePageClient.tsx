@@ -474,7 +474,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
         <SectionHeader
           eyebrow="Resources"
           title="Engineering insights for modern product teams."
-          text="Explore practical engineering insights across product architecture, connected technologies, AI, automation and modern software delivery."
+          text="Insights on product engineering, connected technologies, AI and automation."
         />
         <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {blogs.map((resource, index) => (
@@ -490,7 +490,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
               className="clean-card group relative min-w-0 rounded-2xl border border-primary/10 bg-white p-5"
             >
               
-              <div className="relative flex h-full flex-col items-start gap-4">
+              <div className="relative flex h-full flex-col items-start gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-secondary/[0.14] px-4 py-2 text-sm font-bold text-primary">
                   <FileText className="h-4 w-4" /> Blog
                 </span>
