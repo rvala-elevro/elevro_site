@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Fragment } from "react";
 import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import {
   ArrowLeft,
   ArrowRight,
@@ -1243,11 +1244,12 @@ function RelatedPosts({ resource }: { resource: ResourceDetail }) {
           <Link key={post.slug} href={`/resources/blogs/${post.slug}`} className="rounded-[1.5rem] border border-primary/10 bg-primary/[0.045] p-5 transition hover:border-secondary/40 hover:bg-primary/[0.075]">
             <p className="text-xs uppercase tracking-wide text-secondary">{post.category}</p>
             <h3 className="mt-3 text-lg font-medium leading-7 text-primary">{post.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-body">{post.excerpt}</p>
+
             <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary">Read post <ArrowRight className="h-4 w-4" /></span>
           </Link>
         ))}
       </div>
+      <DescriptionIndex items={posts.map(({title,excerpt}) => ({title,text:excerpt}))} label="Related article summaries" />
     </section>
   );
 }

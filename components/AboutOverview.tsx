@@ -21,6 +21,7 @@ import Card from "./Card";
 import { fadeUp, staggerParent } from "@/lib/animation-variants";
 import PageCard from "./PageCard";
 import ContentDetails from "./ContentDetails";
+import DescriptionIndex from "./DescriptionIndex";
 
 const services = [
   {
@@ -157,14 +158,11 @@ function AboutHero() {
             Engineering confidence for products that cannot afford uncertainty.
           </motion.h1>
 
-          <motion.p
-            variants={fadeUp}
-            className="mt-7 max-w-3xl text-base font-normal leading-8 text-body md:text-lg"
-          >
+          <p className="mt-4 text-base leading-relaxed text-body">Product engineering. Quality by design.</p><ContentDetails label="Our story"><p>
             Elevro was built from a simple belief: great products deserve more
             than testing at the end. They deserve quality, automation,
             intelligence, and operational confidence from the very beginning.
-          </motion.p>
+          </p></ContentDetails>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
             <Link
@@ -195,7 +193,7 @@ function AboutHero() {
           }}
           className="surface-panel rounded-4xl border border-primary/10 p-6 shadow-soft md:p-8"
         >
-          <div className="grid gap-4">
+          <div className="grid gap-3 sm:grid-cols-2">
             {[
               ["AI-led", "Product engineering and quality systems"],
               ["Automation-first", "Scalable validation from day one"],
@@ -207,10 +205,10 @@ function AboutHero() {
                 initial={{ opacity: 0, x: 28 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.55 + index * 0.1 }}
-                className="rounded-3xl border border-primary/10 bg-primary/[0.05] p-5"
+                className="rounded-xl border border-primary/10 bg-white p-4"
               >
                 <p className="text-xl font-medium text-primary">{title}</p>
-                <p className="mt-2 text-sm leading-6 text-body">{text}</p>
+                <p className="mt-1 text-xs leading-relaxed text-body">{text}</p>
               </motion.div>
             ))}
           </div>
@@ -236,18 +234,16 @@ function StorySection() {
           viewport={{ once: true }}
           className="space-y-6 text-base leading-8 text-body md:text-lg"
         >
-          <motion.p variants={fadeUp}>
-            We are an AI-led product engineering and quality engineering company
-            helping teams build, validate, automate, release, and scale modern
-            digital products with confidence.
-          </motion.p>
-
           <div className="clean-overview-grid">
             <div><Users className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Cross-functional teams</p></div>
             <div><Cpu className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Complex product ecosystems</p></div>
             <div><Rocket className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Release confidence</p></div>
           </div>
-          <ContentDetails label="Read our full company story">
+          <ContentDetails label="Read our full company story"><p>
+            We are an AI-led product engineering and quality engineering company
+            helping teams build, validate, automate, release, and scale modern
+            digital products with confidence.
+          </p>
             <p>
             Our work brings together quality architects, DevOps engineers, cloud
             specialists, automation experts, and AI engineers to solve one of
@@ -372,7 +368,7 @@ function WhatWeDoSection() {
           initial={false}
           whileInView="visible"
           viewport={{ once: true }}
-          className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-5"
+          className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
         >
           {services.map((service) => {
             const Icon = service.icon;
@@ -382,9 +378,9 @@ function WhatWeDoSection() {
                 key={service.title}
                 variants={fadeUp}
                 whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.05] p-6 shadow-soft"
+                className="clean-card rounded-xl border border-primary/10 bg-white p-4"
               >
-                <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
+                
 
                 <div className="relative">
                   <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-secondary/[0.14] text-primary">
@@ -395,14 +391,13 @@ function WhatWeDoSection() {
                     {service.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-6 text-body">
-                    {service.text}
-                  </p>
+
                 </div>
               </motion.div>
             );
           })}
         </motion.div>
+      <DescriptionIndex items={services} label="Our service expertise" />
       </div>
     </section>
   );
@@ -459,16 +454,17 @@ function WhyChoose() {
         >
           {important.map((item, index) => (
             <Card isNotHover index={index} key={index}>
-              <Target className="mb-8 h-7 w-7 text-secondary" />
+              <Target className="mb-3 h-6 w-6 text-secondary" />
 
-              <h3 className="text-2xl font-medium text-primary">
+              <h3 className="text-lg font-semibold text-primary">
                 {item.title}
               </h3>
 
-              <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+              
             </Card>
           ))}
         </motion.div>
+      <DescriptionIndex items={important} label="Why Elevro" />
       </div>
     </section>
   );
@@ -501,27 +497,28 @@ function ValuesSection() {
                     : "bg-primary/[0.05]"
                 }`}
               >
-                <HeartHandshake className="mb-8 h-7 w-7 text-secondary" />
+                <HeartHandshake className="mb-3 h-6 w-6 text-secondary" />
 
-                <h3 className="text-2xl font-medium text-primary">
+                <h3 className="text-lg font-semibold text-primary">
                   {value.title}
                 </h3>
 
-                <p className="mt-2 text-sm leading-relaxed text-body">{value.text}</p>
+                
               </motion.div>
             ) : (
               <Card index={index} key={index}>
-                <HeartHandshake className="mb-8 h-7 w-7 text-secondary" />
+                <HeartHandshake className="mb-3 h-6 w-6 text-secondary" />
 
-                <h3 className="text-2xl font-medium text-primary">
+                <h3 className="text-lg font-semibold text-primary">
                   {value.title}
                 </h3>
 
-                <p className="mt-2 text-sm leading-relaxed text-body">{value.text}</p>
+                
               </Card>
             );
           })}
         </motion.div>
+      <DescriptionIndex items={values} label="Our principles in detail" />
       </div>
     </section>
   );
@@ -693,9 +690,7 @@ function ScrollTitle({
       </h2>
 
       {text ? (
-        <p className="mt-5 text-base font-normal leading-8 text-body md:text-lg">
-          {text}
-        </p>
+        <ContentDetails label="Overview"><p>{text}</p></ContentDetails>
       ) : null}
     </motion.div>
   );

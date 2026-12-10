@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { motion } from "motion/react";
+import DescriptionIndex from "./DescriptionIndex";
 interface Cards {
   title: string;
   text: string;
@@ -38,10 +39,11 @@ const PageCard = ({ cards, page }: { cards: Cards[]; page: string }) => {
             <h3 className="mt-3 text-xl font-semibold text-primary">
               {item.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+
           </motion.div>
         );
       })}
+      <DescriptionIndex items={cards} label="More about our team" />
     </motion.div>
   );
 };

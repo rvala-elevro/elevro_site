@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import { CheckCircle2, Layers3 } from "lucide-react";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
+import ContentDetails from "@/components/ContentDetails";
 import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
 import { services } from "@/lib/elevro-data";
 import Card from "@/components/Card";
@@ -101,6 +102,7 @@ export default async function ServiceDetailPage({
         eyebrow="Service"
         title={seo?.h1 ?? service.title}
         text={service.hero}
+        summary={({"intelligent-quality-engineering": "AI-assisted testing across software, embedded, IoT and hardware.","product-enablement": "From product discovery to reliable, repeatable releases.","artificial-intelligence": "Practical AI for testing, automation and engineering workflows.","cloud-engineering": "Scalable cloud infrastructure and dependable operations.","digital-engineering": "Web, mobile, backend and connected product engineering."} as Record<string,string>)[slug] ?? service.hero}
       />
 
       <section className="px-4 py-12 md:px-8 md:py-16">
@@ -133,20 +135,27 @@ export default async function ServiceDetailPage({
             </div>
 
             {/* Capability Cards */}
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 content-start gap-3 sm:grid-cols-2">
               {service.capabilities.map((item, index) => (
                 <Card index={index} key={index}>
                   <div className="flex items-start gap-3">
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary" aria-hidden="true">
                       <Layers3 className="h-5 w-5" />
                     </span>
-                    <h3 className="min-w-0 pt-1 text-lg font-semibold leading-snug text-primary">{item.title}</h3>
+                    <h3 className="min-w-0 pt-1 text-base font-semibold leading-snug text-primary">{item.title}</h3>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-body">
-                    <CapabilityText text={item.text} />
-                  </p>
+
                 </Card>
               ))}
+              <div className="sm:col-span-2">
+                <ContentDetails label="Explore all technical capabilities">
+                  <dl className="description-index">
+                    {service.capabilities.map((item) => (
+                      <div key={item.title}><dt>{item.title}</dt><dd><CapabilityText text={item.text} /></dd></div>
+                    ))}
+                  </dl>
+                </ContentDetails>
+              </div>
             </div>
           </div>
         </div>
@@ -160,7 +169,7 @@ export default async function ServiceDetailPage({
               title="Business and engineering impact."
             />
 
-            <ul className="mt-8 grid gap-3 sm:mt-10 sm:gap-4">
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {service.outcomes.map((item) => (
                 <li
                   key={item}
@@ -169,7 +178,7 @@ export default async function ServiceDetailPage({
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary/[0.10] text-secondary" aria-hidden="true">
                     <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
                   </span>
-                  <span className="min-w-0 text-base font-semibold leading-relaxed text-primary [overflow-wrap:anywhere] sm:text-lg">
+                  <span className="min-w-0 text-sm font-semibold leading-snug text-primary [overflow-wrap:anywhere]">
                     {item}
                   </span>
                 </li>

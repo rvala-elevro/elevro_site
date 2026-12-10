@@ -4,6 +4,7 @@
 
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion } from "motion/react";
+import ContentDetails from "./ContentDetails";
 import { fadeUp, staggerParent, smoothEase } from "@/lib/animation-variants";
 
 export function PageHero({
@@ -11,11 +12,13 @@ export function PageHero({
   title,
   text,
   stats,
+  summary,
 }: {
   eyebrow: string;
   title: string;
   text: string;
   stats?: string[][];
+  summary?: string;
 }) {
   return (
     <motion.section
@@ -47,8 +50,9 @@ export function PageHero({
           transition={{ duration: 1.1, ease: smoothEase }}
           className="mt-5 max-w-3xl text-base font-normal leading-relaxed text-body md:text-lg"
         >
-          {text}
+          {summary ?? text}
         </motion.p>
+        {summary && summary !== text && <div className="max-w-3xl"><ContentDetails label="Full overview"><p>{text}</p></ContentDetails></div>}
 
         {stats ? (
           <motion.div
@@ -93,18 +97,16 @@ export function SectionTitle({
       transition={{ duration: 1.1, ease: smoothEase }}
       className="max-w-3xl clean-section-title"
     >
-      <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
+      <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-secondary">
         {eyebrow}
       </p>
 
-      <h2 className="text-2xl font-semibold tracking-[-0.035em] text-primary sm:text-3xl md:text-4xl">
+      <h2 className="text-xl font-semibold tracking-[-0.025em] text-primary sm:text-2xl md:text-3xl">
         {title}
       </h2>
 
       {text ? (
-        <p className="mt-3 max-w-[68ch] text-base font-normal leading-relaxed text-body">
-          {text}
-        </p>
+        <ContentDetails label="Overview"><p>{text}</p></ContentDetails>
       ) : null}
     </motion.div>
   );

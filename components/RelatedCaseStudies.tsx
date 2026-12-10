@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DescriptionIndex from "./DescriptionIndex";
 import { ArrowRight } from "lucide-react";
 import { caseStudyDetails } from "@/lib/case-studies";
 
@@ -18,11 +19,12 @@ export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serv
             <Link key={study.slug} href={`/resources/case-studies/${study.slug}`} className="clean-card surface-panel flex min-w-0 flex-col rounded-2xl border border-primary/10 p-5 transition hover:border-secondary/40">
               <p className="text-xs uppercase tracking-wide text-secondary">{study.category}</p>
               <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">{study.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">{study.excerpt}</p>
+
               <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">Read Case Study <ArrowRight className="h-4 w-4" /></span>
             </Link>
           ))}
         </div>
+        <DescriptionIndex items={studies.map(({title,excerpt}) => ({title,text:excerpt}))} label="Case study summaries" />
         <Link href="/resources/case-studies" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary">Explore all engineering case studies <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>

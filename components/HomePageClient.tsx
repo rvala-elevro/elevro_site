@@ -24,6 +24,8 @@ import {
   TestTubeDiagonal,
 } from "lucide-react";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
+import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import { fadeUp } from "@/lib/animation-variants";
 
 const services = [
@@ -243,12 +245,13 @@ function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base font-normal leading-7 text-body md:text-lg md:leading-8">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-body md:text-lg">From concept to production — embedded, IoT, mobile, web and cloud.</p>
+          <div className="w-full max-w-xl text-left"><ContentDetails label="Our engineering expertise"><p>
             We enable modern product engineering with AI-powered Quality
             Engineering, automation, DevOps, CloudOps, and release
             enablement—building confidence across every stage of product
             delivery.
-          </p>
+          </p></ContentDetails></div>
 
           <div className="mt-8 flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
             <Link
@@ -309,7 +312,7 @@ function Services() {
           title="Everything required to engineer intelligent, reliable digital products."
           text="Explore our comprehensive service offerings spanning End-to-End Product Engineering, Intelligent Quality Engineering, Product Enablement, Artificial Intelligence, Cloud Engineering and Digital Engineering — empowering businesses to conceptualize, design, develop, validate, deploy and scale innovative products across embedded, IoT, mobile, web and cloud ecosystems."
         />
-        <div className="mt-8 grid min-w-0 grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -336,9 +339,7 @@ function Services() {
                     <h3 className="text-lg font-medium leading-tight text-primary">
                       {service.title}
                     </h3>
-                    <p className="text-sm leading-6 text-body">
-                      {service.text}
-                    </p>
+
                   </div>
 
                   {/* Adding mt-auto pushes this element to the very bottom */}
@@ -353,6 +354,7 @@ function Services() {
             );
           })}
         </div>
+      <DescriptionIndex items={services} label="Explore all service capabilities" />
       </div>
     </section>
   );
@@ -369,29 +371,26 @@ function Evolution() {
           <h2 className="text-3xl font-medium tracking-tight leading-tight sm:text-4xl md:text-5xl">
             From product complexity to engineering confidence.
           </h2>
-          <p className="mt-6 text-lg leading-8 text-body">
+          <ContentDetails label="How we work"><p>
             Elevro connects quality engineering, automation, CI/CD, cloud
             infrastructure and AI-driven intelligence across the complete
             product ecosystem—from firmware and connected devices to
             applications, APIs and cloud platforms.
-          </p>
+          </p></ContentDetails>
           <div className="mt-9 space-y-4">
             {[
-              "Understand the product ecosystem Map workflows, dependencies and quality risks",
-              "Build the engineering foundation Engineer automation, validation and delivery systems",
-              "Enable intelligent operations Turn engineering signals into release intelligence",
-            ].map((item) => (
-              <div
-                key={item}
-                className="flex items-start gap-3 rounded-2xl bg-primary/[0.05] p-4"
-              >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 text-secondary" />
-                <p className="text-body">{item}</p>
+              ["Understand", "Understand the product ecosystem Map workflows, dependencies and quality risks"],
+              ["Build", "Build the engineering foundation Engineer automation, validation and delivery systems"],
+              ["Enable", "Enable intelligent operations Turn engineering signals into release intelligence"],
+            ].map(([title, text], index) => (
+              <div key={title} className="compact-feature">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-secondary/10 text-xs font-semibold text-secondary">{String(index + 1).padStart(2,"0")}</span>
+                <div className="min-w-0 flex-1"><p className="font-semibold text-primary">{title}</p><ContentDetails label="Details"><p>{text}</p></ContentDetails></div>
               </div>
             ))}
           </div>
         </div>
-        <div className="relative min-w-0 bg-surface p-5 sm:p-8 lg:min-h-115 md:p-12">
+        <div className="relative min-w-0 bg-surface p-5 sm:p-8 md:p-8">
           <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(43,20,56,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(43,20,56,0.045)_1px,transparent_1px)] bg-size-[44px_44px]" />
           <div className="relative grid gap-5">
             {services.slice(0, 4).map((service, index) => (
@@ -402,10 +401,10 @@ function Evolution() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="glass rounded-3xl p-5"
+                className="compact-feature"
               >
-                <p className="text-sm text-body">0{index + 1}</p>
-                <p className="mt-1 font-meduim">{service.title}</p>
+                <span className="compact-meta">0{index + 1}</span>
+                <p className="font-medium text-primary">{service.title}</p>
               </motion.div>
             ))}
           </div>
@@ -427,7 +426,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
           title="Engineering insights for modern product teams."
           text="Explore our latest blogs on product engineering, intelligent automation, connected technologies and modern software delivery."
         />
-        <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {blogs.map((resource, index) => (
             <motion.article
               data-home-reveal
@@ -446,10 +445,10 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
                   <FileText className="h-4 w-4" /> Blog
                 </span>
                 <p className="text-sm text-body">{resource.publishedAt}</p>
-                <h3 className="text-2xl font-medium leading-tight">
+                <h3 className="text-lg font-semibold leading-snug">
                   <Link href={resource.href} className="transition hover:text-primary">{resource.title}</Link>
                 </h3>
-                <p className="text-sm leading-6 text-body">{resource.excerpt}</p>
+
                 <Link
                   href={resource.href}
                   aria-label={`Read ${resource.title}`}
@@ -466,6 +465,7 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
             View All Blogs <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+      <DescriptionIndex items={blogs.map(({title, excerpt}) => ({title, text: excerpt}))} label="Blog summaries" />
       </div>
     </section>
   );
@@ -504,7 +504,7 @@ function About() {
               href={href ?? `/about-us`}
               className="rounded-3xl bg-primary/[0.05] p-6 transition hover:bg-secondary/[0.14]"
             >
-              <BriefcaseBusiness className="mb-8 h-7 w-7 text-secondary" />
+              <BriefcaseBusiness className="mb-3 h-6 w-6 text-secondary" />
               <h3 className="text-xl font-medium">{title}</h3>
               <p className="mt-3 text-sm leading-6 text-body">{text}</p>
             </Link>
@@ -531,12 +531,12 @@ function CTA() {
             gatekeepers backed by Cognitive Intelligence.
           </h2>
 
-          <div className="mt-8 rounded-2xl border border-primary/25 bg-primary/[0.12] px-5 py-4 shadow-card backdrop-blur-sm">
-            <p className="text-xl font-semibold leading-8 text-primary md:text-2xl">
+          <ContentDetails label="Discuss your requirements">
+            <p className="text-sm leading-relaxed text-body">
               Share us a problem you are facing and let&apos;s discuss the
               solutions!!
             </p>
-          </div>
+          </ContentDetails>
 
           {/* Enhanced Interactive Contact Us Button */}
           <motion.div
@@ -608,9 +608,7 @@ function SectionHeader({
         {title}
       </h2>
 
-      <p className="mt-3 text-sm font-normal leading-relaxed text-body md:text-lg">
-        {text}
-      </p>
+      <ContentDetails label="Overview"><p>{text}</p></ContentDetails>
     </div>
   );
 }
@@ -641,7 +639,7 @@ function Industries() {
               },
             },
           }}
-          className="mt-8 grid min-w-0 grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 xl:grid-cols-3"
+          className="mt-6 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
         >
           {industries.map((industry, index) => {
             const Icon = industry.icon;
@@ -682,7 +680,7 @@ function Industries() {
                       <Icon className="h-6 w-6" />
                     </span>
 
-                    <span className="text-5xl font-medium text-primary/10">
+                    <span className="text-xs font-semibold text-secondary">
                       0{index + 1}
                     </span>
                   </div>
@@ -691,9 +689,7 @@ function Industries() {
                     {industry.title}
                   </h3>
 
-                  <p className="mt-5 text-base font-normal leading-8 text-body">
-                    {industry.text}
-                  </p>
+
                 </div>
               </motion.div>
             );
@@ -706,14 +702,14 @@ function Industries() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-120px" }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="surface-panel mt-12 grid min-w-0 grid-cols-1 gap-8 rounded-4xl border border-primary/10 p-5 shadow-soft sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:p-10"
+          className="surface-panel mt-6 grid min-w-0 grid-cols-1 gap-8 rounded-4xl border border-primary/10 p-5 shadow-soft sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:p-10"
         >
           <div>
             <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
               Section Overview
             </p>
 
-            <h3 className="text-3xl font-medium tracking-[-0.03em] text-primary md:text-5xl">
+            <h3 className="text-xl font-semibold tracking-tight text-primary md:text-2xl">
               Validate deeper, automate smarter, release with confidence.
             </h3>
           </div>
@@ -735,6 +731,7 @@ function Industries() {
             ))}
           </div>
         </motion.div>
+      <DescriptionIndex items={industries} label="Explore our industry expertise" />
       </div>
     </section>
   );

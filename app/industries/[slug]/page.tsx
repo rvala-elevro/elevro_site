@@ -2,6 +2,7 @@
 
 import { notFound } from "next/navigation";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
+import ContentDetails from "@/components/ContentDetails";
 import { CheckCircle2, Layers3 } from "lucide-react";
 import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
 import Card from "@/components/Card";
@@ -96,14 +97,14 @@ export default async function IndustryDetailPage({
               </div>
             </div>
 
-            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 content-start gap-3 sm:grid-cols-2">
               {industry.capabilities.map((item, index) => (
                 <Card index={index} key={item}>
                   <div className="flex items-center gap-3">
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary" aria-hidden="true">
                       <CheckCircle2 className="h-5 w-5" />
                     </span>
-                    <h3 className="min-w-0 text-lg font-semibold leading-snug text-primary">{item}</h3>
+                    <h3 className="min-w-0 text-base font-semibold leading-snug text-primary">{item}</h3>
                   </div>
                 </Card>
               ))}
@@ -129,9 +130,7 @@ export default async function IndustryDetailPage({
               Experience Summary
             </h3>
 
-            <p className="mt-4 text-base leading-relaxed text-body">
-              {industry.relevantExperience}
-            </p>
+            <ContentDetails label="Read the experience summary"><p>{industry.relevantExperience}</p></ContentDetails>
           </div>
         </div>
       </section>
@@ -144,7 +143,7 @@ export default async function IndustryDetailPage({
             text="Each engagement is structured around the industry risk, workflow complexity, automation needs, and product release goals."
           />
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
               "Understand product risk",
               "Map critical workflows",

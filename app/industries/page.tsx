@@ -23,6 +23,7 @@ import {
 
 import Card from "@/components/Card";
 import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import { SectionTitle } from "@/components/PageBlocks";
 import { resourceDetails } from "@/lib/resource-details";
 
@@ -435,16 +436,13 @@ export default function IndustriesPage() {
                 <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><BrainCircuit className="h-4 w-4 text-secondary" aria-hidden="true" />Engineering expertise</span>
                 <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><CloudCog className="h-4 w-4 text-secondary" aria-hidden="true" />Product ecosystems</span>
               </div>
-              <div className="text-base leading-relaxed text-body">
-                <p>
+              <ContentDetails label="Explore our industry approach"><p>
                 Every industry faces unique challenges in product development,
                 system integration, software quality and digital transformation.
                 Building reliable technology requires engineering solutions that
                 account for industry-specific workflows, technical complexity
                 and evolving customer expectations.
               </p>
-              </div>
-              <ContentDetails label="Explore our industry approach">
                 <p>
                 At Elevro, we combine product engineering expertise, intelligent
                 automation, AI-powered quality engineering and cloud
@@ -477,7 +475,7 @@ export default function IndustriesPage() {
             text="Discover how Elevro applies specialised engineering, automation and quality assurance capabilities to support the technology needs of different industries."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {industries.map((industry, index) => {
               const Icon = industry.icon;
 
@@ -487,7 +485,7 @@ export default function IndustriesPage() {
                   href={industry.href}
                   className="group surface-panel flex h-full flex-col overflow-hidden clean-card rounded-2xl border border-primary/10 transition duration-300 hover:-translate-y-0.5 hover:border-secondary/30"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-surface">
                     <Image
                       src={industry.image}
                       alt={industry.title}
@@ -508,16 +506,14 @@ export default function IndustriesPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <h3 className="text-2xl font-medium tracking-[-0.03em] text-primary">
+                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-primary">
                       {industry.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-body">
-                      {industry.text}
-                    </p>
+                    
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {industry.capabilities.map((capability) => (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {industry.capabilities.slice(0, 3).map((capability) => (
                         <span
                           key={capability}
                           className="rounded-full border border-primary/10 bg-primary/[0.045] px-2.5 py-1 text-xs text-body"
@@ -536,6 +532,7 @@ export default function IndustriesPage() {
               );
             })}
           </div>
+        <DescriptionIndex items={industries.map(({title,text,capabilities}) => ({title,text,capabilities:capabilities.slice(3)}))} label="Full industry capabilities" />
         </div>
       </section>
 
@@ -551,21 +548,22 @@ export default function IndustriesPage() {
             text="Modern digital products operate across interconnected applications, devices, infrastructure and data ecosystems."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {challenges.map((item, index) => (
               <Card index={index} key={item.title}>
                 <span className="grid h-10 w-10 place-items-center rounded-full border border-secondary/25 bg-secondary/10 text-xs font-medium text-secondary">
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-3 text-lg font-semibold text-primary">
+                <h3 className="mt-2 text-base font-semibold text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                
               </Card>
             ))}
           </div>
+        <DescriptionIndex items={challenges} label="Engineering challenges in detail" />
         </div>
       </section>
 
@@ -581,7 +579,7 @@ export default function IndustriesPage() {
             text="Elevro connects intelligent quality engineering, AI, DevOps, cloud infrastructure and digital engineering to support the complete product lifecycle."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
             {engineeringCapabilities.map((item) => {
               const Icon = item.icon;
 
@@ -600,7 +598,7 @@ export default function IndustriesPage() {
                       {item.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                    
 
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                       Explore Service
@@ -621,6 +619,7 @@ export default function IndustriesPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        <DescriptionIndex items={engineeringCapabilities} label="Engineering capabilities" />
         </div>
       </section>
 
@@ -636,25 +635,26 @@ export default function IndustriesPage() {
             text="Domain-specific engineering knowledge, intelligent automation and integrated quality practices for dependable digital products."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {whyElevro.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <Card index={index} key={item.title}>
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-primary/[0.05] text-secondary">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-primary/10 bg-primary/[0.05] text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <h3 className="mt-3 text-lg font-semibold text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                  
                 </Card>
               );
             })}
           </div>
+        <DescriptionIndex items={whyElevro} label="Why Elevro" />
         </div>
       </section>
 
@@ -683,15 +683,16 @@ export default function IndustriesPage() {
                     {item.number}
                   </span>
 
-                  <h3 className="mt-3 text-lg font-semibold text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                  
                 </div>
               ))}
             </div>
           </div>
+        <DescriptionIndex items={approach} label="Our engineering process" />
         </div>
       </section>
 
@@ -707,13 +708,13 @@ export default function IndustriesPage() {
             text="Explore how specialised engineering, automation and quality assurance approaches address product challenges across connected devices, automotive platforms and IoT ecosystems."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
             {caseStudies.map((study) => (
               <article
                 key={study.title}
                 className="surface-panel group overflow-hidden clean-card rounded-2xl border border-primary/10"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={study.image}
                     alt={study.title}
@@ -734,7 +735,7 @@ export default function IndustriesPage() {
                     {study.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">{study.text}</p>
+                  
                   <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary" aria-label={`Read ${study.title}`}>
                     Read Case Study <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -752,6 +753,7 @@ export default function IndustriesPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        <DescriptionIndex items={caseStudies} label="Case study summaries" />
         </div>
       </section>
 
@@ -767,7 +769,7 @@ export default function IndustriesPage() {
             text="Elevro helps organisations improve engineering processes, strengthen product reliability and deliver technology solutions aligned with industry-specific business goals."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {benefits.map((item, index) => (
               <div
                 key={item.title}
@@ -777,14 +779,15 @@ export default function IndustriesPage() {
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-3 text-lg font-semibold text-primary">
+                <h3 className="mt-2 text-base font-semibold text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                
               </div>
             ))}
           </div>
+        <DescriptionIndex items={benefits} label="Business benefits in detail" />
         </div>
       </section>
 
@@ -800,7 +803,7 @@ export default function IndustriesPage() {
             text="Stay ahead of industry trends with expert insights on AI-powered engineering, intelligent quality assurance and digital transformation."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
             {insights.map((article, index) => (
               <Card key={article.slug} index={index}>
                 <Link
@@ -815,9 +818,7 @@ export default function IndustriesPage() {
                     {article.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">
-                    {article.excerpt}
-                  </p>
+                  
 
                   <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">
                     Read Insight
@@ -837,6 +838,7 @@ export default function IndustriesPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        <DescriptionIndex items={insights.map(({title,excerpt}) => ({title,text:excerpt}))} label="Article summaries" />
         </div>
       </section>
 
@@ -890,17 +892,15 @@ export default function IndustriesPage() {
                 Let&apos;s Solve Your Industry&apos;s Engineering Challenges
               </h2>
 
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-body">
+              <ContentDetails label="Discuss your requirements"><p className="mt-3 max-w-3xl text-base leading-relaxed text-body">
                 Every industry has unique technology demands. Elevro brings
                 together domain-focused engineering expertise, AI-powered
                 automation and continuous quality practices to help you build
                 reliable, scalable and high-performing digital products.
-              </p>
-
-              <p className="mt-3 max-w-3xl leading-8 text-body">
+              </p><p className="mt-3 max-w-3xl leading-8 text-body">
                 Connect with our experts to explore engineering solutions
                 tailored to your industry and product requirements.
-              </p>
+              </p></ContentDetails>
 
               <Link
                 href="/contact-us"
@@ -934,12 +934,11 @@ function IndustriesHero() {
             Industry-Specific Product Engineering Solutions
           </h1>
 
-          <p className="mt-7 max-w-3xl text-xl leading-8 text-primary">
+          <p className="mt-4 text-base leading-relaxed text-body md:text-lg">Engineering for connected, digital and cloud-native products.</p>
+          <ContentDetails label="Our industry expertise"><p>
             Empowering industries with AI-driven engineering, intelligent
             quality assurance and scalable digital solutions.
-          </p>
-
-          <ContentDetails label="Our industry expertise"><p>
+          </p><p>
             Elevro helps businesses across diverse industries develop, test and
             optimise reliable digital products. From connected devices and
             healthcare platforms to automotive systems, eCommerce applications

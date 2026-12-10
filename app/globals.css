@@ -928,3 +928,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .clean-card, .content-disclosure > summary svg { transition: none; }
 }
+
+/* Visual-first marketing layouts. Full explanations remain in native disclosures. */
+.description-index { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 16px 24px; margin: 8px 0 0; }
+.description-index > div { min-width: 0; }
+.description-index dt { font-size: .875rem; font-weight: 650; color: var(--primary); margin-bottom: 4px; }
+.description-index dd { font-size: .875rem; line-height: 1.65; margin: 0; }
+.description-index .description-tags { margin-top: 6px; color: var(--secondary); }
+.content-disclosure { margin-top: 8px; }
+.content-disclosure > summary { width: fit-content; max-width: 100%; padding: 9px 0; gap: 8px; font-size: .8125rem; }
+.compact-feature-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,185px),1fr)); gap: 12px; }
+.compact-feature { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 14px; border: 1px solid #e7dfe8; border-radius: 12px; background: #fff; }
+.compact-feature svg { flex-shrink: 0; color: var(--secondary); }
+.compact-feature h3 { font-size: .9375rem; line-height: 1.4; font-weight: 600; color: var(--primary); }
+.compact-meta { color: var(--secondary); font-size: .75rem; font-weight: 600; }

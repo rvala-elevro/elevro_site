@@ -4,6 +4,8 @@ import { resourceGroups } from "@/lib/elevro-data";
 import Card from "@/components/Card";
 import Link from "next/link";
 import Image from "next/image";
+import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
 import { ArrowRight } from "lucide-react";
 
@@ -99,7 +101,7 @@ export default async function ResourceTypePage({
         <header className="mb-8 max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">Resources</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-primary md:text-5xl">{labels[resourceType]}</h1>
-          <p className="mt-3 text-base leading-relaxed text-body">{resourceSeo[resourceType].description}</p>
+          <ContentDetails label="Overview"><p>{resourceSeo[resourceType].description}</p></ContentDetails>
         </header>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => {
@@ -129,7 +131,7 @@ export default async function ResourceTypePage({
                   {item.title}
                 </h2>
 
-                <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>
+                {!detail && <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>}
 
                 {detail && (
                   <div className="mt-auto pt-5">
@@ -164,6 +166,7 @@ export default async function ResourceTypePage({
             );
           })}
         </div>
+        <DescriptionIndex items={items.filter(item => resourceDetails.some(resource => resource.type === type && resource.title === item.title)).map(({title,summary}) => ({title,text:summary}))} label="Resource summaries" />
       </div>
     </main>
   );

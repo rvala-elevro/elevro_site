@@ -19,6 +19,7 @@ import {
 import { SectionTitle } from "@/components/PageBlocks";
 import Card from "@/components/Card";
 import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
 
 export const metadata: Metadata = {
@@ -323,15 +324,12 @@ export default function ServicesPage() {
                 <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><BrainCircuit className="h-4 w-4 text-secondary" aria-hidden="true" />Integrated expertise</span>
                 <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><CloudCog className="h-4 w-4 text-secondary" aria-hidden="true" />Connected ecosystems</span>
               </div>
-              <div className="text-base leading-relaxed text-body">
-                <p>
+              <ContentDetails label="Explore our engineering approach"><p>
                 Modern businesses need more than software development. They need
                 intelligent engineering solutions that support quality,
                 performance, scalability and continuous innovation throughout
                 the product lifecycle.
               </p>
-              </div>
-              <ContentDetails label="Explore our engineering approach">
                 <p>
                 At Elevro, we bring together AI-powered quality engineering,
                 product enablement, DevOps, cloud infrastructure and digital
@@ -364,7 +362,7 @@ export default function ServicesPage() {
             text="Discover engineering solutions designed to improve product quality, accelerate development and support scalable digital transformation."
           />
 
-          <div className="mt-7 grid gap-4 lg:grid-cols-2">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((service, index) => {
               const Icon = service.icon;
 
@@ -372,7 +370,7 @@ export default function ServicesPage() {
                 <Card index={index} key={service.title}>
                   <div className="flex h-full flex-col">
                     <div className="flex items-start justify-between gap-6">
-                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-secondary/[0.14] text-secondary">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-secondary/[0.14] text-secondary">
                         <Icon className="h-6 w-6" />
                       </span>
 
@@ -381,16 +379,14 @@ export default function ServicesPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-primary">
+                    <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-primary">
                       {service.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-body">
-                      {service.text}
-                    </p>
+                    
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {service.capabilities.map((item) => (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {service.capabilities.slice(0, 3).map((item) => (
                         <span
                           key={item}
                           className="rounded-full border border-primary/10 bg-primary/[0.045] px-2.5 py-1 text-xs text-body"
@@ -413,6 +409,7 @@ export default function ServicesPage() {
               );
             })}
           </div>
+        <DescriptionIndex items={services.map(({title,text,capabilities}) => ({title,text,capabilities:capabilities.slice(3)}))} label="Full service capabilities" />
         </div>
       </section>
 
@@ -428,25 +425,26 @@ export default function ServicesPage() {
             text="Elevro combines engineering expertise, intelligent automation and continuous quality practices to help businesses build reliable digital products."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {whyElevro.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <Card index={index} key={item.title}>
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-primary/[0.05] text-secondary">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-primary/10 bg-primary/[0.05] text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <h3 className="mt-3 text-lg font-semibold text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                  
                 </Card>
               );
             })}
           </div>
+        <DescriptionIndex items={whyElevro} label="Why Elevro" />
         </div>
       </section>
 
@@ -475,15 +473,16 @@ export default function ServicesPage() {
                     {item.number}
                   </span>
 
-                  <h3 className="mt-3 text-lg font-semibold text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+                  
                 </div>
               ))}
             </div>
           </div>
+        <DescriptionIndex items={approach} label="Our engineering process" />
         </div>
       </section>
 
@@ -499,14 +498,14 @@ export default function ServicesPage() {
             text="Elevro provides specialised engineering, automation and product validation support for industries where connected systems, software reliability and digital performance are critical."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {industries.map((industry) => (
               <Link
                 key={industry.title}
                 href={industry.href}
                 className="group surface-panel overflow-hidden clean-card rounded-2xl border border-primary/10 transition duration-300 hover:-translate-y-0.5 hover:border-secondary/30"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                <div className="relative aspect-[16/9] overflow-hidden bg-surface">
                   <Image
                     src={industry.image}
                     alt={industry.title}
@@ -523,9 +522,7 @@ export default function ServicesPage() {
                     {industry.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-body">
-                    {industry.text}
-                  </p>
+                  
 
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                     Explore Industry
@@ -535,6 +532,7 @@ export default function ServicesPage() {
               </Link>
             ))}
           </div>
+        <DescriptionIndex items={industries} label="Industry expertise" />
         </div>
       </section>
 
@@ -550,7 +548,7 @@ export default function ServicesPage() {
             text="Our AI-powered engineering services help businesses address critical development challenges while improving quality, operational efficiency and product reliability."
           />
 
-          <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             {businessBenefits.map((item, index) => (
               <div
                 key={item.title}
@@ -560,16 +558,15 @@ export default function ServicesPage() {
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-3 text-lg font-semibold leading-7 text-primary">
+                <h3 className="mt-2 text-base font-semibold leading-snug text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-body">
-                  {item.text}
-                </p>
+                
               </div>
             ))}
           </div>
+        <DescriptionIndex items={businessBenefits} label="Business benefits in detail" />
         </div>
       </section>
 
@@ -586,7 +583,7 @@ export default function ServicesPage() {
               text="Stay informed with the latest insights on AI-powered engineering, intelligent quality assurance, cloud technologies, DevOps and digital innovation."
             />
 
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
               {latestInsights.map((article, index) => (
                 <Card index={index} key={article.slug}>
                   <Link
@@ -601,9 +598,7 @@ export default function ServicesPage() {
                       {article.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-body">
-                      {article.excerpt}
-                    </p>
+                    
 
                     <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">
                       Read Insight
@@ -623,7 +618,8 @@ export default function ServicesPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-          </div>
+          <DescriptionIndex items={latestInsights.map(({title,excerpt}) => ({title,text:excerpt}))} label="Article summaries" />
+        </div>
         </section>
       )}
 
@@ -677,17 +673,15 @@ export default function ServicesPage() {
                 Ready to Build Smarter, More Reliable Digital Products?
               </h2>
 
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-body">
+              <ContentDetails label="Discuss your requirements"><p className="mt-3 max-w-3xl text-base leading-relaxed text-body">
                 Partner with Elevro to strengthen product quality, automate
                 engineering workflows and accelerate digital innovation with
                 AI-powered engineering services.
-              </p>
-
-              <p className="mt-3 max-w-3xl leading-8 text-body">
+              </p><p className="mt-3 max-w-3xl leading-8 text-body">
                 From intelligent testing and DevOps to cloud infrastructure and
                 digital engineering, let&apos;s identify the right approach for
                 your next product challenge.
-              </p>
+              </p></ContentDetails>
 
               <Link
                 href="/contact-us"
@@ -722,15 +716,14 @@ function ServicesHero() {
             AI-Powered Product Engineering Services
           </h1>
 
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-body md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-body md:text-lg">Build, validate and scale complete products.</p>
+          <ContentDetails label="Our engineering approach"><p>
             Accelerate digital innovation with Elevro&apos;s AI-powered product
             engineering services. From intelligent quality engineering and
             product enablement to artificial intelligence, cloud engineering and
             digital engineering, we help businesses develop, validate and
             deliver reliable, scalable digital products.
-          </p>
-
-          <ContentDetails label="Our engineering approach"><p>
+          </p><p>
             Our engineering-driven approach combines automation, continuous
             testing, DevOps and AI-powered intelligence to improve product
             quality, streamline development and enable confident releases.
