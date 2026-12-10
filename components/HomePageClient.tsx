@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
-  ArrowDown, ArrowRight, Car, CloudCog, Cpu, HeartHandshake, HeartPulse, House,
-  Lightbulb, ShieldCheck, ShoppingCart, Smartphone, TrendingUp, Layers3, Target,
+  ArrowDown, ArrowRight, Cpu, HeartHandshake,
+  Lightbulb, ShieldCheck, TrendingUp, Layers3, Target,
 } from "lucide-react";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import { founderProfile } from "@/lib/founder-profile";
@@ -43,15 +43,6 @@ const lifecycle = [
   },
 ];
 
-const industries = [
-  { title: "Consumer Electronics", icon: Smartphone, href: "/industries/consumer-electronics", text: "Smart devices & embedded systems" },
-  { title: "Healthcare & MedTech", icon: HeartPulse, href: "/industries/healthcare-medtech", text: "Connected health & medical platforms" },
-  { title: "eCommerce & Retail", icon: ShoppingCart, href: "/industries/ecommerce-retail", text: "Commerce & enterprise platforms" },
-  { title: "Automotive & Infotainment", icon: Car, href: "/industries/automotive-infotainment", text: "Android Auto, AAOS & connectivity" },
-  { title: "Smart Home, IoT & Matter", icon: House, href: "/industries/smart-home-iot-matter", text: "BLE, Wi-Fi & connected devices" },
-  { title: "Cloud & SaaS Platforms", icon: CloudCog, href: "/industries/cloud-saas-platforms", text: "Cloud-native products & APIs" },
-];
-
 const textLink = "inline-flex items-center gap-1.5 text-sm font-semibold text-secondary transition-colors hover:text-primary";
 const primaryButton = "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition-colors hover:bg-primary";
 
@@ -61,7 +52,6 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       <Hero />
       <ProductLifecycle />
       <ValuePositioning />
-      <Industries />
       <Resources blogs={latestBlogs} />
       <Contact />
     </main>
@@ -186,29 +176,6 @@ function ValuePositioning() {
               <Link href="/about-us#founder" className={textLink}>Meet our founder <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Industries() {
-  return (
-    <section id="industries" aria-labelledby="industries-heading" className="px-4 py-8 sm:px-6 md:py-10 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <header className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="industries-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Industries we serve</h2>
-          <Link href="/industries" className={textLink}>Explore industries <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        </header>
-        <div className="mt-5 grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-          {industries.map(({ title, icon: Icon, href, text }) => (
-            <Link key={href} href={href} className="group flex h-full min-w-0 flex-col items-start rounded-xl border border-primary/10 bg-white p-3.5 transition-colors hover:border-secondary/35 hover:bg-surface sm:p-4">
-              <Icon className="mb-3 h-7 w-7 text-secondary" strokeWidth={1.6} aria-hidden="true" />
-              <h3 className="text-sm font-semibold leading-snug text-primary">{title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">{text}</p>
-              <ArrowRight className="mt-auto h-4 w-4 shrink-0 pt-0 text-secondary opacity-80" aria-hidden="true" />
-            </Link>
-          ))}
         </div>
       </div>
     </section>
