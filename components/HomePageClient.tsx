@@ -1,9 +1,10 @@
 import Link from "next/link";
 import {
-  ArrowDown, ArrowRight, Car, CloudCog, Cpu, HeartPulse, House,
-  Lightbulb, ShieldCheck, ShoppingCart, Smartphone, TrendingUp,
+  ArrowDown, ArrowRight, Car, CloudCog, Cpu, HeartHandshake, HeartPulse, House,
+  Lightbulb, ShieldCheck, ShoppingCart, Smartphone, TrendingUp, Layers3, Target,
 } from "lucide-react";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
+import { founderProfile } from "@/lib/founder-profile";
 
 export type HomeBlogPreview = {
   title: string;
@@ -59,6 +60,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
     <main className="home-page flex min-h-screen w-full min-w-0 flex-col text-body">
       <Hero />
       <ProductLifecycle />
+      <ValuePositioning />
       <Industries />
       <Resources blogs={latestBlogs} />
       <Contact />
@@ -141,6 +143,50 @@ function ProductLifecycle() {
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+function ValuePositioning() {
+  const pillars = [
+    { icon: Target, title: "End-to-end ownership", text: "Accountability from concept to production." },
+    { icon: Layers3, title: "Cross-domain expertise", text: "Hardware, software, AI and cloud in one engineering ecosystem." },
+    { icon: HeartHandshake, title: "Outcome-focused partnership", text: "Transparent collaboration, quality by design and delivery confidence." },
+  ];
+  return (
+    <section aria-labelledby="why-elevro-heading" className="px-4 py-8 sm:px-6 md:py-10 lg:px-8">
+      <div className="mx-auto max-w-7xl border-y border-primary/10 py-7 md:py-9">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-12">
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.17em] text-secondary">Why Elevro</p>
+            <h2 id="why-elevro-heading" className="max-w-xl text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl md:text-4xl">
+              Your product. Our engineering ownership.
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-body">
+              More than a service vendor—an architecture-led partner invested in your product outcome.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Link href="/about-us" className={textLink}>Why partner with us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/resources/case-studies" className={textLink}>Engineering portfolio <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <div className="grid min-w-0 gap-4 sm:grid-cols-3">
+            {pillars.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="min-w-0">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-secondary/10 text-secondary" aria-hidden="true">
+                  <Icon className="h-6 w-6" strokeWidth={1.7} />
+                </span>
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-primary">{title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-body">{text}</p>
+              </div>
+            ))}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-primary/10 pt-4 sm:col-span-3">
+              <p className="text-sm text-body"><strong className="font-semibold text-primary">{founderProfile.experience}</strong> of industry experience behind our founder-led engineering.</p>
+              <Link href="/about-us#founder" className={textLink}>Meet our founder <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
