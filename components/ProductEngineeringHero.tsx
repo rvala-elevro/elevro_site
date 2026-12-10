@@ -58,6 +58,10 @@ export default function ProductEngineeringHero() {
     let frame = 0;
 
     const measure = () => {
+      if (getComputedStyle(diagram).gridTemplateColumns.trim().split(/\s+/).length !== 3) {
+        setLayout(null);
+        return;
+      }
       const bounds = diagram.getBoundingClientRect();
       const core = coreVisual.getBoundingClientRect();
       if (!bounds.width || !bounds.height || !core.width || !core.height) return;

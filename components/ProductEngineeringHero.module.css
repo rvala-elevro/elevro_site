@@ -5,6 +5,9 @@
   --hero-muted: #625968;
   position: relative;
   isolation: isolate;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   margin: 0;
   padding: 24px 19px 18px;
   border: 1px solid var(--hero-border);
@@ -41,6 +44,7 @@
   letter-spacing: .13em;
   color: var(--hero-plum);
 }
+.heading > div { min-width: 0; }
 .headingTitle {
   margin: 0;
   font-size: clamp(13px, 1.3vw, 17px);
@@ -53,6 +57,7 @@
   align-items: center;
   gap: 5px;
   white-space: nowrap;
+  flex-shrink: 0;
   border: 1px solid #e8dce7;
   background: #fff;
   border-radius: 999px;
@@ -157,9 +162,9 @@
   .card { padding: 13px 12px; }
   .cardDetail { font-size: 11px; }
 }
-@media (max-width: 520px) {
+@container (max-width: 540px) {
   .ecosystem { padding: 18px 14px 14px; border-radius: 21px; }
-  .heading { gap: 7px; padding-bottom: 12px; }
+  .heading { flex-wrap: wrap; align-items: center; gap: 7px; padding-bottom: 12px; }
   .headingTitle { font-size: 14px; }
   .systemBadge { font-size: 7.5px; padding: 6px; }
   .diagram { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto repeat(3,minmax(100px,auto)); gap: 9px; }
@@ -172,10 +177,27 @@
   .cloud { grid-column: 2; grid-row: 3; }
   .intelligence { grid-column: 1; grid-row: 4; }
   .delivery { grid-column: 2; grid-row: 4; }
-  .cardTitle { font-size: 13px; }
-  .cardDetail { font-size: 11px; }
-  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .stepArrowWrap { display: none; }
+  .cardTitle { font-size: 13px; overflow-wrap: anywhere; }
+  .cardDetail { font-size: 11px; overflow-wrap: anywhere; }
+  .steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .stepGroup { min-width: 0; gap: 5px; }
+  .step { white-space: normal; line-height: 1.35; font-size: 11px; }
+  .stepArrowWrap { width: 22px; height: 22px; }
+  .stepArrow { width: 13px; height: 13px; }
+  .stepGroup:nth-child(3) .stepArrowWrap { transform: rotate(90deg); }
+}
+@container (max-width: 330px) {
+  .ecosystem { padding: 14px 10px 12px; border-radius: 19px; }
+  .headingTitle { font-size: 13px; }
+  .diagram { gap: 7px; }
+  .card { padding: 9px 8px; }
+  .cardTitle { font-size: 12px; }
+  .cardDetail { font-size: 10px; }
+  .lifecycle { padding: 10px; }
+  .steps { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .stepGroup:first-child { padding-left: 27px; }
+  .stepArrowWrap { transform: rotate(90deg); }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .stackMotion, .stepDot::after { animation: none !important; }

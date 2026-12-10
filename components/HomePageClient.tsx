@@ -124,17 +124,32 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
   useEffect(() => {
     if (!showLoader) return;
 
-    hasHomeLoaderShown = true;
-    document.body.style.overflow = "hidden";
-
-    const timer = setTimeout(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!desktop.matches || reduced.matches) {
       setShowLoader(false);
-      document.body.style.overflow = "";
-    }, 2300);
+      return;
+    }
+
+    hasHomeLoaderShown = true;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const finish = () => {
+      setShowLoader(false);
+      document.body.style.overflow = previousOverflow;
+    };
+    const timer = setTimeout(finish, 2300);
+    const onPreferenceChange = () => {
+      if (!desktop.matches || reduced.matches) finish();
+    };
+    desktop.addEventListener("change", onPreferenceChange);
+    reduced.addEventListener("change", onPreferenceChange);
 
     return () => {
       clearTimeout(timer);
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", onPreferenceChange);
+      reduced.removeEventListener("change", onPreferenceChange);
+      document.body.style.overflow = previousOverflow;
     };
   }, []);
 
@@ -143,10 +158,9 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const ctx = gsap.context(() => {
-      if (!reduceMotion) {
+    const media = gsap.matchMedia();
+    media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      {
         const entrance = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.65 } });
         entrance.from(".nav-animate", { y: -12, opacity: 0 }, 0);
         entrance.from(".hero-copy > *", {
@@ -163,11 +177,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       }
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
-        if (reduceMotion) {
-          gsap.set(el, { opacity: 1, y: 0 });
-          return;
-        }
-        gsap.to(el, {
+        gsap.fromTo(el, { opacity: 0, y: 28 }, {
           opacity: 1,
           y: 0,
           duration: 0.85,
@@ -178,8 +188,6 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
           },
         });
       });
-
-      if (reduceMotion) return;
 
       gsap.utils.toArray<HTMLElement>(".stack-card").forEach((card) => {
         gsap.to(card, {
@@ -230,11 +238,10 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
         });
       });
 
+
     });
 
-    return () => {
-      ctx.revert();
-    };
+    return () => media.revert();
   }, [showLoader]);
 
   return (
@@ -244,8 +251,8 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       </AnimatePresence>
 
       <main
-        className={`min-h-screen overflow-hidden flex flex-col text-body ${
-          showLoader ? "pointer-events-none opacity-0" : "opacity-100"
+        className={`home-page min-h-screen min-w-0 w-full flex flex-col text-body ${
+          showLoader ? "lg:pointer-events-none lg:opacity-0 motion-reduce:!opacity-100 motion-reduce:!pointer-events-auto" : "opacity-100"
         }`}
       >
         <Hero />
@@ -264,7 +271,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="hero-parallax hero-soft-bg relative min-h-screen overflow-hidden px-4 flex flex-col items-center justify-center   pt-28 pb-16 lg:pt-0 lg:pb-0 lg:px-8"
+      className="hero-parallax hero-soft-bg relative min-w-0 w-full overflow-hidden px-4 flex flex-col items-center justify-center pt-28 pb-10 sm:pb-14 lg:min-h-screen lg:pt-24 lg:pb-16 lg:px-8"
     >
       <div
         className="pointer-events-none absolute -left-32 top-28 h-95 w-95 rounded-full bg-secondary/5 blur-[120px]"
@@ -274,17 +281,17 @@ function Hero() {
         className="pointer-events-none absolute -right-32 top-28 h-120 w-120 rounded-full bg-secondary/5 blur-[130px]"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
+      <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-center gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
         {/* Hero Text Content Container */}
         <div
-          className="hero-copy mx-auto max-w-3xl lg:mx-0 w-full text-center lg:text-left flex flex-col items-center lg:items-start"
+          className="hero-copy mx-auto w-full min-w-0 max-w-3xl text-center lg:mx-0 lg:text-left flex flex-col items-center lg:items-start"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.07] px-4 py-2 text-sm font-normal text-body backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-secondary" />
+          <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.07] px-3 py-2 text-xs font-normal text-body sm:px-4 sm:text-sm backdrop-blur">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-secondary" />
             AI-led engineering for modern enterprises
           </div>
 
-          <h1 className="max-w-4xl text-[2.35rem] font-medium leading-tight tracking-[-0.04em] text-primary sm:text-[2.65rem] md:text-6xl">
+          <h1 className="max-w-full text-[clamp(1.85rem,8.3vw,2.35rem)] font-medium leading-tight tracking-[-0.04em] text-primary sm:text-[2.65rem] md:text-5xl xl:text-6xl">
             AI-Powered Digital Product{" "}
             <span className="soft-gradient-text font-medium block sm:inline">
               Engineering Company
@@ -298,7 +305,7 @@ function Hero() {
             delivery.
           </p>
 
-          <div className="mt-8 flex flex-col gap-4 w-full sm:w-auto sm:flex-row justify-center lg:justify-start">
+          <div className="mt-8 flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
             <Link
               href="/contact-us"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand shadow-soft transition hover:-translate-y-0.5 hover:bg-primary"
@@ -317,7 +324,7 @@ function Hero() {
         </div>
 
         {/* Product engineering ecosystem: crisp SVG and CSS motion, no WebGL canvas. */}
-        <div className="hero-visual relative mx-auto w-full max-w-[660px] min-w-0">
+        <div className="hero-visual relative mx-auto w-full max-w-[660px] min-w-0 [container-type:inline-size]">
           <ProductEngineeringHero />
         </div>
       </div>
@@ -357,11 +364,12 @@ function Services() {
           title="Everything required to engineer intelligent, reliable digital products."
           text="Explore our comprehensive service offerings spanning End-to-End Product Engineering, Intelligent Quality Engineering, Product Enablement, Artificial Intelligence, Cloud Engineering and Digital Engineering — empowering businesses to conceptualize, design, develop, validate, deploy and scale innovative products across embedded, IoT, mobile, web and cloud ecosystems."
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 xl:grid-cols-5">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <motion.div
+                data-home-reveal
                 key={service.title}
                 variants={fadeUp}
                 initial="hidden"
@@ -416,12 +424,12 @@ function Evolution() {
         data-parallax="0.14"
         className="pointer-events-none absolute bottom-20 right-10 h-96 w-96 rounded-full bg-primary/[0.1] blur-[120px]"
       />
-      <div className="reveal surface-panel relative mx-auto grid max-w-7xl overflow-hidden rounded-4xl border border-primary/10 shadow-soft lg:grid-cols-2">
-        <div className="p-8 md:p-12">
+      <div className="reveal surface-panel relative mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 overflow-hidden rounded-4xl border border-primary/10 shadow-soft lg:grid-cols-2">
+        <div className="min-w-0 p-5 sm:p-8 md:p-12">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-secondary">
             HOW WE ENABLE
           </p>
-          <h2 className="text-4xl font-medium tracking-tight leading-tight md:text-5xl">
+          <h2 className="text-3xl font-medium tracking-tight leading-tight sm:text-4xl md:text-5xl">
             From product complexity to engineering confidence.
           </h2>
           <p className="mt-6 text-lg leading-8 text-body">
@@ -446,11 +454,12 @@ function Evolution() {
             ))}
           </div>
         </div>
-        <div className="relative min-h-115 bg-surface p-8 md:p-12">
+        <div className="relative min-w-0 bg-surface p-5 sm:p-8 lg:min-h-115 md:p-12">
           <div className="absolute inset-0 opacity-30 bg-[linear-gradient(rgba(43,20,56,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(43,20,56,0.045)_1px,transparent_1px)] bg-size-[44px_44px]" />
           <div className="relative grid gap-5">
             {services.slice(0, 4).map((service, index) => (
               <motion.div
+                data-home-reveal
                 key={service.title}
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -491,9 +500,10 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
           title="Engineering insights for modern product teams."
           text="Explore our latest blogs on product engineering, intelligent automation, connected technologies and modern software delivery."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
           {blogs.map((resource, index) => (
             <motion.article
+              data-home-reveal
               key={resource.href}
               variants={fadeUp}
               initial="hidden"
@@ -537,16 +547,16 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
 function About() {
   return (
     <section id="about" className="px-4 py-12 md:px-8">
-      <div className="reveal surface-panel mx-auto grid max-w-7xl gap-8 rounded-4xl border border-primary/10 p-8 shadow-soft md:p-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="reveal surface-panel mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 gap-8 rounded-4xl border border-primary/10 p-5 shadow-soft sm:p-8 md:p-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div>
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-secondary">
             About Us
           </p>
-          <h2 className="text-4xl leading-tight font-medium md:text-5xl">
+          <h2 className="text-3xl leading-tight font-medium sm:text-4xl md:text-5xl">
             Quality Architects, DevOps engineers and AI Engineers under one roof
           </h2>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             [
               "Overview",
@@ -581,15 +591,15 @@ function About() {
 function CTA() {
   return (
     <section className="px-4 pb-24 md:px-8">
-      <div className="reveal relative mx-auto max-w-7xl overflow-hidden rounded-4xl brand-panel p-8 shadow-soft md:p-14">
+      <div className="reveal relative mx-auto w-full min-w-0 max-w-7xl overflow-hidden rounded-4xl brand-panel p-5 shadow-soft sm:p-8 md:p-14">
         {/* Subtle background glow element to draw the eyes downward */}
-        <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-primary/[0.1] blur-3xl animate-pulse" />
+        <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-primary/[0.1] blur-3xl lg:animate-pulse motion-reduce:!animate-none" />
 
         <div className="relative z-10 max-w-3xl">
           <p className="mb-4 font-bold uppercase tracking-[0.32em] text-primary">
             Call to Action
           </p>
-          <h2 className="text-4xl font-medium leading-tight text-primary md:leading-tight">
+          <h2 className="text-3xl font-medium leading-tight text-primary sm:text-4xl md:leading-tight">
             Deliver confident product with robust End to End coverage and
             gatekeepers backed by Cognitive Intelligence.
           </h2>
@@ -603,7 +613,8 @@ function CTA() {
 
           {/* Enhanced Interactive Contact Us Button */}
           <motion.div
-            className="mt-8 inline-block"
+            data-home-reveal
+            className="mt-8 inline-block max-w-full"
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -611,7 +622,7 @@ function CTA() {
           >
             <motion.a
               href="/contact-us"
-              className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-primary via-secondary to-primary px-8 py-4.5 font-medium text-on-brand shadow-xl backdrop-blur-sm"
+              className="relative inline-flex max-w-full items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-primary via-secondary to-primary px-6 sm:px-8 py-4.5 font-medium text-on-brand shadow-xl backdrop-blur-sm"
               whileHover={{
                 scale: 1.05,
                 boxShadow: "0px 20px 40px rgba(255, 255, 255, 0.25)",
@@ -621,7 +632,7 @@ function CTA() {
             >
               {/* Shimmer linear highlights sliding across the background */}
               <motion.span
-                className="absolute inset-0 block w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
+                className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent lg:block motion-reduce:!hidden"
                 animate={{ x: ["0%", "100%"] }}
                 transition={{
                   repeat: Infinity,
@@ -680,7 +691,7 @@ function SectionHeader({
 function HomeLoader() {
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] grid place-items-center overflow-hidden bg-surface"
+      className="fixed inset-0 z-[9999] hidden place-items-center overflow-hidden bg-surface lg:grid motion-reduce:!hidden"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
@@ -734,7 +745,7 @@ function Industries() {
   return (
     <section
       id="industries"
-      className="soft-section relative overflow-hidden px-4 py-24 md:px-8"
+      className="soft-section relative overflow-hidden px-4 py-12 md:py-24 md:px-8"
     >
       <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
       <div className="pointer-events-none absolute -right-32 bottom-20 h-[30rem] w-[30rem] rounded-full bg-secondary/5 blur-[130px]" />
@@ -747,6 +758,7 @@ function Industries() {
         />
 
         <motion.div
+          data-home-reveal
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-120px" }}
@@ -758,13 +770,14 @@ function Industries() {
               },
             },
           }}
-          className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+          className="mt-8 grid min-w-0 grid-cols-1 gap-6 sm:mt-12 md:grid-cols-2 xl:grid-cols-3"
         >
           {industries.map((industry, index) => {
             const Icon = industry.icon;
 
             return (
               <motion.div
+                data-home-reveal
                 key={industry.title}
                 variants={{
                   hidden: {
@@ -786,7 +799,7 @@ function Industries() {
                   y: -10,
                   scale: 1.015,
                 }}
-                className="group relative min-h-[330px] overflow-hidden rounded-4xl border border-primary/10 bg-primary/[0.055] p-7 shadow-soft"
+                className="group relative min-w-0 min-h-0 sm:min-h-[330px] overflow-hidden rounded-4xl border border-primary/10 bg-primary/[0.055] p-7 shadow-soft"
               >
                 <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
 
@@ -803,7 +816,7 @@ function Industries() {
                     </span>
                   </div>
 
-                  <h3 className="mt-10 text-2xl font-medium leading-tight tracking-[-0.02em] text-primary">
+                  <h3 className="mt-6 sm:mt-10 text-2xl font-medium leading-tight tracking-[-0.02em] text-primary">
                     {industry.title}
                   </h3>
 
@@ -817,11 +830,12 @@ function Industries() {
         </motion.div>
 
         <motion.div
+          data-home-reveal
           initial={{ opacity: 0, y: 42 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-120px" }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="surface-panel mt-12 grid gap-8 rounded-4xl border border-primary/10 p-8 shadow-soft md:grid-cols-[0.9fr_1.1fr] md:p-10"
+          className="surface-panel mt-12 grid min-w-0 grid-cols-1 gap-8 rounded-4xl border border-primary/10 p-5 shadow-soft sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:p-10"
         >
           <div>
             <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">

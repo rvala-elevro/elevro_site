@@ -866,3 +866,33 @@ body {
     font-size: 18px !important;
   }
 }
+
+/* Homepage progressive enhancement: content must be readable without JS,
+   and mobile scrolling must not depend on intersection animations. */
+.home-page {
+  overflow-x: clip;
+}
+.home-page .reveal {
+  opacity: 1;
+  transform: none;
+}
+.home-page :is(h1, h2, h3, p, a) {
+  overflow-wrap: anywhere;
+}
+.home-page :is(section, .hero-copy, .hero-visual) {
+  min-width: 0;
+}
+#services, #industries, #resources, #about {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .home-page [data-home-reveal],
+  .home-page .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .home-page [data-parallax],
+  .home-page .hero-visual {
+    will-change: auto;
+  }
+}

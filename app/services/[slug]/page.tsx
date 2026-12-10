@@ -1,5 +1,6 @@
 // app/services/[slug]/page.tsx
 import { notFound } from "next/navigation";
+import { CheckCircle2 } from "lucide-react";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
 import { services } from "@/lib/elevro-data";
@@ -150,27 +151,32 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-24 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
-          <div>
+      <section className="bg-surface px-4 py-14 md:px-8 md:py-24">
+        <div className="mx-auto grid w-full min-w-0 max-w-7xl gap-10 lg:grid-cols-2">
+          <div className="min-w-0">
             <SectionTitle
               eyebrow="Outcomes"
               title="Business and engineering impact."
             />
 
-            <div className="mt-10 grid gap-4">
+            <ul className="mt-8 grid gap-3 sm:mt-10 sm:gap-4">
               {service.outcomes.map((item) => (
-                <div
+                <li
                   key={item}
-                  className="rounded-3xl border border-primary/10 bg-primary/70 p-5 text-lg font-bold"
+                  className="flex min-w-0 items-center gap-4 rounded-2xl border border-primary/10 bg-white px-4 py-4 shadow-soft sm:px-5"
                 >
-                  {item}
-                </div>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary/[0.10] text-secondary" aria-hidden="true">
+                    <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
+                  </span>
+                  <span className="min-w-0 text-base font-semibold leading-relaxed text-primary [overflow-wrap:anywhere] sm:text-lg">
+                    {item}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <SectionTitle
               eyebrow="Technologies"
               title="Tools and platforms used."
