@@ -48,7 +48,7 @@ function CustomSelect({
 
   return (
     <div className="relative" ref={containerRef}>
-      <label className="mb-2 block text-sm font-medium text-cream/75">
+      <label className="mb-2 block text-sm font-medium text-body">
         {label}
       </label>
 
@@ -56,17 +56,17 @@ function CustomSelect({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex w-full items-center justify-between rounded-2xl border border-white/10 bg-primary/50 px-4 py-4 text-left text-cream outline-none transition focus:border-secondary ${
+        className={`flex w-full items-center justify-between rounded-2xl border border-primary/10 bg-white px-4 py-4 text-left text-body outline-none transition focus:border-secondary ${
           isOpen ? "border-secondary ring-1 ring-secondary/50" : ""
         }`}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
-        <span className={value ? "text-cream" : "text-cream/35"}>
+        <span className={value ? "text-body" : "text-body"}>
           {value || placeholder}
         </span>
         <ChevronDown
-          className={`h-5 w-5 text-cream/50 transition-transform duration-200 ${
+          className={`h-5 w-5 text-body transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
         />
@@ -80,7 +80,7 @@ function CustomSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute z-50 mt-2 max-h-60 w-full overflow-auto scrollbar-none rounded-2xl border border-white/10 bg-[#17091e] p-2 shadow-2xl backdrop-blur-xl focus:outline-none"
+            className="absolute z-50 mt-2 max-h-60 w-full overflow-auto scrollbar-none rounded-2xl border border-primary/10 bg-surface p-2 shadow-2xl backdrop-blur-xl focus:outline-none"
             role="listbox"
           >
             {options.map((option) => {
@@ -96,8 +96,8 @@ function CustomSelect({
                   }}
                   className={`flex cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-sm transition-colors ${
                     isSelected
-                      ? "bg-secondary/20 font-medium text-white"
-                      : "text-cream/80 hover:bg-white/5 hover:text-white"
+                      ? "bg-secondary/[0.14] font-medium text-primary"
+                      : "text-body hover:bg-primary/[0.05] hover:text-primary"
                   }`}
                 >
                   <span>{option}</span>

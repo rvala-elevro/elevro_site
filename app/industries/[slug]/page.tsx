@@ -77,8 +77,8 @@ export default async function IndustryDetailPage({
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[0.95fr_2fr] lg:items-start">
-            <div className="rounded-4xl border border-white/10 bg-[#17091e] p-8 shadow-card lg:sticky lg:top-28">
-              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-secondary/30">
+            <div className="rounded-4xl border border-primary/10 bg-surface p-8 shadow-card lg:sticky lg:top-28">
+              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-secondary/[0.14]">
                 <Icon className="h-9 w-9" />
               </span>
 
@@ -88,7 +88,7 @@ export default async function IndustryDetailPage({
                 {industry.whereElevroHelps.map((item) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-cream/75"
+                    className="rounded-2xl border border-primary/10 bg-primary/[0.05] px-4 py-3 text-body"
                   >
                     {item}
                   </div>
@@ -121,14 +121,14 @@ export default async function IndustryDetailPage({
             />
           </div>
 
-          <div className="surface-panel rounded-4xl border border-white/10 p-8 shadow-soft md:p-10">
-            <Layers3 className="h-9 w-9 text-[#d79088]" />
+          <div className="surface-panel rounded-4xl border border-primary/10 p-8 shadow-soft md:p-10">
+            <Layers3 className="h-9 w-9 text-secondary" />
 
-            <h3 className="mt-8 text-3xl font-medium tracking-[-0.03em] text-white/90">
+            <h3 className="mt-8 text-3xl font-medium tracking-[-0.03em] text-primary">
               Experience Summary
             </h3>
 
-            <p className="mt-6 text-lg leading-9 text-cream/68">
+            <p className="mt-6 text-lg leading-9 text-body">
               {industry.relevantExperience}
             </p>
           </div>
@@ -152,10 +152,10 @@ export default async function IndustryDetailPage({
             ].map((item) => (
               <div
                 key={item}
-                className="rounded-3xl border border-white/10 bg-white/5 p-6"
+                className="rounded-3xl border border-primary/10 bg-primary/[0.05] p-6"
               >
-                <CheckCircle2 className="mb-6 h-6 w-6 text-[#d79088]" />
-                <p className="text-lg font-medium text-white/90">{item}</p>
+                <CheckCircle2 className="mb-6 h-6 w-6 text-secondary" />
+                <p className="text-lg font-medium text-primary">{item}</p>
               </div>
             ))}
           </div>

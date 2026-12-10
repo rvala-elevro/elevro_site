@@ -419,16 +419,16 @@ export default function IndustriesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
                 Industry Engineering
               </p>
 
-              <h2 className="mt-4 max-w-xl text-3xl font-medium tracking-[-0.04em] text-white md:text-5xl">
+              <h2 className="mt-4 max-w-xl text-3xl font-medium tracking-[-0.04em] text-primary md:text-5xl">
                 Engineering Solutions Built Around Industry Challenges
               </h2>
             </div>
 
-            <div className="space-y-6 text-base leading-8 text-cream/62">
+            <div className="space-y-6 text-base leading-8 text-body">
               <p>
                 Every industry faces unique challenges in product development,
                 system integration, software quality and digital transformation.
@@ -477,9 +477,9 @@ export default function IndustriesPage() {
                 <Link
                   key={industry.title}
                   href={industry.href}
-                  className="group surface-panel flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-[#d79088]/30"
+                  className="group surface-panel flex h-full flex-col overflow-hidden rounded-[2rem] border border-primary/10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-secondary/30"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#17091e]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                     <Image
                       src={industry.image}
                       alt={industry.title}
@@ -488,23 +488,23 @@ export default function IndustriesPage() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     />
 
-                    <div className="absolute inset-0 bg-linear-to-t from-[#17091e]/70 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-primary/15 via-transparent to-transparent" />
 
-                    <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-[#2d1738]/75 text-[#d79088] backdrop-blur-xl">
+                    <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-surface text-secondary backdrop-blur-xl">
                       <Icon className="h-5 w-5" />
                     </span>
 
-                    <span className="absolute right-4 top-4 rounded-full border border-white/10 bg-[#17091e]/55 px-3 py-1.5 text-xs text-white/65 backdrop-blur-md">
+                    <span className="absolute right-4 top-4 rounded-full border border-primary/10 bg-surface px-3 py-1.5 text-xs text-primary backdrop-blur-md">
                       0{index + 1}
                     </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-6 md:p-7">
-                    <h3 className="text-2xl font-medium tracking-[-0.03em] text-white">
+                    <h3 className="text-2xl font-medium tracking-[-0.03em] text-primary">
                       {industry.title}
                     </h3>
 
-                    <p className="mt-4 leading-7 text-cream/58">
+                    <p className="mt-4 leading-7 text-body">
                       {industry.text}
                     </p>
 
@@ -512,14 +512,14 @@ export default function IndustriesPage() {
                       {industry.capabilities.map((capability) => (
                         <span
                           key={capability}
-                          className="rounded-full border border-white/10 bg-white/[0.045] px-3 py-1.5 text-[11px] text-cream/48"
+                          className="rounded-full border border-primary/10 bg-primary/[0.045] px-3 py-1.5 text-[11px] text-body"
                         >
                           {capability}
                         </span>
                       ))}
                     </div>
 
-                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#d79088]">
+                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                       Explore {industry.title}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -546,15 +546,15 @@ export default function IndustriesPage() {
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {challenges.map((item, index) => (
               <Card index={index} key={item.title}>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-[#d79088]/25 bg-[#8b332c]/15 text-xs font-medium text-[#d79088]">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-secondary/25 bg-secondary/10 text-xs font-medium text-secondary">
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-7 text-xl font-medium text-white">
+                <h3 className="mt-7 text-xl font-medium text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-4 leading-7 text-cream/58">{item.text}</p>
+                <p className="mt-4 leading-7 text-body">{item.text}</p>
               </Card>
             ))}
           </div>
@@ -581,20 +581,20 @@ export default function IndustriesPage() {
                 <Link
                   key={item.title}
                   href={item.href}
-                  className="group surface-panel flex gap-5 rounded-[1.7rem] border border-white/10 p-6 shadow-soft transition hover:-translate-y-1 hover:border-[#d79088]/30 md:p-7"
+                  className="group surface-panel flex gap-5 rounded-[1.7rem] border border-primary/10 p-6 shadow-soft transition hover:-translate-y-1 hover:border-secondary/30 md:p-7"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary/25 text-[#d79088]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary/[0.14] text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
                   <div>
-                    <h3 className="text-lg font-medium text-white/90">
+                    <h3 className="text-lg font-medium text-primary">
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 leading-7 text-cream/55">{item.text}</p>
+                    <p className="mt-3 leading-7 text-body">{item.text}</p>
 
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#d79088]">
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                       Explore Service
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -607,7 +607,7 @@ export default function IndustriesPage() {
           <div className="mt-8 text-center">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
             >
               Explore Our Engineering Services
               <ArrowRight className="h-4 w-4" />
@@ -634,15 +634,15 @@ export default function IndustriesPage() {
 
               return (
                 <Card index={index} key={item.title}>
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-[#d79088]">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-primary/[0.05] text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <h3 className="mt-7 text-xl font-medium text-white">
+                  <h3 className="mt-7 text-xl font-medium text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/58">{item.text}</p>
+                  <p className="mt-4 leading-7 text-body">{item.text}</p>
                 </Card>
               );
             })}
@@ -663,23 +663,23 @@ export default function IndustriesPage() {
           />
 
           <div className="relative mt-14">
-            <div className="absolute left-0 right-0 top-6 hidden h-px bg-linear-to-r from-transparent via-[#d79088]/25 to-transparent lg:block" />
+            <div className="absolute left-0 right-0 top-6 hidden h-px bg-linear-to-r from-transparent via-secondary/25 to-transparent lg:block" />
 
             <div className="relative grid gap-5 lg:grid-cols-4">
               {approach.map((item) => (
                 <div
                   key={item.number}
-                  className="surface-panel rounded-[1.8rem] border border-white/10 p-7 shadow-soft"
+                  className="surface-panel rounded-[1.8rem] border border-primary/10 p-7 shadow-soft"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-[#d79088]/30 bg-[#8b332c]/15 text-sm font-medium text-[#d79088]">
+                  <span className="grid h-12 w-12 place-items-center rounded-full border border-secondary/30 bg-secondary/10 text-sm font-medium text-secondary">
                     {item.number}
                   </span>
 
-                  <h3 className="mt-7 text-xl font-medium text-white">
+                  <h3 className="mt-7 text-xl font-medium text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/58">{item.text}</p>
+                  <p className="mt-4 leading-7 text-body">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -703,7 +703,7 @@ export default function IndustriesPage() {
             {caseStudies.map((study) => (
               <article
                 key={study.title}
-                className="surface-panel group overflow-hidden rounded-[2rem] border border-white/10 shadow-soft"
+                className="surface-panel group overflow-hidden rounded-[2rem] border border-primary/10 shadow-soft"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -714,20 +714,20 @@ export default function IndustriesPage() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
 
-                  <div className="absolute inset-0 bg-linear-to-t from-[#17091e]/60 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-primary/15 to-transparent" />
                 </div>
 
                 <div className="p-6">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#d79088]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary">
                     {study.category}
                   </p>
 
-                  <h3 className="mt-4 text-xl font-medium text-white">
+                  <h3 className="mt-4 text-xl font-medium text-primary">
                     {study.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/56">{study.text}</p>
-                  <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white" aria-label={`Read ${study.title}`}>
+                  <p className="mt-4 leading-7 text-body">{study.text}</p>
+                  <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary" aria-label={`Read ${study.title}`}>
                     Read Case Study <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -738,7 +738,7 @@ export default function IndustriesPage() {
           <div className="mt-8 text-center">
             <Link
               href="/resources/case-studies"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
             >
               Explore All Case Studies
               <ArrowRight className="h-4 w-4" />
@@ -763,17 +763,17 @@ export default function IndustriesPage() {
             {benefits.map((item, index) => (
               <div
                 key={item.title}
-                className="surface-panel rounded-[1.7rem] border border-white/10 p-6 shadow-soft md:p-7"
+                className="surface-panel rounded-[1.7rem] border border-primary/10 p-6 shadow-soft md:p-7"
               >
-                <span className="text-xs font-medium text-[#d79088]">
+                <span className="text-xs font-medium text-secondary">
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-6 text-lg font-medium text-white">
+                <h3 className="mt-6 text-lg font-medium text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 leading-7 text-cream/55">{item.text}</p>
+                <p className="mt-3 leading-7 text-body">{item.text}</p>
               </div>
             ))}
           </div>
@@ -799,19 +799,19 @@ export default function IndustriesPage() {
                   href={`/resources/blogs/${article.slug}`}
                   className="group flex h-full flex-col"
                 >
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#d79088]">
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-secondary">
                     {article.category}
                   </p>
 
-                  <h3 className="mt-5 text-xl font-medium leading-7 text-white">
+                  <h3 className="mt-5 text-xl font-medium leading-7 text-primary">
                     {article.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/55">
+                  <p className="mt-4 leading-7 text-body">
                     {article.excerpt}
                   </p>
 
-                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#d79088]">
+                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                     Read Insight
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -823,7 +823,7 @@ export default function IndustriesPage() {
           <div className="mt-8 text-center">
             <Link
               href="/resources/blogs"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
             >
               Explore All Insights
               <ArrowRight className="h-4 w-4" />
@@ -847,17 +847,17 @@ export default function IndustriesPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045]"
+                className="group overflow-hidden rounded-[1.5rem] border border-primary/10 bg-primary/[0.045]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-medium text-white/85 md:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-medium text-primary md:px-6">
                   <span>{faq.question}</span>
 
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-lg text-[#d79088] transition-transform duration-200 group-open:rotate-45">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-primary/10 text-lg text-secondary transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="border-t border-white/8 px-5 py-5 leading-7 text-cream/60 md:px-6">
+                <p className="border-t border-primary/8 px-5 py-5 leading-7 text-body md:px-6">
                   {faq.answer}
                 </p>
               </details>
@@ -872,33 +872,33 @@ export default function IndustriesPage() {
 
       <section className="soft-section px-4 pb-24 md:px-8 md:pb-32">
         <div className="mx-auto max-w-7xl">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#8b332c]/20 p-8 shadow-soft md:p-14">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/20 blur-[100px]" />
+          <div className="relative overflow-hidden rounded-[2.5rem] border border-primary/10 bg-secondary/10 p-8 shadow-soft md:p-14">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]" />
 
             <div className="relative z-10">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
                 Let&apos;s Work Together
               </p>
 
-              <h2 className="mt-4 max-w-4xl text-3xl font-medium tracking-[-0.045em] text-white md:text-5xl">
+              <h2 className="mt-4 max-w-4xl text-3xl font-medium tracking-[-0.045em] text-primary md:text-5xl">
                 Let&apos;s Solve Your Industry&apos;s Engineering Challenges
               </h2>
 
-              <p className="mt-5 max-w-3xl leading-8 text-cream/65">
+              <p className="mt-5 max-w-3xl leading-8 text-body">
                 Every industry has unique technology demands. Elevro brings
                 together domain-focused engineering expertise, AI-powered
                 automation and continuous quality practices to help you build
                 reliable, scalable and high-performing digital products.
               </p>
 
-              <p className="mt-3 max-w-3xl leading-8 text-cream/55">
+              <p className="mt-3 max-w-3xl leading-8 text-body">
                 Connect with our experts to explore engineering solutions
                 tailored to your industry and product requirements.
               </p>
 
               <Link
                 href="/contact-us"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9d4038]"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition hover:-translate-y-0.5 hover:bg-primary"
               >
                 Talk to Our Experts
                 <ArrowRight className="h-4 w-4" />
@@ -918,24 +918,24 @@ export default function IndustriesPage() {
 function IndustriesHero() {
   return (
     <section className="hero-soft-bg relative overflow-hidden px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-      <div className="pointer-events-none absolute -right-28 top-0 h-[32rem] w-[32rem] rounded-full bg-secondary/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-28 top-0 h-[32rem] w-[32rem] rounded-full bg-secondary/[0.14] blur-[130px]" />
 
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div className="relative z-10">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#d79088]">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-secondary">
             Industries
           </p>
 
-          <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.03] tracking-[-0.055em] text-white md:text-6xl xl:text-7xl">
+          <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.03] tracking-[-0.055em] text-primary md:text-6xl xl:text-7xl">
             Industry-Specific Product Engineering Solutions
           </h1>
 
-          <p className="mt-7 max-w-3xl text-xl leading-8 text-white/75">
+          <p className="mt-7 max-w-3xl text-xl leading-8 text-primary">
             Empowering industries with AI-driven engineering, intelligent
             quality assurance and scalable digital solutions.
           </p>
 
-          <p className="mt-5 max-w-3xl leading-8 text-cream/55">
+          <p className="mt-5 max-w-3xl leading-8 text-body">
             Elevro helps businesses across diverse industries develop, test and
             optimise reliable digital products. From connected devices and
             healthcare platforms to automotive systems, eCommerce applications
@@ -946,7 +946,7 @@ function IndustriesHero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="#industry-expertise"
-              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9d4038]"
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition hover:-translate-y-0.5 hover:bg-primary"
             >
               Explore Industries
               <ArrowRight className="h-4 w-4" />
@@ -954,7 +954,7 @@ function IndustriesHero() {
 
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.055] px-6 py-3.5 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.055] px-6 py-3.5 text-sm font-semibold text-primary transition hover:bg-primary/[0.1] hover:text-primary"
             >
               Talk to Our Experts
             </Link>
@@ -997,34 +997,34 @@ function IndustryGraphic() {
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[560px]">
-      <div className="absolute inset-[12%] rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-xl" />
+      <div className="absolute inset-[12%] rounded-full border border-primary/10 bg-primary/[0.03] backdrop-blur-xl" />
 
-      <div className="absolute inset-[27%] rounded-full border border-[#d79088]/20 bg-[#2d1738]/65 shadow-[0_30px_100px_rgba(20,8,26,0.38)]">
+      <div className="absolute inset-[27%] rounded-full border border-secondary/20 bg-surface shadow-card">
         <div className="grid h-full place-items-center text-center">
           <div>
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-secondary/30 text-[#d79088]">
+            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-secondary/[0.14] text-secondary">
               <Layers3 className="h-7 w-7" />
             </span>
 
-            <p className="mt-4 text-sm font-medium text-white">Product</p>
+            <p className="mt-4 text-sm font-medium text-primary">Product</p>
 
-            <p className="text-sm text-cream/50">Engineering</p>
+            <p className="text-sm text-body">Engineering</p>
           </div>
         </div>
       </div>
 
-      <div className="absolute left-1/2 top-[14%] h-[72%] w-px -translate-x-1/2 bg-linear-to-b from-transparent via-[#d79088]/25 to-transparent" />
+      <div className="absolute left-1/2 top-[14%] h-[72%] w-px -translate-x-1/2 bg-linear-to-b from-transparent via-secondary/25 to-transparent" />
 
-      <div className="absolute left-[14%] top-1/2 h-px w-[72%] -translate-y-1/2 bg-linear-to-r from-transparent via-[#d79088]/25 to-transparent" />
+      <div className="absolute left-[14%] top-1/2 h-px w-[72%] -translate-y-1/2 bg-linear-to-r from-transparent via-secondary/25 to-transparent" />
 
       {nodes.map(({ icon: Icon, title, className }) => (
         <div
           key={title}
-          className={`absolute ${className} surface-panel flex h-28 w-28 flex-col items-center justify-center rounded-[1.6rem] border border-white/10 shadow-soft`}
+          className={`absolute ${className} surface-panel flex h-28 w-28 flex-col items-center justify-center rounded-[1.6rem] border border-primary/10 shadow-soft`}
         >
-          <Icon className="h-6 w-6 text-[#d79088]" />
+          <Icon className="h-6 w-6 text-secondary" />
 
-          <span className="mt-3 text-sm font-medium text-white/85">
+          <span className="mt-3 text-sm font-medium text-primary">
             {title}
           </span>
         </div>

@@ -24,15 +24,15 @@ export function PageHero({
       animate="visible"
       variants={staggerParent}
     >
-      <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-[#6f4b83]/25 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 top-20 h-[30rem] w-[30rem] rounded-full bg-[#a25858]/20 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-white/8 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 top-20 h-[30rem] w-[30rem] rounded-full bg-secondary/5 blur-[130px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <motion.p
           variants={fadeUp}
           transition={{ duration: 1.1, ease: smoothEase }}
-          className="mb-5 text-sm font-medium uppercase tracking-[0.28em] text-[#d79088]"
+          className="mb-5 text-sm font-medium uppercase tracking-[0.28em] text-secondary"
         >
           {eyebrow}
         </motion.p>
@@ -40,7 +40,7 @@ export function PageHero({
         <motion.h1
           variants={fadeUp}
           transition={{ duration: 1.1, ease: smoothEase }}
-          className="max-w-5xl text-[2.7rem] font-medium leading-[1.05] tracking-[-0.04em] text-white/90 md:text-6xl xl:text-7xl"
+          className="max-w-5xl text-[2.7rem] font-medium leading-[1.05] tracking-[-0.04em] text-primary md:text-6xl xl:text-7xl"
         >
           {title}
         </motion.h1>
@@ -48,7 +48,7 @@ export function PageHero({
         <motion.p
           variants={fadeUp}
           transition={{ duration: 1.1, ease: smoothEase }}
-          className="mt-7 max-w-3xl text-base font-normal leading-8 text-cream/68 md:text-lg"
+          className="mt-7 max-w-3xl text-base font-normal leading-8 text-body md:text-lg"
         >
           {text}
         </motion.p>
@@ -64,10 +64,10 @@ export function PageHero({
                 variants={fadeUp}
                 transition={{ duration: 0.75, ease: smoothEase }}
                 whileHover={{ y: -6, scale: 1.02 }}
-                className="surface-panel rounded-3xl border border-white/10 p-5 shadow-soft"
+                className="surface-panel rounded-3xl border border-primary/10 p-5 shadow-soft"
               >
-                <p className="text-3xl font-medium text-white/90">{value}</p>
-                <p className="mt-2 text-sm font-normal leading-6 text-cream/55">
+                <p className="text-3xl font-medium text-primary">{value}</p>
+                <p className="mt-2 text-sm font-normal leading-6 text-body">
                   {label}
                 </p>
               </motion.div>
@@ -96,16 +96,16 @@ export function SectionTitle({
       transition={{ duration: 1.1, ease: smoothEase }}
       className="max-w-3xl"
     >
-      <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-[#d79088]">
+      <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
         {eyebrow}
       </p>
 
-      <h2 className="text-3xl font-medium tracking-[-0.03em] text-white/90 md:text-5xl">
+      <h2 className="text-3xl font-medium tracking-[-0.03em] text-primary md:text-5xl">
         {title}
       </h2>
 
       {text ? (
-        <p className="mt-5 text-base font-normal leading-8 text-cream/62 md:text-lg">
+        <p className="mt-5 text-base font-normal leading-8 text-body md:text-lg">
           {text}
         </p>
       ) : null}
@@ -132,20 +132,20 @@ export function FeatureGrid({
           variants={fadeUp}
           // transition={{ duration: 0.8, ease: smoothEase }}
           whileHover={{ y: -8, scale: 1.015 }}
-          className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.055] p-6 shadow-soft"
+          className="group relative overflow-hidden rounded-[2rem] border border-primary/10 bg-primary/[0.055] p-6 shadow-soft"
         >
-          <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/20 blur-2xl transition group-hover:bg-secondary/35" />
+          <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
 
           <div className="relative z-10">
-            <span className="mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-secondary/30">
-              <CheckCircle2 className="h-6 w-6 text-white/90" />
+            <span className="mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-secondary/[0.14]">
+              <CheckCircle2 className="h-6 w-6 text-primary" />
             </span>
 
-            <h3 className="text-2xl font-medium tracking-[-0.02em] text-white/90">
+            <h3 className="text-2xl font-medium tracking-[-0.02em] text-primary">
               {item.title}
             </h3>
 
-            <p className="mt-4 text-base font-normal leading-7 text-cream/62">
+            <p className="mt-4 text-base font-normal leading-7 text-body">
               {item.text}
             </p>
           </div>
@@ -163,10 +163,10 @@ export function PageCTA() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-120px" }}
         transition={{ duration: 1.1, ease: smoothEase }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-secondary p-8 shadow-soft md:p-14"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] brand-panel p-8 shadow-soft md:p-14"
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-[90px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-20 h-80 w-80 rounded-full bg-[#6f4b83]/25 blur-[110px]" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/[0.1] blur-[90px]" />
+        <div className="pointer-events-none absolute -bottom-24 left-20 h-80 w-80 rounded-full bg-secondary/5 blur-[110px]" />
 
         <motion.div
           variants={staggerParent}
@@ -177,21 +177,21 @@ export function PageCTA() {
         >
           <motion.p
             variants={fadeUp}
-            className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-white/60"
+            className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-primary"
           >
             Let’s Build
           </motion.p>
 
           <motion.h2
             variants={fadeUp}
-            className="text-3xl font-medium tracking-[-0.03em] leading-tight text-white md:text-6xl"
+            className="text-3xl font-medium tracking-[-0.03em] leading-tight text-primary md:text-6xl"
           >
             Ready to turn engineering complexity into intelligent automation?
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 text-base font-normal leading-8 text-white/75 md:text-lg"
+            className="mt-6 text-base font-normal leading-8 text-primary md:text-lg"
           >
             Discuss your AI, quality, cloud, IoT, or product enablement roadmap
             with Elevro.
@@ -214,7 +214,7 @@ export function PageCTA() {
               >
                 <motion.a
                   href="/contact-us"
-                  className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-white via-cream to-white px-8 py-4.5 font-medium text-secondary shadow-xl backdrop-blur-sm"
+                  className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-primary via-secondary to-primary px-8 py-4.5 font-medium text-on-brand shadow-xl backdrop-blur-sm"
                   whileHover={{
                     scale: 1.05,
                     boxShadow: "0px 20px 40px rgba(255, 255, 255, 0.25)",

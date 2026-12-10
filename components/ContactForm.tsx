@@ -97,7 +97,7 @@ export default function ContactForm() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-      className="surface-panel rounded-4xl border flex flex-col gap-5 border-white/10 p-6 shadow-soft md:p-8"
+      className="surface-panel rounded-4xl border flex flex-col gap-5 border-primary/10 p-6 shadow-soft md:p-8"
     >
       {/* Honeypot field */}
       <input
@@ -152,7 +152,7 @@ export default function ContactForm() {
         placeholder="What is your inquiry about?"
       />
       <div>
-        <label className="mb-2 block text-sm font-medium text-cream/75">
+        <label className="mb-2 block text-sm font-medium text-body">
           Message
         </label>
 
@@ -163,7 +163,7 @@ export default function ContactForm() {
           rows={6}
           placeholder="Tell us about your project, product, QA, automation, cloud, or engineering requirement..."
           required
-          className="w-full resize-none rounded-2xl border border-white/10 bg-primary/50 px-4 py-4 text-cream outline-none transition placeholder:text-cream/35 focus:border-secondary"
+          className="w-full resize-none rounded-2xl border border-primary/10 bg-white px-4 py-4 text-body outline-none transition placeholder:text-muted focus:border-secondary"
         />
       </div>
 
@@ -171,8 +171,8 @@ export default function ContactForm() {
         <div
           className={`mt-5 rounded-2xl border px-4 py-3 text-sm ${
             status.type === "success"
-              ? "border-green-400/30 bg-green-400/10 text-green-200"
-              : "border-red-400/30 bg-red-400/10 text-red-200"
+              ? "border-green-400/30 bg-green-400/10 text-green-800"
+              : "border-red-400/30 bg-red-400/10 text-red-800"
           }`}
         >
           {status.message}
@@ -184,7 +184,7 @@ export default function ContactForm() {
         disabled={loading}
         whileHover={!loading ? { scale: 1.02 } : undefined}
         whileTap={!loading ? { scale: 0.98 } : undefined}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary py-3 text-sm font-semibold text-white shadow-soft"
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary py-3 text-sm font-semibold text-on-brand shadow-soft"
       >
         {loading ? (
           <>
@@ -221,7 +221,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-cream/75">
+      <label className="mb-2 block text-sm font-medium text-body">
         {label}
       </label>
 
@@ -232,7 +232,7 @@ function Field({
         placeholder={placeholder}
         type={type}
         required={required}
-        className="w-full rounded-2xl border border-white/10 bg-primary/50 px-4 py-4 text-cream outline-none transition placeholder:text-cream/35 focus:border-secondary"
+        className="w-full rounded-2xl border border-primary/10 bg-white px-4 py-4 text-body outline-none transition placeholder:text-muted focus:border-secondary"
       />
     </div>
   );

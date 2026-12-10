@@ -13,7 +13,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h4 className="mb-4 font-medium uppercase tracking-[0.2em] text-cream/80">
+      <h4 className="mb-4 font-medium uppercase tracking-[0.2em] text-body">
         {title}
       </h4>
       <div className="grid gap-3">
@@ -21,7 +21,7 @@ function FooterColumn({
           <Link
             key={link.name}
             href={link.href}
-            className="text-sm text-cream/[0.55] transition hover:text-white"
+            className="text-sm text-body transition hover:text-primary"
           >
             {link.name}
           </Link>
@@ -80,7 +80,7 @@ const services = [
 ];
 const Footer = () => {
   return (
-    <footer className="border-t border-white/10 bg-[#25112f] px-4 py-12 md:px-8">
+    <footer className="border-t border-primary/10 bg-surface px-4 py-12 md:px-8">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr_0.8fr]">
         <div>
           <div className="flex items-center gap-3">
@@ -93,7 +93,7 @@ const Footer = () => {
               priority
             />
           </div>
-          <p className="mt-5 max-w-sm text-sm leading-7 text-cream/[0.55]">
+          <p className="mt-5 max-w-sm text-sm leading-7 text-body">
             AI-led product, cloud and quality engineering for teams that want
             automation with measurable impact.
           </p>
@@ -118,8 +118,8 @@ const Footer = () => {
           ]}
         />
       </div>
-      <div className="flex mx-auto mt-10 gap-3 md:flex-row flex-col-reverse border-t border-white/10 pt-4 justify-between max-w-7xl">
-        <span className="  self-start  text-sm text-cream/45">
+      <div className="flex mx-auto mt-10 gap-3 md:flex-row flex-col-reverse border-t border-primary/10 pt-4 justify-between max-w-7xl">
+        <span className="  self-start  text-sm text-body">
           © 2026 Elevro. All rights reserved.
         </span>
         <div className="flex items-center slef-end justify-end gap-3">
@@ -128,7 +128,7 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro LinkedIn"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/5 text-cream/70 transition hover:-translate-y-0.5 hover:bg-secondary/30 hover:text-white"
+            className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-primary/[0.05] text-body transition hover:-translate-y-0.5 hover:bg-secondary/[0.14] hover:text-primary"
           >
             <LinkedIn className="h-5 w-5" />
           </a>
@@ -138,7 +138,7 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
             aria-label="Elevro Instagram"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/5 text-cream/70 transition hover:-translate-y-0.5 hover:bg-secondary/30 hover:text-white"
+            className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-primary/[0.05] text-body transition hover:-translate-y-0.5 hover:bg-secondary/[0.14] hover:text-primary"
           >
             <Instagram className="h-5 w-5" />
           </a>

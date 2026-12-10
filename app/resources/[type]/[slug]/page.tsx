@@ -241,26 +241,26 @@ function ResourceStructuredData({
 }
 function TalkToElevro() {
   return (
-    <section className="relative mt-14 overflow-hidden rounded-[2rem] border border-white/10 bg-[#8b332c]/20 p-7 shadow-soft md:p-10">
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-secondary/20 blur-[90px]" />
+    <section className="relative mt-14 overflow-hidden rounded-[2rem] border border-primary/10 bg-secondary/10 p-7 shadow-soft md:p-10">
+      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-secondary/[0.14] blur-[90px]" />
 
       <div className="relative z-10">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
           Talk to Elevro
         </p>
 
-        <h2 className="mt-4 max-w-2xl text-2xl font-medium tracking-[-0.035em] text-white md:text-3xl">
+        <h2 className="mt-4 max-w-2xl text-2xl font-medium tracking-[-0.035em] text-primary md:text-3xl">
           Turn engineering complexity into a clearer path to release.
         </h2>
 
-        <p className="mt-4 max-w-2xl leading-8 text-cream/65">
+        <p className="mt-4 max-w-2xl leading-8 text-body">
           Have a product quality, automation, AI, embedded, cloud or release
           engineering challenge? Talk to Elevro about how we can help.
         </p>
 
         <Link
           href="/contact-us"
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#9d4038]"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition duration-200 hover:-translate-y-0.5 hover:bg-primary"
         >
           Talk to Elevro
           <ArrowRight className="h-4 w-4" />
@@ -286,7 +286,7 @@ function RichContent({ content }: { content: RichText }) {
             <Link
               key={`${part.text}-${index}`}
               href={part.href}
-              className="font-medium text-[#d79088] underline decoration-[#d79088]/30 underline-offset-4 transition hover:text-white hover:decoration-white/40"
+              className="font-medium text-secondary underline decoration-secondary/30 underline-offset-4 transition hover:text-primary hover:decoration-primary/40"
             >
               {text}
             </Link>
@@ -350,13 +350,13 @@ function ResourceHero({
   const breadcrumbs = getResourceBreadcrumbs(resource);
   return (
     <section className="hero-soft-bg relative overflow-hidden px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-      <div className="pointer-events-none absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-secondary/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-secondary/[0.14] blur-[130px]" />
 
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-[#6f4b83]/25 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-5xl">
         {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-7 text-sm leading-6 text-cream/55">
+          <nav aria-label="Breadcrumb" className="mb-7 text-sm leading-6 text-body">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {breadcrumbs.map(({ name, item }, index) => {
                 const url = new URL(item);
@@ -365,8 +365,8 @@ function ResourceHero({
                   <Fragment key={item}>
                     {index > 0 && <li aria-hidden="true">›</li>}
                     {index === breadcrumbs.length - 1
-                      ? <li aria-current="page" className="text-cream/75">{name}</li>
-                      : <li><Link href={href} className="hover:text-white">{name}</Link></li>}
+                      ? <li aria-current="page" className="text-body">{name}</li>
+                      : <li><Link href={href} className="hover:text-primary">{name}</Link></li>}
                   </Fragment>
                 );
               })}
@@ -375,37 +375,37 @@ function ResourceHero({
         )}
         <Link
           href={`/resources/${resource.type}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-cream/55 transition hover:text-white"
+          className="inline-flex items-center gap-2 text-sm font-medium text-body transition hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to {formatResourceType(resource.type)}
         </Link>
 
-        <p className="mt-12 text-xs font-medium uppercase tracking-[0.2em] text-[#d79088]">
+        <p className="mt-12 text-xs font-medium uppercase tracking-[0.2em] text-secondary">
           {resource.category}
         </p>
 
-        <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.05em] text-white md:text-6xl xl:text-7xl">
+        <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.05em] text-primary md:text-6xl xl:text-7xl">
           {resource.title}
         </h1>
 
         {resource.answerSummary ? (
           <div className="mt-7 max-w-3xl">
-            <p className="text-lg leading-8 text-cream/75 md:text-xl">{resource.answerSummary.definition}</p>
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.045] p-5 md:p-6">
-              <p className="text-sm font-medium text-[#d79088]">Key takeaways</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-cream/65">
+            <p className="text-lg leading-8 text-body md:text-xl">{resource.answerSummary.definition}</p>
+            <div className="mt-6 rounded-2xl border border-primary/10 bg-primary/[0.045] p-5 md:p-6">
+              <p className="text-sm font-medium text-secondary">Key takeaways</p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-body">
                 {resource.answerSummary.takeaways.map((takeaway) => <li key={takeaway}>{takeaway}</li>)}
               </ul>
             </div>
           </div>
         ) : (
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-cream/65 md:text-xl">
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-body md:text-xl">
             {resource.excerpt}
           </p>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-cream/45">
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-body">
           {resource.datePublished ? (
             <span>Published <time dateTime={resource.datePublished}>{resource.publishedAt}</time></span>
           ) : <span>{resource.publishedAt}</span>}
@@ -424,19 +424,19 @@ function ResourceHero({
           <span aria-hidden="true">•</span>
 
           {resource.author ? (
-            <a href={resource.author.url} rel="author" className="text-[#d79088] hover:text-white">By {resource.author.name}</a>
+            <a href={resource.author.url} rel="author" className="text-secondary hover:text-primary">By {resource.author.name}</a>
           ) : <span>Elevro Insight</span>}
         </div>
         {resource.author && (
-          <div className="mt-4 max-w-3xl text-sm leading-7 text-cream/55">
-            <p className="font-medium text-cream/75">{resource.author.role}</p>
+          <div className="mt-4 max-w-3xl text-sm leading-7 text-body">
+            <p className="font-medium text-body">{resource.author.role}</p>
             {resource.author.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} className="text-[#d79088] hover:text-white">LinkedIn profile</a>}
+            {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} className="text-secondary hover:text-primary">LinkedIn profile</a>}
           </div>
         )}
         {resource.heroImage && (
           <figure className="mt-12">
-            <div className="surface-panel overflow-hidden rounded-[2rem] border border-white/10 p-2 shadow-soft md:p-3">
+            <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
               <div
                 className="relative aspect-[2/1] overflow-hidden rounded-[1.6rem]"
                 style={{ aspectRatio: resource.heroImageAspectRatio }}
@@ -452,7 +452,7 @@ function ResourceHero({
               </div>
             </div>
             {resource.heroImageCaption && (
-              <figcaption className="mt-4 text-center text-sm italic leading-6 text-cream/45">
+              <figcaption className="mt-4 text-center text-sm italic leading-6 text-body">
                 {resource.heroImageCaption}
               </figcaption>
             )}
@@ -493,22 +493,22 @@ function RepeatableLabDiagram() {
 
   return (
     <figure className="my-14">
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-5 shadow-soft md:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-primary/[0.045] p-5 shadow-soft md:p-8">
         {/* soft Elevro glow */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/15 blur-[100px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-16 h-72 w-72 rounded-full bg-[#6f4b83]/15 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-24 left-16 h-72 w-72 rounded-full bg-secondary/5 blur-[100px]" />
 
         <div className="relative z-10">
           <div className="text-center">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
               Controlled Validation Lab
             </p>
 
-            <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em] text-white md:text-3xl">
+            <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em] text-primary md:text-3xl">
               Make faults repeatable in the lab
             </h3>
 
-            <p className="mx-auto mt-3 max-w-2xl leading-7 text-cream/55">
+            <p className="mx-auto mt-3 max-w-2xl leading-7 text-body">
               Control network, power and peripheral conditions while preserving
               evidence from every test run.
             </p>
@@ -519,33 +519,33 @@ function RepeatableLabDiagram() {
             {controls.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="rounded-[1.5rem] border border-white/10 bg-[#2d1738]/65 p-5 backdrop-blur-xl"
+                className="rounded-[1.5rem] border border-primary/10 bg-surface p-5 backdrop-blur-xl"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#8b332c]/25 text-[#d79088]">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary/10 text-secondary">
                   <Icon className="h-5 w-5" />
                 </span>
 
-                <h4 className="mt-4 font-medium text-white/90">{title}</h4>
+                <h4 className="mt-4 font-medium text-primary">{title}</h4>
 
-                <p className="mt-2 text-sm leading-6 text-cream/50">{text}</p>
+                <p className="mt-2 text-sm leading-6 text-body">{text}</p>
               </div>
             ))}
           </div>
 
           {/* DUT */}
           <div className="relative my-8">
-            <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-linear-to-b from-[#d79088]/0 via-[#d79088]/30 to-[#d79088]/0 md:block" />
+            <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-linear-to-b from-secondary/0 via-secondary/30 to-secondary/0 md:block" />
 
-            <div className="relative mx-auto max-w-md rounded-[2rem] border border-[#d79088]/25 bg-linear-to-br from-[#3d234a]/90 to-[#24122d]/90 p-7 text-center shadow-[0_20px_70px_rgba(20,8,26,0.35)]">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/5 text-[#d79088]">
+            <div className="relative mx-auto max-w-md rounded-[2rem] border border-secondary/25 bg-linear-to-br from-surface to-surface p-7 text-center shadow-card">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-primary/10 bg-primary/[0.05] text-secondary">
                 <Cpu className="h-6 w-6" />
               </span>
 
-              <p className="mt-5 text-xs font-medium uppercase tracking-[0.17em] text-[#d79088]">
+              <p className="mt-5 text-xs font-medium uppercase tracking-[0.17em] text-secondary">
                 Device Under Test
               </p>
 
-              <h4 className="mt-2 text-xl font-medium text-white">
+              <h4 className="mt-2 text-xl font-medium text-primary">
                 Connected Product
               </h4>
 
@@ -554,7 +554,7 @@ function RepeatableLabDiagram() {
                   (item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-cream/55"
+                      className="rounded-full border border-primary/10 bg-primary/[0.05] px-3 py-1.5 text-xs text-body"
                     >
                       {item}
                     </span>
@@ -566,14 +566,14 @@ function RepeatableLabDiagram() {
 
           {/* automation / evidence */}
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5">
+            <div className="rounded-[1.5rem] border border-primary/10 bg-primary/[0.04] p-5">
               <div className="flex items-center gap-3">
-                <Play className="h-5 w-5 text-[#d79088]" />
+                <Play className="h-5 w-5 text-secondary" />
 
-                <h4 className="font-medium text-white/90">Test Automation</h4>
+                <h4 className="font-medium text-primary">Test Automation</h4>
               </div>
 
-              <div className="mt-4 space-y-3 text-sm text-cream/55">
+              <div className="mt-4 space-y-3 text-sm text-body">
                 {[
                   "Initialize lab devices",
                   "Execute scenarios",
@@ -581,21 +581,21 @@ function RepeatableLabDiagram() {
                   "Capture traces and logs",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#d79088]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-secondary" />
                     {item}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5">
+            <div className="rounded-[1.5rem] border border-primary/10 bg-primary/[0.04] p-5">
               <div className="flex items-center gap-3">
-                <Database className="h-5 w-5 text-[#d79088]" />
+                <Database className="h-5 w-5 text-secondary" />
 
-                <h4 className="font-medium text-white/90">Evidence</h4>
+                <h4 className="font-medium text-primary">Evidence</h4>
               </div>
 
-              <div className="mt-4 space-y-3 text-sm text-cream/55">
+              <div className="mt-4 space-y-3 text-sm text-body">
                 {[
                   "Protocol traces",
                   "Device logs",
@@ -603,7 +603,7 @@ function RepeatableLabDiagram() {
                   "Final product state",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#d79088]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-secondary" />
                     {item}
                   </div>
                 ))}
@@ -612,11 +612,11 @@ function RepeatableLabDiagram() {
           </div>
 
           {/* fault injection */}
-          <div className="mt-6 rounded-[1.5rem] border border-white/10 bg-[#17091e]/55 p-5">
+          <div className="mt-6 rounded-[1.5rem] border border-primary/10 bg-surface p-5">
             <div className="flex items-center gap-3">
-              <RotateCcw className="h-5 w-5 text-[#d79088]" />
+              <RotateCcw className="h-5 w-5 text-secondary" />
 
-              <p className="text-sm font-medium text-white/85">
+              <p className="text-sm font-medium text-primary">
                 Fault Injection Scenarios
               </p>
             </div>
@@ -625,7 +625,7 @@ function RepeatableLabDiagram() {
               {failures.map((failure) => (
                 <span
                   key={failure}
-                  className="rounded-full border border-white/10 bg-white/[0.055] px-4 py-2 text-xs text-cream/55"
+                  className="rounded-full border border-primary/10 bg-primary/[0.055] px-4 py-2 text-xs text-body"
                 >
                   {failure}
                 </span>
@@ -635,7 +635,7 @@ function RepeatableLabDiagram() {
         </div>
       </div>
 
-      <figcaption className="mt-4 text-center text-sm italic leading-6 text-cream/40">
+      <figcaption className="mt-4 text-center text-sm italic leading-6 text-body">
         Figure 6. Controlled network, power and I/O conditions make failures
         reproducible.
       </figcaption>
@@ -678,21 +678,21 @@ function ReleaseDecisionDiagram() {
 
   return (
     <figure className="my-14">
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-5 shadow-soft md:p-8">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#6f4b83]/20 blur-[100px]" />
-        <div className="pointer-events-none absolute -bottom-20 right-0 h-64 w-64 rounded-full bg-secondary/15 blur-[90px]" />
+      <div className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-primary/[0.045] p-5 shadow-soft md:p-8">
+        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-secondary/5 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-20 right-0 h-64 w-64 rounded-full bg-secondary/[0.14] blur-[90px]" />
 
         <div className="relative z-10">
           <div className="text-center">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
               Evidence to Release
             </p>
 
-            <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em] text-white md:text-3xl">
+            <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em] text-primary md:text-3xl">
               Connect protocol evidence to release decisions
             </h3>
 
-            <p className="mx-auto mt-3 max-w-2xl leading-7 text-cream/55">
+            <p className="mx-auto mt-3 max-w-2xl leading-7 text-body">
               Every selected protocol and product test contributes traceable
               evidence to the final release decision.
             </p>
@@ -703,27 +703,27 @@ function ReleaseDecisionDiagram() {
             {steps.map(({ number, icon: Icon, title, text }, index) => (
               <div
                 key={title}
-                className="relative rounded-[1.6rem] border border-white/10 bg-[#2d1738]/60 p-5 backdrop-blur-xl"
+                className="relative rounded-[1.6rem] border border-primary/10 bg-surface p-5 backdrop-blur-xl"
               >
                 {index !== steps.length - 1 && (
-                  <div className="absolute -right-[14px] top-1/2 z-10 -translate-y-1/2 text-[#d79088]">
+                  <div className="absolute -right-[14px] top-1/2 z-10 -translate-y-1/2 text-secondary">
                     <ArrowRight className="h-5 w-5" />
                   </div>
                 )}
 
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium tracking-[0.14em] text-[#d79088]">
+                  <span className="text-xs font-medium tracking-[0.14em] text-secondary">
                     {number}
                   </span>
 
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#8b332c]/25 text-[#d79088]">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/10 text-secondary">
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>
 
-                <h4 className="mt-6 font-medium text-white/90">{title}</h4>
+                <h4 className="mt-6 font-medium text-primary">{title}</h4>
 
-                <p className="mt-2 text-sm leading-6 text-cream/50">{text}</p>
+                <p className="mt-2 text-sm leading-6 text-body">{text}</p>
               </div>
             ))}
           </div>
@@ -732,19 +732,19 @@ function ReleaseDecisionDiagram() {
           <div className="mt-8 grid gap-3 lg:hidden">
             {steps.map(({ number, icon: Icon, title, text }, index) => (
               <div key={title}>
-                <div className="flex gap-4 rounded-[1.5rem] border border-white/10 bg-[#2d1738]/60 p-5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#8b332c]/25 text-[#d79088]">
+                <div className="flex gap-4 rounded-[1.5rem] border border-primary/10 bg-surface p-5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-secondary/10 text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
                   <div>
-                    <p className="text-[11px] font-medium tracking-[0.14em] text-[#d79088]">
+                    <p className="text-[11px] font-medium tracking-[0.14em] text-secondary">
                       {number}
                     </p>
 
-                    <h4 className="mt-1 font-medium text-white/90">{title}</h4>
+                    <h4 className="mt-1 font-medium text-primary">{title}</h4>
 
-                    <p className="mt-1 text-sm leading-6 text-cream/50">
+                    <p className="mt-1 text-sm leading-6 text-body">
                       {text}
                     </p>
                   </div>
@@ -752,7 +752,7 @@ function ReleaseDecisionDiagram() {
 
                 {index !== steps.length - 1 && (
                   <div className="flex h-7 items-center justify-center">
-                    <ArrowRight className="h-4 w-4 rotate-90 text-[#d79088]/60" />
+                    <ArrowRight className="h-4 w-4 rotate-90 text-secondary" />
                   </div>
                 )}
               </div>
@@ -763,69 +763,69 @@ function ReleaseDecisionDiagram() {
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             <div className="rounded-[1.3rem] border border-emerald-400/15 bg-emerald-400/[0.06] p-4">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-800" />
 
-                <span className="text-sm font-medium text-white/80">Pass</span>
+                <span className="text-sm font-medium text-primary">Pass</span>
               </div>
 
-              <p className="mt-2 text-xs leading-5 text-cream/45">
+              <p className="mt-2 text-xs leading-5 text-body">
                 Evidence meets release policy.
               </p>
             </div>
 
-            <div className="rounded-[1.3rem] border border-[#d79088]/20 bg-[#d79088]/[0.06] p-4">
+            <div className="rounded-[1.3rem] border border-secondary/20 bg-secondary/[0.06] p-4">
               <div className="flex items-center gap-3">
-                <CircleAlert className="h-4 w-4 text-[#d79088]" />
+                <CircleAlert className="h-4 w-4 text-secondary" />
 
-                <span className="text-sm font-medium text-white/80">
+                <span className="text-sm font-medium text-primary">
                   Review
                 </span>
               </div>
 
-              <p className="mt-2 text-xs leading-5 text-cream/45">
+              <p className="mt-2 text-xs leading-5 text-body">
                 Risk or missing evidence needs attention.
               </p>
             </div>
 
             <div className="rounded-[1.3rem] border border-red-400/15 bg-red-400/[0.05] p-4">
               <div className="flex items-center gap-3">
-                <ShieldCheck className="h-4 w-4 text-red-300" />
+                <ShieldCheck className="h-4 w-4 text-red-800" />
 
-                <span className="text-sm font-medium text-white/80">Stop</span>
+                <span className="text-sm font-medium text-primary">Stop</span>
               </div>
 
-              <p className="mt-2 text-xs leading-5 text-cream/45">
+              <p className="mt-2 text-xs leading-5 text-body">
                 Critical release condition failed.
               </p>
             </div>
           </div>
 
           {/* Final release */}
-          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[1.6rem] border border-[#d79088]/20 bg-linear-to-r from-[#8b332c]/20 via-white/[0.045] to-[#6f4b83]/15 p-5 sm:flex-row sm:items-center md:p-6">
+          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[1.6rem] border border-secondary/20 bg-linear-to-r from-secondary/10 via-primary/10 to-[#6f4b83]/15 p-5 sm:flex-row sm:items-center md:p-6">
             <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#8b332c]/30 text-[#d79088]">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary/10 text-secondary">
                 <Rocket className="h-5 w-5" />
               </span>
 
               <div>
-                <p className="font-medium text-white/90">
+                <p className="font-medium text-primary">
                   Release-ready evidence
                 </p>
 
-                <p className="mt-1 text-sm text-cream/50">
+                <p className="mt-1 text-sm text-body">
                   Traceable build, known risk and auditable decision.
                 </p>
               </div>
             </div>
 
-            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-[#d79088]">
+            <span className="rounded-full border border-primary/10 bg-primary/[0.05] px-4 py-2 text-xs font-medium text-secondary">
               Release confidence
             </span>
           </div>
         </div>
       </div>
 
-      <figcaption className="mt-4 text-center text-sm italic leading-6 text-cream/40">
+      <figcaption className="mt-4 text-center text-sm italic leading-6 text-body">
         Figure 7. Selected protocol and product tests feed evidence into the
         release decision.
       </figcaption>
@@ -898,12 +898,12 @@ function RenderSection({
       );
     case "contents":
       return (
-        <nav aria-label="Table of contents" className="surface-panel mb-12 rounded-3xl border border-white/10 px-6 py-5 md:px-8 md:py-6">
-          <p className="font-medium text-white">Table of contents</p>
-          <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-cream/75 sm:grid-cols-2">
+        <nav aria-label="Table of contents" className="surface-panel mb-12 rounded-3xl border border-primary/10 px-6 py-5 md:px-8 md:py-6">
+          <p className="font-medium text-primary">Table of contents</p>
+          <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-body sm:grid-cols-2">
             {section.items.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${id}`} className="underline decoration-[#d79088]/40 underline-offset-4 transition hover:text-white">
+                <a href={`#${id}`} className="underline decoration-secondary/40 underline-offset-4 transition hover:text-primary">
                   {label}
                 </a>
               </li>
@@ -917,21 +917,21 @@ function RenderSection({
           role="region"
           aria-label={section.caption}
           tabIndex={0}
-          className="surface-panel my-8 overflow-x-auto rounded-2xl border border-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d79088]"
+          className="surface-panel my-8 overflow-x-auto rounded-2xl border border-primary/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
         >
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm leading-6">
             <caption className="sr-only">{section.caption}</caption>
-            <thead className="bg-secondary/25 text-white">
+            <thead className="bg-secondary/[0.14] text-primary">
               <tr>
                 {section.headers.map((header) => (
                   <th key={header} scope="col" className="px-4 py-3 font-semibold">{header}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="text-cream/75">
+            <tbody className="text-body">
               {section.rows.map(([name, ...values]) => (
-                <tr key={name} className="border-t border-white/10 even:bg-white/[0.035]">
-                  <th scope="row" className="px-4 py-4 align-top font-semibold text-white">{name}</th>
+                <tr key={name} className="border-t border-primary/10 even:bg-primary/[0.035]">
+                  <th scope="row" className="px-4 py-4 align-top font-semibold text-primary">{name}</th>
                   {values.map((value, index) => (
                     <td key={section.headers[index + 1]} className="px-4 py-4 align-top">{value}</td>
                   ))}
@@ -956,13 +956,13 @@ function RenderSection({
 
     case "callout":
       return (
-        <div className="my-10 overflow-hidden rounded-[2rem] border border-[#d79088]/20 bg-[#8b332c]/12">
-          <div className="border-l-4 border-[#d79088] p-7 md:p-9">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+        <div className="my-10 overflow-hidden rounded-[2rem] border border-secondary/20 bg-secondary/10">
+          <div className="border-l-4 border-secondary p-7 md:p-9">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
               {section.label}
             </p>
 
-            <p className="mt-4 text-lg leading-8 text-white/75">
+            <p className="mt-4 text-lg leading-8 text-primary">
               <RichContent content={section.text} />
             </p>
           </div>
@@ -976,7 +976,7 @@ function RenderSection({
           <ul className="space-y-4">
             {section.items.map((item, itemIndex) => (
               <li key={itemIndex} className="flex gap-3">
-                <Marker className="mt-1.5 h-4 w-4 shrink-0 text-[#d79088]" />
+                <Marker className="mt-1.5 h-4 w-4 shrink-0 text-secondary" />
 
                 <span>
                   <RichContent content={item} />
@@ -995,13 +995,13 @@ function RenderSection({
             {section.items.map((item, stepIndex) => (
               <div
                 key={stepIndex}
-                className="flex gap-4 rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 md:p-6"
+                className="flex gap-4 rounded-[1.5rem] border border-primary/10 bg-primary/[0.045] p-5 md:p-6"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#8b332c]/30 text-sm font-medium text-[#d79088]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary/10 text-sm font-medium text-secondary">
                   {stepIndex + 1}
                 </span>
 
-                <p className="pt-1 text-cream/65">
+                <p className="pt-1 text-body">
                   <RichContent content={item} />
                 </p>
               </div>
@@ -1019,9 +1019,9 @@ function RenderSection({
     case "image":
       return (
         <figure className="my-12">
-          <div className="surface-panel overflow-hidden rounded-[2rem] border border-white/10 p-2 shadow-soft md:p-3">
+          <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
             <div
-              className="relative aspect-[16/8] overflow-hidden rounded-[1.6rem] bg-[#17091e]"
+              className="relative aspect-[16/8] overflow-hidden rounded-[1.6rem] bg-surface"
               style={{ aspectRatio: section.aspectRatio }}
             >
               <Image
@@ -1035,7 +1035,7 @@ function RenderSection({
           </div>
 
           {section.caption && (
-            <figcaption className="mt-4 text-center text-sm italic leading-6 text-cream/45">
+            <figcaption className="mt-4 text-center text-sm italic leading-6 text-body">
               {section.caption}
             </figcaption>
           )}
@@ -1048,17 +1048,17 @@ function RenderSection({
             {section.items.map((faq) => (
               <details
                 key={faq.question}
-                className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045]"
+                className="group overflow-hidden rounded-[1.5rem] border border-primary/10 bg-primary/[0.045]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 font-medium text-white/85 md:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 font-medium text-primary md:px-6">
                   <span>{faq.question}</span>
 
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-[#d79088] transition-transform duration-200 group-open:rotate-45">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-primary/10 text-secondary transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <div className="border-t border-white/8 px-5 py-5 text-sm leading-7 text-cream/60 md:px-6">
+                <div className="border-t border-primary/8 px-5 py-5 text-sm leading-7 text-body md:px-6">
                   {faq.answer}
                 </div>
               </details>
@@ -1095,16 +1095,16 @@ function ArticleSection({
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <section id={id} className={`border-t border-white/8 py-12 first:border-t-0 first:pt-0${id ? " scroll-mt-28" : ""}`}>
+    <section id={id} className={`border-t border-primary/8 py-12 first:border-t-0 first:pt-0${id ? " scroll-mt-28" : ""}`}>
       {title && (
         <div className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3">
-          <span className="text-sm font-medium tabular-nums text-[#d79088]">
+          <span className="text-sm font-medium tabular-nums text-secondary">
             {label}
           </span>
 
           <Heading className={headingLevel === 3
-            ? "text-xl font-medium tracking-[-0.035em] text-white md:text-2xl"
-            : "text-2xl font-medium tracking-[-0.035em] text-white md:text-3xl"}>
+            ? "text-xl font-medium tracking-[-0.035em] text-primary md:text-2xl"
+            : "text-2xl font-medium tracking-[-0.035em] text-primary md:text-3xl"}>
             <RichContent content={title} />
           </Heading>
         </div>
@@ -1113,8 +1113,8 @@ function ArticleSection({
       <div
         className={
           title
-            ? "mt-7 pl-11 text-base leading-8 text-cream/65"
-            : "text-base leading-8 text-cream/65"
+            ? "mt-7 pl-11 text-base leading-8 text-body"
+            : "text-base leading-8 text-body"
         }
       >
         {children}
@@ -1145,17 +1145,17 @@ function StatusGrid({
         return (
           <div
             key={item.title}
-            className="rounded-[1.6rem] border border-white/10 bg-white/[0.05] p-6"
+            className="rounded-[1.6rem] border border-primary/10 bg-primary/[0.05] p-6"
           >
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#8b332c]/25 text-[#d79088]">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary/10 text-secondary">
               <Icon className="h-5 w-5" />
             </span>
 
-            <h3 className="mt-5 text-lg font-medium text-white">
+            <h3 className="mt-5 text-lg font-medium text-primary">
               {item.title}
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-cream/55">{item.text}</p>
+            <p className="mt-2 text-sm leading-6 text-body">{item.text}</p>
           </div>
         );
       })}
@@ -1182,32 +1182,32 @@ function ResourceSidebar({
   return (
     <aside className="hidden lg:block">
       <div className="sticky top-28">
-        <div className="surface-panel rounded-[2rem] border border-white/10 p-6 shadow-soft">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+        <div className="surface-panel rounded-[2rem] border border-primary/10 p-6 shadow-soft">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
             {related.length ? "Related reading" : "Elevro Insight"}
           </p>
 
           {related.length ? (
-            <ul className="mt-4 space-y-4 text-sm leading-6 text-cream/75">
+            <ul className="mt-4 space-y-4 text-sm leading-6 text-body">
               {related.map((post) => (
-                <li key={post.slug}><Link href={`/resources/blogs/${post.slug}`} className="hover:text-white">{post.title}</Link></li>
+                <li key={post.slug}><Link href={`/resources/blogs/${post.slug}`} className="hover:text-primary">{post.title}</Link></li>
               ))}
             </ul>
           ) : (
-            <h3 className="mt-4 text-lg font-medium leading-7 text-white/90">{title}</h3>
+            <h3 className="mt-4 text-lg font-medium leading-7 text-primary">{title}</h3>
           )}
 
-          <div className="mt-5 border-t border-white/10 pt-5">
-            <p className="text-xs uppercase tracking-[0.14em] text-cream/35">
+          <div className="mt-5 border-t border-primary/10 pt-5">
+            <p className="text-xs uppercase tracking-[0.14em] text-body">
               Topic
             </p>
 
-            <p className="mt-2 text-sm leading-6 text-cream/60">{category}</p>
+            <p className="mt-2 text-sm leading-6 text-body">{category}</p>
           </div>
 
           <Link
             href={`/resources/${type}`}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
           >
             View all {formatResourceType(type)}
           </Link>
@@ -1231,12 +1231,12 @@ function getRelatedPosts(slugs: string[] = []) {
 function AuthorBio({ resource }: { resource: ResourceDetail }) {
   if (!resource.author) return null;
   return (
-    <section id="author" aria-labelledby="author-heading" className="mt-12 scroll-mt-28 rounded-[2rem] border border-white/10 bg-white/[0.045] p-6 md:p-8">
-      <h2 id="author-heading" className="text-xl font-medium text-white">About the author</h2>
-      <p className="mt-4 font-medium text-[#d79088]"><a href={resource.author.url} rel="author" className="hover:text-white">{resource.author.name}</a></p>
-      <p className="mt-1 text-sm text-cream/75">{resource.author.role}</p>
-      {resource.author.bio.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-7 text-cream/65">{paragraph}</p>)}
-      {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} rel="me" className="mt-4 inline-block text-sm font-medium text-[#d79088] hover:text-white">Connect on LinkedIn</a>}
+    <section id="author" aria-labelledby="author-heading" className="mt-12 scroll-mt-28 rounded-[2rem] border border-primary/10 bg-primary/[0.045] p-6 md:p-8">
+      <h2 id="author-heading" className="text-xl font-medium text-primary">About the author</h2>
+      <p className="mt-4 font-medium text-secondary"><a href={resource.author.url} rel="author" className="hover:text-primary">{resource.author.name}</a></p>
+      <p className="mt-1 text-sm text-body">{resource.author.role}</p>
+      {resource.author.bio.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-7 text-body">{paragraph}</p>)}
+      {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} rel="me" className="mt-4 inline-block text-sm font-medium text-secondary hover:text-primary">Connect on LinkedIn</a>}
     </section>
   );
 }
@@ -1246,14 +1246,14 @@ function RelatedPosts({ resource }: { resource: ResourceDetail }) {
   if (!posts.length) return null;
   return (
     <section aria-labelledby="related-posts-heading" className="mt-14">
-      <h2 id="related-posts-heading" className="text-2xl font-medium text-white">Related posts</h2>
+      <h2 id="related-posts-heading" className="text-2xl font-medium text-primary">Related posts</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {posts.map((post) => (
-          <Link key={post.slug} href={`/resources/blogs/${post.slug}`} className="rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 transition hover:border-[#d79088]/40 hover:bg-white/[0.075]">
-            <p className="text-xs uppercase tracking-wide text-[#d79088]">{post.category}</p>
-            <h3 className="mt-3 text-lg font-medium leading-7 text-white/90">{post.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-cream/60">{post.excerpt}</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#d79088]">Read post <ArrowRight className="h-4 w-4" /></span>
+          <Link key={post.slug} href={`/resources/blogs/${post.slug}`} className="rounded-[1.5rem] border border-primary/10 bg-primary/[0.045] p-5 transition hover:border-secondary/40 hover:bg-primary/[0.075]">
+            <p className="text-xs uppercase tracking-wide text-secondary">{post.category}</p>
+            <h3 className="mt-3 text-lg font-medium leading-7 text-primary">{post.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-body">{post.excerpt}</p>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary">Read post <ArrowRight className="h-4 w-4" /></span>
           </Link>
         ))}
       </div>

@@ -13,7 +13,7 @@
   //       <defs>
   //         <style>{`
   //           .cls-1 {
-  //             fill: #fff;
+  //             fill: #2b1438;
   //           }
 
   //           .logo-drop {
@@ -143,7 +143,7 @@ export default function LogoPreloader() {
       <defs>
         <style>{`
           .cls-1 {
-            fill: #fff;
+            fill: #2b1438;
           }
 
           .logo-drop {

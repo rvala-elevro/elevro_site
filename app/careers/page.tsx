@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <main className="min-h-screen overflow-hidden text-cream">
+    <main className="min-h-screen overflow-hidden text-body">
       <PageHero
         eyebrow="Careers"
         title="Let’s build with us"

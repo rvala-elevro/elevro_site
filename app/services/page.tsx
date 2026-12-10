@@ -307,16 +307,16 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
                 End-to-End Engineering
               </p>
 
-              <h2 className="mt-4 max-w-xl text-3xl font-medium tracking-[-0.04em] text-white md:text-5xl">
+              <h2 className="mt-4 max-w-xl text-3xl font-medium tracking-[-0.04em] text-primary md:text-5xl">
                 End-to-End Engineering Services for Modern Digital Products
               </h2>
             </div>
 
-            <div className="space-y-6 text-base leading-8 text-cream/62">
+            <div className="space-y-6 text-base leading-8 text-body">
               <p>
                 Modern businesses need more than software development. They need
                 intelligent engineering solutions that support quality,
@@ -364,20 +364,20 @@ export default function ServicesPage() {
                 <Card index={index} key={service.title}>
                   <div className="flex h-full flex-col">
                     <div className="flex items-start justify-between gap-6">
-                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-secondary/25 text-[#d79088]">
+                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-secondary/[0.14] text-secondary">
                         <Icon className="h-6 w-6" />
                       </span>
 
-                      <span className="text-sm text-cream/25">
+                      <span className="text-sm text-primary/30">
                         0{index + 1}
                       </span>
                     </div>
 
-                    <h3 className="mt-7 text-2xl font-medium tracking-[-0.03em] text-white">
+                    <h3 className="mt-7 text-2xl font-medium tracking-[-0.03em] text-primary">
                       {service.title}
                     </h3>
 
-                    <p className="mt-4 leading-7 text-cream/60">
+                    <p className="mt-4 leading-7 text-body">
                       {service.text}
                     </p>
 
@@ -385,7 +385,7 @@ export default function ServicesPage() {
                       {service.capabilities.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-white/10 bg-white/[0.045] px-3 py-1.5 text-xs text-cream/50"
+                          className="rounded-full border border-primary/10 bg-primary/[0.045] px-3 py-1.5 text-xs text-body"
                         >
                           {item}
                         </span>
@@ -394,7 +394,7 @@ export default function ServicesPage() {
 
                     <Link
                       href={service.href}
-                      className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white"
+                      className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
                     >
                       {service.linkText}
 
@@ -426,15 +426,15 @@ export default function ServicesPage() {
 
               return (
                 <Card index={index} key={item.title}>
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-[#d79088]">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-primary/[0.05] text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <h3 className="mt-7 text-xl font-medium text-white">
+                  <h3 className="mt-7 text-xl font-medium text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/58">{item.text}</p>
+                  <p className="mt-4 leading-7 text-body">{item.text}</p>
                 </Card>
               );
             })}
@@ -455,23 +455,23 @@ export default function ServicesPage() {
           />
 
           <div className="relative mt-14">
-            <div className="absolute left-0 right-0 top-6 hidden h-px bg-linear-to-r from-transparent via-[#d79088]/25 to-transparent lg:block" />
+            <div className="absolute left-0 right-0 top-6 hidden h-px bg-linear-to-r from-transparent via-secondary/25 to-transparent lg:block" />
 
             <div className="relative grid gap-5 lg:grid-cols-4">
               {approach.map((item) => (
                 <div
                   key={item.number}
-                  className="surface-panel rounded-[1.8rem] border border-white/10 p-7 shadow-soft"
+                  className="surface-panel rounded-[1.8rem] border border-primary/10 p-7 shadow-soft"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-[#d79088]/30 bg-[#8b332c]/15 text-sm font-medium text-[#d79088]">
+                  <span className="grid h-12 w-12 place-items-center rounded-full border border-secondary/30 bg-secondary/10 text-sm font-medium text-secondary">
                     {item.number}
                   </span>
 
-                  <h3 className="mt-7 text-xl font-medium text-white">
+                  <h3 className="mt-7 text-xl font-medium text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/58">{item.text}</p>
+                  <p className="mt-4 leading-7 text-body">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -496,9 +496,9 @@ export default function ServicesPage() {
               <Link
                 key={industry.title}
                 href={industry.href}
-                className="group surface-panel overflow-hidden rounded-[2rem] border border-white/10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-[#d79088]/30"
+                className="group surface-panel overflow-hidden rounded-[2rem] border border-primary/10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-secondary/30"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#17091e]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                   <Image
                     src={industry.image}
                     alt={industry.title}
@@ -507,19 +507,19 @@ export default function ServicesPage() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   />
 
-                  <div className="absolute inset-0 bg-linear-to-t from-[#17091e]/65 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-primary/15 via-transparent to-transparent" />
                 </div>
 
                 <div className="p-6 md:p-7">
-                  <h3 className="text-xl font-medium text-white">
+                  <h3 className="text-xl font-medium text-primary">
                     {industry.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-cream/58">
+                  <p className="mt-4 leading-7 text-body">
                     {industry.text}
                   </p>
 
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#d79088]">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                     Explore Industry
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -546,17 +546,17 @@ export default function ServicesPage() {
             {businessBenefits.map((item, index) => (
               <div
                 key={item.title}
-                className="surface-panel rounded-[1.7rem] border border-white/10 p-6 shadow-soft"
+                className="surface-panel rounded-[1.7rem] border border-primary/10 p-6 shadow-soft"
               >
-                <span className="text-xs font-medium text-[#d79088]">
+                <span className="text-xs font-medium text-secondary">
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-6 text-lg font-medium leading-7 text-white">
+                <h3 className="mt-6 text-lg font-medium leading-7 text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-cream/55">
+                <p className="mt-3 text-sm leading-6 text-body">
                   {item.text}
                 </p>
               </div>
@@ -585,19 +585,19 @@ export default function ServicesPage() {
                     href={`/resources/blogs/${article.slug}`}
                     className="group flex h-full flex-col"
                   >
-                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#d79088]">
+                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-secondary">
                       {article.category}
                     </p>
 
-                    <h3 className="mt-5 text-xl font-medium leading-7 text-white">
+                    <h3 className="mt-5 text-xl font-medium leading-7 text-primary">
                       {article.title}
                     </h3>
 
-                    <p className="mt-4 leading-7 text-cream/55">
+                    <p className="mt-4 leading-7 text-body">
                       {article.excerpt}
                     </p>
 
-                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#d79088]">
+                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                       Read Insight
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -609,7 +609,7 @@ export default function ServicesPage() {
             <div className="mt-8 text-center">
               <Link
                 href="/resources/blogs"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#d79088] transition hover:text-white"
+                className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
               >
                 Explore All Insights
                 <ArrowRight className="h-4 w-4" />
@@ -634,17 +634,17 @@ export default function ServicesPage() {
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045]"
+                className="group overflow-hidden rounded-[1.5rem] border border-primary/10 bg-primary/[0.045]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-medium text-white/85 md:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-medium text-primary md:px-6">
                   <span>{faq.question}</span>
 
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-lg text-[#d79088] transition-transform duration-200 group-open:rotate-45">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-primary/10 text-lg text-secondary transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="border-t border-white/8 px-5 py-5 leading-7 text-cream/60 md:px-6">
+                <p className="border-t border-primary/8 px-5 py-5 leading-7 text-body md:px-6">
                   {faq.answer}
                 </p>
               </details>
@@ -659,25 +659,25 @@ export default function ServicesPage() {
 
       <section className="soft-section px-4 pb-24 md:px-8 md:pb-32">
         <div className="mx-auto max-w-7xl">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#8b332c]/20 p-8 shadow-soft md:p-14">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/20 blur-[100px]" />
+          <div className="relative overflow-hidden rounded-[2.5rem] border border-primary/10 bg-secondary/10 p-8 shadow-soft md:p-14">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]" />
 
             <div className="relative z-10">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#d79088]">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
                 Let&apos;s Build Better
               </p>
 
-              <h2 className="mt-4 max-w-4xl text-3xl font-medium tracking-[-0.045em] text-white md:text-5xl">
+              <h2 className="mt-4 max-w-4xl text-3xl font-medium tracking-[-0.045em] text-primary md:text-5xl">
                 Ready to Build Smarter, More Reliable Digital Products?
               </h2>
 
-              <p className="mt-5 max-w-3xl leading-8 text-cream/65">
+              <p className="mt-5 max-w-3xl leading-8 text-body">
                 Partner with Elevro to strengthen product quality, automate
                 engineering workflows and accelerate digital innovation with
                 AI-powered engineering services.
               </p>
 
-              <p className="mt-3 max-w-3xl leading-8 text-cream/55">
+              <p className="mt-3 max-w-3xl leading-8 text-body">
                 From intelligent testing and DevOps to cloud infrastructure and
                 digital engineering, let&apos;s identify the right approach for
                 your next product challenge.
@@ -685,7 +685,7 @@ export default function ServicesPage() {
 
               <Link
                 href="/contact-us"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9d4038]"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition hover:-translate-y-0.5 hover:bg-primary"
               >
                 Talk to Our Experts
                 <ArrowRight className="h-4 w-4" />
@@ -705,20 +705,20 @@ export default function ServicesPage() {
 function ServicesHero() {
   return (
     <section className="hero-soft-bg relative overflow-hidden px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-      <div className="pointer-events-none absolute -right-28 top-0 h-[32rem] w-[32rem] rounded-full bg-secondary/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-28 top-0 h-[32rem] w-[32rem] rounded-full bg-secondary/[0.14] blur-[130px]" />
 
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         {/* LEFT */}
         <div className="relative z-10">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#d79088]">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-secondary">
             Product Engineering Services
           </p>
 
-          <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.03] tracking-[-0.055em] text-white md:text-6xl xl:text-7xl">
+          <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.03] tracking-[-0.055em] text-primary md:text-6xl xl:text-7xl">
             AI-Powered Product Engineering Services
           </h1>
 
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-cream/65">
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-body">
             Accelerate digital innovation with Elevro&apos;s AI-powered product
             engineering services. From intelligent quality engineering and
             product enablement to artificial intelligence, cloud engineering and
@@ -726,7 +726,7 @@ function ServicesHero() {
             deliver reliable, scalable digital products.
           </p>
 
-          <p className="mt-5 max-w-3xl leading-8 text-cream/52">
+          <p className="mt-5 max-w-3xl leading-8 text-body">
             Our engineering-driven approach combines automation, continuous
             testing, DevOps and AI-powered intelligence to improve product
             quality, streamline development and enable confident releases.
@@ -735,7 +735,7 @@ function ServicesHero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="#core-services"
-              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#9d4038]"
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition hover:-translate-y-0.5 hover:bg-primary"
             >
               Explore Our Services
               <ArrowRight className="h-4 w-4" />
@@ -743,7 +743,7 @@ function ServicesHero() {
 
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.055] px-6 py-3.5 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.055] px-6 py-3.5 text-sm font-semibold text-primary transition hover:bg-primary/[0.1] hover:text-primary"
             >
               Talk to Our Experts
             </Link>
@@ -783,35 +783,35 @@ function EngineeringGraphic() {
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[560px]">
-      <div className="absolute inset-[12%] rounded-full border border-white/10 bg-white/[0.035] backdrop-blur-xl" />
+      <div className="absolute inset-[12%] rounded-full border border-primary/10 bg-primary/[0.035] backdrop-blur-xl" />
 
-      <div className="absolute inset-[25%] rounded-full border border-[#d79088]/20 bg-[#2d1738]/60 shadow-[0_30px_100px_rgba(20,8,26,0.35)]">
+      <div className="absolute inset-[25%] rounded-full border border-secondary/20 bg-surface shadow-card">
         <div className="grid h-full place-items-center text-center">
           <div>
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-secondary/30 text-[#d79088]">
+            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-secondary/[0.14] text-secondary">
               <Cpu className="h-7 w-7" />
             </span>
 
-            <p className="mt-4 text-sm font-medium text-white">Product</p>
+            <p className="mt-4 text-sm font-medium text-primary">Product</p>
 
-            <p className="text-sm text-cream/50">Engineering</p>
+            <p className="text-sm text-body">Engineering</p>
           </div>
         </div>
       </div>
 
       {/* connecting lines */}
-      <div className="absolute left-1/2 top-[15%] h-[70%] w-px -translate-x-1/2 bg-linear-to-b from-transparent via-[#d79088]/25 to-transparent" />
+      <div className="absolute left-1/2 top-[15%] h-[70%] w-px -translate-x-1/2 bg-linear-to-b from-transparent via-secondary/25 to-transparent" />
 
-      <div className="absolute left-[15%] top-1/2 h-px w-[70%] -translate-y-1/2 bg-linear-to-r from-transparent via-[#d79088]/25 to-transparent" />
+      <div className="absolute left-[15%] top-1/2 h-px w-[70%] -translate-y-1/2 bg-linear-to-r from-transparent via-secondary/25 to-transparent" />
 
       {nodes.map(({ icon: Icon, title, className }) => (
         <div
           key={title}
-          className={`absolute ${className} surface-panel flex h-28 w-28 flex-col items-center justify-center rounded-[1.6rem] border border-white/10 shadow-soft`}
+          className={`absolute ${className} surface-panel flex h-28 w-28 flex-col items-center justify-center rounded-[1.6rem] border border-primary/10 shadow-soft`}
         >
-          <Icon className="h-6 w-6 text-[#d79088]" />
+          <Icon className="h-6 w-6 text-secondary" />
 
-          <span className="mt-3 text-sm font-medium text-white/85">
+          <span className="mt-3 text-sm font-medium text-primary">
             {title}
           </span>
         </div>
