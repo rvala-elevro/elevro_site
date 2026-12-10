@@ -4,6 +4,7 @@ import {
   Lightbulb, ShieldCheck, TrendingUp, Layers3, Target,
 } from "lucide-react";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
+import HomeLandingIntro from "@/components/HomeLandingIntro";
 import { founderProfile } from "@/lib/founder-profile";
 
 export type HomeBlogPreview = {
@@ -48,13 +49,16 @@ const primaryButton = "inline-flex shrink-0 items-center justify-center gap-2 ro
 
 export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogPreview[] }) {
   return (
-    <main className="home-page flex min-h-screen w-full min-w-0 flex-col text-body">
-      <Hero />
-      <ProductLifecycle />
-      <ValuePositioning />
-      <Resources blogs={latestBlogs} />
-      <Contact />
-    </main>
+    <>
+      <HomeLandingIntro />
+      <main className="home-page flex min-h-screen w-full min-w-0 flex-col text-body">
+        <Hero />
+        <ProductLifecycle />
+        <ValuePositioning />
+        <Resources blogs={latestBlogs} />
+        <Contact />
+      </main>
+    </>
   );
 }
 
@@ -62,7 +66,7 @@ function Hero() {
   return (
     <section id="home" className="hero-soft-bg w-full min-w-0 px-4 pb-9 pt-28 sm:px-6 lg:px-8 lg:pb-14 lg:pt-32">
       <div className="mx-auto grid w-full min-w-0 max-w-7xl items-center gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12">
-        <div className="min-w-0 text-center lg:text-left">
+        <div className="landing-hero-copy min-w-0 text-center lg:text-left">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
             From concept to production
           </p>
@@ -83,7 +87,7 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <div className="relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">
+        <div className="landing-hero-visual relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">
           <ProductEngineeringHero />
         </div>
       </div>

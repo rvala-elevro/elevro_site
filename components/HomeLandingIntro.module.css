@@ -1,0 +1,106 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 44%, #64304b 0%, #52213e 50%, #2b1438 100%);
+  color: #fff;
+  touch-action: none;
+  animation: introExit .75s cubic-bezier(.16, 1, .3, 1) 2.3s forwards;
+}
+.intro[hidden] { display: none; }
+
+.content {
+  display: flex;
+  width: min(78vw, 470px);
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  animation: introContent .75s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.logo { width: 100%; }
+.logo svg { display: block; height: auto; width: 100%; }
+.logo :global(.logo-drop) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logoDrop 1.05s cubic-bezier(.25, 1, .5, 1) both;
+}
+.logo :global(.anim-icon) { animation-delay: .08s; }
+.logo :global(.char-1) { animation-delay: .2s; }
+.logo :global(.char-2) { animation-delay: .36s; }
+.logo :global(.char-3) { animation-delay: .52s; }
+.logo :global(.char-4) { animation-delay: .68s; }
+.logo :global(.char-5) { animation-delay: .84s; }
+.logo :global(.char-6) { animation-delay: 1s; }
+
+.track {
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,.16);
+}
+.progress {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: left;
+  animation: progressFill 1.65s ease-in-out .25s both;
+}
+.tagline {
+  margin: 0;
+  color: rgba(255,255,255,.84);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  font-size: clamp(9px, 2.4vw, 12px);
+  line-height: 1.5;
+  animation: taglineIn .65s ease-out .65s both;
+}
+
+/* The existing server-rendered homepage stays in the DOM and is not hidden.
+   These transforms start during the intro exit and finish before it unmounts. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro:not([hidden]) ~ :global(.home-page) :global(.landing-hero-copy) > * {
+    animation: heroEntrance .52s cubic-bezier(.16, 1, .3, 1) 2.3s both;
+  }
+  .intro:not([hidden]) ~ :global(.home-page) :global(.landing-hero-copy) > :nth-child(2) { animation-delay: 2.34s; }
+  .intro:not([hidden]) ~ :global(.home-page) :global(.landing-hero-copy) > :nth-child(3) { animation-delay: 2.38s; }
+  .intro:not([hidden]) ~ :global(.home-page) :global(.landing-hero-copy) > :nth-child(4) { animation-delay: 2.42s; }
+  .intro:not([hidden]) ~ :global(.home-page) :global(.landing-hero-copy) > :nth-child(5) { animation-delay: 2.46s; }
+  .intro:not([hidden]) ~ :global(.home-page) :global(.landing-hero-visual) {
+    animation: heroEntrance .55s cubic-bezier(.16, 1, .3, 1) 2.38s both;
+  }
+}
+@keyframes logoDrop {
+  0% { opacity: 0; transform: translateY(-75px) scale(.95); }
+  70% { opacity: 1; transform: translateY(4px) scale(1.005); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes introContent {
+  from { opacity: 0; transform: translateY(30px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes progressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes taglineIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes introExit {
+  from { opacity: 1; transform: translateY(0); visibility: visible; }
+  to { opacity: 0; transform: translateY(-40px); visibility: hidden; }
+}
+@keyframes heroEntrance {
+  from { opacity: .65; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
