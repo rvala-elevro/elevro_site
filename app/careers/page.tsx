@@ -38,8 +38,8 @@ export default function CareersPage() {
         text="Join Elevro and work with teams solving real engineering challenges across AI, automation, quality engineering, DevOps, CloudOps, IoT, and digital products."
       />
 
-      <section id="open-positions" className="soft-section px-4 py-14 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10">
+      <section id="open-positions" className="soft-section px-4 py-10 md:px-8 md:py-14">
+        <div className="mx-auto grid min-w-0 max-w-7xl gap-6">
           <KekaJobsEmbed />
         </div>
       </section>

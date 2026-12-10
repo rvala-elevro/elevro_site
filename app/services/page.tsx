@@ -18,6 +18,8 @@ import {
 
 import { SectionTitle } from "@/components/PageBlocks";
 import Card from "@/components/Card";
+import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
 
 export const metadata: Metadata = {
@@ -303,7 +305,7 @@ export default function ServicesPage() {
       {/* 2. OVERVIEW                                                      */}
       {/* ================================================================ */}
 
-      <section className="soft-section px-4 py-20 md:px-8 md:py-28">
+      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
@@ -311,31 +313,35 @@ export default function ServicesPage() {
                 End-to-End Engineering
               </p>
 
-              <h2 className="mt-4 max-w-xl text-3xl font-medium tracking-[-0.04em] text-primary md:text-5xl">
+              <h2 className="mt-4 max-w-xl text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl">
                 End-to-End Engineering Services for Modern Digital Products
               </h2>
             </div>
 
-            <div className="space-y-6 text-base leading-8 text-body">
-              <p>
+            <div className="min-w-0">
+              <div className="mb-5 flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><Layers3 className="h-4 w-4 text-secondary" aria-hidden="true" />Product lifecycle</span>
+                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><BrainCircuit className="h-4 w-4 text-secondary" aria-hidden="true" />Integrated expertise</span>
+                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><CloudCog className="h-4 w-4 text-secondary" aria-hidden="true" />Connected ecosystems</span>
+              </div>
+              <ContentDetails label="Explore our engineering approach"><p>
                 Modern businesses need more than software development. They need
                 intelligent engineering solutions that support quality,
                 performance, scalability and continuous innovation throughout
                 the product lifecycle.
               </p>
-
-              <p>
+                <p>
                 At Elevro, we bring together AI-powered quality engineering,
                 product enablement, DevOps, cloud infrastructure and digital
                 engineering to help organisations solve complex technology
                 challenges.
               </p>
-
-              <p>
+                <p>
                 Our services support the complete product ecosystem, from
                 embedded systems and connected devices to enterprise
                 applications, APIs and cloud-native platforms.
               </p>
+              </ContentDetails>
             </div>
           </div>
         </div>
@@ -347,7 +353,7 @@ export default function ServicesPage() {
 
       <section
         id="core-services"
-        className="soft-section-alt px-4 py-20 md:px-8 md:py-28"
+        className="soft-section-alt px-4 py-12 md:px-8 md:py-16"
       >
         <div className="mx-auto max-w-7xl">
           <SectionTitle
@@ -356,7 +362,7 @@ export default function ServicesPage() {
             text="Discover engineering solutions designed to improve product quality, accelerate development and support scalable digital transformation."
           />
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((service, index) => {
               const Icon = service.icon;
 
@@ -364,7 +370,7 @@ export default function ServicesPage() {
                 <Card index={index} key={service.title}>
                   <div className="flex h-full flex-col">
                     <div className="flex items-start justify-between gap-6">
-                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-secondary/[0.14] text-secondary">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-secondary/[0.14] text-secondary">
                         <Icon className="h-6 w-6" />
                       </span>
 
@@ -373,19 +379,17 @@ export default function ServicesPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-7 text-2xl font-medium tracking-[-0.03em] text-primary">
+                    <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-primary">
                       {service.title}
                     </h3>
 
-                    <p className="mt-4 leading-7 text-body">
-                      {service.text}
-                    </p>
+                    
 
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {service.capabilities.map((item) => (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {service.capabilities.slice(0, 3).map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-primary/10 bg-primary/[0.045] px-3 py-1.5 text-xs text-body"
+                          className="rounded-full border border-primary/10 bg-primary/[0.045] px-2.5 py-1 text-xs text-body"
                         >
                           {item}
                         </span>
@@ -394,7 +398,7 @@ export default function ServicesPage() {
 
                     <Link
                       href={service.href}
-                      className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
+                      className="group mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary transition hover:text-primary"
                     >
                       {service.linkText}
 
@@ -405,6 +409,7 @@ export default function ServicesPage() {
               );
             })}
           </div>
+        <DescriptionIndex items={services.map(({title,text,capabilities}) => ({title,text,capabilities:capabilities.slice(3)}))} label="Full service capabilities" />
         </div>
       </section>
 
@@ -412,7 +417,7 @@ export default function ServicesPage() {
       {/* 4. WHY ELEVRO                                                    */}
       {/* ================================================================ */}
 
-      <section className="soft-section px-4 py-20 md:px-8 md:py-28">
+      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             eyebrow="Why Elevro?"
@@ -420,25 +425,26 @@ export default function ServicesPage() {
             text="Elevro combines engineering expertise, intelligent automation and continuous quality practices to help businesses build reliable digital products."
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {whyElevro.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <Card index={index} key={item.title}>
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-primary/[0.05] text-secondary">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-primary/10 bg-primary/[0.05] text-secondary">
                     <Icon className="h-5 w-5" />
                   </span>
 
-                  <h3 className="mt-7 text-xl font-medium text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-body">{item.text}</p>
+                  
                 </Card>
               );
             })}
           </div>
+        <DescriptionIndex items={whyElevro} label="Why Elevro" />
         </div>
       </section>
 
@@ -446,7 +452,7 @@ export default function ServicesPage() {
       {/* 5. ENGINEERING APPROACH                                          */}
       {/* ================================================================ */}
 
-      <section className="soft-section-alt px-4 py-20 md:px-8 md:py-28">
+      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             eyebrow="Our Engineering Approach"
@@ -461,21 +467,22 @@ export default function ServicesPage() {
               {approach.map((item) => (
                 <div
                   key={item.number}
-                  className="surface-panel rounded-[1.8rem] border border-primary/10 p-7 shadow-soft"
+                  className="surface-panel clean-card rounded-2xl border border-primary/10 p-5"
                 >
                   <span className="grid h-12 w-12 place-items-center rounded-full border border-secondary/30 bg-secondary/10 text-sm font-medium text-secondary">
                     {item.number}
                   </span>
 
-                  <h3 className="mt-7 text-xl font-medium text-primary">
+                  <h3 className="mt-2 text-base font-semibold text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-body">{item.text}</p>
+                  
                 </div>
               ))}
             </div>
           </div>
+        <DescriptionIndex items={approach} label="Our engineering process" />
         </div>
       </section>
 
@@ -483,7 +490,7 @@ export default function ServicesPage() {
       {/* 6. INDUSTRIES — SIX IMAGE CARDS                                  */}
       {/* ================================================================ */}
 
-      <section className="soft-section px-4 py-20 md:px-8 md:py-28">
+      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             eyebrow="Industries We Serve"
@@ -491,14 +498,14 @@ export default function ServicesPage() {
             text="Elevro provides specialised engineering, automation and product validation support for industries where connected systems, software reliability and digital performance are critical."
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {industries.map((industry) => (
               <Link
                 key={industry.title}
                 href={industry.href}
-                className="group surface-panel overflow-hidden rounded-[2rem] border border-primary/10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-secondary/30"
+                className="group surface-panel overflow-hidden clean-card rounded-2xl border border-primary/10 transition duration-300 hover:-translate-y-0.5 hover:border-secondary/30"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                <div className="relative aspect-[16/9] overflow-hidden bg-surface">
                   <Image
                     src={industry.image}
                     alt={industry.title}
@@ -510,14 +517,12 @@ export default function ServicesPage() {
                   <div className="absolute inset-0 bg-linear-to-t from-primary/15 via-transparent to-transparent" />
                 </div>
 
-                <div className="p-6 md:p-7">
+                <div className="p-4 sm:p-5">
                   <h3 className="text-xl font-medium text-primary">
                     {industry.title}
                   </h3>
 
-                  <p className="mt-4 leading-7 text-body">
-                    {industry.text}
-                  </p>
+                  
 
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-secondary">
                     Explore Industry
@@ -527,6 +532,7 @@ export default function ServicesPage() {
               </Link>
             ))}
           </div>
+        <DescriptionIndex items={industries} label="Industry expertise" />
         </div>
       </section>
 
@@ -534,7 +540,7 @@ export default function ServicesPage() {
       {/* 7. BUSINESS BENEFITS                                             */}
       {/* ================================================================ */}
 
-      <section className="soft-section-alt px-4 py-20 md:px-8 md:py-28">
+      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             eyebrow="Business Value"
@@ -542,26 +548,25 @@ export default function ServicesPage() {
             text="Our AI-powered engineering services help businesses address critical development challenges while improving quality, operational efficiency and product reliability."
           />
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             {businessBenefits.map((item, index) => (
               <div
                 key={item.title}
-                className="surface-panel rounded-[1.7rem] border border-primary/10 p-6 shadow-soft"
+                className="surface-panel clean-card rounded-2xl border border-primary/10 p-5"
               >
                 <span className="text-xs font-medium text-secondary">
                   0{index + 1}
                 </span>
 
-                <h3 className="mt-6 text-lg font-medium leading-7 text-primary">
+                <h3 className="mt-2 text-base font-semibold leading-snug text-primary">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-body">
-                  {item.text}
-                </p>
+                
               </div>
             ))}
           </div>
+        <DescriptionIndex items={businessBenefits} label="Business benefits in detail" />
         </div>
       </section>
 
@@ -570,7 +575,7 @@ export default function ServicesPage() {
       {/* ================================================================ */}
 
       {latestInsights.length > 0 && (
-        <section className="soft-section px-4 py-20 md:px-8 md:py-28">
+        <section className="soft-section px-4 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-7xl">
             <SectionTitle
               eyebrow="Insights"
@@ -578,7 +583,7 @@ export default function ServicesPage() {
               text="Stay informed with the latest insights on AI-powered engineering, intelligent quality assurance, cloud technologies, DevOps and digital innovation."
             />
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
               {latestInsights.map((article, index) => (
                 <Card index={index} key={article.slug}>
                   <Link
@@ -589,15 +594,13 @@ export default function ServicesPage() {
                       {article.category}
                     </p>
 
-                    <h3 className="mt-5 text-xl font-medium leading-7 text-primary">
+                    <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">
                       {article.title}
                     </h3>
 
-                    <p className="mt-4 leading-7 text-body">
-                      {article.excerpt}
-                    </p>
+                    
 
-                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-secondary">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">
                       Read Insight
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -615,7 +618,8 @@ export default function ServicesPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-          </div>
+          <DescriptionIndex items={latestInsights.map(({title,excerpt}) => ({title,text:excerpt}))} label="Article summaries" />
+        </div>
         </section>
       )}
 
@@ -623,20 +627,20 @@ export default function ServicesPage() {
       {/* 9. FAQ                                                           */}
       {/* ================================================================ */}
 
-      <section className="soft-section-alt px-4 py-20 md:px-8 md:py-28">
+      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-4xl">
           <SectionTitle
             eyebrow="FAQ"
             title="Frequently Asked Questions About Our Engineering Services"
           />
 
-          <div className="mt-10 space-y-3">
+          <div className="mt-6 space-y-2">
             {faqs.map((faq) => (
               <details
                 key={faq.question}
                 className="group overflow-hidden rounded-[1.5rem] border border-primary/10 bg-primary/[0.045]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-medium text-primary md:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-4 py-3.5 font-medium text-primary md:px-6">
                   <span>{faq.question}</span>
 
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-primary/10 text-lg text-secondary transition-transform duration-200 group-open:rotate-45">
@@ -644,7 +648,7 @@ export default function ServicesPage() {
                   </span>
                 </summary>
 
-                <p className="border-t border-primary/8 px-5 py-5 leading-7 text-body md:px-6">
+                <p className="border-t border-primary/8 px-4 py-3.5 leading-7 text-body md:px-6">
                   {faq.answer}
                 </p>
               </details>
@@ -657,31 +661,27 @@ export default function ServicesPage() {
       {/* 10. FINAL CTA                                                    */}
       {/* ================================================================ */}
 
-      <section className="soft-section px-4 pb-24 md:px-8 md:pb-32">
+      <section className="soft-section px-4 pb-12 md:px-8 md:pb-20">
         <div className="mx-auto max-w-7xl">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-primary/10 bg-secondary/10 p-8 shadow-soft md:p-14">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]" />
-
+          <div className="relative overflow-hidden rounded-2xl border border-primary/10 bg-surface p-6 md:p-9">
             <div className="relative z-10">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
                 Let&apos;s Build Better
               </p>
 
-              <h2 className="mt-4 max-w-4xl text-3xl font-medium tracking-[-0.045em] text-primary md:text-5xl">
+              <h2 className="mt-4 max-w-4xl text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl">
                 Ready to Build Smarter, More Reliable Digital Products?
               </h2>
 
-              <p className="mt-5 max-w-3xl leading-8 text-body">
+              <ContentDetails label="Discuss your requirements"><p className="mt-3 max-w-3xl text-base leading-relaxed text-body">
                 Partner with Elevro to strengthen product quality, automate
                 engineering workflows and accelerate digital innovation with
                 AI-powered engineering services.
-              </p>
-
-              <p className="mt-3 max-w-3xl leading-8 text-body">
+              </p><p className="mt-3 max-w-3xl leading-8 text-body">
                 From intelligent testing and DevOps to cloud infrastructure and
                 digital engineering, let&apos;s identify the right approach for
                 your next product challenge.
-              </p>
+              </p></ContentDetails>
 
               <Link
                 href="/contact-us"
@@ -704,9 +704,7 @@ export default function ServicesPage() {
 
 function ServicesHero() {
   return (
-    <section className="hero-soft-bg relative overflow-hidden px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-      <div className="pointer-events-none absolute -right-28 top-0 h-[32rem] w-[32rem] rounded-full bg-secondary/[0.14] blur-[130px]" />
-
+    <section className="hero-soft-bg relative overflow-hidden px-4 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         {/* LEFT */}
         <div className="relative z-10">
@@ -714,23 +712,22 @@ function ServicesHero() {
             Product Engineering Services
           </p>
 
-          <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.03] tracking-[-0.055em] text-primary md:text-6xl xl:text-7xl">
+          <h1 className="mt-5 max-w-4xl text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.12] tracking-[-0.045em] text-primary">
             AI-Powered Product Engineering Services
           </h1>
 
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-body">
+          <p className="mt-4 text-base leading-relaxed text-body md:text-lg">Build, validate and scale complete products.</p>
+          <ContentDetails label="Our engineering approach"><p>
             Accelerate digital innovation with Elevro&apos;s AI-powered product
             engineering services. From intelligent quality engineering and
             product enablement to artificial intelligence, cloud engineering and
             digital engineering, we help businesses develop, validate and
             deliver reliable, scalable digital products.
-          </p>
-
-          <p className="mt-5 max-w-3xl leading-8 text-body">
+          </p><p>
             Our engineering-driven approach combines automation, continuous
             testing, DevOps and AI-powered intelligence to improve product
             quality, streamline development and enable confident releases.
-          </p>
+          </p></ContentDetails>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -782,7 +779,7 @@ function EngineeringGraphic() {
   ];
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[560px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[420px]">
       <div className="absolute inset-[12%] rounded-full border border-primary/10 bg-primary/[0.035] backdrop-blur-xl" />
 
       <div className="absolute inset-[25%] rounded-full border border-secondary/20 bg-surface shadow-card">

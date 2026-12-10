@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { resourceGroups } from "@/lib/elevro-data";
 import Card from "@/components/Card";
 import Link from "next/link";
+import Image from "next/image";
+import ContentDetails from "@/components/ContentDetails";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
 import { ArrowRight } from "lucide-react";
 
@@ -93,14 +96,14 @@ export default async function ResourceTypePage({
   const items = resourceGroups[resourceType];
 
   return (
-    <main className="soft-section min-h-screen px-4 pb-24 pt-32 md:px-8 md:pb-28 md:pt-40">
+    <main className="soft-section min-h-screen px-4 pb-12 pt-28 md:px-8 md:pb-20 md:pt-36">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-12 max-w-3xl">
+        <header className="mb-8 max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">Resources</p>
-          <h1 className="mt-4 text-4xl font-medium tracking-tight text-primary md:text-6xl">{labels[resourceType]}</h1>
-          <p className="mt-5 text-lg leading-8 text-body">{resourceSeo[resourceType].description}</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-primary md:text-5xl">{labels[resourceType]}</h1>
+          <ContentDetails label="Overview"><p>{resourceSeo[resourceType].description}</p></ContentDetails>
         </header>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => {
             const Icon = item.icon;
             
@@ -114,18 +117,24 @@ export default async function ResourceTypePage({
                 id={type === "case-studies" ? (detail?.slug === "ble-module-sdk-validation" ? "fda-approved-ble-module-sdk-validation" : item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) : undefined}
                 className="flex h-full scroll-mt-28 flex-col"
               >
-                <span className="grid h-16 w-16 place-items-center rounded-3xl bg-secondary/[0.14]">
-                  <Icon className="h-7 w-7" />
-                </span>
+                {detail?.heroImage ? (
+                  <div className="relative mb-3 aspect-[16/9] overflow-hidden rounded-xl border border-primary/8 bg-surface">
+                    <Image src={detail.heroImage} alt={detail.heroImageAlt ?? item.title} fill sizes="(max-width: 640px) 90vw, (max-width: 1279px) 45vw, 30vw" className="object-cover" />
+                  </div>
+                ) : (
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-secondary/10 text-secondary">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                )}
 
-                <h2 className="mt-8 text-2xl font-medium leading-tight text-primary">
+                <h2 className="mt-3 text-xl font-semibold leading-snug text-primary">
                   {item.title}
                 </h2>
 
-                <p className="mt-4 leading-7 text-body">{item.summary}</p>
+                {(!detail || type === "case-studies") && <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>}
 
                 {detail && (
-                  <div className="mt-auto pt-8">
+                  <div className="mt-auto pt-5">
                     <span className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition group-hover:text-primary">
                       {type === "blogs"
                         ? "Read Insight"
@@ -157,6 +166,7 @@ export default async function ResourceTypePage({
             );
           })}
         </div>
+        {type !== "case-studies" && <DescriptionIndex items={items.filter(item => resourceDetails.some(resource => resource.type === type && resource.title === item.title)).map(({title,summary}) => ({title,text:summary}))} label="Resource summaries" />}
       </div>
     </main>
   );

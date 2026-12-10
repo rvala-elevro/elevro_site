@@ -15,7 +15,7 @@ const Card = ({
     <motion.div
       key={index}
       variants={fadeUp}
-      initial="hidden"
+      initial={false}
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       transition={{
@@ -23,10 +23,9 @@ const Card = ({
         duration: 0.95,
         ease: [0.16, 1, 0.3, 1],
       }}
-      whileHover={isNotHover ? undefined : { y: -10, scale: 1.02 }}
-      className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.055] p-5 shadow-soft"
+      whileHover={isNotHover ? undefined : { y: -3 }}
+      className="clean-card group relative flex min-w-0 flex-col rounded-2xl border border-primary/10 bg-white p-5 sm:p-6"
     >
-      <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
       {children}
     </motion.div>
   );

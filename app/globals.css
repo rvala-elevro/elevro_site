@@ -896,3 +896,56 @@ body {
     will-change: auto;
   }
 }
+
+/* Minimal light design: no content is clipped or removed for presentation. */
+.clean-card {
+  box-shadow: 0 3px 14px rgba(43,20,56,.035);
+  transition: border-color .2s ease, box-shadow .2s ease;
+  overflow-wrap: anywhere;
+}
+.clean-card:hover { border-color: rgba(112,51,79,.23); box-shadow: 0 6px 20px rgba(43,20,56,.065); }
+.content-disclosure { margin-top: 12px; border-top: 1px solid #e8dfe7; color: var(--primary); }
+.content-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; padding: 12px 0; font-size: .875rem; font-weight: 600; color: var(--secondary); }
+.content-disclosure > summary::-webkit-details-marker { display: none; }
+.content-disclosure > summary svg { flex-shrink: 0; transition: transform .2s; }
+.content-disclosure[open] > summary svg { transform: rotate(180deg); }
+.content-disclosure-body { padding: 0 0 8px; font-size: .9375rem; line-height: 1.65; color: var(--cream); }
+.content-disclosure-body > * + * { margin-top: .8em; }
+.clean-overview-grid { display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.clean-overview-grid > div { min-width: 0; border: 1px solid #e7dfe8; background: #fff; border-radius: 16px; padding: 16px; }
+.clean-overview-grid .content-disclosure { margin-top: 8px; }
+.clean-overview-grid .content-disclosure > summary { padding: 8px 0; }
+.clean-overview-grid p { overflow-wrap: anywhere; }
+.clean-page-hero { border-bottom: 1px solid #eee8ee; }
+.clean-reading { overflow-wrap: anywhere; }
+.clean-reading section[id] { scroll-margin-top: 105px; }
+.clean-reading :is(p,li) { max-width: 76ch; }
+.clean-reading table :is(p,li) { max-width: none; }
+.clean-reading figure { min-width: 0; }
+@media (max-width: 767px) {
+  .clean-overview-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clean-card, .content-disclosure > summary svg { transition: none; }
+}
+
+/* Visual-first marketing layouts. Full explanations remain in native disclosures. */
+.description-index { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 16px 24px; margin: 8px 0 0; }
+.description-index > div { min-width: 0; }
+.description-index dt { font-size: .875rem; font-weight: 650; color: var(--primary); margin-bottom: 4px; }
+.description-index dd { font-size: .875rem; line-height: 1.65; margin: 0; }
+.description-index .description-tags { margin-top: 6px; color: var(--secondary); }
+.content-disclosure { margin-top: 8px; }
+.content-disclosure > summary { width: fit-content; max-width: 100%; padding: 9px 0; gap: 8px; font-size: .8125rem; }
+.compact-feature-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,185px),1fr)); gap: 12px; }
+.compact-feature { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 14px; border: 1px solid #e7dfe8; border-radius: 12px; background: #fff; }
+.compact-feature svg { flex-shrink: 0; color: var(--secondary); }
+.compact-feature h3 { font-size: .9375rem; line-height: 1.4; font-weight: 600; color: var(--primary); }
+.compact-meta { color: var(--secondary); font-size: .75rem; font-weight: 600; }
+
+/* One- and two-sentence explanations stay visible, without a disclosure control. */
+.content-inline { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: var(--cream); max-width: 76ch; }
+.content-inline > * + * { margin-top: .35rem; }
+.content-inline > p { margin-top: 0; font-size: inherit; line-height: inherit; }
+.content-inline > p + p { margin-top: .35rem; }
+.content-inline .description-index { margin-top: 0; }

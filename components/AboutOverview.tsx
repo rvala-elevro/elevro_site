@@ -20,6 +20,8 @@ import {
 import Card from "./Card";
 import { fadeUp, staggerParent } from "@/lib/animation-variants";
 import PageCard from "./PageCard";
+import ContentDetails from "./ContentDetails";
+import DescriptionIndex from "./DescriptionIndex";
 
 const services = [
   {
@@ -134,14 +136,11 @@ export default function AboutOverviewContent() {
 
 function AboutHero() {
   return (
-    <section className="hero-soft-bg relative min-h-[92vh] overflow-hidden px-4 py-28 md:px-8 md:py-36">
-      <div className="pointer-events-none absolute -left-32 top-28 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 top-20 h-120 w-120 rounded-full bg-secondary/5 blur-[130px]" />
-
+    <section className="hero-soft-bg relative overflow-hidden px-4 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="max-w-4xl"
         >
@@ -159,14 +158,11 @@ function AboutHero() {
             Engineering confidence for products that cannot afford uncertainty.
           </motion.h1>
 
-          <motion.p
-            variants={fadeUp}
-            className="mt-7 max-w-3xl text-base font-normal leading-8 text-body md:text-lg"
-          >
+          <p className="mt-4 text-base leading-relaxed text-body">Product engineering. Quality by design.</p><ContentDetails label="Our story"><p>
             Elevro was built from a simple belief: great products deserve more
             than testing at the end. They deserve quality, automation,
             intelligence, and operational confidence from the very beginning.
-          </motion.p>
+          </p></ContentDetails>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
             <Link
@@ -197,7 +193,7 @@ function AboutHero() {
           }}
           className="surface-panel rounded-4xl border border-primary/10 p-6 shadow-soft md:p-8"
         >
-          <div className="grid gap-4">
+          <div className="grid gap-3 sm:grid-cols-2">
             {[
               ["AI-led", "Product engineering and quality systems"],
               ["Automation-first", "Scalable validation from day one"],
@@ -209,10 +205,10 @@ function AboutHero() {
                 initial={{ opacity: 0, x: 28 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.55 + index * 0.1 }}
-                className="rounded-3xl border border-primary/10 bg-primary/[0.05] p-5"
+                className="rounded-xl border border-primary/10 bg-white p-4"
               >
                 <p className="text-xl font-medium text-primary">{title}</p>
-                <p className="mt-2 text-sm leading-6 text-body">{text}</p>
+                <p className="mt-1 text-xs leading-relaxed text-body">{text}</p>
               </motion.div>
             ))}
           </div>
@@ -224,7 +220,7 @@ function AboutHero() {
 
 function StorySection() {
   return (
-    <section className="soft-section px-4 py-24 md:px-8">
+    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <ScrollTitle
           eyebrow="Company Story"
@@ -233,37 +229,40 @@ function StorySection() {
 
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
-          viewport={{ once: true, margin: "-120px" }}
+          viewport={{ once: true }}
           className="space-y-6 text-base leading-8 text-body md:text-lg"
         >
-          <motion.p variants={fadeUp}>
+          <div className="clean-overview-grid">
+            <div><Users className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Cross-functional teams</p></div>
+            <div><Cpu className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Complex product ecosystems</p></div>
+            <div><Rocket className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Release confidence</p></div>
+          </div>
+          <ContentDetails label="Read our full company story"><p>
             We are an AI-led product engineering and quality engineering company
             helping teams build, validate, automate, release, and scale modern
             digital products with confidence.
-          </motion.p>
-
-          <motion.p variants={fadeUp}>
+          </p>
+            <p>
             Our work brings together quality architects, DevOps engineers, cloud
             specialists, automation experts, and AI engineers to solve one of
             the most important challenges in product delivery: how to move fast
             without losing reliability.
-          </motion.p>
-
-          <motion.p variants={fadeUp}>
+          </p>
+            <p>
             Elevro’s foundation comes from years of hands-on experience in
             complex product environments: embedded systems, IoT platforms,
             mobile applications, cloud systems, enterprise web products,
             firmware validation, CI/CD pipelines, hardware-in-the-loop
             automation, and end-to-end product quality.
-          </motion.p>
-
-          <motion.p variants={fadeUp}>
+          </p>
+            <p>
             We have seen how product teams struggle when quality is treated as a
             phase, automation is added too late, or releases depend on manual
             confidence. Elevro exists to change that.
-          </motion.p>
+          </p>
+          </ContentDetails>
         </motion.div>
       </div>
     </section>
@@ -272,16 +271,14 @@ function StorySection() {
 
 function WhyStartedSection() {
   return (
-    <section className="soft-section-alt relative overflow-hidden px-4 py-24 md:px-8">
-      <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-secondary/[0.14] blur-[120px]" />
-
+    <section className="soft-section-alt relative overflow-hidden px-4 py-12 md:px-8 md:py-16">
       <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.9fr]">
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
-          viewport={{ once: true, margin: "-120px" }}
-          className="surface-panel rounded-4xl border border-primary/10 p-8 shadow-soft md:p-12"
+          viewport={{ once: true }}
+          className="surface-panel clean-card rounded-2xl border border-primary/10 p-6 md:p-8"
         >
           <motion.p
             variants={fadeUp}
@@ -292,47 +289,42 @@ function WhyStartedSection() {
 
           <motion.h2
             variants={fadeUp}
-            className="text-3xl font-medium tracking-[-0.03em] text-primary md:text-5xl"
+            className="text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl"
           >
             Elevro is personal.
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 text-base leading-8 text-body md:text-lg"
+            className="mt-4 text-base leading-relaxed text-body"
           >
             It comes from the experience of working deep inside real engineering
             programs where every release mattered, every defect had a cost, and
             every delay affected customers, teams, and business outcomes.
           </motion.p>
 
-          <motion.p
-            variants={fadeUp}
-            className="mt-6 text-base leading-8 text-body md:text-lg"
-          >
+          <ContentDetails label="Why this matters to product teams">
+            <p>
             After years of designing automation frameworks, building CI/CD
             pipelines, validating IoT and embedded products, supporting
             pre-sales PoCs, leading engineering teams, and working directly with
             customers on go/no-go decisions, one thing became clear: companies
             do not just need more testers or more tools.
-          </motion.p>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-6 text-base leading-8 text-body md:text-lg"
-          >
+          </p>
+            <p>
             They need a partner who understands product risk, engineering
             pressure, delivery timelines, and the responsibility of shipping
             with confidence.
-          </motion.p>
+          </p>
+          </ContentDetails>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 50, rotate: -2 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-          viewport={{ once: true, margin: "-120px" }}
+          viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col justify-center rounded-4xl border border-primary/10 bg-primary/[0.05] p-8 shadow-soft md:p-10"
+          className="flex flex-col justify-center clean-card rounded-2xl border border-primary/10 bg-white p-6 md:p-8"
         >
           <Sparkles className="h-10 w-10 text-secondary" />
 
@@ -363,7 +355,7 @@ function WhyStartedSection() {
 
 function WhatWeDoSection() {
   return (
-    <section className="soft-section px-4 py-24 md:px-8">
+    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto max-w-7xl">
         <ScrollTitle
           eyebrow="What We Do"
@@ -373,10 +365,10 @@ function WhatWeDoSection() {
 
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
-          viewport={{ once: true, margin: "-120px" }}
-          className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5"
+          viewport={{ once: true }}
+          className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
         >
           {services.map((service) => {
             const Icon = service.icon;
@@ -386,12 +378,12 @@ function WhatWeDoSection() {
                 key={service.title}
                 variants={fadeUp}
                 whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.05] p-6 shadow-soft"
+                className="clean-card rounded-xl border border-primary/10 bg-white p-4"
               >
-                <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
+                
 
                 <div className="relative">
-                  <span className="mb-8 grid h-14 w-14 place-items-center rounded-2xl bg-secondary/[0.14] text-primary">
+                  <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-secondary/[0.14] text-primary">
                     <Icon className="h-6 w-6" />
                   </span>
 
@@ -399,14 +391,13 @@ function WhatWeDoSection() {
                     {service.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-6 text-body">
-                    {service.text}
-                  </p>
+
                 </div>
               </motion.div>
             );
           })}
         </motion.div>
+      <DescriptionIndex items={services} label="Our service expertise" />
       </div>
     </section>
   );
@@ -414,7 +405,7 @@ function WhatWeDoSection() {
 
 function ApproachSection() {
   return (
-    <section className="soft-section-alt px-4 py-24 md:px-8">
+    <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <ScrollTitle
           eyebrow="Our Approach"
@@ -424,9 +415,9 @@ function ApproachSection() {
 
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
-          viewport={{ once: true, margin: "-120px" }}
+          viewport={{ once: true }}
           className="grid gap-4 sm:grid-cols-2"
         >
           {outcomes.map((item) => (
@@ -446,7 +437,7 @@ function ApproachSection() {
 }
 function WhyChoose() {
   return (
-    <section className="soft-section-alt px-4 py-24 md:px-8">
+    <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-7xl gap-12 grid-cols-1">
         <ScrollTitle
           eyebrow=""
@@ -456,30 +447,31 @@ function WhyChoose() {
 
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
-          viewport={{ once: true, margin: "-120px" }}
+          viewport={{ once: true }}
           className="grid gap-4 sm:grid-cols-2"
         >
           {important.map((item, index) => (
             <Card isNotHover index={index} key={index}>
-              <Target className="mb-8 h-7 w-7 text-secondary" />
+              <Target className="mb-3 h-6 w-6 text-secondary" />
 
-              <h3 className="text-2xl font-medium text-primary">
+              <h3 className="text-lg font-semibold text-primary">
                 {item.title}
               </h3>
 
-              <p className="mt-4 leading-7 text-body">{item.text}</p>
+              
             </Card>
           ))}
         </motion.div>
+      <DescriptionIndex items={important} label="Why Elevro" />
       </div>
     </section>
   );
 }
 function ValuesSection() {
   return (
-    <section className="soft-section px-4 py-24 md:px-8">
+    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto max-w-7xl">
         <ScrollTitle
           eyebrow="Our Values"
@@ -488,10 +480,10 @@ function ValuesSection() {
 
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
-          viewport={{ once: true, margin: "-120px" }}
-          className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+          viewport={{ once: true }}
+          className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
         >
           {values.map((value, index) => {
             return index === 0 ? (
@@ -505,27 +497,28 @@ function ValuesSection() {
                     : "bg-primary/[0.05]"
                 }`}
               >
-                <HeartHandshake className="mb-8 h-7 w-7 text-secondary" />
+                <HeartHandshake className="mb-3 h-6 w-6 text-secondary" />
 
-                <h3 className="text-2xl font-medium text-primary">
+                <h3 className="text-lg font-semibold text-primary">
                   {value.title}
                 </h3>
 
-                <p className="mt-4 leading-7 text-body">{value.text}</p>
+                
               </motion.div>
             ) : (
               <Card index={index} key={index}>
-                <HeartHandshake className="mb-8 h-7 w-7 text-secondary" />
+                <HeartHandshake className="mb-3 h-6 w-6 text-secondary" />
 
-                <h3 className="text-2xl font-medium text-primary">
+                <h3 className="text-lg font-semibold text-primary">
                   {value.title}
                 </h3>
 
-                <p className="mt-4 leading-7 text-body">{value.text}</p>
+                
               </Card>
             );
           })}
         </motion.div>
+      <DescriptionIndex items={values} label="Our principles in detail" />
       </div>
     </section>
   );
@@ -533,29 +526,29 @@ function ValuesSection() {
 
 function WhoWeAreSection() {
   return (
-    <section className="soft-section-alt px-4 py-24 md:px-8">
+    <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <motion.div
-          initial={{ opacity: 0, y: 46 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px" }}
+          viewport={{ once: true }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="surface-panel rounded-4xl border border-primary/10 p-8 shadow-soft md:p-12"
+          className="surface-panel clean-card rounded-2xl border border-primary/10 p-6 md:p-8"
         >
           <Users className="h-10 w-10 text-secondary" />
 
-          <h2 className="mt-8 text-3xl font-medium tracking-[-0.03em] text-primary md:text-5xl">
+          <h2 className="mt-8 text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl">
             We are engineers first.
           </h2>
 
-          <p className="mt-6 text-base leading-8 text-body md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-body">
             Our team understands automation frameworks, product validation,
             CI/CD, embedded systems, cloud platforms, mobile applications, AI
             testing, API validation, performance, observability, and release
             operations.
           </p>
 
-          <p className="mt-6 text-base leading-8 text-body md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-body">
             But more importantly, we understand the pressure behind delivery.
           </p>
         </motion.div>
@@ -584,21 +577,20 @@ function WhoWeAreSection() {
 
 function PromiseSection() {
   return (
-    <section className="soft-section px-4 py-24 md:px-8">
+    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
       <motion.div
-        initial={{ opacity: 0, y: 54, scale: 0.98 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, margin: "-120px" }}
+        viewport={{ once: true }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-4xl brand-panel p-8 shadow-soft md:p-14"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl brand-panel p-6 md:p-9"
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/[0.1] blur-[90px]" />
         <div className="relative z-10  max-w-4xl">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-primary">
             Our Promise
           </p>
 
-          <h2 className="text-3xl font-medium tracking-[-0.03em] leading-tight text-primary md:text-6xl">
+          <h2 className="text-2xl font-semibold tracking-[-0.035em] leading-tight text-primary md:text-4xl">
             We help you build reliable products faster.
           </h2>
 
@@ -623,7 +615,7 @@ function PromiseSection() {
             >
               <motion.div
                 className="mt-8 inline-block"
-                initial={{ opacity: 0, y: 15 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
@@ -640,7 +632,7 @@ function PromiseSection() {
                 >
                   {/* Shimmer linear highlights sliding across the background */}
                   <motion.span
-                    className="absolute inset-0 block w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
+                    className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
                     animate={{ x: ["0%", "100%"] }}
                     transition={{
                       repeat: Infinity,
@@ -683,9 +675,9 @@ function ScrollTitle({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 42 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
       className="max-w-3xl"
     >
@@ -698,9 +690,7 @@ function ScrollTitle({
       </h2>
 
       {text ? (
-        <p className="mt-5 text-base font-normal leading-8 text-body md:text-lg">
-          {text}
-        </p>
+        <ContentDetails label="Overview"><p>{text}</p></ContentDetails>
       ) : null}
     </motion.div>
   );

@@ -1,7 +1,8 @@
 // app/services/[slug]/page.tsx
 import { notFound } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Layers3 } from "lucide-react";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
+import ContentDetails from "@/components/ContentDetails";
 import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
 import { services } from "@/lib/elevro-data";
 import Card from "@/components/Card";
@@ -101,57 +102,66 @@ export default async function ServiceDetailPage({
         eyebrow="Service"
         title={seo?.h1 ?? service.title}
         text={service.hero}
+        summary={({"intelligent-quality-engineering": "AI-assisted testing across software, embedded, IoT and hardware.","product-enablement": "From product discovery to reliable, repeatable releases.","artificial-intelligence": "Practical AI for testing, automation and engineering workflows.","cloud-engineering": "Scalable cloud infrastructure and dependable operations.","digital-engineering": "Web, mobile, backend and connected product engineering."} as Record<string,string>)[slug] ?? service.hero}
       />
 
-      <section className="px-4 py-14 md:px-8">
+      <section className="px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             eyebrow="Capabilities"
             title="What Elevro delivers in this service."
           />
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[0.95fr_2fr] lg:items-start">
+          <div className="mt-10 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:items-start">
             {/* Delivery Stack Card */}
-            <div className="rounded-4xl border border-primary/10 bg-surface p-8 shadow-card lg:sticky lg:top-28">
-              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-secondary/[0.14]">
-                <Icon className="h-9 w-9" />
+            <div className="clean-card min-w-0 rounded-2xl border border-primary/10 bg-white p-5 lg:sticky lg:top-28">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/[0.10] text-secondary">
+                <Icon className="h-7 w-7" />
               </span>
 
-              <h2 className="mt-8 text-3xl font-medium">Delivery Stack</h2>
+              <h2 className="mt-4 text-xl font-semibold text-primary">Delivery Stack</h2>
 
-              <div className="mt-6 grid gap-3">
-                {service.stack.map((item) => (
+              <div className="mt-5 grid gap-2">
+                {service.stack.map((item, index) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-primary/10 bg-primary/[0.05] px-4 py-3 text-body"
+                    className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/8 bg-surface px-3 py-2.5 text-sm text-body"
                   >
-                    {item}
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-secondary/10 text-xs font-semibold text-secondary" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Capability Cards */}
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid min-w-0 content-start gap-3 sm:grid-cols-2">
               {service.capabilities.map((item, index) => (
                 <Card index={index} key={index}>
-                  <span className="grid h-8 w-8 place-items-center rounded-full border border-secondary text-secondary">
-                    ✓
-                  </span>
+                  <div className="flex items-start gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary" aria-hidden="true">
+                      <Layers3 className="h-5 w-5" />
+                    </span>
+                    <h3 className="min-w-0 pt-1 text-base font-semibold leading-snug text-primary">{item.title}</h3>
+                  </div>
 
-                  <h3 className="mt-10 text-2xl font-medium">{item.title}</h3>
-
-                  <p className="mt-5 leading-8 text-body">
-                    <CapabilityText text={item.text} />
-                  </p>
                 </Card>
               ))}
+              <div className="sm:col-span-2">
+                <ContentDetails label="Explore all technical capabilities">
+                  <dl className="description-index">
+                    {service.capabilities.map((item) => (
+                      <div key={item.title}><dt>{item.title}</dt><dd><CapabilityText text={item.text} /></dd></div>
+                    ))}
+                  </dl>
+                </ContentDetails>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-14 md:px-8 md:py-24">
+      <section className="bg-surface px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid w-full min-w-0 max-w-7xl gap-10 lg:grid-cols-2">
           <div className="min-w-0">
             <SectionTitle
@@ -159,16 +169,16 @@ export default async function ServiceDetailPage({
               title="Business and engineering impact."
             />
 
-            <ul className="mt-8 grid gap-3 sm:mt-10 sm:gap-4">
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {service.outcomes.map((item) => (
                 <li
                   key={item}
-                  className="flex min-w-0 items-center gap-4 rounded-2xl border border-primary/10 bg-white px-4 py-4 shadow-soft sm:px-5"
+                  className="flex min-w-0 items-center gap-4 clean-card rounded-xl border border-primary/10 bg-white px-4 py-3 sm:px-5"
                 >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary/[0.10] text-secondary" aria-hidden="true">
                     <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
                   </span>
-                  <span className="min-w-0 text-base font-semibold leading-relaxed text-primary [overflow-wrap:anywhere] sm:text-lg">
+                  <span className="min-w-0 text-sm font-semibold leading-snug text-primary [overflow-wrap:anywhere]">
                     {item}
                   </span>
                 </li>
@@ -182,11 +192,11 @@ export default async function ServiceDetailPage({
               title="Tools and platforms used."
             />
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2">
               {service.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-primary/10 bg-primary/[0.055] px-5 py-3 text-sm font-bold text-body"
+                  className="rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-body"
                 >
                   {tech}
                 </span>

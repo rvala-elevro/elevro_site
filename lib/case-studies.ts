@@ -1,4 +1,5 @@
 import type { ResourceDetail } from "./resource-details";
+import { caseStudyImage } from "./case-study-artwork";
 
 export type CaseStudyDetail = ResourceDetail & {
   serviceSlugs: string[];
@@ -10,6 +11,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "cloud-iot-development",
+    "heroImage": caseStudyImage("cloud-iot-development"),
+    "heroImageAlt": "Cloud-connected sensors, firmware updates, device orchestration and monitoring",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Cloud & IoT Development Case Study",
     "category": "Cloud Engineering & IoT",
     "metaTitle": "Cloud & IoT Development: FOTA and Device Management | Elevro",
@@ -160,6 +164,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "embedded-sdk-ci-cd-wifi-ble",
+    "heroImage": caseStudyImage("embedded-sdk-ci-cd-wifi-ble"),
+    "heroImageAlt": "Embedded Wi-Fi and BLE module with automated SDK build, validation and release pipeline",
+    "heroImageAspectRatio": "16 / 9",
     "title": "CI/CD for Low Power Wi-Fi & BLE IoT Module SDK",
     "category": "Embedded SDK & DevOps",
     "metaTitle": "Embedded Firmware SDK CI/CD for Wi-Fi & BLE | Elevro",
@@ -313,6 +320,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "boardfarm-hardware-automation",
+    "heroImage": caseStudyImage("boardfarm-hardware-automation"),
+    "heroImageAlt": "Parallel hardware test boards connected to automated lab orchestration and execution reporting",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Boardfarm Hardware Automation",
     "category": "Embedded Hardware Validation",
     "metaTitle": "Boardfarm Hardware Test Automation Case Study | Elevro",
@@ -456,6 +466,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "matter-iot-test-automation-framework",
+    "heroImage": caseStudyImage("matter-iot-test-automation-framework"),
+    "heroImageAlt": "Connected smart home devices, provisioning and automated interoperability validation",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Matter IoT Test Automation Framework",
     "category": "Matter & Smart Home",
     "metaTitle": "Matter IoT Test Automation Framework Case Study | Elevro",
@@ -501,9 +514,6 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       "smart-home-iot-matter",
       "consumer-electronics"
     ],
-    "heroImage": "/industries/smart-home-iot-matter.png",
-    "heroImageAlt": "Representative illustration of Matter & Smart Home",
-    "heroImageAspectRatio": "16 / 10",
     "heroImageCaption": "Representative industry illustration, not a client product photograph.",
     "sections": [
       {
@@ -611,6 +621,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "wireless-audio-product-engineering-tool",
+    "heroImage": caseStudyImage("wireless-audio-product-engineering-tool"),
+    "heroImageAlt": "Wireless audio circuit board connected to serial configuration, firmware and engineering diagnostics",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Wireless Audio Product Engineering Support Tool",
     "category": "Audio & Digital Engineering",
     "metaTitle": "Wireless Audio Product Engineering and I2C Tool | Elevro",
@@ -756,6 +769,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "smart-audio-device-test-automation",
+    "heroImage": caseStudyImage("smart-audio-device-test-automation"),
+    "heroImageAlt": "Connected television, soundbar and speaker system with automated audio validation",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Smart Audio Device Test Automation",
     "category": "Smart Audio & Consumer Electronics",
     "metaTitle": "Smart Audio Device Test Automation Case Study | Elevro",
@@ -799,9 +815,6 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       "consumer-electronics",
       "smart-home-iot-matter"
     ],
-    "heroImage": "/industries/consumer-electronics.png",
-    "heroImageAlt": "Representative illustration of Smart Audio & Consumer Electronics",
-    "heroImageAspectRatio": "16 / 10",
     "heroImageCaption": "Representative industry illustration, not a client product photograph.",
     "sections": [
       {
@@ -907,6 +920,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "android-auto-automation",
+    "heroImage": caseStudyImage("android-auto-automation"),
+    "heroImageAlt": "Smartphone connected to an in-car infotainment display with automated interface validation",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Android Auto Automation",
     "category": "Automotive & Infotainment",
     "metaTitle": "Android Auto Test Automation Case Study | Elevro",
@@ -949,9 +965,6 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "industrySlugs": [
       "automotive-infotainment"
     ],
-    "heroImage": "/industries/automotive-infotainment.png",
-    "heroImageAlt": "Representative illustration of Automotive & Infotainment",
-    "heroImageAspectRatio": "16 / 10",
     "heroImageCaption": "Representative industry illustration, not a client product photograph.",
     "sections": [
       {
@@ -1048,6 +1061,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "android-automotive-os-automation",
+    "heroImage": caseStudyImage("android-automotive-os-automation"),
+    "heroImageAlt": "Vehicle cockpit and embedded diagnostics with vehicle interface and system automation",
+    "heroImageAspectRatio": "16 / 9",
     "title": "Android Automotive OS Automation",
     "category": "Automotive Software & AAOS",
     "metaTitle": "Android Automotive OS (AAOS) Test Automation | Elevro",
@@ -1192,6 +1208,9 @@ export const caseStudyDetails: CaseStudyDetail[] = [
   {
     "type": "case-studies",
     "slug": "ble-module-sdk-validation",
+    "heroImage": caseStudyImage("ble-module-sdk-validation"),
+    "heroImageAlt": "BLE module and connected health devices with repeatable interoperability tests and engineering reports",
+    "heroImageAspectRatio": "16 / 9",
     "title": "BLE Module & SDK Validation for Connected Health Devices",
     "category": "BLE & Connected Health",
     "metaTitle": "BLE Module & SDK Validation for Connected Health | Elevro",

@@ -65,11 +65,8 @@ export default function ContactUsPage() {
         text="Share your requirement and Elevro can help with AI-powered QA, CloudOps, DevOps, IoT automation, embedded validation, protocol testing, and product enablement."
       />
 
-      <section className="soft-section relative overflow-hidden px-4 py-16 md:px-8 md:py-24">
-        <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-32 bottom-20 h-120 w-120 rounded-full bg-secondary/5 blur-[130px]" />
-
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1.08fr] md:items-start">
+      <section className="soft-section relative overflow-hidden px-4 py-10 md:px-8 md:py-16">
+        <div className="relative z-10 mx-auto grid max-w-7xl min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-start">
           <div className="grid gap-6">
             {locations.map((location, index) => (
               <LocationCard
@@ -102,20 +99,20 @@ function LocationCard({
 }) {
   return (
     <Card index={index} isNotHover>
-      <div className="relative h-95 overflow-hidden rounded-[1.6rem] border border-primary/10 bg-white">
+      <div className="relative aspect-[16/8] overflow-hidden rounded-xl border border-primary/10 bg-white">
         <Image
           src={location.image}
           alt={`${location.city} office illustration`}
           fill
-          priority={index === 0}
+          loading="lazy"
           className="object-cover transition duration-700 group-hover:scale-105"
           sizes="(max-width: 1024px) 100vw, 45vw"
         />
       </div>
 
       <div className="relative z-10 pt-2">
-        <div className="mb-1 flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/[0.05] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-secondary">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-primary/10 bg-primary/[0.05] px-3 py-2 text-xs font-medium tracking-wide text-secondary">
             <MapPin className="h-4 w-4" />
             {location.city}
           </span>
@@ -125,11 +122,11 @@ function LocationCard({
           </span>
         </div>
 
-        <h2 className="text-2xl font-medium tracking-[-0.03em] text-primary md:text-3xl">
+        <h2 className="text-xl font-semibold tracking-[-0.02em] text-primary md:text-2xl">
           {location.title}
         </h2>
 
-        <div className="mt-2 text-base leading-7 text-body">
+        <div className="mt-2 text-sm leading-relaxed text-body">
           {location.address.map((line) => (
             <p key={line}>{line}</p>
           ))}

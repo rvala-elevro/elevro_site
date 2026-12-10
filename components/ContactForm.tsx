@@ -93,11 +93,11 @@ export default function ContactForm() {
   return (
     <motion.form
       onSubmit={handleSubmit}
-      initial={{ opacity: 0, y: 45 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-      className="surface-panel rounded-4xl border flex flex-col gap-5 border-primary/10 p-6 shadow-soft md:p-8"
+      className="clean-card surface-panel min-w-0 rounded-2xl border flex flex-col gap-4 border-primary/10 p-5 md:p-7"
     >
       {/* Honeypot field */}
       <input
@@ -163,7 +163,7 @@ export default function ContactForm() {
           rows={6}
           placeholder="Tell us about your project, product, QA, automation, cloud, or engineering requirement..."
           required
-          className="w-full resize-none rounded-2xl border border-primary/10 bg-white px-4 py-4 text-body outline-none transition placeholder:text-muted focus:border-secondary"
+          className="w-full resize-none rounded-xl border border-primary/15 bg-white px-3 py-3 text-body outline-none transition placeholder:text-muted focus:border-secondary"
         />
       </div>
 
@@ -232,7 +232,7 @@ function Field({
         placeholder={placeholder}
         type={type}
         required={required}
-        className="w-full rounded-2xl border border-primary/10 bg-white px-4 py-4 text-body outline-none transition placeholder:text-muted focus:border-secondary"
+        className="w-full rounded-xl border border-primary/15 bg-white px-3 py-3 text-body outline-none transition placeholder:text-muted focus:border-secondary"
       />
     </div>
   );
