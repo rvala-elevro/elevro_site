@@ -76,19 +76,19 @@ export default async function IndustryDetailPage({
             text={industry.intro}
           />
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[0.95fr_2fr] lg:items-start">
-            <div className="rounded-4xl border border-primary/10 bg-surface p-8 shadow-card lg:sticky lg:top-28">
-              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-secondary/[0.14]">
-                <Icon className="h-9 w-9" />
+          <div className="mt-10 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:items-start">
+            <div className="clean-card min-w-0 rounded-2xl border border-primary/10 bg-white p-5 lg:sticky lg:top-28">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/10 text-secondary">
+                <Icon className="h-7 w-7" />
               </span>
 
-              <h2 className="mt-8 text-3xl font-medium">Where Elevro Helps</h2>
+              <h2 className="mt-4 text-xl font-semibold">Where Elevro Helps</h2>
 
               <div className="mt-6 grid gap-3">
                 {industry.whereElevroHelps.map((item) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-primary/10 bg-primary/[0.05] px-4 py-3 text-body"
+                    className="rounded-xl border border-primary/8 bg-surface px-3 py-2.5 text-sm text-body"
                   >
                     {item}
                   </div>
@@ -96,14 +96,15 @@ export default async function IndustryDetailPage({
               </div>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
               {industry.capabilities.map((item, index) => (
                 <Card index={index} key={item}>
-                  <span className="grid h-8 w-8 place-items-center rounded-full border border-secondary text-secondary">
-                    ✓
-                  </span>
-
-                  <h3 className="mt-10 text-2xl font-medium">{item}</h3>
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary" aria-hidden="true">
+                      <CheckCircle2 className="h-5 w-5" />
+                    </span>
+                    <h3 className="min-w-0 text-lg font-semibold leading-snug text-primary">{item}</h3>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -111,7 +112,7 @@ export default async function IndustryDetailPage({
         </div>
       </section>
 
-      <section className="soft-section-alt px-4 py-24 md:px-8">
+      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <SectionTitle
@@ -121,21 +122,21 @@ export default async function IndustryDetailPage({
             />
           </div>
 
-          <div className="surface-panel rounded-4xl border border-primary/10 p-8 shadow-soft md:p-10">
+          <div className="clean-card surface-panel rounded-2xl border border-primary/10 p-5 md:p-7">
             <Layers3 className="h-9 w-9 text-secondary" />
 
             <h3 className="mt-8 text-3xl font-medium tracking-[-0.03em] text-primary">
               Experience Summary
             </h3>
 
-            <p className="mt-6 text-lg leading-9 text-body">
+            <p className="mt-4 text-base leading-relaxed text-body">
               {industry.relevantExperience}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="soft-section px-4 py-24 md:px-8">
+      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionTitle
             eyebrow="Recommended Structure"
@@ -152,9 +153,9 @@ export default async function IndustryDetailPage({
             ].map((item) => (
               <div
                 key={item}
-                className="rounded-3xl border border-primary/10 bg-primary/[0.05] p-6"
+                className="clean-card rounded-xl border border-primary/10 bg-white p-4"
               >
-                <CheckCircle2 className="mb-6 h-6 w-6 text-secondary" />
+                <CheckCircle2 className="mb-3 h-6 w-6 text-secondary" />
                 <p className="text-lg font-medium text-primary">{item}</p>
               </div>
             ))}

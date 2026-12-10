@@ -19,15 +19,12 @@ export function PageHero({
 }) {
   return (
     <motion.section
-      className="hero-soft-bg relative min-h-[76vh] overflow-hidden px-4 py-28 md:px-8 md:py-36"
-      initial="hidden"
+      className="hero-soft-bg clean-page-hero relative overflow-hidden px-4 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36"
+      initial={false}
       animate="visible"
       variants={staggerParent}
     >
-      <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 top-20 h-[30rem] w-[30rem] rounded-full bg-secondary/5 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[120px]" />
-
+                  
       <div className="relative z-10 mx-auto max-w-7xl">
         <motion.p
           variants={fadeUp}
@@ -40,7 +37,7 @@ export function PageHero({
         <motion.h1
           variants={fadeUp}
           transition={{ duration: 1.1, ease: smoothEase }}
-          className="max-w-5xl text-[2.7rem] font-medium leading-[1.05] tracking-[-0.04em] text-primary md:text-6xl xl:text-7xl"
+          className="max-w-5xl text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.12] tracking-[-0.04em] text-primary"
         >
           {title}
         </motion.h1>
@@ -48,7 +45,7 @@ export function PageHero({
         <motion.p
           variants={fadeUp}
           transition={{ duration: 1.1, ease: smoothEase }}
-          className="mt-7 max-w-3xl text-base font-normal leading-8 text-body md:text-lg"
+          className="mt-5 max-w-3xl text-base font-normal leading-relaxed text-body md:text-lg"
         >
           {text}
         </motion.p>
@@ -90,22 +87,22 @@ export function SectionTitle({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 42 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       transition={{ duration: 1.1, ease: smoothEase }}
-      className="max-w-3xl"
+      className="max-w-3xl clean-section-title"
     >
       <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
         {eyebrow}
       </p>
 
-      <h2 className="text-3xl font-medium tracking-[-0.03em] text-primary md:text-5xl">
+      <h2 className="text-2xl font-semibold tracking-[-0.035em] text-primary sm:text-3xl md:text-4xl">
         {title}
       </h2>
 
       {text ? (
-        <p className="mt-5 text-base font-normal leading-8 text-body md:text-lg">
+        <p className="mt-3 max-w-[68ch] text-base font-normal leading-relaxed text-body">
           {text}
         </p>
       ) : null}
@@ -121,9 +118,9 @@ export function FeatureGrid({
   return (
     <motion.div
       variants={staggerParent}
-      initial="hidden"
+      initial={false}
       whileInView="visible"
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       className="grid gap-5 md:grid-cols-2"
     >
       {items.map((item) => (
@@ -131,21 +128,21 @@ export function FeatureGrid({
           key={item.title}
           variants={fadeUp}
           // transition={{ duration: 0.8, ease: smoothEase }}
-          whileHover={{ y: -8, scale: 1.015 }}
-          className="group relative overflow-hidden rounded-[2rem] border border-primary/10 bg-primary/[0.055] p-6 shadow-soft"
+          whileHover={{ y: -3 }}
+          className="clean-card group relative min-w-0 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6"
         >
-          <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
+          
 
           <div className="relative z-10">
-            <span className="mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-secondary/[0.14]">
+            <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl bg-secondary/[0.14]">
               <CheckCircle2 className="h-6 w-6 text-primary" />
             </span>
 
-            <h3 className="text-2xl font-medium tracking-[-0.02em] text-primary">
+            <h3 className="text-xl font-semibold tracking-[-0.02em] text-primary">
               {item.title}
             </h3>
 
-            <p className="mt-4 text-base font-normal leading-7 text-body">
+            <p className="mt-2 text-sm font-normal leading-relaxed text-body">
               {item.text}
             </p>
           </div>
@@ -157,20 +154,18 @@ export function FeatureGrid({
 
 export function PageCTA() {
   return (
-    <section className="soft-section px-4 py-24 md:px-8">
+    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
       <motion.div
-        initial={{ opacity: 0, y: 54, scale: 0.98 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, margin: "-120px" }}
+        viewport={{ once: true }}
         transition={{ duration: 1.1, ease: smoothEase }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] brand-panel p-8 shadow-soft md:p-14"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl brand-panel p-6 md:p-10"
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/[0.1] blur-[90px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-20 h-80 w-80 rounded-full bg-secondary/5 blur-[110px]" />
-
+                
         <motion.div
           variants={staggerParent}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true }}
           className="relative z-10 max-w-3xl"
@@ -184,7 +179,7 @@ export function PageCTA() {
 
           <motion.h2
             variants={fadeUp}
-            className="text-3xl font-medium tracking-[-0.03em] leading-tight text-primary md:text-6xl"
+            className="text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary md:text-4xl"
           >
             Ready to turn engineering complexity into intelligent automation?
           </motion.h2>
@@ -207,7 +202,7 @@ export function PageCTA() {
             >
               <motion.div
                 className="mt-8 inline-block"
-                initial={{ opacity: 0, y: 15 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
@@ -224,7 +219,7 @@ export function PageCTA() {
                 >
                   {/* Shimmer linear highlights sliding across the background */}
                   <motion.span
-                    className="absolute inset-0 block w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
+                    className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
                     animate={{ x: ["0%", "100%"] }}
                     transition={{
                       repeat: Infinity,

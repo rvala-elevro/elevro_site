@@ -20,9 +20,9 @@ const PageCard = ({ cards, page }: { cards: Cards[]; page: string }) => {
   return (
     <motion.div
       variants={staggerParent}
-      initial="hidden"
+      initial={false}
       whileInView="visible"
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       className="grid gap-5"
     >
       {cards.map((item, index) => {
@@ -32,13 +32,13 @@ const PageCard = ({ cards, page }: { cards: Cards[]; page: string }) => {
           <motion.div
             key={item.title}
             variants={fadeUp}
-            className="rounded-4xl border border-primary/10 bg-primary/[0.05] p-5 shadow-soft"
+            className="clean-card rounded-2xl border border-primary/10 bg-white p-5"
           >
             <Icon className="h-7 w-7 text-secondary" />
-            <h3 className="mt-5 text-2xl font-medium text-primary">
+            <h3 className="mt-3 text-xl font-semibold text-primary">
               {item.title}
             </h3>
-            <p className="mt-3 leading-7 text-body">{item.text}</p>
+            <p className="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
           </motion.div>
         );
       })}

@@ -9,17 +9,17 @@ export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serv
   );
   if (!studies.length) return null;
   return (
-    <section className="soft-section px-4 py-16 md:px-8 md:py-24" aria-labelledby="related-case-studies">
+    <section className="soft-section px-4 py-12 md:px-8 md:py-16" aria-labelledby="related-case-studies">
       <div className="mx-auto max-w-7xl">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">Engineering Portfolio</p>
         <h2 id="related-case-studies" className="mt-4 text-3xl font-medium text-primary md:text-4xl">Related Engineering Case Studies</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {studies.map((study) => (
-            <Link key={study.slug} href={`/resources/case-studies/${study.slug}`} className="surface-panel rounded-3xl border border-primary/10 p-6 transition hover:border-secondary/40">
+            <Link key={study.slug} href={`/resources/case-studies/${study.slug}`} className="clean-card surface-panel flex min-w-0 flex-col rounded-2xl border border-primary/10 p-5 transition hover:border-secondary/40">
               <p className="text-xs uppercase tracking-wide text-secondary">{study.category}</p>
-              <h3 className="mt-4 text-xl font-medium text-primary">{study.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-body">{study.excerpt}</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary">Read Case Study <ArrowRight className="h-4 w-4" /></span>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">{study.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-body">{study.excerpt}</p>
+              <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">Read Case Study <ArrowRight className="h-4 w-4" /></span>
             </Link>
           ))}
         </div>

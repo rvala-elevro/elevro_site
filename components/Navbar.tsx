@@ -149,7 +149,7 @@ export default function Navbar() {
 
   return (
     <header className="nav-animate fixed left-0 right-0 top-0 z-50 px-3 py-3 sm:px-4 sm:py-4 md:px-8">
-      <nav className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-3 rounded-full border border-primary/12 bg-white px-3 py-2.5 shadow-soft backdrop-blur-xl sm:px-4 sm:py-3 md:px-6">
+      <nav className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-3 rounded-full border border-primary/12 bg-white px-3 py-2.5 shadow-sm sm:px-4 sm:py-3 md:px-6">
         {/* Logo */}
         <Link
           href="/"
@@ -339,7 +339,7 @@ export default function Navbar() {
       {/* -------------------------------------------------------------- */}
 
       {isOpen && (
-        <div className="relative mx-auto mt-3 max-w-7xl overflow-hidden rounded-[1.6rem] border border-primary/10 bg-white p-5 shadow-soft backdrop-blur-xl lg:hidden">
+        <div className="relative mx-auto mt-3 max-w-7xl overflow-hidden rounded-2xl border border-primary/10 bg-white p-4 shadow-card lg:hidden">
           <div className="pointer-events-none absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl" />
 
           <div className="relative z-10 flex max-h-[calc(100dvh-150px)] min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain pr-1">

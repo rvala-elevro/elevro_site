@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Fragment } from "react";
+import ContentDetails from "@/components/ContentDetails";
 import {
   ArrowLeft,
   ArrowRight,
@@ -242,8 +243,6 @@ function ResourceStructuredData({
 function TalkToElevro() {
   return (
     <section className="relative mt-14 overflow-hidden rounded-[2rem] border border-primary/10 bg-secondary/10 p-7 shadow-soft md:p-10">
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-secondary/[0.14] blur-[90px]" />
-
       <div className="relative z-10">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
           Talk to Elevro
@@ -308,15 +307,15 @@ export default async function ResourceDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-x-clip">
       <ResourceStructuredData resource={resource} />
       <article>
         <ResourceHero resource={resource} />
 
-        <section className="soft-section px-4 py-16 md:px-8 md:py-24">
-          <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <section className="soft-section px-4 py-10 md:px-8 md:py-16">
+          <div className="mx-auto grid max-w-6xl min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
             {/* Article */}
-            <div className="min-w-0">
+            <div className="clean-reading min-w-0">
               <ArticleSections sections={resource.sections} />
 
               <AuthorBio resource={resource} />
@@ -349,14 +348,10 @@ function ResourceHero({
 }) {
   const breadcrumbs = getResourceBreadcrumbs(resource);
   return (
-    <section className="hero-soft-bg relative overflow-hidden px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-      <div className="pointer-events-none absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-secondary/[0.14] blur-[130px]" />
-
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
-
+    <section className="hero-soft-bg clean-page-hero relative overflow-hidden px-4 pb-10 pt-28 md:px-8 md:pb-14 md:pt-36">
       <div className="relative z-10 mx-auto max-w-5xl">
         {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-7 text-sm leading-6 text-body">
+          <nav aria-label="Breadcrumb" className="mb-4 text-sm leading-6 text-body">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {breadcrumbs.map(({ name, item }, index) => {
                 const url = new URL(item);
@@ -381,21 +376,21 @@ function ResourceHero({
           Back to {formatResourceType(resource.type)}
         </Link>
 
-        <p className="mt-12 text-xs font-medium uppercase tracking-[0.2em] text-secondary">
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-secondary">
           {resource.category}
         </p>
 
-        <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.05em] text-primary md:text-6xl xl:text-7xl">
+        <h1 className="mt-3 max-w-4xl text-[clamp(1.9rem,4.8vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-primary">
           {resource.title}
         </h1>
 
         {resource.answerSummary ? (
-          <div className="mt-7 max-w-3xl">
-            <p className="text-lg leading-8 text-body md:text-xl">{resource.answerSummary.definition}</p>
-            <div className="mt-6 rounded-2xl border border-primary/10 bg-primary/[0.045] p-5 md:p-6">
+          <div className="mt-5 max-w-3xl">
+            <p className="text-base leading-relaxed text-body md:text-lg">{resource.answerSummary.definition}</p>
+            <div className="mt-4 rounded-xl border border-primary/10 bg-white p-4 md:p-5">
               <p className="text-sm font-medium text-secondary">Key takeaways</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-body">
-                {resource.answerSummary.takeaways.map((takeaway) => <li key={takeaway}>{takeaway}</li>)}
+              <ul className="mt-3 grid gap-3 text-sm leading-relaxed text-body">
+                {resource.answerSummary.takeaways.map((takeaway) => <li key={takeaway} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" /><span>{takeaway}</span></li>)}
               </ul>
             </div>
           </div>
@@ -405,7 +400,7 @@ function ResourceHero({
           </p>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-body">
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-body">
           {resource.datePublished ? (
             <span>Published <time dateTime={resource.datePublished}>{resource.publishedAt}</time></span>
           ) : <span>{resource.publishedAt}</span>}
@@ -430,12 +425,14 @@ function ResourceHero({
         {resource.author && (
           <div className="mt-4 max-w-3xl text-sm leading-7 text-body">
             <p className="font-medium text-body">{resource.author.role}</p>
-            {resource.author.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <ContentDetails label="About the author">
+              {resource.author.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </ContentDetails>
             {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} className="text-secondary hover:text-primary">LinkedIn profile</a>}
           </div>
         )}
         {resource.heroImage && (
-          <figure className="mt-12">
+          <figure className="mt-7">
             <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
               <div
                 className="relative aspect-[2/1] overflow-hidden rounded-[1.6rem]"
@@ -495,9 +492,6 @@ function RepeatableLabDiagram() {
     <figure className="my-14">
       <div className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-primary/[0.045] p-5 shadow-soft md:p-8">
         {/* soft Elevro glow */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-16 h-72 w-72 rounded-full bg-secondary/5 blur-[100px]" />
-
         <div className="relative z-10">
           <div className="text-center">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
@@ -679,9 +673,6 @@ function ReleaseDecisionDiagram() {
   return (
     <figure className="my-14">
       <div className="relative overflow-hidden rounded-[2rem] border border-primary/10 bg-primary/[0.045] p-5 shadow-soft md:p-8">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-secondary/5 blur-[100px]" />
-        <div className="pointer-events-none absolute -bottom-20 right-0 h-64 w-64 rounded-full bg-secondary/[0.14] blur-[90px]" />
-
         <div className="relative z-10">
           <div className="text-center">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
@@ -863,7 +854,7 @@ function ArticleSections({
 
     // Untitled blocks continue the preceding topic without advancing its label.
     return !hasHeading && topicNumber > 0 ? (
-      <div key={`${section.type}-${index}`} className="pl-11">
+      <div key={`${section.type}-${index}`} className="sm:pl-8">
         {content}
       </div>
     ) : content;
@@ -898,7 +889,7 @@ function RenderSection({
       );
     case "contents":
       return (
-        <nav aria-label="Table of contents" className="surface-panel mb-12 rounded-3xl border border-primary/10 px-6 py-5 md:px-8 md:py-6">
+        <nav aria-label="Table of contents" className="surface-panel mb-8 rounded-xl border border-primary/10 px-4 py-4 md:px-5">
           <p className="font-medium text-primary">Table of contents</p>
           <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-body sm:grid-cols-2">
             {section.items.map(({ id, label }) => (
@@ -944,7 +935,7 @@ function RenderSection({
     case "text":
       return (
         <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
-          <div className="space-y-5">
+          <div className="space-y-4">
             {section.paragraphs.map((paragraph, paragraphIndex) => (
               <p key={paragraphIndex}>
                 <RichContent content={paragraph} />
@@ -956,8 +947,8 @@ function RenderSection({
 
     case "callout":
       return (
-        <div className="my-10 overflow-hidden rounded-[2rem] border border-secondary/20 bg-secondary/10">
-          <div className="border-l-4 border-secondary p-7 md:p-9">
+        <div className="my-7 overflow-hidden rounded-xl border border-secondary/20 bg-secondary/10">
+          <div className="border-l-4 border-secondary p-4 md:p-6">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
               {section.label}
             </p>
@@ -995,7 +986,7 @@ function RenderSection({
             {section.items.map((item, stepIndex) => (
               <div
                 key={stepIndex}
-                className="flex gap-4 rounded-[1.5rem] border border-primary/10 bg-primary/[0.045] p-5 md:p-6"
+                className="flex gap-3 rounded-xl border border-primary/10 bg-white p-4"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary/10 text-sm font-medium text-secondary">
                   {stepIndex + 1}
@@ -1018,7 +1009,7 @@ function RenderSection({
       );
     case "image":
       return (
-        <figure className="my-12">
+        <figure className="my-8">
           <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
             <div
               className="relative aspect-[16/8] overflow-hidden rounded-[1.6rem] bg-surface"
@@ -1095,9 +1086,9 @@ function ArticleSection({
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <section id={id} className={`border-t border-primary/8 py-12 first:border-t-0 first:pt-0${id ? " scroll-mt-28" : ""}`}>
+    <section id={id} className={`border-t border-primary/8 py-8 first:border-t-0 first:pt-0${id ? " scroll-mt-28" : ""}`}>
       {title && (
-        <div className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3">
+        <div className="grid grid-cols-[1.4rem_minmax(0,1fr)] items-baseline gap-x-2">
           <span className="text-sm font-medium tabular-nums text-secondary">
             {label}
           </span>
@@ -1113,7 +1104,7 @@ function ArticleSection({
       <div
         className={
           title
-            ? "mt-7 pl-11 text-base leading-8 text-body"
+            ? "mt-4 text-base leading-[1.75] text-body sm:pl-8"
             : "text-base leading-8 text-body"
         }
       >

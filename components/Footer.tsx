@@ -80,7 +80,7 @@ const services = [
 ];
 const Footer = () => {
   return (
-    <footer className="border-t border-primary/10 bg-surface px-4 py-12 md:px-8">
+    <footer className="border-t border-primary/10 bg-white px-4 py-10 md:px-8">
       <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 lg:gap-10 lg:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,0.8fr))]">
         <div className="col-span-2 min-w-0 md:col-span-4 lg:col-span-1">
           <div className="flex items-center gap-3">
@@ -118,7 +118,7 @@ const Footer = () => {
           ]}
         />
       </div>
-      <div className="flex mx-auto mt-10 gap-3 md:flex-row flex-col-reverse border-t border-primary/10 pt-4 justify-between max-w-7xl">
+      <div className="flex mx-auto mt-8 gap-3 md:flex-row flex-col-reverse border-t border-primary/10 pt-4 justify-between max-w-7xl">
         <span className="  self-start  text-sm text-body">
           © 2026 Elevro. All rights reserved.
         </span>

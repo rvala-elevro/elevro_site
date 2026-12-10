@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 // 1. Add these icons in your lucide-react import
 
 import {
@@ -24,7 +24,6 @@ import {
   TestTubeDiagonal,
 } from "lucide-react";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
-import LogoPreloader from "@/components/LogoPreloader";
 import { fadeUp } from "@/lib/animation-variants";
 
 const services = [
@@ -118,44 +117,8 @@ const clients = [
   "QualifyX",
 ];
 
-let hasHomeLoaderShown = false;
 export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogPreview[] }) {
-  const [showLoader, setShowLoader] = useState(() => !hasHomeLoaderShown);
   useEffect(() => {
-    if (!showLoader) return;
-
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!desktop.matches || reduced.matches) {
-      setShowLoader(false);
-      return;
-    }
-
-    hasHomeLoaderShown = true;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const finish = () => {
-      setShowLoader(false);
-      document.body.style.overflow = previousOverflow;
-    };
-    const timer = setTimeout(finish, 2300);
-    const onPreferenceChange = () => {
-      if (!desktop.matches || reduced.matches) finish();
-    };
-    desktop.addEventListener("change", onPreferenceChange);
-    reduced.addEventListener("change", onPreferenceChange);
-
-    return () => {
-      clearTimeout(timer);
-      desktop.removeEventListener("change", onPreferenceChange);
-      reduced.removeEventListener("change", onPreferenceChange);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (showLoader) return;
-
     gsap.registerPlugin(ScrollTrigger);
 
     const media = gsap.matchMedia();
@@ -242,28 +205,18 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
     });
 
     return () => media.revert();
-  }, [showLoader]);
+  }, []);
 
   return (
-    <>
-      <AnimatePresence mode="wait">
-        {showLoader ? <HomeLoader /> : null}
-      </AnimatePresence>
-
-      <main
-        className={`home-page min-h-screen min-w-0 w-full flex flex-col text-body ${
-          showLoader ? "lg:pointer-events-none lg:opacity-0 motion-reduce:!opacity-100 motion-reduce:!pointer-events-auto" : "opacity-100"
-        }`}
-      >
-        <Hero />
-        <Services />
-        <Evolution />
-        <Industries />
-        <Resources blogs={latestBlogs} />
-        <About />
-        <CTA />
-      </main>
-    </>
+    <main className="home-page min-h-screen min-w-0 w-full flex flex-col text-body">
+      <Hero />
+      <Services />
+      <Evolution />
+      <Industries />
+      <Resources blogs={latestBlogs} />
+      <About />
+      <CTA />
+    </main>
   );
 }
 
@@ -271,16 +224,8 @@ function Hero() {
   return (
     <section
       id="home"
-      className="hero-parallax hero-soft-bg relative min-w-0 w-full overflow-hidden px-4 flex flex-col items-center justify-center pt-28 pb-10 sm:pb-14 lg:min-h-screen lg:pt-24 lg:pb-16 lg:px-8"
+      className="hero-parallax hero-soft-bg relative min-w-0 w-full overflow-hidden px-4 flex flex-col items-center justify-center pt-28 pb-10 sm:pb-14 lg:pt-32 lg:pb-16 lg:px-8"
     >
-      <div
-        className="pointer-events-none absolute -left-32 top-28 h-95 w-95 rounded-full bg-secondary/5 blur-[120px]"
-      />
-
-      <div
-        className="pointer-events-none absolute -right-32 top-28 h-120 w-120 rounded-full bg-secondary/5 blur-[130px]"
-      />
-
       <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-center gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
         {/* Hero Text Content Container */}
         <div
@@ -372,14 +317,14 @@ function Services() {
                 data-home-reveal
                 key={service.title}
                 variants={fadeUp}
-                initial="hidden"
+                initial={false}
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ delay: index * 0.07, duration: 0.55 }}
-                whileHover={{ y: -10, scale: 1.02 }}
-                className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.055] p-6 shadow-soft"
+                whileHover={{ y: -3 }}
+                className="clean-card group relative min-w-0 rounded-2xl border border-primary/10 bg-white p-5"
               >
-                <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
+                
 
                 {/* Container must have h-full and flex-col */}
                 <div className="relative flex flex-col gap-4 h-full">
@@ -416,14 +361,6 @@ function Services() {
 function Evolution() {
   return (
     <section className="soft-section relative overflow-hidden px-4 py-12 md:px-8">
-      <div
-        data-parallax="-0.12"
-        className="pointer-events-none absolute left-10 top-10 h-72 w-72 rounded-full bg-secondary/[0.14] blur-[100px]"
-      />
-      <div
-        data-parallax="0.14"
-        className="pointer-events-none absolute bottom-20 right-10 h-96 w-96 rounded-full bg-primary/[0.1] blur-[120px]"
-      />
       <div className="reveal surface-panel relative mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 overflow-hidden rounded-4xl border border-primary/10 shadow-soft lg:grid-cols-2">
         <div className="min-w-0 p-5 sm:p-8 md:p-12">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.32em] text-secondary">
@@ -461,7 +398,7 @@ function Evolution() {
               <motion.div
                 data-home-reveal
                 key={service.title}
-                initial={{ opacity: 0, x: 30 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
@@ -484,16 +421,6 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
       id="resources"
       className="soft-section relative overflow-hidden px-4 py-12 md:px-8"
     >
-      <div
-        data-parallax="-0.08"
-        className="pointer-events-none absolute right-20 top-10 h-80 w-80 rounded-full bg-secondary/[0.14] blur-[100px]"
-      />
-
-      <div
-        data-parallax="0.12"
-        className="pointer-events-none absolute left-10 bottom-10 h-72 w-72 rounded-full bg-primary/[0.1] blur-[100px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Resources"
@@ -506,14 +433,14 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
               data-home-reveal
               key={resource.href}
               variants={fadeUp}
-              initial="hidden"
+              initial={false}
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               transition={{ delay: index * 0.07, duration: 0.55 }}
-              whileHover={{ y: -10, scale: 1.02 }}
-              className="group relative overflow-hidden rounded-[1.6rem] border border-primary/10 bg-primary/[0.055] p-6 shadow-soft"
+              whileHover={{ y: -3 }}
+              className="clean-card group relative min-w-0 rounded-2xl border border-primary/10 bg-white p-5"
             >
-              <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
+              
               <div className="relative flex h-full flex-col items-start gap-4">
                 <span className="inline-flex items-center gap-2 rounded-full bg-secondary/[0.14] px-4 py-2 text-sm font-bold text-primary">
                   <FileText className="h-4 w-4" /> Blog
@@ -615,7 +542,7 @@ function CTA() {
           <motion.div
             data-home-reveal
             className="mt-8 inline-block max-w-full"
-            initial={{ opacity: 0, y: 15 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -632,7 +559,7 @@ function CTA() {
             >
               {/* Shimmer linear highlights sliding across the background */}
               <motion.span
-                className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent lg:block motion-reduce:!hidden"
+                className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
                 animate={{ x: ["0%", "100%"] }}
                 transition={{
                   repeat: Infinity,
@@ -677,79 +604,23 @@ function SectionHeader({
         {eyebrow}
       </p>
 
-      <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-primary md:text-5xl">
+      <h2 className="text-2xl leading-tight font-semibold tracking-[-0.03em] text-primary md:text-4xl">
         {title}
       </h2>
 
-      <p className="mt-5 text-base font-normal leading-8 text-body md:text-lg">
+      <p className="mt-3 text-sm font-normal leading-relaxed text-body md:text-lg">
         {text}
       </p>
     </div>
   );
 }
 
-function HomeLoader() {
-  return (
-    <motion.div
-      className="fixed inset-0 z-[9999] hidden place-items-center overflow-hidden bg-surface lg:grid motion-reduce:!hidden"
-      initial={{ opacity: 1 }}
-      exit={{
-        opacity: 0,
-        y: -40,
-        transition: {
-          duration: 0.75,
-          ease: [0.16, 1, 0.3, 1],
-        },
-      }}
-    >
-      <div className="absolute inset-0 loader-gradient" />
-
-      <motion.div
-        className="relative z-10 flex w-[280px] flex-col items-center gap-7 sm:w-[420px] md:w-[560px]"
-        initial={{ opacity: 0, y: 60, scale: 0.95 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          scale: 1,
-        }}
-        transition={{
-          duration: 0.9,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-      >
-        <LogoPreloader />
-
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-primary/[0.12]">
-          <motion.div
-            className="h-full rounded-full bg-secondary"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{
-              duration: 1.65,
-              ease: "easeInOut",
-              delay: 0.25,
-            }}
-          />
-        </div>
-
-        <p className="text-center text-xs font-normal uppercase tracking-[0.35em] text-primary">
-          Intelligent Product Enablement
-        </p>
-      </motion.div>
-    </motion.div>
-  );
-}
-// 4. Add this component anywhere below Solutions() or before Resources()
-
 function Industries() {
   return (
     <section
       id="industries"
-      className="soft-section relative overflow-hidden px-4 py-12 md:py-24 md:px-8"
+      className="soft-section relative overflow-hidden px-4 py-12 md:py-16 md:px-8"
     >
-      <div className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-20 h-[30rem] w-[30rem] rounded-full bg-secondary/5 blur-[130px]" />
-
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Industries We Serve"
@@ -759,7 +630,7 @@ function Industries() {
 
         <motion.div
           data-home-reveal
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-120px" }}
           variants={{
@@ -799,9 +670,9 @@ function Industries() {
                   y: -10,
                   scale: 1.015,
                 }}
-                className="group relative min-w-0 min-h-0 sm:min-h-[330px] overflow-hidden rounded-4xl border border-primary/10 bg-primary/[0.055] p-7 shadow-soft"
+                className="clean-card group relative min-w-0 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6"
               >
-                <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary/[0.14] blur-2xl transition group-hover:bg-secondary/[0.14]" />
+                
 
                 <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
 
@@ -816,7 +687,7 @@ function Industries() {
                     </span>
                   </div>
 
-                  <h3 className="mt-6 sm:mt-10 text-2xl font-medium leading-tight tracking-[-0.02em] text-primary">
+                  <h3 className="mt-4 text-xl font-semibold leading-tight tracking-[-0.02em] text-primary">
                     {industry.title}
                   </h3>
 
@@ -831,7 +702,7 @@ function Industries() {
 
         <motion.div
           data-home-reveal
-          initial={{ opacity: 0, y: 42 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-120px" }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
