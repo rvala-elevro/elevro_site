@@ -242,8 +242,8 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
   return (
     <main className="home-page min-h-screen min-w-0 w-full flex flex-col text-body">
       <Hero />
-      <Services />
       <Evolution />
+      <Services />
       <Industries />
       <Resources blogs={latestBlogs} />
       <About />
