@@ -23,6 +23,7 @@
   line-height: 1.25;
   cursor: pointer;
 }
+.stop > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .station {
   z-index: 1;
   display: grid;
@@ -44,7 +45,7 @@
   display: none;
   min-width: 0;
   grid-column: 1 / -1;
-  grid-row: 3;
+  grid-row: var(--panel-row);
   margin-top: .5rem;
   overflow: hidden;
   border: 1px solid #e5dce4;
@@ -61,18 +62,32 @@
   background-image: radial-gradient(var(--dot) .7px, transparent .8px);
   background-size: 13px 13px;
 }
-.discover { --wash: #f6eef3; --dot: #d5c3d0; }
-.prototype { --wash: #f3eff7; --dot: #cfc5d6; }
-.architect { --wash: #eaf4ef; --dot: #c4d8cd; }
-.validate { --wash: #edf2f8; --dot: #c7d4dd; }
+.rose { --wash: #f6eef3; --dot: #d5c3d0; --diagram-ink: #70334f; --diagram-line: #a77c96; }
+.violet { --wash: #f3eff7; --dot: #cfc5d6; --diagram-ink: #64436f; --diagram-line: #9c84a7; }
+.green { --wash: #eaf4ef; --dot: #c4d8cd; --diagram-ink: #32665a; --diagram-line: #799e93; }
+.blue { --wash: #edf2f8; --dot: #c7d4dd; --diagram-ink: #385d84; --diagram-line: #849bb6; }
 .detail { padding: 1.25rem; }
 .outcome { display: flex; align-items: center; gap: .7rem; padding: .85rem 1.25rem; background: #eff6f2; color: #244b40; line-height: 1.5; }
 .outcome strong { margin-right: .45rem; }
 @media (min-width: 700px) {
-  .roadmap { grid-template-columns: minmax(11rem, .36fr) minmax(0, 1fr); column-gap: 1.5rem; row-gap: 0; }
+  .roadmap {
+    position: relative;
+    grid-template-columns: minmax(11rem, .36fr) minmax(0, 1fr);
+    grid-template-rows: repeat(var(--stage-count), minmax(3rem, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 0;
+  }
+  .roadmap::before {
+    position: absolute;
+    inset-block: calc(50% / var(--stage-count));
+    left: calc(.65rem + .95rem + 1px);
+    width: 1px;
+    background: #d8c8d1;
+    content: "";
+    pointer-events: none;
+  }
   .stop { grid-column: 1; grid-row: var(--row); align-self: center; }
-  .stop:not(:last-of-type)::after { position: absolute; top: 50%; left: 1.58rem; width: 1px; height: calc(100% + 3rem); background: #d8c8d1; content: ""; pointer-events: none; }
-  .panel { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  .panel { grid-column: 2; grid-row: 1 / span var(--stage-count); margin: 0; }
   .art { min-height: 10rem; }
 }
 @media (min-width: 1000px) {
@@ -86,6 +101,6 @@
 }
 @media print {
   .roadmap { display: block; }
-  .stop { display: none; }
+  .stop, .roadmap::before { display: none; }
   .panel { display: grid; margin: 1rem 0; break-inside: avoid; }
 }

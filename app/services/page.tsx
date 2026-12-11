@@ -10,7 +10,8 @@ import {
   FileText,
 } from "lucide-react";
 import DescriptionIndex from "@/components/DescriptionIndex";
-import ProductLifecycle from "@/components/ProductLifecycle";
+import ServiceRoadmap from "@/components/ServiceRoadmap";
+import { lifecycleRoadmap } from "@/lib/product-lifecycle";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { PageCTA } from "@/components/PageBlocks";
 import { industries } from "@/lib/elevro-data";
@@ -122,6 +123,9 @@ export default function ServicesPage() {
               <Link href="#core-services" className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
                 Explore Services <ArrowDown className="size-4" aria-hidden="true" />
               </Link>
+              <Link href="#lifecycle" className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-secondary hover:underline">
+                Explore the roadmap <ArrowDown className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
@@ -141,14 +145,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="lifecycle" aria-labelledby="lifecycle-heading" className="scroll-mt-24 px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="lifecycle-heading" className="mb-6 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-            From discovery to production and scale
-          </h2>
-          <ProductLifecycle />
-        </div>
-      </section>
+      <ServiceRoadmap roadmap={lifecycleRoadmap} headingId="lifecycle-heading" />
 
       <section id="core-services" aria-labelledby="core-services-heading" className="soft-section-alt scroll-mt-24 px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
         <div className="mx-auto max-w-7xl">

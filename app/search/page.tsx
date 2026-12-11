@@ -4,7 +4,9 @@ import { industries } from "@/lib/elevro-data";
 import { resourceDetails } from "@/lib/resource-details";
 import { automationSections, serviceLinks, serviceOfferings } from "@/lib/service-catalog";
 import { reusableAccelerators } from "@/lib/resource-navigation";
+import { serviceRoadmaps } from "@/lib/service-roadmaps";
 import { serviceDetails } from "@/lib/service-details";
+import { seoPages } from "@/lib/site-config";
 import type { SearchEntry } from "@/lib/site-search";
 
 export const metadata: Metadata = {
@@ -18,12 +20,11 @@ const resourceLabels = { blogs: "Blogs", "case-studies": "Case studies", whitepa
 const entries: SearchEntry[] = [
   { title: "Home", href: "/", category: "Company", keywords: "AI-powered product engineering company" },
   { title: "Services", href: "/services", category: "Engineering", keywords: "end-to-end product engineering service catalog" },
-  { title: "Product engineering lifecycle", href: "/services#lifecycle", category: "Engineering", keywords: "discovery design development validation launch release scale" },
+  { title: "Product engineering lifecycle", href: "/services#lifecycle", category: "Engineering", keywords: "roadmap discovery design development validation launch release scale" },
   { title: "Industries", href: "/industries", category: "Engineering", keywords: "industries we serve" },
   { title: "About Elevro", href: "/about-us", category: "Company", keywords: "team company founder Rahul Vala" },
   { title: "Company story and values", href: "/about-us#company-story", category: "Company", keywords: "culture ownership partnership people growth learning teamwork" },
   { title: "Why work with Elevro", href: "/careers#why-work-with-elevro", category: "Careers", keywords: "culture careers work teams values" },
-  { title: "Product strategy roadmap", href: `${serviceLinks.strategy.href}#strategy-roadmap`, category: "Services", keywords: "technical scope outcomes tools discovery UX MVP system architecture feasibility delivery" },
   { title: "Careers", href: "/careers", category: "Company", keywords: "jobs hiring open positions openings roles apply Keka" },
   { title: "Contact Us", href: "/contact-us", category: "Company", keywords: "enquiry message phone email address office Ahmedabad Austin" },
   ...Object.entries(resourceLabels).map(([slug, title]) => ({ title, href: `/resources/${slug}`, category: "Resources" })),
@@ -34,6 +35,16 @@ const entries: SearchEntry[] = [
       href,
       category: "Services",
       keywords: [...highlights, ...capabilities.map(({ title }) => title), ...tools].join(" "),
+    };
+  }),
+  ...serviceOfferings.map(({ slug, label, href }) => {
+    const { id, title, stages } = serviceRoadmaps[slug];
+    return {
+      title: slug === serviceLinks.strategy.slug ? "Product strategy roadmap" : `${label} roadmap`,
+      href: `${href}#${id}`,
+      category: "Services",
+      keywords: [label, title, seoPages.services[slug].metaDescription, "technical scope outcomes tools",
+        ...stages.flatMap(stage => [stage.label, stage.title, ...stage.tools])].join(" "),
     };
   }),
   {
