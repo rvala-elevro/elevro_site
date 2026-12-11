@@ -62,11 +62,15 @@ export default function ContactUsPage() {
       <PageHero
         eyebrow="Contact Us"
         title="Let’s discuss your product."
-        text="Share your product goals, current stage and the expertise you need. Elevro can own delivery from discovery to launch or help with a specific engineering workstream."
+        text="Tell us what you’re building and where you need engineering support."
       />
 
       <section className="soft-section relative overflow-hidden px-4 py-10 md:px-8 md:py-16">
         <div className="relative z-10 mx-auto grid max-w-7xl min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-start">
+          <div>
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-primary">Send us a message</h2>
+            <ContactForm />
+          </div>
           <div className="grid gap-6">
             {locations.map((location, index) => (
               <LocationCard
@@ -76,8 +80,6 @@ export default function ContactUsPage() {
               />
             ))}
           </div>
-
-          <ContactForm />
         </div>
       </section>
     </main>

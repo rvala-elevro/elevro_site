@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resourceGroups } from "@/lib/elevro-data";
-import Card from "@/components/Card";
 import Link from "next/link";
 import Image from "next/image";
-import ContentDetails from "@/components/ContentDetails";
 import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
 import { ArrowRight } from "lucide-react";
@@ -93,80 +91,63 @@ export default async function ResourceTypePage({
   const { type } = await params;
   if (!Object.prototype.hasOwnProperty.call(resourceGroups, type)) notFound();
   const resourceType = type as ResourceType;
-  const items = resourceGroups[resourceType];
+  const items = resourceGroups[resourceType].map((item) => ({
+    ...item,
+    detail: resourceDetails.find((resource) => resource.type === resourceType && resource.title === item.title),
+  }));
 
   return (
-    <main className="soft-section min-h-screen px-4 pb-12 pt-28 md:px-8 md:pb-20 md:pt-36">
+    <main className="min-h-screen px-4 pb-14 pt-28 sm:px-6 lg:px-8 lg:pt-32">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-8 max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">Resources</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-primary md:text-5xl">{labels[resourceType]}</h1>
-          <ContentDetails label="Overview"><p>{resourceSeo[resourceType].description}</p></ContentDetails>
-        </header>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map((item, index) => {
-            const Icon = item.icon;
-            
-            const detail = resourceDetails.find(
-              (resource) =>
-                resource.type === type && resource.title === item.title,
-            );
-
-            const content = (
-              <article
-                id={type === "case-studies" ? (detail?.slug === "ble-module-sdk-validation" ? "fda-approved-ble-module-sdk-validation" : item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) : undefined}
-                className="flex h-full scroll-mt-28 flex-col"
+        <header className="mb-6">
+          <h1 className="text-4xl font-semibold tracking-tight text-primary sm:text-5xl">{labels[resourceType]}</h1>
+          <nav aria-label="Resource categories" className="mt-5 flex flex-wrap gap-2">
+            {Object.entries(labels).map(([slug, label]) => (
+              <Link
+                key={slug}
+                href={`/resources/${slug}`}
+                aria-current={resourceType === slug ? "page" : undefined}
+                className="inline-flex min-h-11 items-center rounded-full border border-primary/15 px-4 text-sm font-semibold text-primary hover:bg-surface aria-[current=page]:border-secondary aria-[current=page]:bg-secondary aria-[current=page]:text-on-brand"
               >
-                {detail?.heroImage ? (
-                  <div className="relative mb-3 aspect-[16/9] overflow-hidden rounded-xl border border-primary/8 bg-surface">
-                    <Image src={detail.heroImage} alt={detail.heroImageAlt ?? item.title} fill sizes="(max-width: 640px) 90vw, (max-width: 1279px) 45vw, 30vw" className="object-cover" />
-                  </div>
-                ) : (
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-secondary/10 text-secondary">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                )}
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </header>
 
-                <h2 className="mt-3 text-xl font-semibold leading-snug text-primary">
-                  {item.title}
-                </h2>
-
-                {(!detail || type === "case-studies" || type === "blogs") && <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>}
-
-                {detail && (
-                  <div className="mt-auto pt-5">
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition group-hover:text-primary">
-                      {type === "blogs"
-                        ? "Read Insight"
-                        : type === "whitepapers"
-                          ? "View Whitepaper"
-                          : "View Case Study"}
-
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                )}
-              </article>
-            );
-
-            return (
-              <Card index={index} key={`${item.title}-${index}`}>
-                {detail ? (
-                  <Link
-                    href={`/resources/${type}/${detail.slug}`}
-                    className="group block h-full"
-                    aria-label={`Read ${item.title}`}
-                  >
-                    {content}
-                  </Link>
-                ) : (
-                  content
-                )}
-              </Card>
-            );
-          })}
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {items.map(({ title, summary, icon: Icon, detail }) => (
+            <article
+              key={title}
+              id={resourceType === "case-studies" ? (detail?.slug === "ble-module-sdk-validation" ? "fda-approved-ble-module-sdk-validation" : title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) : undefined}
+              className="relative flex min-w-0 scroll-mt-28 flex-col rounded-2xl border border-primary/10 bg-white"
+            >
+              {detail?.heroImage ? (
+                <div className="relative aspect-[16/8] overflow-hidden rounded-t-2xl bg-surface">
+                  <Image src={detail.heroImage} alt={detail.heroImageAlt ?? title} fill sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw" className="object-cover" />
+                </div>
+              ) : (
+                <span className="m-4 mb-0 grid size-12 place-items-center rounded-xl bg-secondary/10 text-secondary">
+                  <Icon size={24} aria-hidden="true" />
+                </span>
+              )}
+              <div className="flex items-start gap-3 p-4 sm:p-5">
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-lg font-semibold leading-snug text-primary">
+                    {detail ? (
+                      <Link href={`/resources/${resourceType}/${detail.slug}`} prefetch={false} className="underline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:underline">
+                        {title}
+                      </Link>
+                    ) : title}
+                  </h2>
+                  {!detail && <p className="mt-2 text-sm text-body">{summary}</p>}
+                </div>
+                {detail && <ArrowRight size={19} className="mt-1 shrink-0 text-secondary" aria-hidden="true" />}
+              </div>
+            </article>
+          ))}
         </div>
-        {type === "whitepapers" && <DescriptionIndex items={items.filter(item => resourceDetails.some(resource => resource.type === type && resource.title === item.title)).map(({title,summary}) => ({title,text:summary}))} label="Resource summaries" />}
+        <DescriptionIndex items={items.filter(({ detail }) => detail).map(({ title, summary }) => ({ title, text: summary }))} label="Resource summaries" />
       </div>
     </main>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { serviceLinks } from "@/lib/service-catalog";
 import { useEffect, useRef, useState } from "react";
 import {
   Layers3, CircuitBoard, Smartphone, CloudCog, BrainCircuit,
@@ -8,12 +10,12 @@ import {
 import styles from "./ProductEngineeringHero.module.css";
 
 const capabilities = [
-  { id: "architecture", title: "Product Architecture", detail: "Concept • Design • PoC", icon: Layers3 },
-  { id: "embedded", title: "Embedded & IoT", detail: "Hardware • Firmware • Wireless", icon: CircuitBoard },
-  { id: "applications", title: "Web & Mobile", detail: "Applications • UX • Platforms", icon: Smartphone },
-  { id: "cloud", title: "Cloud & APIs", detail: "Backend • Data • Integration", icon: CloudCog },
-  { id: "intelligence", title: "AI & Applied ML", detail: "Models • GenAI • Workflows", icon: BrainCircuit },
-  { id: "delivery", title: "Quality & Release", detail: "Validation • CI/CD • Release", icon: ShieldCheck },
+  { id: "architecture", title: "Product Strategy", href: serviceLinks.strategy.href, icon: Layers3 },
+  { id: "embedded", title: "Embedded & IoT", href: serviceLinks.embedded.href, icon: CircuitBoard },
+  { id: "applications", title: "Web & Mobile", href: serviceLinks.digital.href, icon: Smartphone },
+  { id: "cloud", title: "Cloud & CloudOps", href: serviceLinks.cloud.href, icon: CloudCog },
+  { id: "intelligence", title: "AI & Applied ML", href: serviceLinks.ai.href, icon: BrainCircuit },
+  { id: "delivery", title: "Quality Engineering", href: serviceLinks.quality.href, icon: ShieldCheck },
 ] as const;
 
 type Connection = {
@@ -181,21 +183,16 @@ export default function ProductEngineeringHero() {
               </g>
             </svg>
           </div>
-          <p className={styles.coreLabel}>PRODUCT CORE</p>
-          <p className={styles.coreDescription}>Hardware · Software · Intelligence</p>
+          <p className={styles.coreLabel}>Product core</p>
         </div>
 
-        {capabilities.map(({ id, title, detail, icon: Icon }) => (
-          <div key={id} data-domain={id} className={`${styles.card} ${styles[id]}`}>
-            <div className={styles.cardTop}>
-              <span className={styles.icon}><Icon size={19} strokeWidth={1.75} aria-hidden="true" /></span>
-            </div>
-            <p className={styles.cardTitle}>{title}</p>
-            <p className={styles.cardDetail}>{detail}</p>
-          </div>
+        {capabilities.map(({ id, title, href, icon: Icon }) => (
+          <Link key={id} href={href} prefetch={false} data-domain={id} className={`${styles.card} ${styles[id]}`}>
+            <span className={styles.icon}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+            <span className={styles.cardTitle}>{title}</span>
+          </Link>
         ))}
       </div>
-
     </figure>
   );
 }

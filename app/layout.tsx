@@ -129,8 +129,13 @@ export default function RootLayout({
           }}
         />
 
+        <a href="#main-content" className="sr-only z-[60] rounded-md bg-white p-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
         <Navbar />
-        {children}
+        <div id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

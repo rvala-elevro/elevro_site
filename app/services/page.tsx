@@ -3,11 +3,8 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
-  BrainCircuit,
   Braces,
   ChevronDown,
-  CircuitBoard,
-  Cloud,
   Monitor,
   Smartphone,
   FileText,
@@ -49,9 +46,6 @@ const productAreas = [
   { label: "Enterprise web", icon: Monitor, href: `${serviceLinks.digital.href}#enterprise-web` },
   { label: "Mobile apps", icon: Smartphone, href: `${serviceLinks.digital.href}#mobile-apps` },
   { label: "Backends & APIs", icon: Braces, href: `${serviceLinks.digital.href}#backends-apis` },
-  { label: "Embedded & IoT", icon: CircuitBoard, href: serviceLinks.embedded.href },
-  { label: "Cloud platforms", icon: Cloud, href: serviceLinks.cloud.href },
-  { label: "AI & ML features", icon: BrainCircuit, href: serviceLinks.ai.href },
 ];
 
 const faqs = [
@@ -122,7 +116,7 @@ export default function ServicesPage() {
               AI-Powered Product <span className="soft-gradient-text">Engineering Services</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-body md:text-lg">
-              One architect-led team for the full product lifecycle. Bring us in for a single workstream or the entire product.
+              Architect-led engineering for a single workstream or your entire product.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="#core-services" className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
@@ -135,11 +129,11 @@ export default function ServicesPage() {
           </div>
 
           <div className="brand-panel rounded-2xl p-4 sm:p-5">
-            <p className="text-sm font-semibold text-primary">What we build</p>
-            <ul role="list" className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <p className="text-sm font-semibold text-primary">Web, mobile & APIs</p>
+            <ul role="list" className="mt-3 grid gap-2 sm:grid-cols-3">
               {productAreas.map(({ label, icon: Icon, href }) => (
                 <li key={label} className="min-w-0">
-                  <Link href={href} prefetch={false} className="flex h-full min-w-0 items-center gap-2 rounded-xl border border-primary/10 bg-white px-2.5 py-3 text-xs font-semibold leading-snug text-primary transition-colors hover:border-secondary/50 hover:text-secondary sm:flex-col sm:items-start sm:p-3">
+                  <Link href={href} prefetch={false} className="flex h-full min-w-0 items-center gap-2 rounded-xl border border-primary/10 bg-white px-2.5 py-3 text-sm font-semibold leading-snug text-primary transition-colors hover:border-secondary/50 hover:text-secondary sm:flex-col sm:items-start sm:p-3">
                     <Icon className="size-5 shrink-0 text-secondary" strokeWidth={1.7} aria-hidden="true" />
                     {label}
                   </Link>

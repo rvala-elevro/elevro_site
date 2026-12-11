@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight, HeartHandshake, Layers3, Target,
 } from "lucide-react";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import ProductLifecycle from "@/components/ProductLifecycle";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
@@ -88,7 +89,6 @@ function ValuePositioning() {
       <div className="mx-auto max-w-7xl border-y border-primary/10 py-7 md:py-9">
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-12">
           <div className="min-w-0">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.17em] text-secondary">Why Elevro</p>
             <h2 id="why-elevro-heading" className="max-w-xl text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl md:text-4xl">
               Your product. Our engineering ownership.
             </h2>
@@ -126,17 +126,16 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
           <Link href="/resources/blogs" className={textLink}>View all blogs <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </header>
         <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-3">
-          {blogs.map(({ href, title, excerpt, publishedAt }) => (
+          {blogs.map(({ href, title, publishedAt }) => (
             <article key={href} className="min-w-0">
               <Link href={href} className="group flex h-full min-w-0 flex-col rounded-xl border border-primary/10 bg-white p-4 transition-colors hover:border-secondary/35 hover:bg-surface sm:p-5">
                 <p className="text-xs text-muted">{publishedAt}</p>
                 <h3 className="mt-2 text-base font-semibold leading-snug text-primary group-hover:text-secondary">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-body">{excerpt}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold text-secondary">Read more <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
               </Link>
             </article>
           ))}
         </div>
+        <DescriptionIndex items={blogs.map(({ title, excerpt }) => ({ title, text: excerpt }))} label="Article summaries" />
       </div>
     </section>
   );
@@ -149,13 +148,12 @@ function Contact() {
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="min-w-0">
             <h2 id="contact-heading" className="text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl">Let’s engineer your next product.</h2>
-            <p className="mt-2 text-sm text-body">Product architects, engineers and AI specialists under one roof.</p>
           </div>
           <Link href="/contact-us" className={primaryButton}>Contact Us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-primary/10 pt-4">
           <Link href="/about-us" className={textLink}>About Elevro</Link>
-          <Link href="https://www.elevro.com/careers" className={textLink}>Careers</Link>
+          <Link href="/careers" className={textLink}>Careers</Link>
           <Link href="/about-us" className={textLink}>Partnerships</Link>
         </div>
       </div>

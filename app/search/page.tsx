@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import SiteSearch from "@/components/SiteSearch";
+import { industries } from "@/lib/elevro-data";
+import { resourceDetails } from "@/lib/resource-details";
+import { automationSections, serviceLinks, serviceOfferings } from "@/lib/service-catalog";
+import { serviceDetails } from "@/lib/service-details";
+import type { SearchEntry } from "@/lib/site-search";
+
+export const metadata: Metadata = {
+  title: "Search | Elevro",
+  alternates: { canonical: "/search" },
+  robots: { index: false, follow: true },
+};
+
+const resourceLabels = { blogs: "Blogs", "case-studies": "Case studies", whitepapers: "Whitepapers" };
+
+const entries: SearchEntry[] = [
+  { title: "Home", href: "/", category: "Company", keywords: "AI-powered product engineering company" },
+  { title: "Services", href: "/services", category: "Engineering", keywords: "end-to-end product engineering service catalog" },
+  { title: "Product engineering lifecycle", href: "/services#lifecycle", category: "Engineering", keywords: "discovery design development validation launch release scale" },
+  { title: "Industries", href: "/industries", category: "Engineering", keywords: "industries we serve" },
+  { title: "About Elevro", href: "/about-us", category: "Company", keywords: "team company founder Rahul Vala" },
+  { title: "Careers", href: "/careers", category: "Company", keywords: "jobs hiring open positions openings roles apply Keka" },
+  { title: "Contact Us", href: "/contact-us", category: "Company", keywords: "enquiry message phone email address office Ahmedabad Austin" },
+  ...Object.entries(resourceLabels).map(([slug, title]) => ({ title, href: `/resources/${slug}`, category: "Resources" })),
+  ...serviceOfferings.map(({ slug, label, href }) => {
+    const { highlights, capabilities, tools } = serviceDetails[slug];
+    return {
+      title: label,
+      href,
+      category: "Services",
+      keywords: [...highlights, ...capabilities.map(({ title }) => title), ...tools].join(" "),
+    };
+  }),
+  {
+    title: "Automation Accelerators",
+    href: `${serviceLinks.quality.href}#${automationSections.accelerators}`,
+    category: "Quality engineering",
+    keywords: "automation starter kits boardfarm Matter CI/CD QAOps cloud IoT regression",
+  },
+  {
+    title: "Reusable Test Automation Framework",
+    href: `${serviceLinks.quality.href}#${automationSections.framework}`,
+    category: "Quality engineering",
+    keywords: "fixtures test data adapters runners test frameworks framework components",
+  },
+  {
+    title: "Automation Across the Product",
+    href: `${serviceLinks.quality.href}#${automationSections.coverage}`,
+    category: "Quality engineering",
+    keywords: "coverage web mobile API embedded firmware devices wireless IoT cloud industrial automotive performance",
+  },
+  ...industries.map(({ title, href, whereElevroHelps, engineering }) => ({
+    title,
+    href,
+    category: "Industries",
+    keywords: [...whereElevroHelps, ...engineering].join(" "),
+  })),
+  ...resourceDetails.map(({ title, slug, type, category, keywords, excerpt }) => ({
+    title,
+    href: `/resources/${type}/${slug}`,
+    category: resourceLabels[type],
+    keywords: [category, excerpt, ...(keywords ?? [])].join(" "),
+  })),
+];
+
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const { q } = await searchParams;
+  const query = (typeof q === "string" ? q : q?.[0] ?? "").trim().slice(0, 120);
+  return (
+    <main className="px-4 pb-14 pt-28 sm:px-6 lg:pt-32">
+      <div className="mx-auto max-w-4xl">
+        <h1 className="mb-6 text-4xl font-semibold tracking-tight text-primary sm:text-5xl">Search Elevro</h1>
+        <SiteSearch key={query} initialQuery={query} entries={entries} />
+      </div>
+    </main>
+  );
+}

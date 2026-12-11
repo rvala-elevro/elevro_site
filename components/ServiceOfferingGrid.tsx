@@ -18,7 +18,7 @@ const tiles = [
     label,
     href,
     icon: serviceDetails[slug].icon,
-    caption: serviceDetails[slug].highlights.join(" · "),
+    caption: serviceDetails[slug].highlights.slice(0, 2).join(" · "),
     iconColor: iconColors[slug],
     cardColor: "border-primary/12 bg-white hover:bg-surface",
   })),
@@ -46,7 +46,7 @@ export default function ServiceOfferingGrid() {
             </span>
             <ArrowUpRight className="hidden size-4 shrink-0 text-secondary sm:block" aria-hidden="true" />
           </div>
-          <h3 className="text-base font-semibold leading-snug tracking-tight text-primary sm:mt-3 sm:text-lg">
+          <h3 className="text-lg font-semibold leading-snug tracking-tight text-primary sm:mt-3">
             <Link href={href} prefetch={false} className="after:absolute after:inset-0 after:rounded-2xl">
               {label}
             </Link>

@@ -31,7 +31,7 @@ export default function EngineeringFlow({ steps }: { steps: readonly Engineering
             {links && (
               <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
                 {links.map(({ href, label }) => (
-                  <Link key={href} href={href} prefetch={false} className="inline-flex items-center gap-1 rounded-sm py-1 text-xs font-semibold text-secondary underline-offset-4 hover:underline">
+                  <Link key={href} href={href} prefetch={false} className="inline-flex items-center gap-1 rounded-sm py-1 text-sm font-semibold text-secondary underline-offset-4 hover:underline">
                     {label} <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
                   </Link>
                 ))}
