@@ -1,19 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { serviceLinks } from "@/lib/service-catalog";
 import { useEffect, useRef, useState } from "react";
-import {
-  Layers3, CircuitBoard, Smartphone, CloudCog, BrainCircuit,
-  ShieldCheck,
-} from "lucide-react";
+import { BrainCircuit, CircuitBoard, CloudCog, Cpu, GitBranch, Layers3, ShieldCheck, Smartphone } from "lucide-react";
 import styles from "./ProductEngineeringHero.module.css";
 
 const capabilities = [
-  { id: "architecture", title: "Product Architecture", detail: "Concept • Design • PoC", icon: Layers3 },
-  { id: "embedded", title: "Embedded & IoT", detail: "Hardware • Firmware • Wireless", icon: CircuitBoard },
-  { id: "applications", title: "Web & Mobile", detail: "Applications • UX • Platforms", icon: Smartphone },
-  { id: "cloud", title: "Cloud & APIs", detail: "Backend • Data • Integration", icon: CloudCog },
-  { id: "intelligence", title: "AI & Automation", detail: "Intelligence • Engineering workflows", icon: BrainCircuit },
-  { id: "delivery", title: "Quality & DevOps", detail: "Validation • CI/CD • Release", icon: ShieldCheck },
+  { id: "architecture", ...serviceLinks.strategy, icon: Layers3 },
+  { id: "hardware", ...serviceLinks.hardware, icon: CircuitBoard },
+  { id: "embedded", ...serviceLinks.embedded, icon: Cpu },
+  { id: "applications", ...serviceLinks.digital, icon: Smartphone },
+  { id: "intelligence", ...serviceLinks.ai, icon: BrainCircuit },
+  { id: "quality", ...serviceLinks.quality, icon: ShieldCheck },
+  { id: "cloud", ...serviceLinks.cloud, icon: CloudCog },
+  { id: "delivery", ...serviceLinks.delivery, icon: GitBranch },
 ] as const;
 
 type Connection = {
@@ -31,7 +32,7 @@ type ConnectionLayout = {
 
 // Ports are on the stationary ring around the product stack (SVG viewBox 176 x 176).
 // Derive their horizontal positions from the ring radius so every trace meets the ring.
-const portYs = [50, 90, 130];
+const portYs = [40, 73, 107, 140];
 function ringPort(row: number, side: "left" | "right") {
   const y = portYs[row];
   const distance = Math.sqrt(70 ** 2 - (y - 90) ** 2);
@@ -69,8 +70,8 @@ export default function ProductEngineeringHero() {
       const paths = cards.flatMap((card) => {
         const index = capabilities.findIndex(({ id }) => id === card.dataset.domain);
         if (index < 0) return [];
-        const side = index < 3 ? "left" : "right";
-        const port = ringPort(index % 3, side);
+        const side = index < portYs.length ? "left" : "right";
+        const port = ringPort(index % portYs.length, side);
         const box = card.getBoundingClientRect();
 
         // Use actual card and core positions, not fixed percentage coordinates.
@@ -181,21 +182,16 @@ export default function ProductEngineeringHero() {
               </g>
             </svg>
           </div>
-          <p className={styles.coreLabel}>PRODUCT CORE</p>
-          <p className={styles.coreDescription}>Hardware · Software · Intelligence</p>
+          <p className={styles.coreLabel}>Product core</p>
         </div>
 
-        {capabilities.map(({ id, title, detail, icon: Icon }) => (
-          <div key={id} data-domain={id} className={`${styles.card} ${styles[id]}`}>
-            <div className={styles.cardTop}>
-              <span className={styles.icon}><Icon size={19} strokeWidth={1.75} aria-hidden="true" /></span>
-            </div>
-            <p className={styles.cardTitle}>{title}</p>
-            <p className={styles.cardDetail}>{detail}</p>
-          </div>
+        {capabilities.map(({ id, label, href, icon: Icon }) => (
+          <Link key={id} href={href} prefetch={false} data-domain={id} className={`${styles.card} ${styles[id]}`}>
+            <span className={styles.icon}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+            <span className={styles.cardTitle}>{label}</span>
+          </Link>
         ))}
       </div>
-
     </figure>
   );
 }

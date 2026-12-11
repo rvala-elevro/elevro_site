@@ -11,7 +11,7 @@ import Card from "@/components/Card";
 export const metadata: Metadata = {
   title: "Contact Us | Elevro",
   description:
-    "Contact Elevro to discuss AI, product enablement, quality engineering, CloudOps, DevOps, IoT automation, and digital engineering requirements.",
+    "Talk to Elevro about end-to-end product engineering, from strategy and design to web, mobile, embedded, cloud, AI, test automation and release.",
 
   alternates: {
     canonical: "/contact-us",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | Elevro",
     description:
-      "Contact Elevro to discuss AI, product enablement, quality engineering, CloudOps, DevOps, IoT automation, and digital engineering requirements.",
+      "Talk to Elevro about end-to-end product engineering, from strategy and design to web, mobile, embedded, cloud, AI, test automation and release.",
     url: "https://www.elevro.com/contact-us",
     siteName: "Elevro",
     images: ["/og-image.png"],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Us | Elevro",
     description:
-      "Contact Elevro to discuss AI, product enablement, quality engineering, CloudOps, DevOps, IoT automation, and digital engineering requirements.",
+      "Talk to Elevro about end-to-end product engineering, from strategy and design to web, mobile, embedded, cloud, AI, test automation and release.",
     images: ["/og-image.png"],
   },
 };
@@ -61,12 +61,16 @@ export default function ContactUsPage() {
     <main className="min-h-screen overflow-hidden text-body">
       <PageHero
         eyebrow="Contact Us"
-        title="Let’s discuss your product, quality, cloud or automation roadmap."
-        text="Share your requirement and Elevro can help with AI-powered QA, CloudOps, DevOps, IoT automation, embedded validation, protocol testing, and product enablement."
+        title="Let’s discuss your product."
+        text="Tell us what you’re building and where you need engineering support."
       />
 
       <section className="soft-section relative overflow-hidden px-4 py-10 md:px-8 md:py-16">
         <div className="relative z-10 mx-auto grid max-w-7xl min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-start">
+          <div>
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-primary">Send us a message</h2>
+            <ContactForm />
+          </div>
           <div className="grid gap-6">
             {locations.map((location, index) => (
               <LocationCard
@@ -76,8 +80,6 @@ export default function ContactUsPage() {
               />
             ))}
           </div>
-
-          <ContactForm />
         </div>
       </section>
     </main>

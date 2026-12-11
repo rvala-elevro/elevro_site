@@ -16,88 +16,101 @@ export const seoPages = {
     path: "/",
     metaTitle: "AI-Powered Product Engineering Company | Elevro",
     metaDescription:
-      "Elevro delivers end-to-end product engineering across embedded, IoT, mobile, web and cloud, with AI-powered quality engineering, test automation and DevOps.",
+      "Elevro owns end-to-end product engineering from concept to launch across web, mobile, APIs, embedded, IoT, cloud and AI, with quality engineering and test automation.",
     h1: "AI-Powered Product Engineering Company",
   },
 
   services: {
-    "intelligent-quality-engineering": {
-      metaTitle: "Quality Engineering Services & Solutions | Elevro",
+    "product-strategy-architecture": {
+      metaTitle: "Product Strategy & Software Architecture Services | Elevro",
       metaDescription:
-        "Improve software quality with Elevro’s AI-powered quality engineering services, test automation, intelligent testing and QA solutions.",
-      h1: "AI-Powered Quality Engineering Services",
-    },
-
-    "product-enablement": {
-      metaTitle: "Product Enablement & DevOps Engineering Services | Elevro",
-      metaDescription:
-        "Accelerate software delivery with product enablement, DevOps engineering, CI/CD automation, AIOps, QAOps and release automation services.",
-      h1: "Product Enablement & DevOps Engineering Services",
-    },
-
-    "artificial-intelligence": {
-      metaTitle: "AI Engineering Services & Solutions | Elevro",
-      metaDescription:
-        "Build smarter digital products with Elevro’s AI engineering services, AI-powered testing, generative AI and intelligent automation solutions.",
-      h1: "AI Engineering Services & Solutions",
-    },
-
-    "cloud-engineering": {
-      metaTitle: "Cloud Engineering Services & Solutions | Elevro",
-      metaDescription:
-        "Modernize cloud operations with cloud engineering services, infrastructure solutions, CloudOps, multi-cloud management and IoT cloud expertise.",
-      h1: "Cloud Engineering Services & Solutions",
+        "Define your product roadmap, MVP, UX design and system architecture with Elevro. Validate technical choices through prototyping and proofs of concept.",
     },
 
     "digital-engineering": {
       metaTitle: "Digital Engineering Services & Solutions | Elevro",
       metaDescription:
-        "Build connected digital products with digital engineering services across APIs, embedded systems, connected devices and modern software platforms.",
-      h1: "Digital Engineering Services & Solutions",
+        "Build enterprise web apps, iOS and Android mobile applications, backends and APIs with Elevro’s digital product engineering services.",
+    },
+
+    "hardware-system-engineering": {
+      metaTitle: "Hardware & System Engineering Services | Elevro",
+      metaDescription:
+        "Design connected hardware from system architecture and component selection through PCB prototypes, board bring-up, integration and manufacturing readiness.",
+    },
+
+    "embedded-iot-engineering": {
+      metaTitle: "Device Software Engineering for Embedded & IoT Products | Elevro",
+      metaDescription:
+        "Build embedded firmware, drivers and SDKs for connected hardware with FreeRTOS, embedded Linux, wireless and Matter integration, audio and industrial IoT.",
+    },
+
+    "cloud-engineering": {
+      metaTitle: "Cloud Engineering Services & Solutions | Elevro",
+      metaDescription:
+        "Design and build cloud-native services with Elevro’s cloud engineering, infrastructure as code, multi-cloud, CloudOps and IoT cloud expertise.",
+    },
+
+    "artificial-intelligence": {
+      metaTitle: "AI Engineering Services & Solutions | Elevro",
+      metaDescription:
+        "Build AI products and workflows with applied machine learning, generative AI, model evaluation, AI-powered testing and intelligent automation.",
+    },
+
+    "intelligent-quality-engineering": {
+      metaTitle: "Quality Engineering Services & Solutions | Elevro",
+      metaDescription:
+        "Elevro builds reusable QA test automation frameworks and automation accelerators for web, mobile, APIs, embedded devices, IoT, cloud and CI/CD.",
+    },
+
+    "product-enablement": {
+      metaTitle: "Product Enablement & DevOps Engineering Services | Elevro",
+      metaDescription:
+        "Ship products with Elevro’s product enablement, DevOps engineering, CI/CD automation, release engineering, QAOps integration and AIOps capabilities.",
     },
   },
 
   industries: {
     "consumer-electronics": {
-      metaTitle: "Consumer Electronics Software Testing Services | Elevro",
+      metaTitle: "Consumer Electronics Engineering & Testing | Elevro",
       metaDescription:
-        "Improve connected products with consumer electronics testing for firmware, embedded software, mobile apps, wireless devices and integrations.",
-      h1: "Consumer Electronics Software Testing Services",
+        "Engineer and test consumer electronics, embedded firmware, mobile apps and wireless devices from prototype and integration through production validation.",
+      h1: "Consumer Electronics Product Engineering",
     },
 
     "healthcare-medtech": {
-      metaTitle: "Healthcare & MedTech Software Testing Services | Elevro",
+      metaTitle: "Healthcare & MedTech Engineering & Testing | Elevro",
       metaDescription:
-        "Elevro provides healthcare and MedTech software testing across applications, connected health devices, APIs, automation and digital health platforms.",
-      h1: "Healthcare & MedTech Software Testing Services",
+        "Build and test healthcare applications, connected health devices and APIs with Elevro’s MedTech engineering, software testing and test automation.",
+      h1: "Healthcare & MedTech Product Engineering",
     },
 
     "ecommerce-retail": {
-      metaTitle: "eCommerce Testing & QA Services | Elevro",
+      metaTitle: "eCommerce Engineering, Testing & QA | Elevro",
       metaDescription:
-        "Deliver reliable shopping experiences with eCommerce testing services for checkout, APIs, databases, automation and retail software platforms.",
-      h1: "eCommerce Testing & Quality Assurance Services",
+        "Build and validate eCommerce and retail platforms. Elevro engineers commerce portals, checkout, APIs and inventory integrations with eCommerce testing and QA.",
+      h1: "eCommerce & Retail Product Engineering",
     },
 
     "automotive-infotainment": {
-      metaTitle: "Automotive Software & Infotainment Testing | Elevro",
+      metaTitle: "Automotive & Infotainment Engineering & Testing | Elevro",
       metaDescription:
-        "Validate automotive software with testing for infotainment, Android Automotive OS, Android Auto, connectivity, Vehicle HAL and automation.",
-      h1: "Automotive Software & Infotainment Testing Services",
+        "Integrate and test automotive software, infotainment systems, Android Automotive OS, Android Auto, connectivity and Vehicle HAL interfaces.",
+      h1: "Automotive Software & Infotainment Engineering",
     },
 
     "smart-home-iot-matter": {
-      metaTitle: "IoT interoperability Testing Services | Elevro",
+      metaTitle: "IoT, Smart Home & Matter Engineering & Testing | Elevro",
       metaDescription:
-        "Improve connected device quality with IoT testing for Matter, smart home platforms, interoperability, connectivity, firmware and provisioning.",
-      h1: "IoT, Smart Home & Matter Testing Services",
+        "Develop firmware and connected devices with Elevro’s smart home and Matter engineering, IoT testing, commissioning and interoperability validation.",
+      h1: "IoT, Smart Home & Matter Product Engineering",
     },
 
     "cloud-saas-platforms": {
-      metaTitle: "SaaS & Cloud Application Testing Services | Elevro",
+      metaTitle: "SaaS & Cloud Application Engineering & Testing | Elevro",
       metaDescription:
-        "Elevro provides SaaS testing across cloud applications, APIs, automation, performance, security and release validation for scalable platforms.",
-      h1: "SaaS & Cloud Application Testing Services",
+        "Architect, build and test SaaS and cloud applications, APIs, infrastructure and release workflows with performance, security validation and automation.",
+      h1: "SaaS & Cloud Application Engineering",
     },
   },
 } as const;

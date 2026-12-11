@@ -1,6 +1,8 @@
+import { serviceOfferings } from "@/lib/service-catalog";
 import { siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
+import { resourceLinks } from "@/lib/resource-navigation";
 
 function FooterColumn({
   title,
@@ -10,22 +12,22 @@ function FooterColumn({
   links: { name: string; href: string }[];
 }) {
   return (
-    <div className="min-w-0">
-      <h4 className="mb-4 text-sm font-medium uppercase tracking-[0.14em] text-body [overflow-wrap:anywhere] lg:text-base lg:tracking-[0.2em]">
+    <nav aria-label={`${title} links`} className="min-w-0">
+      <h2 className="mb-3 text-base font-semibold text-primary">
         {title}
-      </h4>
+      </h2>
       <div className="grid gap-3">
         {links.map((link) => (
           <Link
             key={link.name}
             href={link.href}
-            className="text-sm text-body transition hover:text-primary [overflow-wrap:anywhere]"
+            className="min-h-7 text-sm leading-snug text-body underline-offset-4 hover:text-primary hover:underline [overflow-wrap:anywhere]"
           >
             {link.name}
           </Link>
         ))}
       </div>
-    </div>
+    </nav>
   );
 }
 const industries = [
@@ -54,37 +56,19 @@ const industries = [
     href: "/industries/cloud-saas-platforms",
   },
 ];
-const services = [
-  {
-    name: "Intelligent Quality Engineering",
-    href: "/services/intelligent-quality-engineering",
-  },
-  {
-    name: "Product Enablement",
-    href: "/services/product-enablement",
-  },
-  {
-    name: "Artificial Intelligence",
-    href: "/services/artificial-intelligence",
-  },
-  {
-    name: "Cloud Engineering",
-    href: "/services/cloud-engineering",
-  },
-  {
-    name: "Digital Engineering",
-    href: "/services/digital-engineering",
-  },
-];
+const services = serviceOfferings.map(({ label, href }) => ({
+  name: label,
+  href,
+}));
 const Footer = () => {
   return (
     <footer className="border-t border-primary/10 bg-white px-4 py-10 md:px-8">
-      <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 lg:gap-10 lg:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,0.8fr))]">
-        <div className="col-span-2 min-w-0 md:col-span-4 lg:col-span-1">
+      <div className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-2 gap-6 md:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)_minmax(0,1.1fr)_minmax(0,1.05fr)_minmax(0,0.75fr)] xl:gap-x-8">
+        <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-1">
           <div className="flex items-center gap-3">
             <Image
               src={"/elevro-text-logo.svg"}
-              alt="elevro-icon"
+              alt="Elevro"
               width={250}
               height={70}
               className="h-auto max-h-9 w-auto max-w-full object-contain"
@@ -92,7 +76,7 @@ const Footer = () => {
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-7 text-body">
-            AI-powered, end-to-end product engineering across embedded, IoT, mobile, web and cloud—from concept to production.
+            AI-powered product engineering from concept to scale.
           </p>
         </div>
         <FooterColumn
@@ -108,11 +92,7 @@ const Footer = () => {
         <FooterColumn title="Industries" links={industries} />
         <FooterColumn
           title="Resources"
-          links={[
-            { name: "Blogs", href: "/resources/blogs" },
-            { name: "Whitepapers", href: "/resources/whitepapers" },
-            { name: "Case Studies", href: "/resources/case-studies" },
-          ]}
+          links={resourceLinks.map(({ label, href }) => ({ name: label, href }))}
         />
       </div>
       <div className="flex mx-auto mt-8 gap-3 md:flex-row flex-col-reverse border-t border-primary/10 pt-4 justify-between max-w-7xl">
@@ -127,7 +107,7 @@ const Footer = () => {
             aria-label="Elevro LinkedIn"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]"
           >
-            <Image src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" referrerPolicy="no-referrer" />
+            <Image src="/brands/linkedin.svg" alt="" width={32} height={32} unoptimized />
           </a>
 
           <a
@@ -137,7 +117,7 @@ const Footer = () => {
             aria-label="Elevro Instagram"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C13584]"
           >
-            <Image src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="" width={32} height={32} unoptimized className="h-8 w-8 object-contain" referrerPolicy="no-referrer" />
+            <Image src="/brands/instagram.svg" alt="" width={32} height={32} unoptimized />
           </a>
         </div>
       </div>

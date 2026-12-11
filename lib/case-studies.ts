@@ -53,7 +53,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "cloud-engineering",
       "digital-engineering",
-      "product-enablement"
+      "product-enablement",
+      "product-strategy-architecture"
     ],
     "industrySlugs": [
       "smart-home-iot-matter",
@@ -129,19 +130,19 @@ export const caseStudyDetails: CaseStudyDetail[] = [
         "items": [
           [
             {
-              "text": "Cloud Engineering Services",
+              "text": "CloudOps & Cloud Engineering",
               "href": "/services/cloud-engineering"
             }
           ],
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
@@ -206,7 +207,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "product-enablement",
       "intelligent-quality-engineering",
-      "digital-engineering"
+      "digital-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "smart-home-iot-matter",
@@ -285,7 +287,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
         "items": [
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
@@ -297,7 +299,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],
@@ -360,6 +362,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       "continuous-testing-in-devops"
     ],
     "serviceSlugs": [
+      "hardware-system-engineering",
       "intelligent-quality-engineering",
       "product-enablement"
     ],
@@ -443,7 +446,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
@@ -508,7 +511,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "intelligent-quality-engineering",
       "product-enablement",
-      "digital-engineering"
+      "digital-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "smart-home-iot-matter",
@@ -592,13 +596,13 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],
@@ -660,9 +664,11 @@ export const caseStudyDetails: CaseStudyDetail[] = [
       "ci-cd-pipeline-best-practices"
     ],
     "serviceSlugs": [
+      "hardware-system-engineering",
       "digital-engineering",
       "product-enablement",
-      "intelligent-quality-engineering"
+      "intelligent-quality-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "consumer-electronics"
@@ -740,13 +746,13 @@ export const caseStudyDetails: CaseStudyDetail[] = [
         "items": [
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
@@ -897,7 +903,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],
@@ -1044,7 +1050,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
@@ -1185,13 +1191,13 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],
           [
             {
-              "text": "Product Enablement & DevOps Engineering",
+              "text": "DevOps & Release Engineering",
               "href": "/services/product-enablement"
             }
           ],
@@ -1248,7 +1254,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     ],
     "serviceSlugs": [
       "intelligent-quality-engineering",
-      "digital-engineering"
+      "digital-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "healthcare-medtech",
@@ -1333,7 +1340,7 @@ export const caseStudyDetails: CaseStudyDetail[] = [
           ],
           [
             {
-              "text": "Digital Engineering Services",
+              "text": "Digital Engineering",
               "href": "/services/digital-engineering"
             }
           ],

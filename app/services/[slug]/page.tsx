@@ -1,212 +1,175 @@
-// app/services/[slug]/page.tsx
-import { notFound } from "next/navigation";
-import { CheckCircle2, Layers3 } from "lucide-react";
-import RelatedCaseStudies from "@/components/RelatedCaseStudies";
-import ContentDetails from "@/components/ContentDetails";
-import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
-import { services } from "@/lib/elevro-data";
-import Card from "@/components/Card";
-import { seoPages } from "@/lib/site-config";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import ContentDetails from "@/components/ContentDetails";
+import ServiceRoadmap from "@/components/ServiceRoadmap";
+import ProductAutomation from "@/components/ProductAutomation";
+import RelatedCaseStudies from "@/components/RelatedCaseStudies";
+import { PageCTA } from "@/components/PageBlocks";
+import { automationSections, serviceLinks } from "@/lib/service-catalog";
+import { serviceDetails } from "@/lib/service-details";
+import { serviceRoadmaps } from "@/lib/service-roadmaps";
+import { seoPages, siteConfig } from "@/lib/site-config";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map((service) => ({
-    slug: service.slug,
-  }));
+  return Object.values(serviceLinks).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
+  const service = Object.values(serviceLinks).find((item) => item.slug === slug);
   if (!service) notFound();
-  const seo = seoPages.services[slug as keyof typeof seoPages.services];
+
+  const { metaTitle: title, metaDescription: description } = seoPages.services[service.slug];
 
   return {
-    title: seo?.metaTitle ?? `${service?.title ?? "Service"} | Elevro`,
-    description: seo?.metaDescription ?? service?.short,
-    alternates: {
-      canonical: `/services/${slug}`,
-    },
+    title,
+    description,
+    alternates: { canonical: service.href },
     openGraph: {
-      title: seo?.metaTitle ?? `${service?.title ?? "Service"} | Elevro`,
-      description: seo?.metaDescription ?? service?.short,
-      url: `https://www.elevro.com/services/${slug}`,
-      siteName: "Elevro",
+      title,
+      description,
+      type: "website",
+      url: new URL(service.href, siteConfig.url).href,
+      siteName: siteConfig.name,
       images: ["/og-image.png"],
     },
     twitter: {
       card: "summary_large_image",
-      title: seo?.metaTitle ?? `${service?.title ?? "Service"} | Elevro`,
-      description: seo?.metaDescription ?? service?.short,
+      title,
+      description,
       images: ["/og-image.png"],
     },
   };
 }
-function CapabilityText({
-  text,
-}: {
-  text: string | { text: string; href?: string }[];
-}) {
-  if (typeof text === "string") {
-    return <>{text}</>;
-  }
 
-  return (
-    <>
-      {text.map((part, index) =>
-        part.href ? (
-          <Link
-            key={`${part.text}-${index}`}
-            href={part.href}
-            className="
-              font-medium
-              text-secondary
-              underline
-              decoration-secondary/35
-              underline-offset-4
-              transition
-              duration-200
-              hover:text-primary
-              hover:decoration-primary/50
-            "
-          >
-            {part.text}
-          </Link>
-        ) : (
-          <span key={`${part.text}-${index}`}>{part.text}</span>
-        ),
-      )}
-    </>
+function CapabilityText({ text }: { text: string | { text: string; href?: string }[] }) {
+  if (typeof text === "string") return text;
+
+  return text.map((part, index) =>
+    part.href ? (
+      <Link key={index} href={part.href} className="font-medium text-secondary underline underline-offset-4 hover:text-primary">
+        {part.text}
+      </Link>
+    ) : (
+      <span key={index}>{part.text}</span>
+    ),
   );
 }
+
+function TechnicalReference({ detail }: { detail: (typeof serviceDetails)[keyof typeof serviceDetails] }) {
+  const linkedAreas = detail.capabilities.filter(({ id }) => id);
+  const otherCapabilities = detail.capabilities.filter(({ id }) => !id);
+
+  return (
+    <section aria-label="Technical reference" className="px-4 pb-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        {linkedAreas.length > 0 && (
+          <>
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-primary">Application capabilities</h2>
+            <ul role="list" className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
+              {linkedAreas.map(({ id, icon: Icon, title, text }) => (
+                <li key={id} id={id} className="scroll-mt-28 border-t border-primary/15 py-3">
+                  <Icon size={23} className="text-secondary" aria-hidden="true" />
+                  <h3 className="mt-2 font-semibold text-primary">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-body"><CapabilityText text={text} /></p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <ContentDetails label="Detailed capabilities and deliverables">
+          <p className="max-w-3xl">{detail.hero}</p>
+          <dl className="description-index">
+            {otherCapabilities.map(({ title, text }) => (
+              <div key={title}><dt>{title}</dt><dd><CapabilityText text={text} /></dd></div>
+            ))}
+            <div><dt>Typical deliverables</dt><dd>{detail.deliverables.join(" · ")}</dd></div>
+            <div><dt>Engineering outcomes</dt><dd>{detail.outcomes.join(" · ")}</dd></div>
+            <div><dt>Tools &amp; practices</dt><dd>{detail.tools.join(" · ")}</dd></div>
+          </dl>
+        </ContentDetails>
+      </div>
+    </section>
+  );
+}
+
 export default async function ServiceDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
-
+  const service = Object.values(serviceLinks).find((item) => item.slug === slug);
   if (!service) notFound();
 
-  const Icon = service.icon;
-  const seo = seoPages.services[slug as keyof typeof seoPages.services];
+  const detail = serviceDetails[service.slug];
+  const roadmap = serviceRoadmaps[service.slug];
+  const hasPipelineHeading = service.slug === serviceLinks.cloud.slug || service.slug === serviceLinks.delivery.slug;
+  const pairedService = service.slug === serviceLinks.embedded.slug ? serviceLinks.hardware
+    : service.slug === serviceLinks.hardware.slug ? serviceLinks.embedded : undefined;
+  const showAutomation = service.slug === serviceLinks.quality.slug;
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.label,
+    serviceType: service.label,
+    description: detail.hero,
+    url: new URL(service.href, siteConfig.url).href,
+    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  };
+
   return (
     <main>
-      <PageHero
-        eyebrow="Service"
-        title={seo?.h1 ?? service.title}
-        text={service.hero}
-        summary={({"intelligent-quality-engineering": "AI-assisted testing across software, embedded, IoT and hardware.","product-enablement": "From product discovery to reliable, repeatable releases.","artificial-intelligence": "Practical AI for testing, automation and engineering workflows.","cloud-engineering": "Scalable cloud infrastructure and dependable operations.","digital-engineering": "Web, mobile, backend and connected product engineering."} as Record<string,string>)[slug] ?? service.hero}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
       />
-
-      <section className="px-4 py-12 md:px-8 md:py-16">
+      <section className="hero-soft-bg border-b border-primary/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pb-12 lg:pt-32">
         <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Capabilities"
-            title="What Elevro delivers in this service."
-          />
-
-          <div className="mt-10 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:items-start">
-            {/* Delivery Stack Card */}
-            <div className="clean-card min-w-0 rounded-2xl border border-primary/10 bg-white p-5 lg:sticky lg:top-28">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/[0.10] text-secondary">
-                <Icon className="h-7 w-7" />
-              </span>
-
-              <h2 className="mt-4 text-xl font-semibold text-primary">Delivery Stack</h2>
-
-              <div className="mt-5 grid gap-2">
-                {service.stack.map((item, index) => (
-                  <div
-                    key={item}
-                    className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/8 bg-surface px-3 py-2.5 text-sm text-body"
-                  >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-secondary/10 text-xs font-semibold text-secondary" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Capability Cards */}
-            <div className="grid min-w-0 content-start gap-3 sm:grid-cols-2">
-              {service.capabilities.map((item, index) => (
-                <Card index={index} key={index}>
-                  <div className="flex items-start gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary" aria-hidden="true">
-                      <Layers3 className="h-5 w-5" />
-                    </span>
-                    <h3 className="min-w-0 pt-1 text-base font-semibold leading-snug text-primary">{item.title}</h3>
-                  </div>
-
-                </Card>
-              ))}
-              <div className="sm:col-span-2">
-                <ContentDetails label="Explore all technical capabilities">
-                  <dl className="description-index">
-                    {service.capabilities.map((item) => (
-                      <div key={item.title}><dt>{item.title}</dt><dd><CapabilityText text={item.text} /></dd></div>
-                    ))}
-                  </dl>
-                </ContentDetails>
-              </div>
-            </div>
+          <Link href="/services#core-services" className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-secondary hover:underline">
+            <ArrowLeft className="size-4 shrink-0" aria-hidden="true" /> All engineering services
+          </Link>
+          <h1 className="mt-4 max-w-3xl text-[clamp(2rem,5vw,3.55rem)] font-medium leading-[1.12] tracking-[-0.045em] text-primary">
+            {service.label}
+          </h1>
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-body">{detail.short}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href={`#${roadmap.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-5 py-2 font-semibold text-on-brand hover:bg-primary">
+              Explore the roadmap <ArrowDown size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/contact-us" className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary hover:underline">
+              Discuss your product <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            {pairedService && (
+              <Link href={pairedService.href} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
+                Explore {pairedService.label} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
           </div>
+          {showAutomation && (
+            <nav aria-label="Automation topics" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-secondary">
+              <Link href={`#${automationSections.framework}`} className="py-1 hover:underline">Reusable framework</Link>
+              <Link href={`#${automationSections.coverage}`} className="py-1 hover:underline">Automation coverage</Link>
+            </nav>
+          )}
         </div>
       </section>
 
-      <section className="bg-surface px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto grid w-full min-w-0 max-w-7xl gap-10 lg:grid-cols-2">
-          <div className="min-w-0">
-            <SectionTitle
-              eyebrow="Outcomes"
-              title="Business and engineering impact."
-            />
-
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-              {service.outcomes.map((item) => (
-                <li
-                  key={item}
-                  className="flex min-w-0 items-center gap-4 clean-card rounded-xl border border-primary/10 bg-white px-4 py-3 sm:px-5"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary/[0.10] text-secondary" aria-hidden="true">
-                    <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
-                  </span>
-                  <span className="min-w-0 text-sm font-semibold leading-snug text-primary [overflow-wrap:anywhere]">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="min-w-0">
-            <SectionTitle
-              eyebrow="Technologies"
-              title="Tools and platforms used."
-            />
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {service.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-body"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <RelatedCaseStudies serviceSlug={slug} />
+      <ServiceRoadmap key={service.slug} roadmap={roadmap}
+        headingId={hasPipelineHeading ? "delivery-flow-heading" : "capabilities-heading"}
+        legacyAnchor={hasPipelineHeading ? "capabilities-heading" : undefined}
+      />
+      {showAutomation && <ProductAutomation />}
+      {service.slug !== serviceLinks.strategy.slug && <TechnicalReference detail={detail} />}
+      <RelatedCaseStudies serviceSlug={service.slug} />
       <PageCTA />
     </main>
   );

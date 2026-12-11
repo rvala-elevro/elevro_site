@@ -1,22 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { seoPages, siteConfig } from "@/lib/site-config";
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const siteUrl = siteConfig.url;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,6 +15,13 @@ export const metadata: Metadata = {
   description: seoPages.home.metaDescription,
   keywords: [
     "Elevro",
+    "AI-powered product engineering",
+    "product strategy and architecture",
+    "enterprise web development",
+    "mobile application development",
+    "API engineering",
+    "embedded and IoT engineering",
+    "applied machine learning",
     "AI-powered quality engineering",
     "product enablement services",
     "test automation",
@@ -58,7 +52,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Elevro Intelligent Product Enablement",
+        alt: "Elevro Solutions",
       },
     ],
   },
@@ -102,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className="h-full scroll-smooth antialiased"
     >
       <body className="min-h-full flex flex-col">
         {/* Load GTM early so Tag Assistant detects it instantly */}
@@ -122,8 +116,13 @@ export default function RootLayout({
           }}
         />
 
+        <a href="#main-content" className="sr-only z-[60] rounded-md bg-white p-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
         <Navbar />
-        {children}
+        <div id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

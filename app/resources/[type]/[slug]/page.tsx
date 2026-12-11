@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   Square,
   CircleAlert,
   ShieldCheck,
@@ -250,12 +251,11 @@ function TalkToElevro() {
         </p>
 
         <h2 className="mt-4 max-w-2xl text-2xl font-medium tracking-[-0.035em] text-primary md:text-3xl">
-          Turn engineering complexity into a clearer path to release.
+          Let’s discuss your product roadmap.
         </h2>
 
         <p className="mt-4 max-w-2xl leading-8 text-body">
-          Have a product quality, automation, AI, embedded, cloud or release
-          engineering challenge? Talk to Elevro about how we can help.
+          Talk to Elevro about the complete product lifecycle or a specific need in architecture, development, integration, quality, AI, cloud or release engineering.
         </p>
 
         <Link
@@ -307,16 +307,18 @@ export default async function ResourceDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const outline = getArticleOutline(resource.sections);
+
   return (
     <main className="overflow-x-clip">
       <ResourceStructuredData resource={resource} />
       <article>
         <ResourceHero resource={resource} />
 
-        <section className="soft-section px-4 py-10 md:px-8 md:py-16">
-          <div className="mx-auto grid max-w-6xl min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
-            {/* Article */}
+        <section className="soft-section px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+          <div className={outline.length ? "mx-auto grid max-w-6xl min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_275px]" : "mx-auto max-w-4xl"}>
             <div className="clean-reading min-w-0">
+              {outline.length > 0 && <ArticleContents items={outline} className="lg:hidden" />}
               <ArticleSections sections={resource.sections} />
 
               <AuthorBio resource={resource} />
@@ -324,13 +326,14 @@ export default async function ResourceDetailPage({ params }: PageProps) {
               {(resource.type === "blogs" || resource.type === "case-studies") && <TalkToElevro />}
             </div>
 
-            {/* Sidebar */}
-            <ResourceSidebar
-              category={resource.category}
-              title={resource.title}
-              type={resource.type}
-              relatedPostSlugs={resource.relatedPostSlugs}
-            />
+            {outline.length > 0 && (
+              <aside className="hidden lg:block">
+                <nav aria-label="Table of contents" className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl border border-primary/10 bg-surface p-5">
+                  <p className="mb-2 text-base font-semibold text-primary">On this page</p>
+                  <ArticleContentsLinks items={outline} />
+                </nav>
+              </aside>
+            )}
           </div>
         </section>
       </article>
@@ -388,12 +391,11 @@ function ResourceHero({
         {resource.answerSummary ? (
           <div className="mt-5 max-w-3xl">
             <p className="text-base leading-relaxed text-body md:text-lg">{resource.answerSummary.definition}</p>
-            <div className="mt-4 rounded-xl border border-primary/10 bg-white p-4 md:p-5">
-              <p className="text-sm font-medium text-secondary">Key takeaways</p>
-              <ul className="mt-3 grid gap-3 text-sm leading-relaxed text-body">
-                {resource.answerSummary.takeaways.map((takeaway) => <li key={takeaway} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" /><span>{takeaway}</span></li>)}
+            <ContentDetails label="Key takeaways">
+              <ul className="mt-2 grid gap-2 text-sm leading-relaxed text-body">
+                {resource.answerSummary.takeaways.map((takeaway) => <li key={takeaway} className="flex items-start gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" /><span>{takeaway}</span></li>)}
               </ul>
-            </div>
+            </ContentDetails>
           </div>
         ) : (
           <p className="mt-7 max-w-3xl text-lg leading-8 text-body md:text-xl">
@@ -423,15 +425,6 @@ function ResourceHero({
             <a href={resource.author.url} rel="author" className="text-secondary hover:text-primary">By {resource.author.name}</a>
           ) : <span>Elevro Insight</span>}
         </div>
-        {resource.author && (
-          <div className="mt-4 max-w-3xl text-sm leading-7 text-body">
-            <p className="font-medium text-body">{resource.author.role}</p>
-            <ContentDetails label="About the author">
-              {resource.author.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </ContentDetails>
-            {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} className="text-secondary hover:text-primary">LinkedIn profile</a>}
-          </div>
-        )}
         {resource.heroImage && (
           <figure className="mt-7">
             <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
@@ -730,7 +723,7 @@ function ReleaseDecisionDiagram() {
                   </span>
 
                   <div>
-                    <p className="text-[11px] font-medium tracking-[0.14em] text-secondary">
+                    <p className="text-xs font-medium tracking-wide text-secondary">
                       {number}
                     </p>
 
@@ -829,6 +822,51 @@ function ReleaseDecisionDiagram() {
 /* SECTION RENDERER                                                           */
 /* -------------------------------------------------------------------------- */
 
+type OutlineItem = { id: string; label: string };
+
+function sectionAnchor(section: ResourceSection, index: number, headingLevel: 2 | 3) {
+  if ("id" in section && section.id) return section.id;
+  return headingLevel === 2 && "title" in section && section.title ? `article-section-${index + 1}` : undefined;
+}
+
+function getArticleOutline(sections: ResourceSection[]): OutlineItem[] {
+  if (sections.some(({ type }) => type === "contents")) return [];
+  const items = sections.flatMap((section, index) => {
+    if (!("title" in section) || !section.title) return [];
+    const id = sectionAnchor(section, index, 2);
+    const label = typeof section.title === "string"
+      ? section.title
+      : section.title.map(({ text }) => text).join("");
+    return id ? [{ id, label }] : [];
+  });
+  return items.length >= 3 ? items : [];
+}
+
+function ArticleContentsLinks({ items }: { items: OutlineItem[] }) {
+  return (
+    <ul role="list" className="divide-y divide-primary/10 text-sm">
+      {items.map(({ id, label }) => (
+        <li key={id}>
+          <a href={`#${id}`} className="block py-2 leading-snug text-secondary underline-offset-4 hover:underline">{label}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ArticleContents({ items, className = "" }: { items: OutlineItem[]; className?: string }) {
+  return (
+    <nav aria-label="Table of contents" className={`mb-6 rounded-xl border border-primary/10 bg-surface px-4 ${className}`}>
+      <details className="group">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-primary [&::-webkit-details-marker]:hidden">
+          On this page <ChevronDown size={18} aria-hidden="true" className="shrink-0 text-secondary group-open:rotate-180" />
+        </summary>
+        <ArticleContentsLinks items={items} />
+      </details>
+    </nav>
+  );
+}
+
 function ArticleSections({
   sections,
   headingLevel = 2,
@@ -848,6 +886,7 @@ function ArticleSections({
       <RenderSection
         key={`${section.type}-${index}`}
         section={section}
+        id={sectionAnchor(section, index, headingLevel)}
         label={label}
         headingLevel={headingLevel}
       />
@@ -874,35 +913,24 @@ function formatTopicLabel(number: number, headingLevel: 2 | 3) {
 
 function RenderSection({
   section,
+  id,
   label,
   headingLevel,
 }: {
   section: ResourceSection;
+  id?: string;
   label?: string;
   headingLevel: 2 | 3;
 }) {
   switch (section.type) {
     case "group":
       return (
-        <ArticleSection id={section.id} label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={id} label={label} title={section.title} headingLevel={headingLevel}>
           <ArticleSections sections={section.sections} headingLevel={3} />
         </ArticleSection>
       );
     case "contents":
-      return (
-        <nav aria-label="Table of contents" className="surface-panel mb-8 rounded-xl border border-primary/10 px-4 py-4 md:px-5">
-          <p className="font-medium text-primary">Table of contents</p>
-          <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-body sm:grid-cols-2">
-            {section.items.map(({ id, label }) => (
-              <li key={id}>
-                <a href={`#${id}`} className="underline decoration-secondary/40 underline-offset-4 transition hover:text-primary">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      );
+      return <ArticleContents items={section.items} />;
     case "table":
       return (
         <div
@@ -935,7 +963,7 @@ function RenderSection({
       );
     case "text":
       return (
-        <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={id} label={label} title={section.title} headingLevel={headingLevel}>
           <div className="space-y-4">
             {section.paragraphs.map((paragraph, paragraphIndex) => (
               <p key={paragraphIndex}>
@@ -964,7 +992,7 @@ function RenderSection({
     case "bullets": {
       const Marker = section.checklist ? Square : CheckCircle2;
       return (
-        <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={id} label={label} title={section.title} headingLevel={headingLevel}>
           <ul className="space-y-4">
             {section.items.map((item, itemIndex) => (
               <li key={itemIndex} className="flex gap-3">
@@ -982,7 +1010,7 @@ function RenderSection({
 
     case "steps":
       return (
-        <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={id} label={label} title={section.title} headingLevel={headingLevel}>
           <div className="grid gap-4">
             {section.items.map((item, stepIndex) => (
               <div
@@ -1004,7 +1032,7 @@ function RenderSection({
 
     case "status":
       return (
-        <ArticleSection label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={id} label={label} title={section.title} headingLevel={headingLevel}>
           <StatusGrid items={section.items} />
         </ArticleSection>
       );
@@ -1035,7 +1063,7 @@ function RenderSection({
       );
     case "faq":
       return (
-        <ArticleSection id={section.id} label={label} title={section.title} headingLevel={headingLevel}>
+        <ArticleSection id={id} label={label} title={section.title} headingLevel={headingLevel}>
           <div className="space-y-3">
             {section.items.map((faq) => (
               <details
@@ -1089,7 +1117,7 @@ function ArticleSection({
   return (
     <section id={id} className={`border-t border-primary/8 py-8 first:border-t-0 first:pt-0${id ? " scroll-mt-28" : ""}`}>
       {title && (
-        <div className="grid grid-cols-[1.4rem_minmax(0,1fr)] items-baseline gap-x-2">
+        <div className="grid grid-cols-[minmax(1.65rem,auto)_minmax(0,1fr)] items-baseline gap-x-2">
           <span className="text-sm font-medium tabular-nums text-secondary">
             {label}
           </span>
@@ -1157,60 +1185,6 @@ function StatusGrid({
 
 /* -------------------------------------------------------------------------- */
 /* SIDEBAR                                                                    */
-/* -------------------------------------------------------------------------- */
-
-function ResourceSidebar({
-  category,
-  title,
-  type,
-  relatedPostSlugs,
-}: {
-  category: string;
-  title: string;
-  type: string;
-  relatedPostSlugs?: string[];
-}) {
-  const related = getRelatedPosts(relatedPostSlugs);
-  return (
-    <aside className="hidden lg:block">
-      <div className="sticky top-28">
-        <div className="surface-panel rounded-[2rem] border border-primary/10 p-6 shadow-soft">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
-            {related.length ? "Related reading" : "Elevro Insight"}
-          </p>
-
-          {related.length ? (
-            <ul className="mt-4 space-y-4 text-sm leading-6 text-body">
-              {related.map((post) => (
-                <li key={post.slug}><Link href={`/resources/blogs/${post.slug}`} className="hover:text-primary">{post.title}</Link></li>
-              ))}
-            </ul>
-          ) : (
-            <h3 className="mt-4 text-lg font-medium leading-7 text-primary">{title}</h3>
-          )}
-
-          <div className="mt-5 border-t border-primary/10 pt-5">
-            <p className="text-xs uppercase tracking-[0.14em] text-body">
-              Topic
-            </p>
-
-            <p className="mt-2 text-sm leading-6 text-body">{category}</p>
-          </div>
-
-          <Link
-            href={`/resources/${type}`}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
-          >
-            View all {formatResourceType(type)}
-          </Link>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* HELPERS                                                                    */
 /* -------------------------------------------------------------------------- */
 
 function getRelatedPosts(slugs: string[] = []) {
