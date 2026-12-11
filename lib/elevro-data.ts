@@ -321,7 +321,7 @@ export const industries: IndustryItem[] = [
       "Develop consumer devices across hardware, firmware, wireless, mobile apps and cloud integration, with a clear path from prototype to production.",
     intro:
       "Elevro supports smart audio, wearables and connected devices with product architecture, system integration and manufacturing readiness. Consumer electronics software testing covers device behavior, wireless connectivity and end-to-end user workflows.",
-    serviceHref: serviceLinks.embedded.href,
+    serviceHref: serviceLinks.hardware.href,
     whereElevroHelps: [
       "Smart audio devices",
       "BLE-enabled products",

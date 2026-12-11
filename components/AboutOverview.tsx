@@ -4,41 +4,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Blocks, CheckCircle2, CloudCog, Compass, Cpu, ShieldCheck } from "lucide-react";
-import ContentDetails from "./ContentDetails";
 import { PageCTA } from "./PageBlocks";
 import { fadeUp, staggerParent } from "@/lib/animation-variants";
 import { founderProfile } from "@/lib/founder-profile";
-
-const values = [
-  {
-    title: "Beyond Services",
-    text: "We do not want to be another vendor. We want to be a product engineering partner who understands the problem, anticipates the risk, and contributes to the outcome.",
-  },
-  {
-    title: "Customer Delight",
-    text: "Delivery is complete when the customer feels confident, informed, and supported.",
-  },
-  {
-    title: "Employee Growth",
-    text: "Elevro is built on continuous learning, ownership, curiosity, technical depth, and real-world problem solving.",
-  },
-  {
-    title: "Confident Delivery",
-    text: "We value precision, discipline, and quality so every customer can release with clarity instead of uncertainty.",
-  },
-  {
-    title: "Enriching Environment",
-    text: "We want to build a workplace with purpose, respect, and personal growth.",
-  },
-  {
-    title: "Delivery Excellence",
-    text: "Excellence is a habit built through learning, feedback, improvement, and accountability.",
-  },
-  {
-    title: "Graceful Challenges",
-    text: "We see complex product problems as opportunities to grow and engineer better systems.",
-  },
-];
 
 const teams = [
   { title: "Product architects", icon: Compass },
@@ -47,10 +15,11 @@ const teams = [
   { title: "DevOps & CloudOps engineers", icon: CloudCog },
 ];
 
-export default function AboutOverviewContent({ offerings, lifecycle }: { offerings: ReactNode; lifecycle: ReactNode }) {
+export default function AboutOverviewContent({ offerings, lifecycle, story }: { offerings: ReactNode; lifecycle: ReactNode; story: ReactNode }) {
   return (
     <main className="min-h-screen overflow-hidden text-body">
       <AboutHero />
+      {story}
       <FounderSection />
 
       <section className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="about-delivery-heading">
@@ -78,14 +47,6 @@ export default function AboutOverviewContent({ offerings, lifecycle }: { offerin
               </li>
             ))}
           </ul>
-          <ContentDetails label="Company story and values">
-            <p>Elevro’s foundation comes from hands-on work across embedded systems, IoT platforms, mobile apps, enterprise web products and cloud systems.</p>
-            <p>Our architects, engineers and quality specialists work together on discovery, proofs of concept, system integration, validation, CI/CD and production readiness.</p>
-            <p>We bring the same approach to a specific engineering workstream or complete product delivery.</p>
-            <dl className="description-index">
-              {values.map(({ title, text }) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-            </dl>
-          </ContentDetails>
         </div>
       </section>
 

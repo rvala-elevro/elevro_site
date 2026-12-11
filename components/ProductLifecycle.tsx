@@ -13,7 +13,7 @@ const phases: EngineeringStep[] = [
     title: "Design & Architect",
     icon: DraftingCompass,
     caption: "UX · Architecture · Prototype",
-    links: [{ label: "System architecture", href: serviceLinks.strategy.href }],
+    links: [{ label: "Strategy roadmap", href: `${serviceLinks.strategy.href}#strategy-roadmap` }, { label: "Hardware & systems", href: serviceLinks.hardware.href }],
   },
   {
     title: "Build & Integrate",
@@ -21,7 +21,7 @@ const phases: EngineeringStep[] = [
     caption: "Apps · Devices · Cloud · AI",
     links: [
       { label: "Web, mobile & APIs", href: serviceLinks.digital.href },
-      { label: "Embedded & IoT", href: serviceLinks.embedded.href },
+      { label: "Device software", href: serviceLinks.embedded.href },
       { label: "AI & ML", href: serviceLinks.ai.href },
     ],
   },

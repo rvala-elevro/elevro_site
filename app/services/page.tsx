@@ -15,7 +15,7 @@ import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { PageCTA } from "@/components/PageBlocks";
 import { industries } from "@/lib/elevro-data";
 import { resourceDetails } from "@/lib/resource-details";
-import { automationAcceleratorsHref, serviceLinks } from "@/lib/service-catalog";
+import { serviceLinks } from "@/lib/service-catalog";
 import { siteConfig } from "@/lib/site-config";
 
 const title = "AI-Powered Product Engineering Services | Elevro";
@@ -52,7 +52,7 @@ const faqs = [
   {
     question: "What product engineering services does Elevro offer?",
     answer:
-      "Elevro covers product strategy, architecture, web and mobile development, APIs, embedded and IoT engineering, applied AI, quality engineering and test automation, DevOps and cloud engineering with CloudOps.",
+      "Elevro offers product strategy and architecture, hardware and system engineering, device software, digital engineering for web, mobile and APIs, AI engineering, intelligent quality engineering, CloudOps and cloud engineering, and DevOps and release engineering.",
   },
   {
     question: "Can Elevro own the entire product lifecycle or deliver a specific phase?",
@@ -121,9 +121,6 @@ export default function ServicesPage() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="#core-services" className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
                 Explore Services <ArrowDown className="size-4" aria-hidden="true" />
-              </Link>
-              <Link href={automationAcceleratorsHref} prefetch={false} className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface">
-                Automation Accelerators
               </Link>
             </div>
           </div>

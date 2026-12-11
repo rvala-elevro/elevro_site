@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { resourceGroups } from "@/lib/elevro-data";
 import Link from "next/link";
 import Image from "next/image";
+import ResourceNavigation from "@/components/ResourceNavigation";
 import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
 import { ArrowRight } from "lucide-react";
@@ -101,18 +102,7 @@ export default async function ResourceTypePage({
       <div className="mx-auto max-w-7xl">
         <header className="mb-6">
           <h1 className="text-4xl font-semibold tracking-tight text-primary sm:text-5xl">{labels[resourceType]}</h1>
-          <nav aria-label="Resource categories" className="mt-5 flex flex-wrap gap-2">
-            {Object.entries(labels).map(([slug, label]) => (
-              <Link
-                key={slug}
-                href={`/resources/${slug}`}
-                aria-current={resourceType === slug ? "page" : undefined}
-                className="inline-flex min-h-11 items-center rounded-full border border-primary/15 px-4 text-sm font-semibold text-primary hover:bg-surface aria-[current=page]:border-secondary aria-[current=page]:bg-secondary aria-[current=page]:text-on-brand"
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <ResourceNavigation current={`/resources/${type}`} />
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

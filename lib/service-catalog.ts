@@ -4,30 +4,21 @@ function serviceLink<Slug extends string>(slug: Slug, label: string) {
 
 export const serviceLinks = {
   strategy: serviceLink("product-strategy-architecture", "Product Strategy & Architecture"),
-  digital: serviceLink("digital-engineering", "Web, Mobile & API Engineering"),
-  embedded: serviceLink("embedded-iot-engineering", "Embedded, IoT & Hardware Engineering"),
-  cloud: serviceLink("cloud-engineering", "Cloud Engineering & CloudOps"),
-  ai: serviceLink("artificial-intelligence", "AI & Applied ML"),
-  quality: serviceLink("intelligent-quality-engineering", "Quality Engineering & Test Automation"),
+  hardware: serviceLink("hardware-system-engineering", "Hardware & System Engineering"),
+  embedded: serviceLink("embedded-iot-engineering", "Device Software Engineering"),
+  digital: serviceLink("digital-engineering", "Digital Engineering"),
+  ai: serviceLink("artificial-intelligence", "AI Engineering"),
+  quality: serviceLink("intelligent-quality-engineering", "Intelligent Quality Engineering"),
+  cloud: serviceLink("cloud-engineering", "CloudOps & Cloud Engineering"),
   delivery: serviceLink("product-enablement", "DevOps & Release Engineering"),
 };
 
-export const serviceOfferings = [
-  serviceLinks.strategy,
-  serviceLinks.digital,
-  serviceLinks.embedded,
-  serviceLinks.ai,
-  serviceLinks.quality,
-  serviceLinks.delivery,
-  serviceLinks.cloud,
-];
+export const serviceOfferings = Object.values(serviceLinks);
 
 export const automationSections = {
   framework: "test-automation-framework",
   coverage: "automation-coverage",
   accelerators: "automation-accelerators",
 } as const;
-
-export const automationAcceleratorsHref = `${serviceLinks.quality.href}#${automationSections.accelerators}`;
 
 export type ServiceSlug = (typeof serviceLinks)[keyof typeof serviceLinks]["slug"];

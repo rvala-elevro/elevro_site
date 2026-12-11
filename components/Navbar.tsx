@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { automationAcceleratorsHref, serviceOfferings } from "@/lib/service-catalog";
+import { resourceLinks } from "@/lib/resource-navigation";
+import { serviceOfferings } from "@/lib/service-catalog";
 
 type NavigationLink = { label: string; href: string };
 type NavigationItem = { id: string; label: string; href?: string; children?: readonly NavigationLink[] };
@@ -16,7 +17,7 @@ const navigation: NavigationItem[] = [
     id: "services",
     label: "Services",
     href: "/services",
-    children: [...serviceOfferings, { label: "Automation Accelerators", href: automationAcceleratorsHref }],
+    children: serviceOfferings,
   },
   {
     id: "industries",
@@ -34,11 +35,7 @@ const navigation: NavigationItem[] = [
   {
     id: "resources",
     label: "Resources",
-    children: [
-      { label: "Blogs", href: "/resources/blogs" },
-      { label: "Whitepapers", href: "/resources/whitepapers" },
-      { label: "Case Studies", href: "/resources/case-studies" },
-    ],
+    children: resourceLinks,
   },
   { id: "about", label: "About Us", href: "/about-us" },
   { id: "careers", label: "Careers", href: "/careers" },

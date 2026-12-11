@@ -1162,7 +1162,7 @@ export const resourceDetails: ResourceDetail[] = [
                   "text": " and "
                 },
                 {
-                  "text": "Product Enablement Services",
+                  "text": "DevOps & Release Engineering",
                   "href": "/services/product-enablement"
                 },
                 {
@@ -1634,7 +1634,7 @@ export const resourceDetails: ResourceDetail[] = [
               "text": "This sits alongside our broader "
             },
             {
-              "text": "Artificial Intelligence",
+              "text": "AI Engineering",
               "href": "/services/artificial-intelligence"
             },
             {

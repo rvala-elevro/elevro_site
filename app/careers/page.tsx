@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageBlocks";
 import { ArrowUpRight } from "lucide-react";
+import { WhyWorkWithElevro } from "@/components/CompanyCulture";
 import CareerOpenings from "@/components/CareerOpenings";
 import { careersPortalUrl } from "@/lib/careers";
 
@@ -51,6 +52,7 @@ export default function CareersPage() {
           <CareerOpenings />
         </div>
       </section>
+      <WhyWorkWithElevro />
     </main>
   );
 }

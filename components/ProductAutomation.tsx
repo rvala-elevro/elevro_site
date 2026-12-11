@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   AudioLines,
-  BrainCircuit,
   Braces,
   CircuitBoard,
   CloudCog,
@@ -18,6 +17,7 @@ import {
   Smartphone,
   Workflow,
 } from "lucide-react";
+import { reusableAccelerators } from "@/lib/resource-navigation";
 import { automationSections } from "@/lib/service-catalog";
 
 const frameworkLayers = [
@@ -54,45 +54,6 @@ const coverage = [
   { title: "Industrial & manufacturing", icon: Factory, scope: "Line tests · Provisioning · Flashing" },
   { title: "Performance & resilience", icon: Gauge, scope: "Load · Recovery · Security checks" },
   { title: "Delivery automation", icon: Activity, scope: "CI/CD · Regression · Release evidence" },
-];
-
-const accelerators = [
-  {
-    title: "Web, Mobile & API Starter",
-    icon: Monitor,
-    components: "Page objects · API clients · Test data",
-    href: "/resources/blogs/ai-based-testing-for-modern-product-teams",
-  },
-  {
-    title: "Embedded Boardfarm",
-    icon: CircuitBoard,
-    components: "Device reservation · Flashing · GPIO & HIL",
-    href: "/resources/case-studies/boardfarm-hardware-automation",
-  },
-  {
-    title: "Wireless & Matter Automation",
-    icon: Radio,
-    components: "Commissioning · Interoperability · Recovery",
-    href: "/resources/case-studies/matter-iot-test-automation-framework",
-  },
-  {
-    title: "Cloud & IoT Automation",
-    icon: CloudCog,
-    components: "Infrastructure as code · Telemetry · FOTA",
-    href: "/resources/case-studies/cloud-iot-development",
-  },
-  {
-    title: "CI/CD Quality Gates",
-    icon: ShieldCheck,
-    components: "Build checks · QAOps · Release evidence",
-    href: "/resources/case-studies/embedded-sdk-ci-cd-wifi-ble",
-  },
-  {
-    title: "AI-Assisted Test Automation",
-    icon: BrainCircuit,
-    components: "Test generation · Regression selection · Triage",
-    href: "/resources/blogs/how-generative-ai-is-transforming-software-quality-assurance",
-  },
 ];
 
 export default function ProductAutomation() {
@@ -147,30 +108,11 @@ export default function ProductAutomation() {
         </div>
       </section>
 
-      <section id={automationSections.accelerators} aria-labelledby="accelerators-heading" className="scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="accelerators-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-            Automation Accelerators
-          </h2>
-          <p className="mt-1.5 text-sm text-body">Starter kits with engineering examples.</p>
-          <ul role="list" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {accelerators.map(({ title, icon: Icon, components, href }) => (
-              <li key={title} className="relative flex min-w-0 items-start gap-3 rounded-xl border border-primary/10 bg-white p-4 transition-colors focus-within:border-secondary/50 hover:border-secondary/40 hover:bg-surface">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f3e7ef] text-secondary">
-                  <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold leading-tight text-primary">
-                    <Link href={href} prefetch={false} className="after:absolute after:inset-0 after:rounded-xl">{title}</Link>
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">{components}</p>
-                </div>
-                <ArrowUpRight className="size-4 shrink-0 text-secondary" aria-hidden="true" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <div id={automationSections.accelerators} className="mx-auto max-w-7xl scroll-mt-28 px-4 py-5 sm:px-6 lg:px-8">
+        <Link href={reusableAccelerators.href} className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+          Explore Reusable Accelerators in Resources <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
     </>
   );
 }

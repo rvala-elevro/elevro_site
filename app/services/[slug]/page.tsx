@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, FileCheck2, Layers3, Network, PackageCheck, Zap } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, FileCheck2, Layers3, Network, PackageCheck } from "lucide-react";
 import ContentDetails from "@/components/ContentDetails";
 import EngineeringFlow from "@/components/EngineeringFlow";
+import StrategyRoadmap from "@/components/StrategyRoadmap";
 import ProductAutomation from "@/components/ProductAutomation";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { PageCTA } from "@/components/PageBlocks";
@@ -18,7 +19,6 @@ const deliverableIcons = [ClipboardList, Layers3, PackageCheck, FileCheck2];
 const automationTopics = [
   { id: automationSections.framework, label: "Reusable framework", icon: Layers3 },
   { id: automationSections.coverage, label: "Automation coverage", icon: Network },
-  { id: automationSections.accelerators, label: "Automation Accelerators", icon: Zap },
 ];
 
 export function generateStaticParams() {
@@ -81,8 +81,10 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const detail = serviceDetails[service.slug];
-  const seo = seoPages.services[service.slug];
+  const showStrategy = service.slug === serviceLinks.strategy.slug;
   const workflow = serviceWorkflows[service.slug];
+  const pairedService = service.slug === serviceLinks.embedded.slug ? serviceLinks.hardware
+    : service.slug === serviceLinks.hardware.slug ? serviceLinks.embedded : undefined;
   const showAutomation = service.slug === serviceLinks.quality.slug;
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -101,19 +103,33 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
       />
       <section className="hero-soft-bg border-b border-primary/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pb-12 lg:pt-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+        <div className={showStrategy ? "mx-auto max-w-7xl" : "mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10"}>
           <div>
             <Link href="/services#core-services" className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-secondary hover:underline">
               <ArrowLeft className="size-4 shrink-0" aria-hidden="true" /> All engineering services
             </Link>
             <h1 className="mt-4 max-w-3xl text-[clamp(2rem,5vw,3.55rem)] font-medium leading-[1.12] tracking-[-0.045em] text-primary">
-              {seo.h1}
+              {service.label}
             </h1>
             <p className="mt-3 max-w-lg text-base leading-relaxed text-body">{detail.short}</p>
+            {pairedService && (
+              <Link href={pairedService.href} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
+                Explore {pairedService.label} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
           </div>
 
-          {showAutomation ? (
-            <nav aria-label="Automation topics" className="brand-panel grid gap-2 rounded-2xl p-3 sm:grid-cols-3 sm:p-4">
+          {showStrategy ? (
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link href="#strategy-roadmap" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-5 py-2 font-semibold text-on-brand hover:bg-primary">
+                Explore the roadmap <ArrowDown size={16} aria-hidden="true" />
+              </Link>
+              <Link href="/contact-us" className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary hover:underline">
+                Discuss your product <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          ) : showAutomation ? (
+            <nav aria-label="Automation topics" className="brand-panel grid gap-2 rounded-2xl p-3 sm:grid-cols-2 sm:p-4">
               {automationTopics.map(({ id, label, icon: Icon }) => (
                 <Link key={id} href={`#${id}`} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-primary/10 bg-white p-3 text-sm font-semibold leading-snug text-primary hover:border-secondary/50 sm:flex-col sm:items-start">
                   <Icon size={23} strokeWidth={1.75} className="shrink-0 text-secondary" aria-hidden="true" />
@@ -152,39 +168,41 @@ export default async function ServiceDetailPage({
 
       {showAutomation && <ProductAutomation />}
 
-      <section aria-labelledby="capabilities-heading" className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="capabilities-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Service capabilities</h2>
-            <Link href="/contact-us" className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
-              Discuss Your Project <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </Link>
+      {showStrategy ? <StrategyRoadmap /> : (
+        <section aria-labelledby="capabilities-heading" className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="capabilities-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Service capabilities</h2>
+              <Link href="/contact-us" className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
+                Discuss Your Project <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+            {!showAutomation && (
+              <ul role="list" className="my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {detail.capabilities.map(({ icon: Icon, id, title }) => (
+                  <li id={id} key={title} className="flex min-w-0 scroll-mt-24 items-center gap-3 rounded-xl border border-primary/10 bg-white p-3.5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary">
+                      <Icon size={21} strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-sm font-semibold leading-snug text-primary">{title}</h3>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ContentDetails label="Technical scope, outcomes and tools">
+              <p className="mt-3 max-w-3xl">{detail.hero}</p>
+              <dl className="description-index">
+                {detail.capabilities.map(({ title, text }) => (
+                  <div key={title}><dt>{title}</dt><dd><CapabilityText text={text} /></dd></div>
+                ))}
+                {showAutomation && <div><dt>Typical deliverables</dt><dd>{detail.deliverables.join(" · ")}</dd></div>}
+                <div><dt>Engineering outcomes</dt><dd>{detail.outcomes.join(" · ")}</dd></div>
+                <div><dt>Tools &amp; practices</dt><dd>{detail.tools.join(" · ")}</dd></div>
+              </dl>
+            </ContentDetails>
           </div>
-          {!showAutomation && (
-            <ul role="list" className="my-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {detail.capabilities.map(({ icon: Icon, id, title }) => (
-                <li id={id} key={title} className="flex min-w-0 scroll-mt-24 items-center gap-3 rounded-xl border border-primary/10 bg-white p-3.5">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary/10 text-secondary">
-                    <Icon size={21} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <h3 className="text-sm font-semibold leading-snug text-primary">{title}</h3>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ContentDetails label="Technical scope, outcomes and tools">
-            <p className="mt-3 max-w-3xl">{detail.hero}</p>
-            <dl className="description-index">
-              {detail.capabilities.map(({ title, text }) => (
-                <div key={title}><dt>{title}</dt><dd><CapabilityText text={text} /></dd></div>
-              ))}
-              {showAutomation && <div><dt>Typical deliverables</dt><dd>{detail.deliverables.join(" · ")}</dd></div>}
-              <div><dt>Engineering outcomes</dt><dd>{detail.outcomes.join(" · ")}</dd></div>
-              <div><dt>Tools &amp; practices</dt><dd>{detail.tools.join(" · ")}</dd></div>
-            </dl>
-          </ContentDetails>
-        </div>
-      </section>
+        </section>
+      )}
 
       <RelatedCaseStudies serviceSlug={service.slug} />
       <PageCTA />

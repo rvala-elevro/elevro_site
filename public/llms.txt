@@ -10,16 +10,14 @@ Engage Elevro’s architects and engineers for a complete product or for a speci
 
 ## Engineering services
 
-- [Product Strategy & Architecture](https://www.elevro.com/services/product-strategy-architecture) covers product discovery, MVP roadmaps, system architecture, technology selection, UX design and proofs of concept.
-- [Web, Mobile & API Engineering](https://www.elevro.com/services/digital-engineering) covers enterprise web, SaaS, iOS and Android apps, backends, APIs and system integration.
-- [Embedded, IoT & Hardware Engineering](https://www.elevro.com/services/embedded-iot-engineering) covers hardware prototyping, firmware, SDKs, wireless, Matter, audio systems, industrial IoT and manufacturing readiness.
-- [Cloud Engineering & CloudOps](https://www.elevro.com/services/cloud-engineering) covers cloud-native development, cloud modernization, infrastructure as code, CloudOps, reliability and IoT cloud services.
-- [AI & Applied ML](https://www.elevro.com/services/artificial-intelligence) covers predictive ML, generative AI, model evaluation, deployment, engineering intelligence and AIOps.
-- [Quality Engineering & Test Automation](https://www.elevro.com/services/intelligent-quality-engineering) covers software QA, AI-powered testing, reusable test automation frameworks, QAOps, and end-to-end validation across web, mobile, APIs, firmware, hardware, wireless, cloud, audio, industrial and manufacturing workflows.
-
-- [DevOps & Release Engineering](https://www.elevro.com/services/product-enablement) supports product enablement through CI/CD, build infrastructure, staged deployments, release approvals, rollback and production handover.
-
-See [Automation Accelerators](https://www.elevro.com/services/intelligent-quality-engineering#automation-accelerators) for starter kits for applications, board farms, Matter, cloud and IoT, CI/CD quality gates, and AI-assisted testing.
+- [Product Strategy & Architecture](https://www.elevro.com/services/product-strategy-architecture) covers product discovery, MVP roadmaps, UX prototypes, system architecture, technology selection and proofs of concept.
+- [Hardware & System Engineering](https://www.elevro.com/services/hardware-system-engineering) covers electronics, PCB design, board bring-up, system integration and manufacturing readiness.
+- [Device Software Engineering](https://www.elevro.com/services/embedded-iot-engineering) covers embedded firmware, SDKs, wireless, Matter, audio systems and industrial IoT.
+- [Digital Engineering](https://www.elevro.com/services/digital-engineering) covers enterprise web, SaaS, iOS and Android apps, backends, APIs and system integration.
+- [AI Engineering](https://www.elevro.com/services/artificial-intelligence) covers predictive ML, generative AI, model evaluation, deployment and AIOps.
+- [Intelligent Quality Engineering](https://www.elevro.com/services/intelligent-quality-engineering) covers software QA, reusable automation frameworks and QAOps across web, mobile, APIs, devices, wireless, cloud and manufacturing.
+- [CloudOps & Cloud Engineering](https://www.elevro.com/services/cloud-engineering) covers cloud-native development, modernization, infrastructure as code, reliability and IoT cloud services.
+- [DevOps & Release Engineering](https://www.elevro.com/services/product-enablement) covers CI/CD, build infrastructure, staged deployment, rollback and production handover.
 
 See the [service offerings and lifecycle](https://www.elevro.com/services) for the full catalog.
 
@@ -34,6 +32,7 @@ See the [service offerings and lifecycle](https://www.elevro.com/services) for t
 
 ## Additional resources
 
+- [Reusable Accelerators](https://www.elevro.com/resources/reusable-accelerators) provides component and workflow examples for applications, board farms, Matter, cloud and IoT, CI/CD quality gates, and AI-assisted testing.
 - [About Elevro](https://www.elevro.com/about-us)
 - [Engineering case studies](https://www.elevro.com/resources/case-studies)
 - [Engineering blogs](https://www.elevro.com/resources/blogs)

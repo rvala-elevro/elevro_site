@@ -7,9 +7,9 @@ import {
   CircuitBoard,
   CloudCog,
   Compass,
+  Cpu,
   Database,
   Factory,
-  FlaskConical,
   GitBranch,
   Layers3,
   LayoutTemplate,
@@ -23,6 +23,7 @@ import {
   Smartphone,
   Workflow,
 } from "lucide-react";
+import { strategyStages } from "@/lib/strategy-roadmap";
 import { serviceLinks, type ServiceSlug } from "@/lib/service-catalog";
 
 type Capability = {
@@ -49,31 +50,10 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     short: "Turn a product idea into a defined roadmap, a viable architecture and a plan to build it.",
     hero: "Clarify user needs, define the first release and test the riskiest assumptions before committing to development. Elevro’s architects turn those decisions into requirements, prototypes and a delivery plan your team can act on.",
     highlights: ["Discovery", "System design", "Proof of concept"],
-    capabilities: [
-      {
-        icon: Compass,
-        title: "Product Discovery & Roadmap",
-        text: "Map users, business workflows, product constraints and success criteria. Prioritize features and define an MVP with clear scope and acceptance criteria.",
-      },
-      {
-        icon: Layers3,
-        title: "System Architecture & Technology Selection",
-        text: "Define component boundaries, data flows and interfaces across devices, apps, APIs and cloud. Evaluate technology choices against performance, security, cost and maintainability.",
-      },
-      {
-        icon: LayoutTemplate,
-        title: "UX, Design Systems & Prototyping",
-        text: "Translate user journeys into Figma wireframes and interactive prototypes. Define reusable components and document interactions for development.",
-      },
-      {
-        icon: FlaskConical,
-        title: "Feasibility & Delivery Planning",
-        text: "Use proofs of concept to validate key hardware, software, connectivity or AI decisions. Plan integration, verification and release milestones.",
-      },
-    ],
-    deliverables: ["Product requirements and MVP roadmap", "System architecture and interface definitions", "UX prototype or technical proof of concept", "Risks, milestones and release criteria"],
-    outcomes: ["Agreed product scope", "Feasibility evidence", "Clear engineering trade-offs", "A plan from prototype to launch"],
-    tools: ["Figma", "Architecture diagrams", "Architecture decision records", "Proof-of-concept prototypes"],
+    capabilities: strategyStages.map(({ icon, label, scope }) => ({ icon, title: label, text: scope.join(" ") })),
+    deliverables: ["Product requirements and MVP roadmap", "Clickable UX prototype", "System architecture and interface definitions", "Feasibility evidence and release plan"],
+    outcomes: strategyStages.map(({ outcome }) => outcome),
+    tools: strategyStages.flatMap(({ tools }) => [...tools]),
   },
   [serviceLinks.digital.slug]: {
     icon: MonitorSmartphone,
@@ -120,16 +100,55 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     outcomes: ["Consistent user journeys", "Reusable, documented APIs", "Maintainable application architecture", "Products designed to scale"],
     tools: ["Figma", "JavaScript", "TypeScript", "React", "Next.js", "iOS", "Android", "REST APIs", "MySQL"],
   },
-  [serviceLinks.embedded.slug]: {
+  [serviceLinks.hardware.slug]: {
     icon: CircuitBoard,
-    short: "Engineer connected devices across hardware, firmware, wireless, audio and industrial IoT.",
-    hero: "Take connected products from component selection and prototype through firmware development, device integration and production readiness. Elevro engineers devices, embedded software and the interfaces they use to connect with apps and cloud services.",
-    highlights: ["Hardware & firmware", "Wireless & audio", "Industrial IoT"],
+    short: "Take a physical product from system requirements to a working board and a repeatable production test.",
+    hero: "Define how power, electronics, mechanics and firmware fit together. We select components, bring up prototype boards and verify physical interfaces before manufacturing.",
+    highlights: ["PCB & electronics", "System integration", "Manufacturing readiness"],
+    capabilities: [
+      {
+        icon: Layers3,
+        title: "System Architecture & Component Selection",
+        text: "Map the power budget, signal paths, sensors and wireless interfaces. Evaluate parts against size, availability, cost and operating constraints.",
+      },
+      {
+        icon: CircuitBoard,
+        title: "PCB Design & Board Bring-Up",
+        text: "Develop schematics, PCB layouts and prototypes. Check power rails, clocking and peripheral interfaces on the bench.",
+      },
+      {
+        icon: Radio,
+        title: "Mechanical, Wireless & Audio Integration",
+        text: "Coordinate enclosure fit, antenna placement and audio signal paths. Verify the assembled system under its intended operating conditions.",
+      },
+      {
+        icon: Factory,
+        title: "Production & Test Readiness",
+        text: [
+          { text: "Define fixtures and test points for programming and end-of-line checks. Coordinate board diagnostics and provisioning with " },
+          { text: "Device Software Engineering", href: serviceLinks.embedded.href },
+          { text: "." },
+        ],
+      },
+    ],
+    deliverables: ["System block diagram and BOM", "Schematics and PCB layout", "Working board and bring-up notes", "Assembly and production test plan"],
+    outcomes: ["Verified hardware interfaces", "Power and form-factor trade-offs understood", "Repeatable production checks"],
+    tools: ["ECAD schematics", "PCB layout", "Oscilloscopes", "Logic analyzers", "Bench fixtures"],
+  },
+  [serviceLinks.embedded.slug]: {
+    icon: Cpu,
+    short: "Build the firmware, drivers and connectivity that make a device work in the field.",
+    hero: "Develop embedded software for connected hardware, smart audio and industrial IoT. Bring up the board, integrate peripherals and wireless stacks, then manage telemetry and firmware updates.",
+    highlights: ["Embedded firmware & SDKs", "Wireless connectivity", "Audio & industrial IoT"],
     capabilities: [
       {
         icon: CircuitBoard,
-        title: "Hardware Architecture & Prototyping",
-        text: "Select components, design PCB and peripheral interfaces, and coordinate enclosure and power constraints. Bring up prototypes and verify the core device functions.",
+        title: "Board Support & Device Drivers",
+        text: [
+          { text: "Build board support packages, boot paths and peripheral drivers alongside " },
+          { text: "Hardware & System Engineering", href: serviceLinks.hardware.href },
+          { text: ". Validate timing, power states and interfaces on the target device." },
+        ],
       },
       {
         icon: Braces,
@@ -163,8 +182,8 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         ],
       },
     ],
-    deliverables: ["Hardware and firmware prototypes", "Firmware, drivers and SDKs", "Connectivity and interface documentation", "Flashing and provisioning workflows"],
-    outcomes: ["Working device prototypes", "Interoperable connected workflows", "Repeatable device provisioning", "Firmware ready for production validation"],
+    deliverables: ["Board support and bring-up software", "Firmware, drivers and SDKs", "Connectivity and interface documentation", "Flashing and provisioning workflows"],
+    outcomes: ["Firmware running on target hardware", "Interoperable connected workflows", "Repeatable device provisioning", "Firmware ready for production validation"],
     tools: ["FreeRTOS", "Embedded Linux", "Matter", "BLE", "Wi-Fi", "Thread", "Zigbee", "LoRaWAN", "NFC", "I²C", "SPI", "UART", "CAN", "Modbus"],
   },
   [serviceLinks.cloud.slug]: {
@@ -233,7 +252,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         title: "Engineering Intelligence & AIOps",
         text: [
           { text: "Use build, test and telemetry signals for defect analysis, release risk and operational triage. AI-based testing, generative AI for QA and regression prioritization are part of " },
-          { text: "Quality Engineering & Test Automation", href: serviceLinks.quality.href },
+          { text: serviceLinks.quality.label, href: serviceLinks.quality.href },
           { text: "." },
         ],
       },
@@ -319,7 +338,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         title: "Quality Gates & Release Evidence",
         text: [
           { text: "Integrate the gates and test reporting defined by " },
-          { text: "Quality Engineering & Test Automation", href: serviceLinks.quality.href },
+          { text: serviceLinks.quality.label, href: serviceLinks.quality.href },
           { text: " into the delivery pipeline so release decisions reflect build and validation evidence." },
         ],
       },

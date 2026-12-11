@@ -1,9 +1,8 @@
-import { automationAcceleratorsHref, serviceOfferings } from "@/lib/service-catalog";
+import { serviceOfferings } from "@/lib/service-catalog";
 import { siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
-import LinkedIn from "@/components/icons/LinkedIn";
-import Instagram from "@/components/icons/Instagram";
+import { resourceLinks } from "@/lib/resource-navigation";
 
 function FooterColumn({
   title,
@@ -57,7 +56,7 @@ const industries = [
     href: "/industries/cloud-saas-platforms",
   },
 ];
-const services = [...serviceOfferings, { label: "Automation Accelerators", href: automationAcceleratorsHref }].map(({ label, href }) => ({
+const services = serviceOfferings.map(({ label, href }) => ({
   name: label,
   href,
 }));
@@ -93,11 +92,7 @@ const Footer = () => {
         <FooterColumn title="Industries" links={industries} />
         <FooterColumn
           title="Resources"
-          links={[
-            { name: "Blogs", href: "/resources/blogs" },
-            { name: "Whitepapers", href: "/resources/whitepapers" },
-            { name: "Case Studies", href: "/resources/case-studies" },
-          ]}
+          links={resourceLinks.map(({ label, href }) => ({ name: label, href }))}
         />
       </div>
       <div className="flex mx-auto mt-8 gap-3 md:flex-row flex-col-reverse border-t border-primary/10 pt-4 justify-between max-w-7xl">
@@ -112,7 +107,7 @@ const Footer = () => {
             aria-label="Elevro LinkedIn"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]"
           >
-            <LinkedIn stroke="#0A66C2" className="size-7" aria-hidden="true" />
+            <Image src="/brands/linkedin.svg" alt="" width={32} height={32} unoptimized />
           </a>
 
           <a
@@ -122,7 +117,7 @@ const Footer = () => {
             aria-label="Elevro Instagram"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-md transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C13584]"
           >
-            <Instagram stroke="#C13584" className="size-7" aria-hidden="true" />
+            <Image src="/brands/instagram.svg" alt="" width={32} height={32} unoptimized />
           </a>
         </div>
       </div>

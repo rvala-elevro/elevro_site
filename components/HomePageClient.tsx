@@ -2,17 +2,14 @@ import Link from "next/link";
 import {
   ArrowRight, HeartHandshake, Layers3, Target,
 } from "lucide-react";
-import DescriptionIndex from "@/components/DescriptionIndex";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import ProductLifecycle from "@/components/ProductLifecycle";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
-import { founderProfile } from "@/lib/founder-profile";
 
 export type HomeBlogPreview = {
   title: string;
   href: string;
   publishedAt: string;
-  excerpt: string;
 };
 
 const textLink = "inline-flex items-center gap-1.5 text-sm font-semibold text-secondary transition-colors hover:text-primary";
@@ -106,10 +103,6 @@ function ValuePositioning() {
                 <h3 className="mt-3 text-sm font-semibold leading-snug text-primary">{title}</h3>
               </div>
             ))}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-primary/10 pt-4 sm:col-span-3">
-              <p className="text-sm text-body"><strong className="font-semibold text-primary">{founderProfile.experience}</strong> of industry experience behind our founder-led engineering.</p>
-              <Link href="/about-us#founder" className={textLink}>Meet our founder <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </div>
           </div>
         </div>
       </div>
@@ -135,7 +128,6 @@ function Resources({ blogs }: { blogs: HomeBlogPreview[] }) {
             </article>
           ))}
         </div>
-        <DescriptionIndex items={blogs.map(({ title, excerpt }) => ({ title, text: excerpt }))} label="Article summaries" />
       </div>
     </section>
   );

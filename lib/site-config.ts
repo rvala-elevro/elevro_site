@@ -25,49 +25,48 @@ export const seoPages = {
       metaTitle: "Product Strategy & Software Architecture Services | Elevro",
       metaDescription:
         "Define your product roadmap, MVP, UX design and system architecture with Elevro. Validate technical choices through prototyping and proofs of concept.",
-      h1: "Product Strategy & Architecture Services",
     },
 
     "digital-engineering": {
       metaTitle: "Digital Engineering Services & Solutions | Elevro",
       metaDescription:
         "Build enterprise web apps, iOS and Android mobile applications, backends and APIs with Elevro’s digital product engineering services.",
-      h1: "Web, Mobile & API Engineering Services",
+    },
+
+    "hardware-system-engineering": {
+      metaTitle: "Hardware & System Engineering Services | Elevro",
+      metaDescription:
+        "Design connected hardware from system architecture and component selection through PCB prototypes, board bring-up, integration and manufacturing readiness.",
     },
 
     "embedded-iot-engineering": {
-      metaTitle: "Embedded, IoT & Hardware Engineering Services | Elevro",
+      metaTitle: "Device Software Engineering for Embedded & IoT Products | Elevro",
       metaDescription:
-        "Build connected products with hardware prototyping, embedded firmware, wireless and Matter integration, audio systems and industrial IoT engineering.",
-      h1: "Embedded, IoT & Hardware Engineering Services",
+        "Build embedded firmware, drivers and SDKs for connected hardware with FreeRTOS, embedded Linux, wireless and Matter integration, audio and industrial IoT.",
     },
 
     "cloud-engineering": {
       metaTitle: "Cloud Engineering Services & Solutions | Elevro",
       metaDescription:
         "Design and build cloud-native services with Elevro’s cloud engineering, infrastructure as code, multi-cloud, CloudOps and IoT cloud expertise.",
-      h1: "Cloud Engineering & CloudOps Services",
     },
 
     "artificial-intelligence": {
       metaTitle: "AI Engineering Services & Solutions | Elevro",
       metaDescription:
         "Build AI products and workflows with applied machine learning, generative AI, model evaluation, AI-powered testing and intelligent automation.",
-      h1: "AI & Applied Machine Learning Services",
     },
 
     "intelligent-quality-engineering": {
       metaTitle: "Quality Engineering Services & Solutions | Elevro",
       metaDescription:
         "Elevro builds reusable QA test automation frameworks and automation accelerators for web, mobile, APIs, embedded devices, IoT, cloud and CI/CD.",
-      h1: "AI-Powered Quality Engineering & Test Automation",
     },
 
     "product-enablement": {
       metaTitle: "Product Enablement & DevOps Engineering Services | Elevro",
       metaDescription:
         "Ship products with Elevro’s product enablement, DevOps engineering, CI/CD automation, release engineering, QAOps integration and AIOps capabilities.",
-      h1: "DevOps & Release Engineering Services",
     },
   },
 

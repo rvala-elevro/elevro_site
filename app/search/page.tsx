@@ -3,6 +3,7 @@ import SiteSearch from "@/components/SiteSearch";
 import { industries } from "@/lib/elevro-data";
 import { resourceDetails } from "@/lib/resource-details";
 import { automationSections, serviceLinks, serviceOfferings } from "@/lib/service-catalog";
+import { reusableAccelerators } from "@/lib/resource-navigation";
 import { serviceDetails } from "@/lib/service-details";
 import type { SearchEntry } from "@/lib/site-search";
 
@@ -20,6 +21,9 @@ const entries: SearchEntry[] = [
   { title: "Product engineering lifecycle", href: "/services#lifecycle", category: "Engineering", keywords: "discovery design development validation launch release scale" },
   { title: "Industries", href: "/industries", category: "Engineering", keywords: "industries we serve" },
   { title: "About Elevro", href: "/about-us", category: "Company", keywords: "team company founder Rahul Vala" },
+  { title: "Company story and values", href: "/about-us#company-story", category: "Company", keywords: "culture ownership partnership people growth learning teamwork" },
+  { title: "Why work with Elevro", href: "/careers#why-work-with-elevro", category: "Careers", keywords: "culture careers work teams values" },
+  { title: "Product strategy roadmap", href: `${serviceLinks.strategy.href}#strategy-roadmap`, category: "Services", keywords: "technical scope outcomes tools discovery UX MVP system architecture feasibility delivery" },
   { title: "Careers", href: "/careers", category: "Company", keywords: "jobs hiring open positions openings roles apply Keka" },
   { title: "Contact Us", href: "/contact-us", category: "Company", keywords: "enquiry message phone email address office Ahmedabad Austin" },
   ...Object.entries(resourceLabels).map(([slug, title]) => ({ title, href: `/resources/${slug}`, category: "Resources" })),
@@ -33,10 +37,10 @@ const entries: SearchEntry[] = [
     };
   }),
   {
-    title: "Automation Accelerators",
-    href: `${serviceLinks.quality.href}#${automationSections.accelerators}`,
-    category: "Quality engineering",
-    keywords: "automation starter kits boardfarm Matter CI/CD QAOps cloud IoT regression",
+    title: reusableAccelerators.label,
+    href: reusableAccelerators.href,
+    category: "Resources",
+    keywords: "automation accelerators starter kits boardfarm Matter CI/CD QAOps cloud IoT regression",
   },
   {
     title: "Reusable Test Automation Framework",
