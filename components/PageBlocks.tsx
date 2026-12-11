@@ -183,15 +183,14 @@ export function PageCTA() {
             variants={fadeUp}
             className="text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary md:text-4xl"
           >
-            Ready to turn engineering complexity into intelligent automation?
+            What are you building next?
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             className="mt-6 text-base font-normal leading-8 text-primary md:text-lg"
           >
-            Discuss your AI, quality, cloud, IoT, or product enablement roadmap
-            with Elevro.
+            Talk with Elevro about your product roadmap, an upcoming release or a specific engineering workstream.
           </motion.p>
 
           <motion.div variants={fadeUp} className="inline-block">

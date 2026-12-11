@@ -1,3 +1,4 @@
+import { serviceLinks, serviceOfferings } from "@/lib/service-catalog";
 import { siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
@@ -54,28 +55,10 @@ const industries = [
     href: "/industries/cloud-saas-platforms",
   },
 ];
-const services = [
-  {
-    name: "Intelligent Quality Engineering",
-    href: "/services/intelligent-quality-engineering",
-  },
-  {
-    name: "Product Enablement",
-    href: "/services/product-enablement",
-  },
-  {
-    name: "Artificial Intelligence",
-    href: "/services/artificial-intelligence",
-  },
-  {
-    name: "Cloud Engineering",
-    href: "/services/cloud-engineering",
-  },
-  {
-    name: "Digital Engineering",
-    href: "/services/digital-engineering",
-  },
-];
+const services = [...serviceOfferings, serviceLinks.delivery].map(({ label, href }) => ({
+  name: label,
+  href,
+}));
 const Footer = () => {
   return (
     <footer className="border-t border-primary/10 bg-white px-4 py-10 md:px-8">
@@ -92,7 +75,7 @@ const Footer = () => {
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-7 text-body">
-            AI-powered, end-to-end product engineering across embedded, IoT, mobile, web and cloud—from concept to production.
+            AI-powered product engineering for web, mobile, embedded, IoT and cloud, from concept through launch and ongoing evolution.
           </p>
         </div>
         <FooterColumn

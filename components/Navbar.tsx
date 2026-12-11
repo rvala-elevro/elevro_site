@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { serviceOfferings } from "@/lib/service-catalog";
 
 const navItems = [
   {
@@ -21,28 +22,7 @@ const navItems = [
   {
     label: "Services",
     href: "/services",
-    children: [
-      {
-        label: "Intelligent Quality Engineering",
-        href: "/services/intelligent-quality-engineering",
-      },
-      {
-        label: "Product Enablement",
-        href: "/services/product-enablement",
-      },
-      {
-        label: "Artificial Intelligence",
-        href: "/services/artificial-intelligence",
-      },
-      {
-        label: "Cloud Engineering",
-        href: "/services/cloud-engineering",
-      },
-      {
-        label: "Digital Engineering",
-        href: "/services/digital-engineering",
-      },
-    ],
+    children: serviceOfferings,
   },
 
   {
@@ -425,6 +405,7 @@ export default function Navbar() {
 
                   {/* Mobile submenu */}
                   <div
+                    inert={!submenuOpen}
                     className={`grid transition-all duration-300 ease-out ${
                       submenuOpen
                         ? "my-2 grid-rows-[1fr] opacity-100"

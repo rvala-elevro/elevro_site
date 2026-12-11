@@ -53,7 +53,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "cloud-engineering",
       "digital-engineering",
-      "product-enablement"
+      "product-enablement",
+      "product-strategy-architecture"
     ],
     "industrySlugs": [
       "smart-home-iot-matter",
@@ -206,7 +207,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "product-enablement",
       "intelligent-quality-engineering",
-      "digital-engineering"
+      "digital-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "smart-home-iot-matter",
@@ -508,7 +510,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "intelligent-quality-engineering",
       "product-enablement",
-      "digital-engineering"
+      "digital-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "smart-home-iot-matter",
@@ -662,7 +665,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     "serviceSlugs": [
       "digital-engineering",
       "product-enablement",
-      "intelligent-quality-engineering"
+      "intelligent-quality-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "consumer-electronics"
@@ -1248,7 +1252,8 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     ],
     "serviceSlugs": [
       "intelligent-quality-engineering",
-      "digital-engineering"
+      "digital-engineering",
+      "embedded-iot-engineering"
     ],
     "industrySlugs": [
       "healthcare-medtech",

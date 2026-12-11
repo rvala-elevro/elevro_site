@@ -161,7 +161,7 @@ export default function ContactForm() {
           value={form.message}
           onChange={updateField}
           rows={6}
-          placeholder="Tell us about your project, product, QA, automation, cloud, or engineering requirement..."
+          placeholder="Tell us what you want to build, your current stage and where you need engineering support."
           required
           className="w-full resize-none rounded-xl border border-primary/15 bg-white px-3 py-3 text-body outline-none transition placeholder:text-muted focus:border-secondary"
         />

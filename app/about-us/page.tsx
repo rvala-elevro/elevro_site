@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import AboutOverviewContent from "@/components/AboutOverview";
+import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { founderProfile } from "@/lib/founder-profile";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Elevro | Product Engineering & Quality Engineering",
+  title: "About Elevro | Architect-Led Product Engineering",
   description:
-    "Learn about Elevro, a product engineering company delivering AI, quality engineering, digital engineering, CloudOps, DevOps, IoT and product enablement solutions.",
+    "Meet Elevro’s architect-led team for end-to-end product engineering across web, mobile, embedded, cloud and AI, with quality engineering built into delivery.",
 
   alternates: {
     canonical: "/about-us",
   },
 
   openGraph: {
-    title: "About Elevro | Product Engineering & Quality Engineering",
+    title: "About Elevro | Architect-Led Product Engineering",
     description:
-      "Learn about Elevro, a product engineering company delivering AI, quality engineering, digital engineering, CloudOps, DevOps, IoT and product enablement solutions.",
+      "Meet Elevro’s architect-led team for end-to-end product engineering across web, mobile, embedded, cloud and AI, with quality engineering built into delivery.",
     url: "https://www.elevro.com/about-us",
     siteName: "Elevro",
     images: ["/og-image.png"],
@@ -23,9 +24,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "About Elevro | Product Engineering & Quality Engineering",
+    title: "About Elevro | Architect-Led Product Engineering",
     description:
-      "Learn about Elevro, a product engineering company delivering AI, quality engineering, digital engineering, CloudOps, DevOps, IoT and product enablement solutions.",
+      "Meet Elevro’s architect-led team for end-to-end product engineering across web, mobile, embedded, cloud and AI, with quality engineering built into delivery.",
     images: ["/og-image.png"],
   },
 };
@@ -52,7 +53,7 @@ export default async function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema).replace(/</g, "\\u003c") }}
       />
-      <AboutOverviewContent />
+      <AboutOverviewContent offerings={<ServiceOfferingGrid />} />
     </>
   );
 }

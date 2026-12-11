@@ -11,7 +11,7 @@ import Card from "@/components/Card";
 export const metadata: Metadata = {
   title: "Contact Us | Elevro",
   description:
-    "Contact Elevro to discuss AI, product enablement, quality engineering, CloudOps, DevOps, IoT automation, and digital engineering requirements.",
+    "Talk to Elevro about end-to-end product engineering, from strategy and design to web, mobile, embedded, cloud, AI, test automation and release.",
 
   alternates: {
     canonical: "/contact-us",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | Elevro",
     description:
-      "Contact Elevro to discuss AI, product enablement, quality engineering, CloudOps, DevOps, IoT automation, and digital engineering requirements.",
+      "Talk to Elevro about end-to-end product engineering, from strategy and design to web, mobile, embedded, cloud, AI, test automation and release.",
     url: "https://www.elevro.com/contact-us",
     siteName: "Elevro",
     images: ["/og-image.png"],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Us | Elevro",
     description:
-      "Contact Elevro to discuss AI, product enablement, quality engineering, CloudOps, DevOps, IoT automation, and digital engineering requirements.",
+      "Talk to Elevro about end-to-end product engineering, from strategy and design to web, mobile, embedded, cloud, AI, test automation and release.",
     images: ["/og-image.png"],
   },
 };
@@ -61,8 +61,8 @@ export default function ContactUsPage() {
     <main className="min-h-screen overflow-hidden text-body">
       <PageHero
         eyebrow="Contact Us"
-        title="Let’s discuss your product, quality, cloud or automation roadmap."
-        text="Share your requirement and Elevro can help with AI-powered QA, CloudOps, DevOps, IoT automation, embedded validation, protocol testing, and product enablement."
+        title="Let’s discuss your product."
+        text="Share your product goals, current stage and the expertise you need. Elevro can own delivery from discovery to launch or help with a specific engineering workstream."
       />
 
       <section className="soft-section relative overflow-hidden px-4 py-10 md:px-8 md:py-16">

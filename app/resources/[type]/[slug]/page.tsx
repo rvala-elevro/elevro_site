@@ -250,12 +250,11 @@ function TalkToElevro() {
         </p>
 
         <h2 className="mt-4 max-w-2xl text-2xl font-medium tracking-[-0.035em] text-primary md:text-3xl">
-          Turn engineering complexity into a clearer path to release.
+          Let’s discuss your product roadmap.
         </h2>
 
         <p className="mt-4 max-w-2xl leading-8 text-body">
-          Have a product quality, automation, AI, embedded, cloud or release
-          engineering challenge? Talk to Elevro about how we can help.
+          Talk to Elevro about the complete product lifecycle or a specific need in architecture, development, integration, quality, AI, cloud or release engineering.
         </p>
 
         <Link

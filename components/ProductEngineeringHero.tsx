@@ -12,8 +12,8 @@ const capabilities = [
   { id: "embedded", title: "Embedded & IoT", detail: "Hardware • Firmware • Wireless", icon: CircuitBoard },
   { id: "applications", title: "Web & Mobile", detail: "Applications • UX • Platforms", icon: Smartphone },
   { id: "cloud", title: "Cloud & APIs", detail: "Backend • Data • Integration", icon: CloudCog },
-  { id: "intelligence", title: "AI & Automation", detail: "Intelligence • Engineering workflows", icon: BrainCircuit },
-  { id: "delivery", title: "Quality & DevOps", detail: "Validation • CI/CD • Release", icon: ShieldCheck },
+  { id: "intelligence", title: "AI & Applied ML", detail: "Models • GenAI • Workflows", icon: BrainCircuit },
+  { id: "delivery", title: "Quality & Release", detail: "Validation • CI/CD • Release", icon: ShieldCheck },
 ] as const;
 
 type Connection = {

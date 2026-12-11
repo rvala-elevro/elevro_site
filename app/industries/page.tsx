@@ -8,23 +8,20 @@ import {
   Car,
   CheckCircle2,
   CloudCog,
-  Cpu,
   Gauge,
   HeartPulse,
   House,
   Layers3,
-  Rocket,
   ShoppingCart,
   Smartphone,
   Sparkles,
-  TestTubeDiagonal,
-  Workflow,
 } from "lucide-react";
 
 import Card from "@/components/Card";
-import ContentDetails from "@/components/ContentDetails";
 import { caseStudyImage } from "@/lib/case-study-artwork";
 import DescriptionIndex from "@/components/DescriptionIndex";
+import ProductLifecycle from "@/components/ProductLifecycle";
+import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { SectionTitle } from "@/components/PageBlocks";
 import { resourceDetails } from "@/lib/resource-details";
 
@@ -39,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Industry-Specific Product Engineering Solutions | Elevro",
     description:
-      "AI-driven engineering, quality assurance, automation and scalable digital solutions for connected and complex product industries.",
+      "Product architecture, development, integration, testing and release for consumer devices, healthcare, commerce, automotive, IoT and SaaS.",
     url: "https://www.elevro.com/industries",
     siteName: "Elevro",
     type: "website",
@@ -67,6 +64,7 @@ const industries = [
     icon: Smartphone,
     text: "Design, develop and validate smart devices, wearables, embedded firmware, wireless products and device-to-app connectivity with automated protocol testing.",
     capabilities: [
+      "Hardware & Firmware Engineering",
       "Embedded Firmware Testing",
       "BLE & Wi-Fi Validation",
       "Mobile App Automation",
@@ -82,6 +80,7 @@ const industries = [
     icon: HeartPulse,
     text: "Engineer and validate connected health devices, healthcare applications, patient-facing platforms, APIs and complex data workflows.",
     capabilities: [
+      "Healthcare Portals & Connected Apps",
       "Healthcare Application Testing",
       "Connected Medical Device Validation",
       "API & Database Testing",
@@ -97,6 +96,7 @@ const industries = [
     icon: ShoppingCart,
     text: "Develop and validate commerce platforms across catalogues, pricing, inventory, checkout, order management and backend workflows.",
     capabilities: [
+      "Storefront & Backend Development",
       "eCommerce QA",
       "Checkout Testing",
       "Inventory Validation",
@@ -113,6 +113,7 @@ const industries = [
     icon: Car,
     text: "Engineer and validate infotainment systems, Android Auto, Android Automotive OS and connected vehicle interfaces with automated testing.",
     capabilities: [
+      "Infotainment Integration",
       "Android Auto Testing",
       "AAOS Validation",
       "Infotainment Automation",
@@ -128,6 +129,7 @@ const industries = [
     icon: House,
     text: "Develop and validate Matter-enabled IoT devices, wireless protocols, hubs, mobile applications, firmware and voice assistant integrations for reliable interoperability.",
     capabilities: [
+      "Matter Device & Firmware Engineering",
       "Matter Testing",
       "IoT Test Automation",
       "BLE, Wi-Fi & Thread Validation",
@@ -143,6 +145,7 @@ const industries = [
     icon: CloudCog,
     text: "Build and validate cloud-native applications, SaaS workflows, APIs, backend systems and infrastructure with quality engineering and continuous delivery.",
     capabilities: [
+      "SaaS Product & API Development",
       "SaaS Application Testing",
       "Cloud QA",
       "API Automation",
@@ -160,7 +163,7 @@ const industries = [
 const challenges = [
   {
     title: "Complex System Integration",
-    text: "Validate communication between devices, applications, APIs and cloud services to improve compatibility and end-to-end reliability.",
+    text: "Define interfaces and integrate devices, applications, APIs and cloud services. Verify the complete system against real user workflows.",
   },
   {
     title: "Product Quality & Reliability",
@@ -168,48 +171,11 @@ const challenges = [
   },
   {
     title: "Faster Product Releases",
-    text: "Reduce repetitive validation activities and streamline delivery workflows through automation, CI/CD and continuous testing.",
+    text: "Plan delivery around usable milestones. Use CI/CD and repeatable deployments to move validated builds into production.",
   },
   {
     title: "Scalability & Performance",
-    text: "Support evolving infrastructure and application requirements with scalable engineering, cloud validation and performance-focused testing.",
-  },
-];
-
-/* -------------------------------------------------------------------------- */
-/* CROSS SERVICE CAPABILITIES                                                 */
-/* -------------------------------------------------------------------------- */
-
-const engineeringCapabilities = [
-  {
-    icon: TestTubeDiagonal,
-    title: "Intelligent Quality Engineering",
-    href: "/services/intelligent-quality-engineering",
-    text: "Improves application, device and system reliability through automated validation and continuous testing.",
-  },
-  {
-    icon: Workflow,
-    title: "Product Enablement",
-    href: "/services/product-enablement",
-    text: "Streamlines development workflows with CI/CD, QAOps, DevOps and release automation.",
-  },
-  {
-    icon: BrainCircuit,
-    title: "Artificial Intelligence",
-    href: "/services/artificial-intelligence",
-    text: "Supports smarter testing, predictive insights, engineering automation and AI-driven decision-making.",
-  },
-  {
-    icon: CloudCog,
-    title: "Cloud Engineering",
-    href: "/services/cloud-engineering",
-    text: "Enables scalable cloud infrastructure, deployment automation and reliable cloud operations.",
-  },
-  {
-    icon: Cpu,
-    title: "Digital Engineering",
-    href: "/services/digital-engineering",
-    text: "Supports development and integration across web, mobile, backend and connected product ecosystems.",
+    text: "Design for current and future workloads, measure application performance and scale the platform as usage changes.",
   },
 ];
 
@@ -221,7 +187,7 @@ const whyElevro = [
   {
     icon: Sparkles,
     title: "AI-Driven Engineering Expertise",
-    text: "Apply AI-assisted testing, intelligent automation and engineering insights to improve product quality and development efficiency.",
+    text: "Apply machine learning, generative AI and engineering automation where they improve the product or how it is delivered.",
   },
   {
     icon: Layers3,
@@ -236,34 +202,7 @@ const whyElevro = [
   {
     icon: Gauge,
     title: "Scalable Engineering Solutions",
-    text: "Implement flexible testing frameworks, automation pipelines and engineering practices that adapt to evolving product requirements.",
-  },
-];
-
-/* -------------------------------------------------------------------------- */
-/* APPROACH                                                                   */
-/* -------------------------------------------------------------------------- */
-
-const approach = [
-  {
-    number: "01",
-    title: "Understand Industry Requirements",
-    text: "Evaluate product workflows, system dependencies, technical requirements and industry-specific risks to establish clear engineering priorities.",
-  },
-  {
-    number: "02",
-    title: "Design Engineering Solutions",
-    text: "Develop tailored validation strategies, automation frameworks, integration workflows and infrastructure approaches aligned with product objectives.",
-  },
-  {
-    number: "03",
-    title: "Implement & Validate",
-    text: "Execute automated testing, system validation, integration checks and continuous quality processes across connected product environments.",
-  },
-  {
-    number: "04",
-    title: "Optimise & Scale",
-    text: "Monitor engineering outcomes, improve automation coverage and refine delivery workflows to support product evolution and reliable releases.",
+    text: "Design maintainable product architecture and delivery workflows that support evolving features, integrations and workloads.",
   },
 ];
 
@@ -306,7 +245,7 @@ const benefits = [
   },
   {
     title: "Faster Time to Market",
-    text: "Streamline engineering workflows and reduce repetitive processes through CI/CD and test automation.",
+    text: "Prioritize a feasible first release and align design, development and rollout around it.",
   },
   {
     title: "Enhanced System Reliability",
@@ -317,7 +256,7 @@ const benefits = [
     text: "Simplify interconnected technology workflows through integrated engineering and quality assurance practices.",
   },
   {
-    title: "Greater Automation Efficiency",
+    title: "Repeatable Validation",
     text: "Reduce manual testing dependencies and support repeatable validation across product releases.",
   },
   {
@@ -351,18 +290,18 @@ const faqs = [
   {
     question: "How does AI-powered engineering benefit different industries?",
     answer:
-      "AI-powered engineering can help reduce repetitive testing activities, analyse quality data, identify potential defects and support faster, more informed product release decisions.",
+      "AI can add predictive features and automate product workflows. It also supports engineering work such as defect analysis, regression prioritization and release risk assessment.",
   },
   {
     question: "Can Elevro support IoT and connected device engineering?",
     answer:
-      "Yes. Elevro supports embedded firmware validation, wireless connectivity testing, Matter-enabled devices, mobile application integration and interoperability testing across connected ecosystems.",
+      "Yes. Elevro covers device architecture, embedded firmware and SDKs, wireless and Matter integration, mobile and cloud connectivity, and interoperability testing.",
   },
   {
     question:
       "How can businesses get started with Elevro's industry solutions?",
     answer:
-      "Businesses can contact Elevro to discuss their industry requirements, product challenges and engineering objectives. The team can assess relevant quality engineering, automation, AI, cloud and digital engineering capabilities.",
+      "Share your product goals, existing systems and industry constraints. Elevro can help define the next engineering milestone, from feasibility and design through development, validation or launch.",
   },
 ];
 
@@ -437,25 +376,9 @@ export default function IndustriesPage() {
                 <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><BrainCircuit className="h-4 w-4 text-secondary" aria-hidden="true" />Engineering expertise</span>
                 <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><CloudCog className="h-4 w-4 text-secondary" aria-hidden="true" />Product ecosystems</span>
               </div>
-              <ContentDetails label="Explore our industry approach"><p>
-                Every industry faces unique challenges in product development,
-                system integration, software quality and digital transformation.
-                Building reliable technology requires engineering solutions that
-                account for industry-specific workflows, technical complexity
-                and evolving customer expectations.
+              <p className="text-sm leading-relaxed text-body md:text-base">
+                Industry workflows and constraints guide how we scope, design and build each product. Elevro brings domain expertise to discovery, architecture, development, integration, validation and operations.
               </p>
-                <p>
-                At Elevro, we combine product engineering expertise, intelligent
-                automation, AI-powered quality engineering and cloud
-                capabilities to help organisations address these challenges.
-              </p>
-                <p>
-                Our industry-focused approach supports connected devices,
-                embedded systems, enterprise applications and cloud platforms,
-                helping businesses strengthen product reliability, accelerate
-                development and deliver consistent digital experiences.
-              </p>
-              </ContentDetails>
             </div>
           </div>
         </div>
@@ -571,53 +494,13 @@ export default function IndustriesPage() {
 
       <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Industry-Focused Engineering"
-            title="Integrated Engineering Expertise for Every Industry"
-            text="Elevro connects intelligent quality engineering, AI, DevOps, cloud infrastructure and digital engineering to support the complete product lifecycle."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            {engineeringCapabilities.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className="group surface-panel flex gap-5 clean-card rounded-2xl border border-primary/10 p-5 transition hover:-translate-y-1 hover:border-secondary/30 md:p-7"
-                >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary/[0.14] text-secondary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-
-                  <div>
-                    <h3 className="text-lg font-medium text-primary">
-                      {item.title}
-                    </h3>
-
-                    
-
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary">
-                      Explore Service
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
-            >
-              Explore Our Engineering Services
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        <DescriptionIndex items={engineeringCapabilities} label="Engineering capabilities" />
+          <h2 className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+            Engineering services across industries
+          </h2>
+          <ServiceOfferingGrid />
+          <Link href="/services" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+            All engineering services <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -662,35 +545,10 @@ export default function IndustriesPage() {
 
       <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Our Industry Engineering Approach"
-            title="A Structured Approach to Industry-Specific Engineering"
-            text="Our engineering approach aligns technical capabilities with business requirements, industry challenges and product complexity."
-          />
-
-          <div className="relative mt-14">
-            <div className="absolute left-0 right-0 top-6 hidden h-px bg-linear-to-r from-transparent via-secondary/25 to-transparent lg:block" />
-
-            <div className="relative grid gap-5 lg:grid-cols-4">
-              {approach.map((item) => (
-                <div
-                  key={item.number}
-                  className="surface-panel clean-card rounded-2xl border border-primary/10 p-5"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-secondary/30 bg-secondary/10 text-sm font-medium text-secondary">
-                    {item.number}
-                  </span>
-
-                  <h3 className="mt-2 text-base font-semibold text-primary">
-                    {item.title}
-                  </h3>
-
-                  
-                </div>
-              ))}
-            </div>
-          </div>
-        <DescriptionIndex items={approach} label="Our engineering process" />
+          <h2 className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+            How we take products from discovery to launch and scale
+          </h2>
+          <ProductLifecycle />
         </div>
       </section>
 
@@ -734,7 +592,7 @@ export default function IndustriesPage() {
                   </h3>
 
                   
-                  <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary" aria-label={`Read ${study.title}`}>
+                  <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary" aria-label={`Read case study about ${study.title}`}>
                     Read Case Study <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -890,15 +748,9 @@ export default function IndustriesPage() {
                 Let&apos;s Solve Your Industry&apos;s Engineering Challenges
               </h2>
 
-              <ContentDetails label="Discuss your requirements"><p className="mt-3 max-w-3xl text-base leading-relaxed text-body">
-                Every industry has unique technology demands. Elevro brings
-                together domain-focused engineering expertise, AI-powered
-                automation and continuous quality practices to help you build
-                reliable, scalable and high-performing digital products.
-              </p><p className="mt-3 max-w-3xl leading-8 text-body">
-                Connect with our experts to explore engineering solutions
-                tailored to your industry and product requirements.
-              </p></ContentDetails>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-body md:text-base">
+                Tell us what you want to build, integrate or improve. We can help you define a workstream or take responsibility for the full product delivery.
+              </p>
 
               <Link
                 href="/contact-us"
@@ -933,16 +785,6 @@ function IndustriesHero() {
           </h1>
 
           <p className="mt-4 text-base leading-relaxed text-body md:text-lg">Engineering for connected, digital and cloud-native products.</p>
-          <ContentDetails label="Our industry expertise"><p>
-            Empowering industries with AI-driven engineering, intelligent
-            quality assurance and scalable digital solutions.
-          </p><p>
-            Elevro helps businesses across diverse industries develop, test and
-            optimise reliable digital products. From connected devices and
-            healthcare platforms to automotive systems, eCommerce applications
-            and cloud-native solutions, our industry-focused approach combines
-            automation, AI and technical expertise.
-          </p></ContentDetails>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

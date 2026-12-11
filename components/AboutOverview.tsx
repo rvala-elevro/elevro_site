@@ -3,18 +3,16 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  BrainCircuit,
   CheckCircle2,
-  CloudCog,
   Cpu,
   HeartHandshake,
   Rocket,
   Sparkles,
   Target,
-  TestTubeDiagonal,
   Users,
 } from "lucide-react";
 import Card from "./Card";
@@ -24,43 +22,13 @@ import ContentDetails from "./ContentDetails";
 import DescriptionIndex from "./DescriptionIndex";
 import { founderProfile } from "@/lib/founder-profile";
 
-const services = [
-  {
-    title: "Intelligent Quality Engineering",
-    icon: TestTubeDiagonal,
-    text: "AI-assisted testing, automation frameworks, QAOps, observability, release dashboards, test strategy, and full product validation.",
-  },
-  {
-    title: "Product Enablement",
-    icon: Rocket,
-    text: "CI/CD integration, release engineering, product lifecycle automation, workflow optimization, and engineering productivity improvement.",
-  },
-  {
-    title: "Artificial Intelligence",
-    icon: BrainCircuit,
-    text: "AI systems that classify, predict, recommend, automate decisions, and improve product intelligence with measurable business value.",
-  },
-  {
-    title: "Cloud Engineering and CloudOps",
-    icon: CloudCog,
-    text: "Secure cloud foundations, DevOps pipelines, infrastructure automation, monitoring, platform reliability, and cost-aware operations.",
-  },
-  {
-    title: "Digital Engineering",
-    icon: Cpu,
-    text: "Resilient web, mobile, backend, API, data, and cloud-native platforms built to scale across users, teams, and markets.",
-  },
-];
-
 const outcomes = [
-  "Faster release cycles",
-  "Higher test coverage",
-  "Reduced manual regression effort",
-  "Better defect detection",
-  "Scalable automation architecture",
-  "Reliable cloud and DevOps operations",
-  "Clear release visibility",
-  "Long-term engineering confidence",
+  "A roadmap and clear architecture decisions",
+  "Validated product and UX prototypes",
+  "Integrated hardware, software and cloud systems",
+  "Test coverage and release evidence",
+  "A repeatable path to production",
+  "Operational visibility and a plan to scale",
 ];
 const important = [
   {
@@ -119,14 +87,14 @@ const values = [
   },
 ];
 
-export default function AboutOverviewContent() {
+export default function AboutOverviewContent({ offerings }: { offerings: ReactNode }) {
   return (
     <main className="min-h-screen overflow-hidden text-body">
       <AboutHero />
       <FounderSection />
       <StorySection />
       <WhyStartedSection />
-      <WhatWeDoSection />
+      <WhatWeDoSection>{offerings}</WhatWeDoSection>
       <WhyChoose />
       <ApproachSection />
       <ValuesSection />
@@ -157,12 +125,12 @@ function AboutHero() {
             variants={fadeUp}
             className="max-w-5xl text-[2.7rem] font-medium leading-tight tracking-[-0.04em] text-primary md:text-6xl "
           >
-            Engineering confidence for products that cannot afford uncertainty.
+            Architect-led product engineering
           </motion.h1>
 
-          <p className="mt-4 text-base leading-relaxed text-body">Product engineering. Quality by design.</p><ContentDetails label="Our story"><p>
-            Elevro was built on the belief that great products need complete engineering ownership from concept and architecture through development, integration, validation and production, with AI and quality built in from the start.
-          </p></ContentDetails>
+          <p className="mt-4 text-base leading-relaxed text-body">
+            Elevro brings architects, engineers and quality specialists together to own product delivery from discovery and design through launch and ongoing operations.
+          </p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
             <Link
@@ -195,10 +163,10 @@ function AboutHero() {
         >
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              ["AI-led", "Product engineering and quality systems"],
-              ["Automation-first", "Scalable validation from day one"],
-              ["Cloud-ready", "DevOps, CloudOps and release confidence"],
-              ["Product-focused", "Built for teams that need reliability"],
+              ["Discover & design", "Product scope, UX and architecture"],
+              ["Build & integrate", "Devices, applications, cloud and AI"],
+              ["Validate & release", "Quality engineering and production readiness"],
+              ["Operate & evolve", "Reliability, scaling and product improvements"],
             ].map(([title, text], index) => (
               <motion.div
                 key={title}
@@ -271,7 +239,7 @@ function StorySection() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <ScrollTitle
           eyebrow="Company Story"
-          title="We help teams move fast without losing reliability."
+          title="Engineering across the complete product lifecycle."
         />
 
         <motion.div
@@ -371,12 +339,12 @@ function WhyStartedSection() {
           <Sparkles className="h-10 w-10 text-secondary" />
 
           <h3 className="mt-8 text-3xl font-medium text-primary">
-            We do not just provide services. We engineer complete products.
+            We take responsibility for the complete product.
           </h3>
 
           <div className="mt-8 space-y-4">
             {[
-              "We design solutions around the product, not just individual tasks.",
+              "We design around the product goals, user needs and system constraints.",
               "We build in quality, intelligence and automation from the start.",
               "We take ownership of integration, production readiness and delivery.",
             ].map((item) => (
@@ -395,51 +363,14 @@ function WhyStartedSection() {
   );
 }
 
-function WhatWeDoSection() {
+function WhatWeDoSection({ children }: { children: ReactNode }) {
   return (
     <section className="soft-section px-4 py-12 md:px-8 md:py-16">
       <div className="mx-auto max-w-7xl">
-        <ScrollTitle
-          eyebrow="What We Do"
-          title="Five connected areas for modern product teams."
-          text="Elevro helps product and technology teams build, validate, automate, release, and scale with confidence."
-        />
-
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
-        >
-          {services.map((service) => {
-            const Icon = service.icon;
-
-            return (
-              <motion.div
-                key={service.title}
-                variants={fadeUp}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="clean-card rounded-xl border border-primary/10 bg-white p-4"
-              >
-                
-
-                <div className="relative">
-                  <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-secondary/[0.14] text-primary">
-                    <Icon className="h-6 w-6" />
-                  </span>
-
-                  <h3 className="text-lg font-medium leading-tight text-primary">
-                    {service.title}
-                  </h3>
-
-
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-      <DescriptionIndex items={services} label="Our service expertise" />
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+          Our engineering services
+        </h2>
+        {children}
       </div>
     </section>
   );
@@ -452,7 +383,7 @@ function ApproachSection() {
         <ScrollTitle
           eyebrow="Our Approach"
           title="Engineer the complete product lifecycle with quality built in."
-          text="We start with product vision, architecture, business workflows and engineering constraints. We design and develop integrated products, supported by automation frameworks, CI/CD, AI-assisted validation and release readiness."
+          text="We define what to build, design and integrate the system, and stay accountable for validation, release and post-launch improvements."
         />
 
         <motion.div

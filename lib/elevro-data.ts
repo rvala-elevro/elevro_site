@@ -1,6 +1,7 @@
 // lib/elevro-data.ts
 
 import type { LucideIcon } from "lucide-react";
+import { serviceLinks } from "@/lib/service-catalog";
 import {
   Activity,
   Bot,
@@ -9,7 +10,6 @@ import {
   Car,
   CircuitBoard,
   CloudCog,
-  Cpu,
   FileText,
   Handshake,
   HeartPulse,
@@ -20,439 +20,10 @@ import {
   ShieldCheck,
   ShoppingCart,
   Smartphone,
-  TestTubeDiagonal,
   Users,
   Volume2,
   Wifi,
 } from "lucide-react";
-
-export const navItems = [
-  { label: "Home", href: "/" },
-  {
-    label: "Services",
-    href: "#",
-    children: [
-      {
-        label: "Intelligent Quality Engineering",
-        href: "/services/intelligent-quality-engineering",
-      },
-      { label: "Product Enablement", href: "/services/product-enablement" },
-      {
-        label: "Artificial Intelligence",
-        href: "/services/artificial-intelligence",
-      },
-      { label: "Cloud Engineering", href: "/services/cloud-engineering" },
-      { label: "Digital Engineering", href: "/services/digital-engineering" },
-    ],
-  },
-  {
-    label: "Solutions & Accelerators",
-    href: "/solutions-accelerators",
-    children: [
-      {
-        label: "Intelligent Quality Accelerator",
-        href: "/solutions-accelerators/intelligent-quality-accelerator",
-      },
-      {
-        label: "CloudOps IoT Accelerator",
-        href: "/solutions-accelerators/cloudops-iot-accelerator",
-      },
-    ],
-  },
-  {
-    label: "Resources",
-    href: "/resources",
-    children: [
-      { label: "Blogs", href: "/resources/blogs" },
-      { label: "Whitepapers", href: "/resources/whitepapers" },
-      { label: "Case Studies", href: "/resources/case-studies" },
-    ],
-  },
-  {
-    label: "About Us",
-    href: "/about-us",
-    children: [
-      { label: "Overview", href: "/about-us" },
-      { label: "Careers", href: "/careers" },
-      { label: "Partnerships", href: "/about-us" },
-    ],
-  },
-  { label: "Contact Us", href: "/contact-us" },
-];
-
-export type CardTextPart = {
-  text: string;
-  href?: string;
-};
-
-export type CardItem = {
-  title: string;
-  text: string | CardTextPart[];
-};
-
-export type ServiceItem = {
-  slug: string;
-  title: string;
-  href: string;
-  icon: LucideIcon;
-  short: string;
-  hero: string;
-  capabilities: CardItem[];
-  stack: string[];
-  outcomes: string[];
-  technologies: string[];
-};
-
-export const services: ServiceItem[] = [
-  {
-    slug: "intelligent-quality-engineering",
-    title: "AI-Powered Quality Engineering Services",
-    href: "/services/intelligent-quality-engineering",
-    icon: TestTubeDiagonal,
-    short:
-      "Automation-first quality engineering across UI, API, embedded, IoT, hardware, and CI/CD.",
-    hero: "Elevro provides deep quality engineering expertise across scripting, UI automation, backend automation, embedded QA, hardware protocols, QAOps, and AI-powered QA.",
-    capabilities: [
-      {
-        title: "AI Enabled Automation Solutions",
-        text: [
-          {
-            text: "AI-assisted automation solutions that improve test design, execution, reporting, and quality insights through our ",
-          },
-          {
-            text: "AI-powered solutions",
-            href: "/services/artificial-intelligence",
-          },
-          {
-            text: ". Learn how ",
-          },
-          {
-            text: "generative AI in software testing",
-            href: "/resources/blogs/how-generative-ai-is-transforming-software-quality-assurance",
-          },
-          {
-            text: " supports test generation, synthetic data, maintenance and triage with human review.",
-          },
-        ],
-      },
-
-      {
-        title: "Enterprise Web & Cloud",
-        text: [
-          {
-            text: "Quality engineering for enterprise web platforms, ",
-          },
-          {
-            text: "cloud applications",
-            href: "/services/cloud-engineering",
-          },
-          {
-            text: ", APIs, and scalable digital systems.",
-          },
-        ],
-      },
-
-      {
-        title: "Mobile Applications",
-        text: "End-to-end validation for iOS, Android, connected mobile apps, and cross-platform mobile experiences.",
-      },
-
-      {
-        title: "IoT & Embedded Firmware",
-        text: [
-          {
-            text: "Testing and validation for ",
-          },
-          {
-            text: "IoT and connected products",
-            href: "/industries/smart-home-iot-matter",
-          },
-          {
-            text: ", embedded firmware, hardware workflows, and connected ecosystems.",
-          },
-        ],
-      },
-
-      {
-        title: "Matter Enabled End-to-End Testing",
-        text: "End-to-end testing for Matter-enabled devices, smart home ecosystems, and interoperability workflows.",
-      },
-
-      {
-        title: "Communication Protocols Validation",
-        text: "Validation of communication protocols including BLE, Wi-Fi, MQTT, Zigbee, LoRaWAN, and device connectivity flows.",
-      },
-
-      {
-        title: "Audio Devices & Systems",
-        text: [
-          {
-            text: "Quality engineering for ",
-          },
-          {
-            text: "consumer electronics",
-            href: "/industries/consumer-electronics",
-          },
-          {
-            text: ", smart audio devices, wireless audio modules, and connected audio systems.",
-          },
-        ],
-      },
-
-      {
-        title: "Industrial IoT",
-        text: "Validation of industrial IoT platforms, devices, telemetry, connectivity, and operational workflows.",
-      },
-
-      {
-        title: "End-to-End Solutions",
-        text: [
-          {
-            text: "Complete quality engineering and ",
-          },
-          {
-            text: "product enablement",
-            href: "/services/product-enablement",
-          },
-          {
-            text: " coverage across devices, firmware, mobile apps, APIs, cloud, and production workflows.",
-          },
-        ],
-      },
-    ],
-    stack: [
-      "Test architecture",
-      "Automation framework",
-      "Protocol validation",
-      "CI/CD quality gates",
-      "Continuous reporting",
-    ],
-    outcomes: [
-      "Higher test coverage",
-      "Continuous regression",
-      "Quality gates in pipelines",
-      "Scalable QAOps",
-    ],
-    technologies: [
-      "Python",
-      "Pytest",
-      "Robot Framework",
-      "Selenium",
-      "Appium",
-      "Playwright",
-      "Cypress",
-      "Jenkins",
-      "GitLab CI",
-    ],
-  },
-  {
-    slug: "product-enablement",
-    title: "Product Enablement",
-    href: "/services/product-enablement",
-    icon: Rocket,
-    short:
-      "Enable products with engineering confidence, robust QA adoption, and connected-device validation.",
-    hero: "From product idea to validation and launch, Elevro supports embedded, IoT, audio, wireless, and cloud-connected products with end-to-end engineering.",
-    capabilities: [
-      {
-        title: "Continuous Integration & Delivery Pipelines",
-        text: "Build and optimize CI/CD pipelines for faster, reliable, and repeatable product delivery.",
-      },
-      {
-        title: "CI/CD Infrastructure Setup and Administration",
-        text: "Set up, configure, and manage CI/CD infrastructure across tools, environments, and release workflows.",
-      },
-      {
-        title: "QAOps Engineering",
-        text: "Integrate quality gates, automation, reporting, and test execution directly into engineering pipelines.",
-      },
-      {
-        title: "DevOps Engineering",
-        text: "Enable DevOps practices across build automation, deployment workflows, environment management, and release operations.",
-      },
-      {
-        title: "Infrastructure Monitoring and Management",
-        text: "Monitor and manage infrastructure health, performance, availability, and operational reliability.",
-      },
-      {
-        title: "AIOps",
-        text: "Use AI-driven operational intelligence to improve monitoring, incident detection, root-cause analysis, and system reliability.",
-      },
-    ],
-    stack: [
-      "Product discovery",
-      "Firmware validation",
-      "Hardware integration",
-      "SDK automation",
-      "Release readiness",
-    ],
-    outcomes: [
-      "Faster product readiness",
-      "Stable manufacturing workflows",
-      "Reduced validation gaps",
-      "Confidence across product lifecycle",
-    ],
-    technologies: [
-      "Python",
-      "Bash",
-      "I2C",
-      "Logic Analyzer",
-      "Docker",
-      "MySQL",
-      "TeamCity",
-      "Bitbucket",
-    ],
-  },
-  {
-    slug: "artificial-intelligence",
-    title: "Artificial Intelligence",
-    href: "/services/artificial-intelligence",
-    icon: BrainCircuit,
-    short:
-      "AI-powered automation, release intelligence, risk analysis, and smarter QA workflows.",
-    hero: "Elevro helps teams adopt AI practically across testing, automation, product validation, quality dashboards, and workflow intelligence.",
-    capabilities: [
-      {
-        title: "AI-Based Testing",
-        text: "Use AI-assisted test design, smarter regression selection, and intelligent defect insights.",
-      },
-      {
-        title: "Generative AI for QA",
-        text: "Generate reusable automation assets, test data, summaries, and quality documentation faster.",
-      },
-      {
-        title: "Release Risk Intelligence",
-        text: "Convert build, test, and defect signals into release confidence views.",
-      },
-      {
-        title: "AIOps Enablement",
-        text: "Combine monitoring, logging, and operational signals for proactive quality engineering.",
-      },
-    ],
-    stack: [
-      "AI-powered QA",
-      "Risk scoring",
-      "Regression intelligence",
-      "Quality dashboards",
-      "AIOps workflows",
-    ],
-    outcomes: [
-      "Reduced manual QA effort",
-      "Better release visibility",
-      "Faster defect triage",
-      "Continuous quality improvement",
-    ],
-    technologies: [
-      "Python",
-      "Pytest",
-      "Playwright",
-      "Cypress",
-      "Robot Framework",
-      "AI/GenAI",
-    ],
-  },
-  {
-    slug: "cloud-engineering",
-    title: "Cloud Engineering",
-    href: "/services/cloud-engineering",
-    icon: CloudCog,
-    short:
-      "CloudOps, DevOps, infrastructure automation, observability, CI/CD, and cloud-native IoT systems.",
-    hero: "Elevro delivers CloudOps and DevOps solutions across AWS, Azure, GCP, Kubernetes, Docker, Terraform, Ansible, monitoring, logging, and IoT cloud pipelines.",
-    capabilities: [
-      {
-        title: "CloudOps & DevOps Strategy",
-        text: "Design development, deployment, infrastructure, and operational strategies.",
-      },
-      {
-        title: "Multi-Cloud Management",
-        text: "AWS, Azure, and GCP infrastructure for compute, storage, serverless, SQL, and cloud-native systems.",
-      },
-      {
-        title: "Infrastructure as Code",
-        text: "Automated provisioning with Terraform, Ansible, Puppet, scaling, and optimization workflows.",
-      },
-      {
-        title: "IoT Cloud Solutions",
-        text: "Azure IoT Hub, DPS, Stream Analytics, CosmosDB, ADX, APIM, VPN, Blob Storage, and FOTA systems.",
-      },
-    ],
-    stack: [
-      "Cloud strategy",
-      "IaC automation",
-      "CI/CD pipelines",
-      "Monitoring & logging",
-      "IoT cloud operations",
-    ],
-    outcomes: [
-      "Faster cloud delivery",
-      "Reliable deployments",
-      "Observable infrastructure",
-      "Scalable IoT operations",
-    ],
-    technologies: [
-      "AWS",
-      "Azure",
-      "GCP",
-      "Docker",
-      "Kubernetes",
-      "Terraform",
-      "Ansible",
-      "Puppet",
-      "Azure IoT Hub",
-    ],
-  },
-  {
-    slug: "digital-engineering",
-    title: "Digital Engineering",
-    href: "/services/digital-engineering",
-    icon: Cpu,
-    short:
-      "Engineer scalable web, mobile, backend, API, cloud, and IoT systems for modern products.",
-    hero: "Elevro builds digital platforms across enterprise web, mobile applications, IoT firmware, BLE/Wi-Fi systems, audio devices, and industrial IoT solutions.",
-    capabilities: [
-      {
-        title: "Enterprise Web & Cloud",
-        text: "Design scalable web platforms, APIs, cloud-connected applications, and backend systems.",
-      },
-      {
-        title: "Mobile Applications",
-        text: "Build and validate iOS, Android, Appium, XCUITest, and connected mobile experiences.",
-      },
-      {
-        title: "IoT & Embedded Firmware",
-        text: "Support firmware, protocol, SDK, and connected-device engineering workflows.",
-      },
-      {
-        title: "Audio & Automotive Systems",
-        text: "Support smart audio, Android Auto, AAOS, Bluetooth, Wi-Fi, and vehicle interface validation.",
-      },
-    ],
-    stack: [
-      "Web platforms",
-      "Mobile apps",
-      "Backend APIs",
-      "IoT firmware",
-      "Connected systems",
-    ],
-    outcomes: [
-      "Reliable digital delivery",
-      "Scalable product architecture",
-      "Better device interoperability",
-      "End-to-end product quality",
-    ],
-    technologies: [
-      "Python",
-      "Webserver",
-      "API",
-      "MySQL",
-      "Android",
-      "ADB",
-      "Logcat",
-      "Fastboot",
-    ],
-  },
-];
 
 export const homeStats = [
   ["24/7", "Automated Testing"],
@@ -691,7 +262,7 @@ export const aboutPages = [
     slug: "overview",
     title: "Overview",
     icon: BriefcaseBusiness,
-    hero: "Elevro is focused on intelligent product enablement, robust AI adoption, quality engineering, CloudOps, DevOps, and connected-product validation.",
+    hero: "Elevro owns product delivery across strategy, architecture, development, integration, validation, release and operations.",
     points: [
       "AI-powered QA and automation",
       "CloudOps and DevOps expertise",
@@ -703,7 +274,7 @@ export const aboutPages = [
     slug: "careers",
     title: "Careers",
     icon: Users,
-    hero: "Join teams working across AI-powered QA, embedded systems, cloud infrastructure, mobile automation, IoT protocols, and DevOps platforms.",
+    hero: "Join teams engineering web, mobile, embedded, cloud and AI products across development, quality and release.",
     points: [
       "Automation engineering",
       "Cloud and DevOps engineering",
@@ -715,7 +286,7 @@ export const aboutPages = [
     slug: "partnerships",
     title: "Partnerships",
     icon: Handshake,
-    hero: "Partner with Elevro to co-create accelerators, validate connected products, strengthen cloud operations, and scale quality engineering.",
+    hero: "Partner with Elevro to design and deliver products across software, embedded, cloud, AI and quality engineering.",
     points: [
       "Technology partnerships",
       "Cloud and IoT delivery partnerships",
@@ -734,7 +305,9 @@ export type IndustryItem = {
   value: string;
   intro: string;
   whereElevroHelps: string[];
-  capabilities: string[];
+  engineering: string[];
+  validation: string[];
+  serviceHref: string;
   relevantExperience: string;
 };
 
@@ -745,9 +318,10 @@ export const industries: IndustryItem[] = [
     href: "/industries/consumer-electronics",
     icon: Smartphone,
     value:
-      "Ensuring reliable product experiences across smart, connected, and embedded consumer devices.",
+      "Develop consumer devices across hardware, firmware, wireless, mobile apps and cloud integration, with a clear path from prototype to production.",
     intro:
-      "Consumer electronics products today combine firmware, hardware, mobile apps, wireless connectivity, cloud services, and real-world usage conditions. Elevro helps validate these connected experiences across the full product lifecycle, from device behavior and mobile integration to automation frameworks, CI/CD execution, regression testing, and release readiness.",
+      "Elevro supports smart audio, wearables and connected devices with product architecture, system integration and manufacturing readiness. Consumer electronics software testing covers device behavior, wireless connectivity and end-to-end user workflows.",
+    serviceHref: serviceLinks.embedded.href,
     whereElevroHelps: [
       "Smart audio devices",
       "BLE-enabled products",
@@ -756,7 +330,12 @@ export const industries: IndustryItem[] = [
       "Embedded platforms",
       "Connected consumer products",
     ],
-    capabilities: [
+    engineering: [
+      "Device architecture, component selection and prototype bring-up",
+      "Embedded firmware, SDKs and wireless audio integration",
+      "Companion apps, cloud interfaces and device configuration tools",
+    ],
+    validation: [
       "Embedded and firmware validation",
       "BLE, Wi-Fi, USB, Ethernet, serial, and GPIO-based testing",
       "Mobile app automation for iOS and Android",
@@ -775,9 +354,10 @@ export const industries: IndustryItem[] = [
     href: "/industries/healthcare-medtech",
     icon: HeartPulse,
     value:
-      "Delivering precision, reliability, and compliance-focused validation for healthcare platforms and connected health products.",
+      "Engineer healthcare applications and connected health products around reliable workflows, data accuracy and traceability.",
     intro:
-      "Healthcare and MedTech products demand accuracy, reliability, traceability, and strong validation across every workflow. Elevro supports healthcare technology teams with end-to-end QA, automation, API validation, database checks, regression governance, and connected-device verification.",
+      "Elevro brings together web and mobile development, backend APIs and connected-device integration for healthcare and MedTech teams. Software testing covers application workflows, database accuracy, BLE health profiles and release evidence.",
+    serviceHref: serviceLinks.digital.href,
     whereElevroHelps: [
       "Healthcare platforms",
       "Connected health devices",
@@ -786,7 +366,12 @@ export const industries: IndustryItem[] = [
       "Mobile applications",
       "Backend and admin systems",
     ],
-    capabilities: [
+    engineering: [
+      "Healthcare portals and mobile applications",
+      "Backend APIs for operational workflows and data integration",
+      "BLE connected-device and companion app integration",
+    ],
+    validation: [
       "Healthcare platform QA and automation",
       "Consumer, seller, backend, and admin portal validation",
       "Order, inventory, pricing, and workflow verification",
@@ -805,9 +390,10 @@ export const industries: IndustryItem[] = [
     href: "/industries/ecommerce-retail",
     icon: ShoppingCart,
     value:
-      "Optimizing digital commerce workflows for performance, reliability, and seamless customer experience.",
+      "Build commerce products across storefronts, seller portals and the backend systems that connect inventory, payments and orders.",
     intro:
-      "Modern eCommerce platforms depend on accurate product data, inventory synchronization, pricing rules, payment flows, order management, backend operations, and customer-facing experiences. Elevro helps validate these business-critical workflows across web, API, database, and admin systems.",
+      "Elevro designs and integrates commerce workflows across web, mobile, APIs, databases and admin tools. eCommerce testing and QA cover checkout, pricing, stock synchronization and critical paths across B2B and B2C journeys.",
+    serviceHref: serviceLinks.digital.href,
     whereElevroHelps: [
       "Catalog workflows",
       "Pricing and inventory systems",
@@ -816,7 +402,12 @@ export const industries: IndustryItem[] = [
       "Seller operations",
       "Backend and admin portals",
     ],
-    capabilities: [
+    engineering: [
+      "Customer storefronts, seller portals and admin experiences",
+      "Product catalog, pricing and inventory services",
+      "Checkout, payment and order management integrations",
+    ],
+    validation: [
       "End-to-end eCommerce workflow validation",
       "Product listing, catalog, pricing, and inventory testing",
       "Cart, checkout, order, and customer journey validation",
@@ -835,9 +426,10 @@ export const industries: IndustryItem[] = [
     href: "/industries/automotive-infotainment",
     icon: Car,
     value:
-      "Validating connected vehicle experiences across infotainment, Android Auto, AAOS, and in-car systems.",
+      "Integrate and validate connected infotainment systems across Android Automotive OS, Android Auto, vehicle interfaces and in-car user flows.",
     intro:
-      "Automotive and infotainment systems require dependable validation across vehicle interfaces, communication protocols, mobile connectivity, embedded platforms, and in-car user experiences. Elevro supports automotive product teams with automation frameworks, Android Auto validation, AAOS testing, CI/CD integration, and critical system interface verification.",
+      "Elevro supports automotive software teams with infotainment architecture, device connectivity, interface integration and delivery workflows. Automotive software testing covers wireless connectivity, media, navigation, Android Auto, AAOS and Vehicle HAL behavior.",
+    serviceHref: serviceLinks.embedded.href,
     whereElevroHelps: [
       "Android Auto",
       "Android Automotive OS",
@@ -846,7 +438,12 @@ export const industries: IndustryItem[] = [
       "CAN bus and Vehicle HAL",
       "In-car digital experiences",
     ],
-    capabilities: [
+    engineering: [
+      "Infotainment architecture and integration planning",
+      "Android Automotive OS, Android Auto and connected media workflows",
+      "CAN bus, Vehicle HAL and wireless interface integration",
+    ],
+    validation: [
       "Android Auto and AAOS test automation",
       "Infotainment feature validation",
       "USB, Bluetooth, and Wi-Fi connectivity testing",
@@ -865,9 +462,10 @@ export const industries: IndustryItem[] = [
     href: "/industries/smart-home-iot-matter",
     icon: House,
     value:
-      "Securing reliable connectivity and interoperability across smart devices, hubs, apps, and voice ecosystems.",
+      "Build connected devices and smart home experiences across Matter firmware, hubs, apps, cloud services and wireless networks.",
     intro:
-      "Smart Home and IoT products operate across a complex ecosystem of devices, mobile apps, hubs, firmware, protocols, cloud services, and voice assistants. Elevro helps teams validate these environments through comprehensive automation, device provisioning, interoperability testing, firmware validation, and connected system verification.",
+      "Elevro works across device architecture, embedded development, commissioning, telemetry and connected applications. IoT and Matter testing covers provisioning, wireless protocols, hub interoperability and voice assistant workflows.",
+    serviceHref: serviceLinks.embedded.href,
     whereElevroHelps: [
       "Matter-enabled devices",
       "BLE and Wi-Fi modules",
@@ -876,7 +474,12 @@ export const industries: IndustryItem[] = [
       "Voice assistant ecosystems",
       "Firmware SDK validation",
     ],
-    capabilities: [
+    engineering: [
+      "Device and firmware architecture for Matter-enabled products",
+      "Commissioning, provisioning and firmware updates",
+      "Mobile, cloud and voice ecosystem integrations",
+    ],
+    validation: [
       "Matter IoT test automation",
       "Device provisioning and commissioning validation",
       "Mobile app automation for iOS and Android",
@@ -896,9 +499,10 @@ export const industries: IndustryItem[] = [
     href: "/industries/cloud-saas-platforms",
     icon: CloudCog,
     value:
-      "Guaranteeing stability, scalability, security, and automation confidence for digital platforms.",
+      "Design, build and operate SaaS products across user applications, APIs, backend services and cloud infrastructure.",
     intro:
-      "Cloud and SaaS platforms require strong validation across frontend applications, backend systems, APIs, databases, security workflows, performance behavior, integrations, and continuous release pipelines. Elevro helps SaaS teams establish reliable QA and automation practices that improve coverage, accelerate testing cycles, and strengthen release confidence.",
+      "Elevro combines application and cloud architecture, platform development, integrations and CloudOps for reliable SaaS delivery. Cloud application testing covers APIs, browser behavior, performance, security workflows and release readiness.",
+    serviceHref: serviceLinks.cloud.href,
     whereElevroHelps: [
       "SaaS platforms",
       "Frontend applications",
@@ -907,7 +511,12 @@ export const industries: IndustryItem[] = [
       "Security assessment workflows",
       "CI/CD release pipelines",
     ],
-    capabilities: [
+    engineering: [
+      "SaaS architecture, web portals and backend APIs",
+      "Cloud-native services, data integration and scalable infrastructure",
+      "CI/CD, deployment automation and CloudOps",
+    ],
+    validation: [
       "SaaS platform QA and automation",
       "Frontend, backend/admin, and core engine validation",
       "API automation and integration testing",
