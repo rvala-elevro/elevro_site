@@ -1,0 +1,45 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
+import styles from "./EngineeringFlow.module.css";
+
+export type EngineeringStep = {
+  title: string;
+  icon: LucideIcon;
+  caption: string;
+  links?: { label: string; href: string }[];
+};
+
+export default function EngineeringFlow({ steps }: { steps: readonly EngineeringStep[] }) {
+  return (
+    <ol className={styles.flow} role="list" style={{ "--step-count": steps.length } as CSSProperties}>
+      {steps.map(({ title, icon: Icon, caption, links }, index) => (
+        <li key={title} className={styles.step}>
+          <span className={styles.marker} aria-hidden="true">
+            <Icon size={25} strokeWidth={1.65} />
+            <span className={styles.number}>{index + 1}</span>
+          </span>
+          {index < steps.length - 1 && (
+            <span className={styles.connector} aria-hidden="true">
+              <ArrowDown className={styles.down} size={15} />
+              <ArrowRight className={styles.right} size={15} />
+            </span>
+          )}
+          <div className={styles.content}>
+            <h3 className="text-base font-semibold leading-tight tracking-tight text-primary">{title}</h3>
+            <p className="mt-1.5 text-sm leading-snug text-muted">{caption}</p>
+            {links && (
+              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                {links.map(({ href, label }) => (
+                  <Link key={href} href={href} prefetch={false} className="inline-flex items-center gap-1 rounded-sm py-1 text-xs font-semibold text-secondary underline-offset-4 hover:underline">
+                    {label} <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}

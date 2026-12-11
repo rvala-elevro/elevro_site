@@ -1,10 +1,11 @@
 // app/industries/[slug]/page.tsx
 
 import { notFound } from "next/navigation";
+import ContentDetails from "@/components/ContentDetails";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Blocks, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { PageCTA, PageHero, SectionTitle } from "@/components/PageBlocks";
+import { PageCTA, PageHero } from "@/components/PageBlocks";
 import { industries } from "@/lib/elevro-data";
 import { serviceLinks } from "@/lib/service-catalog";
 import { seoPages } from "@/lib/site-config";
@@ -59,7 +60,11 @@ export default async function IndustryDetailPage({
 
   if (!industry) notFound();
 
-  const Icon = industry.icon;
+  const scope = [
+    { title: "Products & systems", icon: industry.icon, items: industry.whereElevroHelps.slice(0, 3) },
+    { title: "Development & integration", icon: Blocks, items: industry.engineering, href: industry.serviceHref, link: "Explore engineering services" },
+    { title: "Quality engineering & validation", icon: ShieldCheck, items: industry.validation.slice(0, 3), href: serviceLinks.quality.href, link: "Explore quality engineering" },
+  ];
   const seo = seoPages.industries[slug as keyof typeof seoPages.industries];
   return (
     <main>
@@ -69,57 +74,40 @@ export default async function IndustryDetailPage({
         text={industry.value}
       />
 
-      <section className="px-4 py-9 sm:px-6 lg:px-8 lg:py-12" aria-labelledby="industry-capabilities">
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="industry-capabilities">
         <div className="mx-auto max-w-7xl">
-          <h2 id="industry-capabilities" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">What we deliver</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-body">{industry.intro}</p>
-
-          <div className="mt-5 grid min-w-0 gap-3 lg:grid-cols-3">
-            <div className="brand-panel min-w-0 rounded-2xl p-5">
-              <Icon className="mb-3 size-5 text-secondary" aria-hidden="true" />
-              <h3 className="font-semibold text-primary">Products &amp; systems</h3>
-              <ul role="list" className="mt-2 space-y-2 text-sm text-body">
-                {industry.whereElevroHelps.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-
-            <div className="min-w-0 rounded-2xl border border-primary/10 p-5">
-              <h3 className="font-semibold text-primary">Development &amp; integration</h3>
-              <ul role="list" className="mt-3 space-y-2 text-sm leading-relaxed text-body">
-                {industry.engineering.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <CheckCircle2 className="mt-1 size-4 shrink-0 text-secondary" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link href={industry.serviceHref} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
-                Explore the service <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="min-w-0 rounded-2xl border border-primary/10 p-5">
-              <h3 className="font-semibold text-primary">Quality engineering &amp; validation</h3>
-              <ul role="list" className="mt-3 space-y-2 text-sm leading-relaxed text-body">
-                {industry.validation.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <Link href={serviceLinks.quality.href} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
-                Quality Engineering &amp; Test Automation <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="soft-section-alt px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
-        <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
-          <SectionTitle eyebrow="Portfolio" title="Relevant engineering experience" />
-          <div>
-            <p className="text-sm leading-relaxed text-body">{industry.relevantExperience}</p>
-            <Link href="/services#lifecycle" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
-              See the product engineering lifecycle <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="industry-capabilities" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">What we deliver</h2>
+            <Link href="/services#lifecycle" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+              See the product lifecycle <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
             </Link>
           </div>
+          <ul role="list" className="grid min-w-0 gap-3 lg:grid-cols-3">
+            {scope.map(({ title, icon: Icon, items, href, link }) => (
+              <li key={title} className="min-w-0 rounded-2xl border border-primary/10 bg-surface p-4 sm:p-5">
+                <span className="grid size-11 place-items-center rounded-xl border border-primary/10 bg-white text-secondary">
+                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 font-semibold text-primary">{title}</h3>
+                <ul role="list" className="mt-2 space-y-1.5 text-sm leading-snug text-body">
+                  {items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                {href && (
+                  <Link href={href} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+                    {link} <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <ContentDetails label="Industry scope and relevant experience">
+            <p className="max-w-3xl">{industry.intro}</p>
+            <dl className="description-index">
+              <div><dt>Additional products &amp; systems</dt><dd>{industry.whereElevroHelps.slice(3).join(" · ")}</dd></div>
+              <div><dt>Additional testing &amp; validation</dt><dd>{industry.validation.slice(3).join(" · ")}</dd></div>
+              <div><dt>Relevant engineering experience</dt><dd>{industry.relevantExperience}</dd></div>
+            </dl>
+          </ContentDetails>
         </div>
       </section>
 

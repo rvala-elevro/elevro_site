@@ -1,16 +1,32 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Activity,
+  AudioLines,
   BrainCircuit,
+  Braces,
   CircuitBoard,
   CloudCog,
   Compass,
+  Database,
+  Factory,
+  FlaskConical,
+  GitBranch,
+  Layers3,
+  LayoutTemplate,
+  Monitor,
+  Network,
+  Radio,
   MonitorSmartphone,
   Rocket,
+  ServerCog,
   ShieldCheck,
+  Smartphone,
+  Workflow,
 } from "lucide-react";
 import { serviceLinks, type ServiceSlug } from "@/lib/service-catalog";
 
 type Capability = {
+  icon: LucideIcon;
   id?: string;
   title: string;
   text: string | { text: string; href?: string }[];
@@ -35,18 +51,22 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     highlights: ["Discovery", "System design", "Proof of concept"],
     capabilities: [
       {
+        icon: Compass,
         title: "Product Discovery & Roadmap",
         text: "Map users, business workflows, product constraints and success criteria. Prioritize features and define an MVP with clear scope and acceptance criteria.",
       },
       {
+        icon: Layers3,
         title: "System Architecture & Technology Selection",
         text: "Define component boundaries, data flows and interfaces across devices, apps, APIs and cloud. Evaluate technology choices against performance, security, cost and maintainability.",
       },
       {
+        icon: LayoutTemplate,
         title: "UX, Design Systems & Prototyping",
         text: "Translate user journeys into Figma wireframes and interactive prototypes. Define reusable components and document interactions for development.",
       },
       {
+        icon: FlaskConical,
         title: "Feasibility & Delivery Planning",
         text: "Use proofs of concept to validate key hardware, software, connectivity or AI decisions. Plan integration, verification and release milestones.",
       },
@@ -63,24 +83,29 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     capabilities: [
       {
         id: "enterprise-web",
+        icon: Monitor,
         title: "Enterprise Web Applications",
         text: "Build responsive enterprise portals, SaaS applications and operational dashboards. Design for accessibility, role-based workflows, performance and scale.",
       },
       {
         id: "mobile-apps",
+        icon: Smartphone,
         title: "Mobile Application Development",
         text: "Build iOS and Android apps for standalone products or connected-device workflows, including onboarding, provisioning and device control.",
       },
       {
         id: "backends-apis",
+        icon: Braces,
         title: "Backend, API & Data Engineering",
         text: "Develop data models, application services and APIs. Integrate authentication, business systems and third-party services with clear API contracts and data flows.",
       },
       {
+        icon: LayoutTemplate,
         title: "UX & Frontend Engineering",
         text: "Take Figma prototypes and design systems into production with reusable JavaScript components, responsive layouts and accessible interactions.",
       },
       {
+        icon: Network,
         title: "Product Integration & Modernization",
         text: [
           { text: "Integrate existing and new components across applications, " },
@@ -102,26 +127,32 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     highlights: ["Hardware & firmware", "Wireless & audio", "Industrial IoT"],
     capabilities: [
       {
+        icon: CircuitBoard,
         title: "Hardware Architecture & Prototyping",
         text: "Select components, design PCB and peripheral interfaces, and coordinate enclosure and power constraints. Bring up prototypes and verify the core device functions.",
       },
       {
+        icon: Braces,
         title: "Embedded Firmware & SDKs",
         text: "Develop firmware and SDKs for microcontrollers, RTOS platforms and embedded Linux. Integrate drivers, sensors, power management, provisioning and firmware updates.",
       },
       {
+        icon: Radio,
         title: "Wireless Connectivity & Matter",
         text: "Implement and integrate BLE, Wi-Fi, Zigbee, Thread, LoRaWAN, NFC, MQTT and Matter, from commissioning and device control to interoperability and telemetry.",
       },
       {
+        icon: AudioLines,
         title: "Audio Devices & Systems",
         text: "Develop and integrate audio devices, firmware, wireless audio modules, configuration tools and companion app interfaces.",
       },
       {
+        icon: Factory,
         title: "Industrial IoT & Manufacturing Readiness",
         text: "Integrate sensors, gateways and industrial interfaces with telemetry and production workflows. Build tools for device configuration, firmware flashing and provisioning.",
       },
       {
+        icon: CloudCog,
         title: "Device-to-Cloud Integration",
         text: [
           { text: "Connect firmware and gateways with " },
@@ -140,25 +171,30 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     icon: CloudCog,
     short: "Build cloud-native platforms and operate them with CloudOps, observability and cost controls.",
     hero: "Architect, develop and operate scalable cloud platforms for SaaS, enterprise and connected products. Elevro designs the services, data flows and infrastructure that run the product and supports them through launch and growth.",
-    highlights: ["Cloud-native platforms", "CloudOps", "IoT cloud"],
+    highlights: ["Infrastructure as code", "Observability", "Cost & scale"],
     capabilities: [
       {
+        icon: CloudCog,
         title: "Cloud Architecture & Platform Development",
         text: "Design cloud-native services and data pipelines across AWS, Azure or Google Cloud. Choose managed, containerized or serverless infrastructure around the workload.",
       },
       {
+        icon: ServerCog,
         title: "Modernization & Infrastructure as Code",
         text: "Plan migrations and provision repeatable environments using Terraform, Ansible or Puppet. Manage deployment configuration, scaling and infrastructure changes consistently.",
       },
       {
+        icon: Activity,
         title: "CloudOps, Observability & Reliability",
-        text: "Set up monitoring, logging, alerting, operational runbooks and cost controls. Track system health, investigate issues and plan capacity as products grow.",
+        text: "Set up CloudOps workflows for monitoring, logging, alerting, incident response, backups and recovery. Track capacity, reliability and cloud costs using operational dashboards and runbooks.",
       },
       {
+        icon: Database,
         title: "IoT Cloud & Connected Platforms",
         text: "Build device provisioning, telemetry ingestion, event processing, fleet management and firmware over-the-air updates with services such as Azure IoT Hub and Device Provisioning Service.",
       },
       {
+        icon: Workflow,
         title: "DevOps & Continuous Delivery",
         text: [
           { text: "Connect environments with " },
@@ -178,18 +214,22 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     highlights: ["Predictive ML", "Generative AI", "Model evaluation"],
     capabilities: [
       {
+        icon: BrainCircuit,
         title: "Applied Machine Learning",
         text: "Use classification, prediction, anomaly detection or recommendations to support product decisions. Assess data quality, establish baselines and measure model performance for the use case.",
       },
       {
+        icon: Workflow,
         title: "Generative AI & Workflow Automation",
         text: "Build assistants and automations for knowledge retrieval, document processing, summaries and engineering workflows. Evaluate output quality and design human review where needed.",
       },
       {
+        icon: Network,
         title: "Model Integration & Deployment",
         text: "Expose ML capabilities through product APIs or integrate models into existing workflows. Evaluate cloud or local deployment based on data, latency and operational constraints.",
       },
       {
+        icon: Activity,
         title: "Engineering Intelligence & AIOps",
         text: [
           { text: "Use build, test and telemetry signals for defect analysis, release risk and operational triage. AI-based testing, generative AI for QA and regression prioritization are part of " },
@@ -204,26 +244,29 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   [serviceLinks.quality.slug]: {
     icon: ShieldCheck,
-    short: "Unify software QA, AI-assisted test automation and system validation across the product.",
-    hero: "Build one quality engineering practice across web, mobile, APIs, cloud, firmware, hardware and connected devices. Elevro brings test strategy, functional and non-functional testing, automation frameworks and QAOps together for continuous validation.",
-    highlights: ["Test strategy", "AI-assisted automation", "System validation"],
+    short: "Reusable QA and test automation across applications, devices, cloud and releases.",
+    hero: "Build one quality engineering practice across web, mobile, APIs, cloud, firmware, hardware and connected devices. Elevro combines functional and non-functional testing, reusable test automation framework components, automation accelerators and QAOps.",
+    highlights: ["QA", "Reusable test frameworks", "QAOps"],
     capabilities: [
       {
+        icon: Layers3,
         title: "Test Strategy & Automation Frameworks",
-        text: "Define risk-based coverage and build reusable frameworks for functional, integration, regression and end-to-end testing. Run suites consistently across platforms and environments.",
+        text: "Define risk-based coverage for functional, integration, regression and end-to-end testing. Reuse scenarios, fixtures, page objects, API clients, device drivers and lab controls across suites.",
       },
       {
+        icon: MonitorSmartphone,
         title: "Web, Mobile, API & Cloud Testing",
         text: [
           { text: "Validate enterprise web, iOS and Android apps, APIs, databases and " },
           { text: "cloud applications", href: serviceLinks.cloud.href },
-          { text: ". Cover critical user flows, accessibility, performance and security requirements." },
+          { text: ". Cover critical user flows, visual regression, accessibility, performance and security requirements." },
         ],
       },
       {
+        icon: CircuitBoard,
         title: "Embedded, Wireless & Hardware Validation",
         text: [
-          { text: "Validate firmware, smart audio, industrial devices and " },
+          { text: "Validate firmware, smart audio, automotive infotainment, industrial devices and " },
           { text: "IoT and Matter products", href: "/industries/smart-home-iot-matter" },
           { text: " through hardware-in-the-loop, protocol and interoperability testing. Cover BLE, Wi-Fi, Thread, Zigbee, NFC, LoRaWAN and MQTT across " },
           { text: "consumer electronics", href: "/industries/consumer-electronics" },
@@ -231,6 +274,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         ],
       },
       {
+        icon: BrainCircuit,
         title: "AI-Powered Testing & Generative AI for QA",
         text: [
           { text: "Use " },
@@ -241,6 +285,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         ],
       },
       {
+        icon: ShieldCheck,
         title: "QAOps, Quality Gates & Release Evidence",
         text: [
           { text: "Integrate automated tests, coverage and actionable reporting into " },
@@ -257,17 +302,20 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     icon: Rocket,
     short: "Ship software and firmware through repeatable CI/CD, staged deployments and release controls.",
     hero: "Move software and firmware from build to production with repeatable CI/CD, release approvals and recovery plans. Elevro’s product enablement and DevOps services connect build automation, environments and production rollout.",
-    highlights: ["CI/CD", "Release controls", "Production readiness"],
+    highlights: ["CI/CD", "Release gates", "Rollbacks"],
     capabilities: [
       {
+        icon: GitBranch,
         title: "CI/CD & Build Infrastructure",
         text: "Design, set up and manage CI/CD for web, mobile, cloud and firmware. Automate reproducible builds, artifact versioning, environment promotion and build infrastructure administration.",
       },
       {
+        icon: Rocket,
         title: "Release Readiness & Deployment",
         text: "Prepare release packages, deployment plans, release approvals and rollback procedures. Support staged software deployments, app releases and firmware rollout.",
       },
       {
+        icon: ShieldCheck,
         title: "Quality Gates & Release Evidence",
         text: [
           { text: "Integrate the gates and test reporting defined by " },
@@ -276,6 +324,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         ],
       },
       {
+        icon: Activity,
         title: "Operational Handover",
         text: [
           { text: "Define readiness checks, runbooks and handover for " },

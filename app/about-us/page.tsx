@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AboutOverviewContent from "@/components/AboutOverview";
+import ProductLifecycle from "@/components/ProductLifecycle";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { founderProfile } from "@/lib/founder-profile";
 import { siteConfig } from "@/lib/site-config";
@@ -53,7 +54,7 @@ export default async function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema).replace(/</g, "\\u003c") }}
       />
-      <AboutOverviewContent offerings={<ServiceOfferingGrid />} />
+      <AboutOverviewContent offerings={<ServiceOfferingGrid />} lifecycle={<ProductLifecycle />} />
     </>
   );
 }

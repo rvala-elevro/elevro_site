@@ -1,4 +1,4 @@
-import { serviceLinks, serviceOfferings } from "@/lib/service-catalog";
+import { serviceOfferings } from "@/lib/service-catalog";
 import { siteConfig } from "@/lib/site-config";
 import Image from "next/image";
 import Link from "next/link";
@@ -55,7 +55,7 @@ const industries = [
     href: "/industries/cloud-saas-platforms",
   },
 ];
-const services = [...serviceOfferings, serviceLinks.delivery].map(({ label, href }) => ({
+const services = serviceOfferings.map(({ label, href }) => ({
   name: label,
   href,
 }));

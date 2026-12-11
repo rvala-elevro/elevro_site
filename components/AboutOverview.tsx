@@ -1,61 +1,14 @@
-// components/AboutOverviewContent.tsx
-
 "use client";
 
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Cpu,
-  HeartHandshake,
-  Rocket,
-  Sparkles,
-  Target,
-  Users,
-} from "lucide-react";
-import Card from "./Card";
-import { fadeUp, staggerParent } from "@/lib/animation-variants";
-import PageCard from "./PageCard";
+import { ArrowRight, Blocks, CheckCircle2, CloudCog, Compass, Cpu, ShieldCheck } from "lucide-react";
 import ContentDetails from "./ContentDetails";
-import DescriptionIndex from "./DescriptionIndex";
+import { PageCTA } from "./PageBlocks";
+import { fadeUp, staggerParent } from "@/lib/animation-variants";
 import { founderProfile } from "@/lib/founder-profile";
 
-const outcomes = [
-  "A roadmap and clear architecture decisions",
-  "Validated product and UX prototypes",
-  "Integrated hardware, software and cloud systems",
-  "Test coverage and release evidence",
-  "A repeatable path to production",
-  "Operational visibility and a plan to scale",
-];
-const important = [
-  {
-    title: "Deep Domain Expertise",
-    text: "Specialized knowledge across embedded, IoT, cloud, and mobile platforms",
-  },
-  {
-    title: "Agile and Scalable Teams",
-    text: "Flexible engagement models for rapid scaling  and adaptability",
-  },
-  {
-    title: "Technology-First Approach",
-    text: "Leveraging cutting-edge tools and frameworks for otpimal results",
-  },
-  {
-    title: "End to End Ownership",
-    text: "Comprehensive solutions from initial strategy to flawless deployment.",
-  },
-  {
-    title: "Proven Track Record",
-    text: "Delivering success for global clients on complex, mission, critical projects.",
-  },
-  {
-    title: "Customer-Centric Delivery",
-    text: "Collabrative partnerships built on transparency and shared goals.",
-  },
-];
 const values = [
   {
     title: "Beyond Services",
@@ -87,19 +40,56 @@ const values = [
   },
 ];
 
-export default function AboutOverviewContent({ offerings }: { offerings: ReactNode }) {
+const teams = [
+  { title: "Product architects", icon: Compass },
+  { title: "Software, embedded & AI engineers", icon: Cpu },
+  { title: "Quality & automation engineers", icon: ShieldCheck },
+  { title: "DevOps & CloudOps engineers", icon: CloudCog },
+];
+
+export default function AboutOverviewContent({ offerings, lifecycle }: { offerings: ReactNode; lifecycle: ReactNode }) {
   return (
     <main className="min-h-screen overflow-hidden text-body">
       <AboutHero />
       <FounderSection />
-      <StorySection />
-      <WhyStartedSection />
-      <WhatWeDoSection>{offerings}</WhatWeDoSection>
-      <WhyChoose />
-      <ApproachSection />
-      <ValuesSection />
-      <WhoWeAreSection />
-      <PromiseSection />
+
+      <section className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="about-delivery-heading">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="about-delivery-heading" className="mb-4 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">How we deliver</h2>
+          {lifecycle}
+        </div>
+      </section>
+
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="about-services-heading">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="about-services-heading" className="mb-4 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Engineering services</h2>
+          {offerings}
+        </div>
+      </section>
+
+      <section className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="about-team-heading">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="about-team-heading" className="mb-4 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Our engineering team</h2>
+          <ul role="list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {teams.map(({ title, icon: Icon }) => (
+              <li key={title} className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/10 bg-white p-4">
+                <Icon size={23} strokeWidth={1.7} className="shrink-0 text-secondary" aria-hidden="true" />
+                <h3 className="text-sm font-semibold leading-snug text-primary">{title}</h3>
+              </li>
+            ))}
+          </ul>
+          <ContentDetails label="Company story and values">
+            <p>Elevro’s foundation comes from hands-on work across embedded systems, IoT platforms, mobile apps, enterprise web products and cloud systems.</p>
+            <p>Our architects, engineers and quality specialists work together on discovery, proofs of concept, system integration, validation, CI/CD and production readiness.</p>
+            <p>We bring the same approach to a specific engineering workstream or complete product delivery.</p>
+            <dl className="description-index">
+              {values.map(({ title, text }) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
+            </dl>
+          </ContentDetails>
+        </div>
+      </section>
+
+      <PageCTA />
     </main>
   );
 }
@@ -123,13 +113,13 @@ function AboutHero() {
 
           <motion.h1
             variants={fadeUp}
-            className="max-w-5xl text-[2.7rem] font-medium leading-tight tracking-[-0.04em] text-primary md:text-6xl "
+            className="max-w-5xl text-[clamp(2.1rem,5vw,3.75rem)] font-medium leading-tight tracking-[-0.04em] text-primary"
           >
             Architect-led product engineering
           </motion.h1>
 
           <p className="mt-4 text-base leading-relaxed text-body">
-            Elevro brings architects, engineers and quality specialists together to own product delivery from discovery and design through launch and ongoing operations.
+            One engineering team from discovery to ongoing operations.
           </p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
@@ -137,7 +127,7 @@ function AboutHero() {
               href="/contact-us"
               className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand shadow-soft transition hover:-translate-y-0.5 hover:bg-primary"
             >
-              Talk to Elevro <ArrowRight className="h-4 w-4" />
+              Talk to Elevro <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
             <Link
@@ -163,11 +153,11 @@ function AboutHero() {
         >
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              ["Discover & design", "Product scope, UX and architecture"],
-              ["Build & integrate", "Devices, applications, cloud and AI"],
-              ["Validate & release", "Quality engineering and production readiness"],
-              ["Operate & evolve", "Reliability, scaling and product improvements"],
-            ].map(([title, text], index) => (
+              { title: "Discover & design", icon: Compass, text: "Product scope · UX · Architecture" },
+              { title: "Build & integrate", icon: Blocks, text: "Devices · Apps · Cloud · AI" },
+              { title: "Validate & release", icon: ShieldCheck, text: "Quality engineering · DevOps" },
+              { title: "Operate & evolve", icon: CloudCog, text: "CloudOps · Reliability · Scale" },
+            ].map(({ title, icon: Icon, text }, index) => (
               <motion.div
                 key={title}
                 initial={{ opacity: 0, x: 28 }}
@@ -175,7 +165,8 @@ function AboutHero() {
                 transition={{ delay: 0.55 + index * 0.1 }}
                 className="rounded-xl border border-primary/10 bg-white p-4"
               >
-                <p className="text-xl font-medium text-primary">{title}</p>
+                <Icon size={24} strokeWidth={1.7} className="mb-2 text-secondary" aria-hidden="true" />
+                <p className="text-base font-semibold text-primary">{title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-body">{text}</p>
               </motion.div>
             ))}
@@ -230,438 +221,5 @@ function FounderSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function StorySection() {
-  return (
-    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-        <ScrollTitle
-          eyebrow="Company Story"
-          title="Engineering across the complete product lifecycle."
-        />
-
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-6 text-base leading-8 text-body md:text-lg"
-        >
-          <div className="clean-overview-grid">
-            <div><Users className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Cross-functional teams</p></div>
-            <div><Cpu className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Complex product ecosystems</p></div>
-            <div><Rocket className="h-6 w-6 text-secondary" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-primary">Release confidence</p></div>
-          </div>
-          <ContentDetails label="Read our full company story"><p>
-            We are an AI-powered product engineering company taking end-to-end ownership of conceptualization, architecture, development, validation, release and scaling across embedded, IoT, mobile, web and cloud products.
-          </p>
-            <p>
-            Our work brings together product architects, embedded and software engineers, quality architects, DevOps engineers, cloud specialists, automation experts and AI engineers to deliver complete products without compromising reliability.
-          </p>
-            <p>
-            Elevro’s foundation comes from years of hands-on experience in
-            complex product environments: embedded systems, IoT platforms,
-            mobile applications, cloud systems, enterprise web products,
-            firmware validation, CI/CD pipelines, hardware-in-the-loop
-            automation, and end-to-end product quality.
-          </p>
-            <p>
-            We have seen how product teams struggle when quality is treated as a
-            phase, automation is added too late, or releases depend on manual
-            confidence. Elevro exists to change that.
-          </p>
-          </ContentDetails>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function WhyStartedSection() {
-  return (
-    <section className="soft-section-alt relative overflow-hidden px-4 py-12 md:px-8 md:py-16">
-      <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.9fr]">
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="surface-panel clean-card rounded-2xl border border-primary/10 p-6 md:p-8"
-        >
-          <motion.p
-            variants={fadeUp}
-            className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary"
-          >
-            Why We Started Elevro
-          </motion.p>
-
-          <motion.h2
-            variants={fadeUp}
-            className="text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl"
-          >
-            Elevro is personal.
-          </motion.h2>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-4 text-base leading-relaxed text-body"
-          >
-            It comes from the experience of working deep inside real engineering
-            programs where every release mattered, every defect had a cost, and
-            every delay affected customers, teams, and business outcomes.
-          </motion.p>
-
-          <ContentDetails label="Why this matters to product teams">
-            <p>
-            After years of designing automation frameworks, building CI/CD
-            pipelines, validating IoT and embedded products, supporting
-            pre-sales PoCs, leading engineering teams, and working directly with
-            customers on go/no-go decisions, one thing became clear: companies
-            do not just need more testers or more tools.
-          </p>
-            <p>
-            They need a partner who understands product risk, engineering
-            pressure, delivery timelines, and the responsibility of shipping
-            with confidence.
-          </p>
-          </ContentDetails>
-        </motion.div>
-
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col justify-center clean-card rounded-2xl border border-primary/10 bg-white p-6 md:p-8"
-        >
-          <Sparkles className="h-10 w-10 text-secondary" />
-
-          <h3 className="mt-8 text-3xl font-medium text-primary">
-            We take responsibility for the complete product.
-          </h3>
-
-          <div className="mt-8 space-y-4">
-            {[
-              "We design around the product goals, user needs and system constraints.",
-              "We build in quality, intelligence and automation from the start.",
-              "We take ownership of integration, production readiness and delivery.",
-            ].map((item) => (
-              <div
-                key={item}
-                className="flex gap-3 rounded-2xl bg-primary/[0.05] p-4 text-body"
-              >
-                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-secondary" />
-                <p>{item}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function WhatWeDoSection({ children }: { children: ReactNode }) {
-  return (
-    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-      <div className="mx-auto max-w-7xl">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-          Our engineering services
-        </h2>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function ApproachSection() {
-  return (
-    <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <ScrollTitle
-          eyebrow="Our Approach"
-          title="Engineer the complete product lifecycle with quality built in."
-          text="We define what to build, design and integrate the system, and stay accountable for validation, release and post-launch improvements."
-        />
-
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid gap-4 sm:grid-cols-2"
-        >
-          {outcomes.map((item) => (
-            <motion.div
-              key={item}
-              variants={fadeUp}
-              className="rounded-3xl border border-primary/10 bg-primary/[0.05] p-5 shadow-soft"
-            >
-              <CheckCircle2 className="mb-5 h-6 w-6 text-secondary" />
-              <p className="font-medium text-primary">{item}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-function WhyChoose() {
-  return (
-    <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-      <div className="mx-auto grid max-w-7xl gap-12 grid-cols-1">
-        <ScrollTitle
-          eyebrow=""
-          title="Why Choose Elevro?"
-          text="Your trusted partner for end-to-end product engineering."
-        />
-
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid gap-4 sm:grid-cols-2"
-        >
-          {important.map((item, index) => (
-            <Card isNotHover index={index} key={index}>
-              <Target className="mb-3 h-6 w-6 text-secondary" />
-
-              <h3 className="text-lg font-semibold text-primary">
-                {item.title}
-              </h3>
-
-              
-            </Card>
-          ))}
-        </motion.div>
-      <DescriptionIndex items={important} label="Why Elevro" />
-      </div>
-    </section>
-  );
-}
-function ValuesSection() {
-  return (
-    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-      <div className="mx-auto max-w-7xl">
-        <ScrollTitle
-          eyebrow="Our Values"
-          title="The principles behind how we work."
-        />
-
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-        >
-          {values.map((value, index) => {
-            return index === 0 ? (
-              <motion.div
-                key={value.title}
-                variants={fadeUp}
-                whileHover={{ y: -8 }}
-                className={`rounded-4xl border border-primary/10 p-7 shadow-soft ${
-                  index === 0
-                    ? "bg-secondary/[0.14] md:col-span-2 xl:col-span-2"
-                    : "bg-primary/[0.05]"
-                }`}
-              >
-                <HeartHandshake className="mb-3 h-6 w-6 text-secondary" />
-
-                <h3 className="text-lg font-semibold text-primary">
-                  {value.title}
-                </h3>
-
-                
-              </motion.div>
-            ) : (
-              <Card index={index} key={index}>
-                <HeartHandshake className="mb-3 h-6 w-6 text-secondary" />
-
-                <h3 className="text-lg font-semibold text-primary">
-                  {value.title}
-                </h3>
-
-                
-              </Card>
-            );
-          })}
-        </motion.div>
-      <DescriptionIndex items={values} label="Our principles in detail" />
-      </div>
-    </section>
-  );
-}
-
-function WhoWeAreSection() {
-  return (
-    <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="surface-panel clean-card rounded-2xl border border-primary/10 p-6 md:p-8"
-        >
-          <Users className="h-10 w-10 text-secondary" />
-
-          <h2 className="mt-8 text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl">
-            We are engineers first.
-          </h2>
-
-          <p className="mt-4 text-base leading-relaxed text-body">
-            Our team understands product architecture, embedded and IoT systems, firmware, web and mobile applications, cloud platforms, APIs, AI, automation frameworks, product validation, CI/CD, performance, observability and release operations.
-          </p>
-
-          <p className="mt-4 text-base leading-relaxed text-body">
-            But more importantly, we understand the pressure behind delivery.
-          </p>
-        </motion.div>
-
-        <PageCard
-          page="about"
-          cards={[
-            {
-              title: "Quality Architects",
-              text: "Design scalable validation systems and release confidence frameworks.",
-            },
-            {
-              title: "DevOps and Cloud Engineers",
-              text: "Build reliable pipelines, cloud foundations, and operational visibility.",
-            },
-            {
-              title: "Product Enablers",
-              text: "Modernize how teams build, release, automate, and scale products.",
-            },
-          ]}
-        />
-      </div>
-    </section>
-  );
-}
-
-function PromiseSection() {
-  return (
-    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-      <motion.div
-        initial={false}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl brand-panel p-6 md:p-9"
-      >
-        <div className="relative z-10  max-w-4xl">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-primary">
-            Our Promise
-          </p>
-
-          <h2 className="text-2xl font-semibold tracking-[-0.035em] leading-tight text-primary md:text-4xl">
-            We help you build reliable products faster.
-          </h2>
-
-          <p className="mt-6 text-base leading-8 text-primary md:text-lg">
-            Not by adding noise. Not by adding unnecessary process. But by
-            creating intelligent systems that validate, automate, monitor, and
-            improve your product delivery lifecycle.
-          </p>
-
-          <p className="mt-6 text-xl font-medium text-primary">
-            Elevro exists for teams that want more than delivery. We help teams
-            deliver with confidence.
-          </p>
-
-          <motion.div variants={fadeUp} className="inline-block">
-            <motion.div
-              whileHover={{
-                scale: 1.05,
-              }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
-            >
-              <motion.div
-                className="mt-8 inline-block"
-                initial={false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                <motion.a
-                  href="/contact-us"
-                  className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-primary via-secondary to-primary px-8 py-4.5 font-medium text-on-brand shadow-xl backdrop-blur-sm"
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: "0px 20px 40px rgba(255, 255, 255, 0.25)",
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                >
-                  {/* Shimmer linear highlights sliding across the background */}
-                  <motion.span
-                    className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
-                    animate={{ x: ["0%", "100%"] }}
-                    transition={{
-                      repeat: Infinity,
-                      ease: "linear",
-                      duration: 2.5,
-                    }}
-                  />
-
-                  <span className="relative z-10 flex items-center gap-2">
-                    Contact Us
-                    <motion.span
-                      animate={{ x: [0, 4, 0] }}
-                      transition={{
-                        repeat: Infinity,
-                        duration: 1.5,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <ArrowRight className="h-4 w-4 stroke-[3px]" />
-                    </motion.span>
-                  </span>
-                </motion.a>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-function ScrollTitle({
-  eyebrow,
-  title,
-  text,
-}: {
-  eyebrow: string;
-  title: string;
-  text?: string;
-}) {
-  return (
-    <motion.div
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-3xl"
-    >
-      <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-secondary">
-        {eyebrow}
-      </p>
-
-      <h2 className="text-3xl font-medium leading-tight tracking-[-0.03em] text-primary md:text-5xl">
-        {title}
-      </h2>
-
-      {text ? (
-        <ContentDetails label="Overview"><p>{text}</p></ContentDetails>
-      ) : null}
-    </motion.div>
   );
 }

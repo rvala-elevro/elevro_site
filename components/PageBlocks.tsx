@@ -2,6 +2,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion } from "motion/react";
 import ContentDetails from "./ContentDetails";
@@ -156,98 +157,15 @@ export function FeatureGrid({
 
 export function PageCTA() {
   return (
-    <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-      <motion.div
-        initial={false}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.1, ease: smoothEase }}
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl brand-panel p-6 md:p-10"
-      >
-                
-        <motion.div
-          variants={staggerParent}
-          initial={false}
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="relative z-10 max-w-3xl"
-        >
-          <motion.p
-            variants={fadeUp}
-            className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-primary"
-          >
-            Let’s Build
-          </motion.p>
-
-          <motion.h2
-            variants={fadeUp}
-            className="text-2xl font-semibold tracking-[-0.03em] leading-tight text-primary md:text-4xl"
-          >
-            What are you building next?
-          </motion.h2>
-
-          <motion.p
-            variants={fadeUp}
-            className="mt-6 text-base font-normal leading-8 text-primary md:text-lg"
-          >
-            Talk with Elevro about your product roadmap, an upcoming release or a specific engineering workstream.
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="inline-block">
-            <motion.div
-              whileHover={{
-                scale: 1.05,
-              }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
-            >
-              <motion.div
-                className="mt-8 inline-block"
-                initial={false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                <motion.a
-                  href="/contact-us"
-                  className="relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-primary via-secondary to-primary px-8 py-4.5 font-medium text-on-brand shadow-xl backdrop-blur-sm"
-                  whileHover={{
-                    scale: 1.05,
-                    boxShadow: "0px 20px 40px rgba(255, 255, 255, 0.25)",
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                >
-                  {/* Shimmer linear highlights sliding across the background */}
-                  <motion.span
-                    className="absolute inset-0 hidden w-[200%] -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent"
-                    animate={{ x: ["0%", "100%"] }}
-                    transition={{
-                      repeat: Infinity,
-                      ease: "linear",
-                      duration: 2.5,
-                    }}
-                  />
-
-                  <span className="relative z-10 flex items-center gap-2">
-                    Contact Us
-                    <motion.span
-                      animate={{ x: [0, 4, 0] }}
-                      transition={{
-                        repeat: Infinity,
-                        duration: 1.5,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <ArrowRight className="h-4 w-4 stroke-[3px]" />
-                    </motion.span>
-                  </span>
-                </motion.a>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
+    <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div className="brand-panel mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 rounded-2xl p-5 sm:p-7">
+        <h2 className="text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl">
+          What are you building next?
+        </h2>
+        <Link href="/contact-us" className="inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
+          Contact Us <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   );
 }

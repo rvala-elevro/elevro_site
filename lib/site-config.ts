@@ -46,7 +46,7 @@ export const seoPages = {
       metaTitle: "Cloud Engineering Services & Solutions | Elevro",
       metaDescription:
         "Design and build cloud-native services with Elevro’s cloud engineering, infrastructure as code, multi-cloud, CloudOps and IoT cloud expertise.",
-      h1: "Cloud & Platform Engineering Services",
+      h1: "Cloud Engineering & CloudOps Services",
     },
 
     "artificial-intelligence": {
@@ -59,7 +59,7 @@ export const seoPages = {
     "intelligent-quality-engineering": {
       metaTitle: "Quality Engineering Services & Solutions | Elevro",
       metaDescription:
-        "Improve product quality with Elevro’s AI-powered quality engineering, software testing, test automation, embedded validation and QAOps services.",
+        "Elevro builds reusable QA test automation frameworks and automation accelerators for web, mobile, APIs, embedded devices, IoT, cloud and CI/CD.",
       h1: "AI-Powered Quality Engineering & Test Automation",
     },
 

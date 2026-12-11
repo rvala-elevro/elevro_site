@@ -2,27 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import {
-  ArrowRight,
-  BrainCircuit,
-  Car,
-  CheckCircle2,
-  CloudCog,
-  Gauge,
-  HeartPulse,
-  House,
-  Layers3,
-  ShoppingCart,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, Car, ChevronDown, CloudCog, FileText, HeartPulse, House, ShoppingCart, Smartphone } from "lucide-react";
 
-import Card from "@/components/Card";
-import { caseStudyImage } from "@/lib/case-study-artwork";
 import DescriptionIndex from "@/components/DescriptionIndex";
+import { PageCTA } from "@/components/PageBlocks";
 import ProductLifecycle from "@/components/ProductLifecycle";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
-import { SectionTitle } from "@/components/PageBlocks";
+import { caseStudyImage } from "@/lib/case-study-artwork";
 import { resourceDetails } from "@/lib/resource-details";
 
 export const metadata: Metadata = {
@@ -51,10 +37,6 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
 };
-
-/* -------------------------------------------------------------------------- */
-/* INDUSTRIES                                                                 */
-/* -------------------------------------------------------------------------- */
 
 const industries = [
   {
@@ -156,10 +138,6 @@ const industries = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/* CHALLENGES                                                                 */
-/* -------------------------------------------------------------------------- */
-
 const challenges = [
   {
     title: "Complex System Integration",
@@ -179,36 +157,24 @@ const challenges = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/* WHY ELEVRO                                                                 */
-/* -------------------------------------------------------------------------- */
-
 const whyElevro = [
   {
-    icon: Sparkles,
     title: "AI-Driven Engineering Expertise",
     text: "Apply machine learning, generative AI and engineering automation where they improve the product or how it is delivered.",
   },
   {
-    icon: Layers3,
     title: "Cross-Industry Technical Expertise",
     text: "Address complex requirements across connected devices, healthcare applications, automotive systems, digital commerce and cloud platforms.",
   },
   {
-    icon: CheckCircle2,
     title: "Quality-Focused Engineering",
     text: "Integrate structured validation, test automation and continuous quality checks throughout product development.",
   },
   {
-    icon: Gauge,
     title: "Scalable Engineering Solutions",
     text: "Design maintainable product architecture and delivery workflows that support evolving features, integrations and workloads.",
   },
 ];
-
-/* -------------------------------------------------------------------------- */
-/* CASE STUDIES                                                               */
-/* -------------------------------------------------------------------------- */
 
 const caseStudies = [
   {
@@ -233,10 +199,6 @@ const caseStudies = [
     text: "Automated validation across Bluetooth, Wi-Fi, audio interfaces, voice integrations and firmware workflows.",
   },
 ];
-
-/* -------------------------------------------------------------------------- */
-/* BENEFITS                                                                   */
-/* -------------------------------------------------------------------------- */
 
 const benefits = [
   {
@@ -264,10 +226,6 @@ const benefits = [
     text: "Build engineering foundations that adapt to evolving technical, operational and business requirements.",
   },
 ];
-
-/* -------------------------------------------------------------------------- */
-/* FAQ                                                                        */
-/* -------------------------------------------------------------------------- */
 
 const faqs = [
   {
@@ -305,10 +263,6 @@ const faqs = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/* BLOGS                                                                      */
-/* -------------------------------------------------------------------------- */
-
 const industryBlogSlugs = [
   "ai-based-testing-for-modern-product-teams",
   "protocol-automation-for-connected-devices",
@@ -319,10 +273,6 @@ const insights = resourceDetails.filter(
   (resource) =>
     resource.type === "blogs" && industryBlogSlugs.includes(resource.slug),
 );
-
-/* ========================================================================== */
-/* PAGE                                                                       */
-/* ========================================================================== */
 
 export default function IndustriesPage() {
   const faqSchema = {
@@ -347,531 +297,131 @@ export default function IndustriesPage() {
         }}
       />
 
-      {/* ================================================================ */}
-      {/* 1. HERO                                                          */}
-      {/* ================================================================ */}
-
-      <IndustriesHero />
-
-      {/* ================================================================ */}
-      {/* 2. INDUSTRY OVERVIEW                                             */}
-      {/* ================================================================ */}
-
-      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
-                Industry Engineering
-              </p>
-
-              <h2 className="mt-4 max-w-xl text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl">
-                Engineering Solutions Built Around Industry Challenges
-              </h2>
-            </div>
-
-            <div className="min-w-0">
-              <div className="mb-5 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><Layers3 className="h-4 w-4 text-secondary" aria-hidden="true" />Industry challenges</span>
-                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><BrainCircuit className="h-4 w-4 text-secondary" aria-hidden="true" />Engineering expertise</span>
-                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/10 bg-white px-3 py-2 text-sm font-medium text-primary"><CloudCog className="h-4 w-4 text-secondary" aria-hidden="true" />Product ecosystems</span>
-              </div>
-              <p className="text-sm leading-relaxed text-body md:text-base">
-                Industry workflows and constraints guide how we scope, design and build each product. Elevro brings domain expertise to discovery, architecture, development, integration, validation and operations.
-              </p>
-            </div>
+      <section className="hero-soft-bg border-b border-primary/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pb-12 lg:pt-32">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-5">
+          <div>
+            <h1 className="max-w-4xl text-[clamp(2.1rem,5vw,3.65rem)] font-medium leading-[1.12] tracking-[-0.045em] text-primary">
+              Industry-Specific <span className="soft-gradient-text">Product Engineering Solutions</span>
+            </h1>
+            <p className="mt-3 text-base text-body">For connected products, digital applications and cloud platforms.</p>
           </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 3. SIX INDUSTRY IMAGE CARDS                                      */}
-      {/* ================================================================ */}
-
-      <section
-        id="industry-expertise"
-        className="soft-section-alt px-4 py-12 md:px-8 md:py-16"
-      >
-        <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Industries We Serve"
-            title="Explore Our Industry Expertise"
-            text="Discover industry-specific product development, system integration, intelligent automation and quality engineering from concept to production."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {industries.map((industry, index) => {
-              const Icon = industry.icon;
-
-              return (
-                <Link
-                  key={industry.title}
-                  href={industry.href}
-                  className="group surface-panel flex h-full flex-col overflow-hidden clean-card rounded-2xl border border-primary/10 transition duration-300 hover:-translate-y-0.5 hover:border-secondary/30"
-                >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-surface">
-                    <Image
-                      src={industry.image}
-                      alt={industry.title}
-                      fill
-                      className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    />
-
-                    <div className="absolute inset-0 bg-linear-to-t from-primary/15 via-transparent to-transparent" />
-
-                    <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-2xl border border-primary/10 bg-surface text-secondary backdrop-blur-xl">
-                      <Icon className="h-5 w-5" />
-                    </span>
-
-                    <span className="absolute right-4 top-4 rounded-full border border-primary/10 bg-surface px-3 py-1.5 text-xs text-primary backdrop-blur-md">
-                      0{index + 1}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-primary">
-                      {industry.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-body">{industry.text}</p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {industry.capabilities.map((capability) => (
-                        <span
-                          key={capability}
-                          className="rounded-full border border-primary/10 bg-primary/[0.045] px-2.5 py-1 text-xs text-body"
-                        >
-                          {capability}
-                        </span>
-                      ))}
-                    </div>
-
-                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">
-                      Explore {industry.title}
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 4. CHALLENGES                                                    */}
-      {/* ================================================================ */}
-
-      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Industry Challenges"
-            title="Solving Complex Engineering Challenges Across Industries"
-            text="Modern digital products operate across interconnected applications, devices, infrastructure and data ecosystems."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {challenges.map((item, index) => (
-              <Card index={index} key={item.title}>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-secondary/25 bg-secondary/10 text-xs font-medium text-secondary">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-2 text-base font-semibold text-primary">
-                  {item.title}
-                </h3>
-
-                
-              </Card>
-            ))}
-          </div>
-        <DescriptionIndex items={challenges} label="Engineering challenges in detail" />
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 5. CROSS-SERVICE CAPABILITIES                                    */}
-      {/* ================================================================ */}
-
-      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-            Engineering services across industries
-          </h2>
-          <ServiceOfferingGrid />
-          <Link href="/services" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
-            All engineering services <ArrowRight className="size-4" aria-hidden="true" />
+          <Link href="#industry-expertise" className="inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-on-brand hover:bg-primary">
+            Explore Industries <ArrowDown size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>
 
-      {/* ================================================================ */}
-      {/* 6. WHY ELEVRO                                                    */}
-      {/* ================================================================ */}
-
-      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
+      <section id="industry-expertise" aria-labelledby="industry-expertise-heading" className="scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Why Elevro?"
-            title="Why Businesses Across Industries Choose Elevro"
-            text="Domain-specific engineering knowledge, intelligent automation and integrated quality practices for dependable digital products."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {whyElevro.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <Card index={index} key={item.title}>
-                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-primary/10 bg-primary/[0.05] text-secondary">
-                    <Icon className="h-5 w-5" />
+          <h2 id="industry-expertise-heading" className="mb-4 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Industries we serve</h2>
+          <ul role="list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {industries.map(({ title, href, image, icon: Icon, capabilities }) => (
+              <li key={href} className="relative min-w-0 rounded-2xl border border-primary/10 bg-white transition-colors focus-within:border-secondary/50 hover:border-secondary/40">
+                <div className="relative aspect-[16/8] overflow-hidden rounded-t-2xl bg-surface">
+                  <Image src={image} alt={title} fill className="object-cover" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" />
+                  <span className="absolute bottom-3 left-3 grid size-10 place-items-center rounded-xl border border-primary/10 bg-white text-secondary">
+                    <Icon size={21} aria-hidden="true" />
                   </span>
-
-                  <h3 className="mt-2 text-base font-semibold text-primary">
-                    {item.title}
-                  </h3>
-
-                  
-                </Card>
-              );
-            })}
-          </div>
-        <DescriptionIndex items={whyElevro} label="Why Elevro" />
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 7. APPROACH                                                      */}
-      {/* ================================================================ */}
-
-      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-            How we take products from discovery to launch and scale
-          </h2>
-          <ProductLifecycle />
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 8. CASE STUDIES                                                  */}
-      {/* ================================================================ */}
-
-      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Case Studies"
-            title="Real-World Engineering Applications Across Industries"
-            text="Explore how specialised engineering, automation and quality assurance approaches address product challenges across connected devices, automotive platforms and IoT ecosystems."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {caseStudies.map((study) => (
-              <article
-                key={study.title}
-                className="surface-panel group overflow-hidden clean-card rounded-2xl border border-primary/10"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <Image
-                    src={study.image}
-                    alt={study.title}
-                    fill
-                    className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-
-                  <div className="absolute inset-0 bg-linear-to-t from-primary/15 to-transparent" />
                 </div>
+                <div className="flex items-start gap-2 p-4">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base font-semibold leading-tight text-primary">
+                      <Link href={href} prefetch={false} className="after:absolute after:inset-0 after:rounded-2xl">{title}</Link>
+                    </h3>
+                    <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted">{capabilities[0]}</p>
+                  </div>
+                  <ArrowRight className="size-4 shrink-0 text-secondary" aria-hidden="true" />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <DescriptionIndex items={industries} label="Industry capabilities in detail" />
+        </div>
+      </section>
 
-                <div className="p-6">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-secondary">
-                    {study.category}
-                  </p>
+      <section aria-labelledby="industry-lifecycle-heading" className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-7xl">
+          <h2 id="industry-lifecycle-heading" className="mb-4 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">From discovery to launch and scale</h2>
+          <ProductLifecycle />
+          <DescriptionIndex items={[...challenges, ...whyElevro, ...benefits]} label="Engineering priorities and outcomes" />
+        </div>
+      </section>
 
-                  <h3 className="mt-4 text-xl font-medium text-primary">
-                    {study.title}
+      <section aria-labelledby="industry-services-heading" className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="industry-services-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Engineering services</h2>
+            <Link href="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+              All engineering services <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <ServiceOfferingGrid />
+        </div>
+      </section>
+
+      <section aria-labelledby="industry-work-heading" className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="industry-work-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">Engineering case studies</h2>
+            <Link href="/resources/case-studies" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+              All case studies <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {caseStudies.map(({ title, image, category, href }) => (
+              <article key={href} className="relative min-w-0 rounded-2xl border border-primary/10 bg-white transition-colors focus-within:border-secondary/50 hover:border-secondary/40">
+                <div className="relative aspect-video overflow-hidden rounded-t-2xl bg-surface">
+                  <Image src={image} alt={title} fill className="object-cover" sizes="(max-width: 639px) 100vw, 33vw" />
+                </div>
+                <div className="p-4">
+                  <p className="text-xs font-medium text-secondary">{category}</p>
+                  <h3 className="mt-1 text-base font-semibold leading-tight text-primary">
+                    <Link href={href} prefetch={false} className="after:absolute after:inset-0 after:rounded-2xl">{title}</Link>
                   </h3>
-
-                  
-                  <Link href={study.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary" aria-label={`Read case study about ${study.title}`}>
-                    Read Case Study <ArrowRight className="h-4 w-4" />
-                  </Link>
                 </div>
               </article>
             ))}
           </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/resources/case-studies"
-              className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
-            >
-              Explore All Case Studies
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        <DescriptionIndex items={caseStudies} label="Case study summaries" />
+          <DescriptionIndex items={caseStudies} label="Case study summaries" />
         </div>
       </section>
 
-      {/* ================================================================ */}
-      {/* 9. BENEFITS                                                      */}
-      {/* ================================================================ */}
-
-      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Business Outcomes"
-            title="Driving Better Engineering Outcomes Across Industries"
-            text="Elevro helps organisations improve engineering processes, strengthen product reliability and deliver technology solutions aligned with industry-specific business goals."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {benefits.map((item, index) => (
-              <div
-                key={item.title}
-                className="surface-panel clean-card rounded-2xl border border-primary/10 p-5 md:p-7"
-              >
-                <span className="text-xs font-medium text-secondary">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-2 text-base font-semibold text-primary">
-                  {item.title}
-                </h3>
-
-                
-              </div>
-            ))}
-          </div>
-        <DescriptionIndex items={benefits} label="Business benefits in detail" />
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 10. INDUSTRY INSIGHTS                                            */}
-      {/* ================================================================ */}
-
-      <section className="soft-section px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Industry Insights"
-            title="Industry Insights & Latest Innovations"
-            text="Stay ahead of industry trends with expert insights on AI-powered engineering, intelligent quality assurance and digital transformation."
-          />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {insights.map((article, index) => (
-              <Card key={article.slug} index={index}>
-                <Link
-                  href={`/resources/blogs/${article.slug}`}
-                  className="group flex h-full flex-col"
-                >
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-secondary">
-                    {article.category}
-                  </p>
-
-                  <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">
-                    {article.title}
-                  </h3>
-
-                  
-
-                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-secondary">
-                    Read Insight
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Card>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/resources/blogs"
-              className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition hover:text-primary"
-            >
-              Explore All Insights
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        <DescriptionIndex items={insights.map(({title,excerpt}) => ({title,text:excerpt}))} label="Article summaries" />
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 11. FAQ                                                          */}
-      {/* ================================================================ */}
-
-      <section className="soft-section-alt px-4 py-12 md:px-8 md:py-16">
-        <div className="mx-auto max-w-4xl">
-          <SectionTitle
-            eyebrow="FAQ"
-            title="Frequently Asked Questions About Our Industry Solutions"
-          />
-
-          <div className="mt-6 space-y-2">
-            {faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group overflow-hidden rounded-[1.5rem] border border-primary/10 bg-primary/[0.045]"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-4 py-3.5 font-medium text-primary md:px-6">
-                  <span>{faq.question}</span>
-
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-primary/10 text-lg text-secondary transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-
-                <p className="border-t border-primary/8 px-4 py-3.5 leading-7 text-body md:px-6">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 12. FINAL CTA                                                    */}
-      {/* ================================================================ */}
-
-      <section className="soft-section px-4 pb-12 md:px-8 md:pb-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="relative overflow-hidden rounded-2xl border border-primary/10 bg-surface p-6 md:p-9">
-            <div className="relative z-10">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-secondary">
-                Let&apos;s Work Together
-              </p>
-
-              <h2 className="mt-4 max-w-4xl text-2xl font-semibold tracking-[-0.035em] text-primary md:text-4xl">
-                Let&apos;s Solve Your Industry&apos;s Engineering Challenges
-              </h2>
-
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-body md:text-base">
-                Tell us what you want to build, integrate or improve. We can help you define a workstream or take responsibility for the full product delivery.
-              </p>
-
-              <Link
-                href="/contact-us"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition hover:-translate-y-0.5 hover:bg-primary"
-              >
-                Talk to Our Experts
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
+          <div>
+            <h2 className="mb-3 text-xl font-semibold tracking-tight text-primary sm:text-2xl">Industry FAQs</h2>
+            <div className="divide-y divide-primary/10 border-y border-primary/10">
+              {faqs.map(({ question, answer }) => (
+                <details key={question} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <ChevronDown size={16} className="shrink-0 text-secondary transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                  </summary>
+                  <p className="pb-3 text-sm text-body">{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
+          <div>
+            <h2 className="mb-3 text-xl font-semibold tracking-tight text-primary sm:text-2xl">Engineering insights</h2>
+            <ul role="list" className="divide-y divide-primary/10 border-y border-primary/10">
+              {insights.map(({ title, slug }) => (
+                <li key={slug}>
+                  <Link href={`/resources/blogs/${slug}`} prefetch={false} className="flex items-center gap-3 py-3 text-sm font-semibold text-primary hover:text-secondary">
+                    <FileText size={19} className="shrink-0 text-secondary" aria-hidden="true" /> {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <DescriptionIndex items={insights.map(({ title, excerpt }) => ({ title, text: excerpt }))} label="Article summaries" />
+            <Link href="/resources/blogs" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+              All blogs <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
+
+      <PageCTA />
     </main>
-  );
-}
-
-/* ========================================================================== */
-/* HERO                                                                       */
-/* ========================================================================== */
-
-function IndustriesHero() {
-  return (
-    <section className="hero-soft-bg relative overflow-hidden px-4 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div className="relative z-10">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-secondary">
-            Industries
-          </p>
-
-          <h1 className="mt-5 max-w-4xl text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.12] tracking-[-0.045em] text-primary">
-            Industry-Specific Product Engineering Solutions
-          </h1>
-
-          <p className="mt-4 text-base leading-relaxed text-body md:text-lg">Engineering for connected, digital and cloud-native products.</p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="#industry-expertise"
-              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-on-brand transition hover:-translate-y-0.5 hover:bg-primary"
-            >
-              Explore Industries
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/[0.055] px-6 py-3.5 text-sm font-semibold text-primary transition hover:bg-primary/[0.1] hover:text-primary"
-            >
-              Talk to Our Experts
-            </Link>
-          </div>
-        </div>
-
-        <IndustryGraphic />
-      </div>
-    </section>
-  );
-}
-
-/* ========================================================================== */
-/* HERO VISUAL                                                                */
-/* ========================================================================== */
-
-function IndustryGraphic() {
-  const nodes = [
-    {
-      icon: Smartphone,
-      title: "Consumer",
-      className: "left-[2%] top-[10%]",
-    },
-    {
-      icon: HeartPulse,
-      title: "MedTech",
-      className: "right-[1%] top-[12%]",
-    },
-    {
-      icon: Car,
-      title: "Automotive",
-      className: "left-[0%] bottom-[12%]",
-    },
-    {
-      icon: House,
-      title: "IoT",
-      className: "right-[0%] bottom-[10%]",
-    },
-  ];
-
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-      <div className="absolute inset-[12%] rounded-full border border-primary/10 bg-primary/[0.03] backdrop-blur-xl" />
-
-      <div className="absolute inset-[27%] rounded-full border border-secondary/20 bg-surface shadow-card">
-        <div className="grid h-full place-items-center text-center">
-          <div>
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-secondary/[0.14] text-secondary">
-              <Layers3 className="h-7 w-7" />
-            </span>
-
-            <p className="mt-4 text-sm font-medium text-primary">Product</p>
-
-            <p className="text-sm text-body">Engineering</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute left-1/2 top-[14%] h-[72%] w-px -translate-x-1/2 bg-linear-to-b from-transparent via-secondary/25 to-transparent" />
-
-      <div className="absolute left-[14%] top-1/2 h-px w-[72%] -translate-y-1/2 bg-linear-to-r from-transparent via-secondary/25 to-transparent" />
-
-      {nodes.map(({ icon: Icon, title, className }) => (
-        <div
-          key={title}
-          className={`absolute ${className} surface-panel flex h-28 w-28 flex-col items-center justify-center rounded-[1.6rem] border border-primary/10 shadow-soft`}
-        >
-          <Icon className="h-6 w-6 text-secondary" />
-
-          <span className="mt-3 text-sm font-medium text-primary">
-            {title}
-          </span>
-        </div>
-      ))}
-    </div>
   );
 }

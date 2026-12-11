@@ -1,0 +1,127 @@
+.flow {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #e7dfe8;
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 0 5%, #f4e9f1, transparent 58%), #faf7fa;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.5rem 0.35rem 0.75rem;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: #fff;
+  color: #70334f;
+  box-shadow: 0 2px 8px #2b143813, inset 0 0 0 1px #70334f24;
+}
+
+.number {
+  position: absolute;
+  top: -0.28rem;
+  right: -0.24rem;
+  display: grid;
+  width: 1.1rem;
+  height: 1.1rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #70334f;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.content {
+  min-width: 0;
+  padding-top: 0.17rem;
+}
+
+.connector {
+  position: absolute;
+  top: 3.75rem;
+  bottom: -1rem;
+  left: calc(0.35rem + 1.625rem);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  width: 1px;
+  color: #90536f;
+  background: #b188a666;
+}
+
+.down {
+  flex-shrink: 0;
+}
+
+.right {
+  display: none;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1.1rem;
+  }
+
+  .connector {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .flow {
+    grid-template-columns: repeat(var(--step-count), minmax(0, 1fr));
+    gap: 1.15rem;
+    padding: 1.4rem;
+  }
+
+  .step {
+    display: block;
+    padding: 0.3rem 0.35rem 0.45rem;
+  }
+
+  .content {
+    padding-top: 0.8rem;
+  }
+
+  .connector {
+    top: 1.925rem;
+    right: -1.4rem;
+    bottom: auto;
+    left: 3.6rem;
+    flex-direction: row;
+    width: auto;
+    height: 1px;
+  }
+
+  .down {
+    display: none;
+  }
+
+  .right {
+    display: block;
+    flex-shrink: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .marker, .number, .flow {
+    border: 1px solid CanvasText;
+  }
+}

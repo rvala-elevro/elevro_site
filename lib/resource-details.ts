@@ -2376,6 +2376,7 @@ export const resourceDetails: ResourceDetail[] = [
         type: "image",
         src: "/resources/blogs/protocol-automation-connected-devices/communication-outcome-journey.png",
         alt: "Communication to product outcome and recovery validation journey",
+        aspectRatio: "4 / 3",
         caption:
           "Figure 5. One scenario follows intent through communication and action, then validates the visible outcome and recovery.",
       },

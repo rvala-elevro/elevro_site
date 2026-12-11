@@ -10,18 +10,20 @@ import {
   Cloud,
   Monitor,
   Smartphone,
+  FileText,
 } from "lucide-react";
+import DescriptionIndex from "@/components/DescriptionIndex";
 import ProductLifecycle from "@/components/ProductLifecycle";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { PageCTA } from "@/components/PageBlocks";
 import { industries } from "@/lib/elevro-data";
 import { resourceDetails } from "@/lib/resource-details";
-import { serviceLinks } from "@/lib/service-catalog";
+import { automationAcceleratorsHref, serviceLinks } from "@/lib/service-catalog";
 import { siteConfig } from "@/lib/site-config";
 
 const title = "AI-Powered Product Engineering Services | Elevro";
 const description =
-  "Take products from concept and architecture to development, validation, launch and scale. Explore Elevro’s web, mobile, embedded, cloud, AI and quality engineering services.";
+  "Elevro’s AI-powered product engineering covers architecture, web, mobile, embedded, AI, reusable QA automation, DevOps and CloudOps from discovery to scale.";
 
 export const metadata: Metadata = {
   title,
@@ -56,7 +58,7 @@ const faqs = [
   {
     question: "What product engineering services does Elevro offer?",
     answer:
-      "Elevro covers product strategy and architecture, web and mobile development, backend and API engineering, embedded and IoT engineering, cloud platforms, AI and applied ML, and quality engineering and test automation. We also handle integration, releases, DevOps and CloudOps.",
+      "Elevro covers product strategy, architecture, web and mobile development, APIs, embedded and IoT engineering, applied AI, quality engineering and test automation, DevOps and cloud engineering with CloudOps.",
   },
   {
     question: "Can Elevro own the entire product lifecycle or deliver a specific phase?",
@@ -71,7 +73,7 @@ const faqs = [
   {
     question: "Does Elevro provide end-to-end quality engineering services?",
     answer:
-      "Yes. Quality Engineering & Test Automation brings together test strategy, manual and automated testing, system validation and QAOps across web, mobile, APIs, cloud, embedded firmware, IoT and wireless protocols, including Matter.",
+      "Yes. We combine manual and automated testing, reusable test automation frameworks, automation accelerators and QAOps across web, mobile, APIs, cloud, embedded firmware, IoT and wireless protocols, including Matter.",
   },
   {
     question: "What is the role of DevOps in product engineering?",
@@ -113,24 +115,21 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
 
-      <section className="hero-soft-bg border-b border-primary/10 px-4 pb-10 pt-28 sm:px-6 lg:px-8 lg:pb-14 lg:pt-36">
+      <section className="hero-soft-bg border-b border-primary/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pb-12 lg:pt-32">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
           <div>
             <h1 className="max-w-3xl text-[clamp(2.15rem,6vw,3.75rem)] font-medium leading-[1.1] tracking-[-0.045em] text-primary">
               AI-Powered Product <span className="soft-gradient-text">Engineering Services</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-body md:text-lg">
-              Elevro takes products from concept and architecture through design, development, integration, validation, launch and continuous evolution.
-            </p>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-body">
-              Work with an architect-led team for the full product or a specific engineering workstream.
+              One architect-led team for the full product lifecycle. Bring us in for a single workstream or the entire product.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="#core-services" className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
                 Explore Services <ArrowDown className="size-4" aria-hidden="true" />
               </Link>
-              <Link href="/contact-us" className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface">
-                Discuss Your Product
+              <Link href={automationAcceleratorsHref} prefetch={false} className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface">
+                Automation Accelerators
               </Link>
             </div>
           </div>
@@ -140,8 +139,8 @@ export default function ServicesPage() {
             <ul role="list" className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {productAreas.map(({ label, icon: Icon, href }) => (
                 <li key={label} className="min-w-0">
-                  <Link href={href} prefetch={false} className="flex h-full min-w-0 flex-col gap-2 rounded-xl border border-primary/10 bg-white p-3 text-sm font-medium leading-snug text-primary transition-colors hover:border-secondary/50 hover:text-secondary">
-                    <Icon className="size-5 text-secondary" strokeWidth={1.7} aria-hidden="true" />
+                  <Link href={href} prefetch={false} className="flex h-full min-w-0 items-center gap-2 rounded-xl border border-primary/10 bg-white px-2.5 py-3 text-xs font-semibold leading-snug text-primary transition-colors hover:border-secondary/50 hover:text-secondary sm:flex-col sm:items-start sm:p-3">
+                    <Icon className="size-5 shrink-0 text-secondary" strokeWidth={1.7} aria-hidden="true" />
                     {label}
                   </Link>
                 </li>
@@ -166,13 +165,6 @@ export default function ServicesPage() {
             Engineering service offerings
           </h2>
           <ServiceOfferingGrid />
-          <p className="mt-4 text-sm leading-relaxed text-body">
-            Planning a production rollout? Explore{" "}
-            <Link href={serviceLinks.delivery.href} className="font-semibold text-secondary underline underline-offset-4">
-              {serviceLinks.delivery.label}
-            </Link>{" "}
-            for CI/CD, deployment and production readiness.
-          </p>
         </div>
       </section>
 
@@ -223,15 +215,14 @@ export default function ServicesPage() {
             </Link>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-3">
-            {latestInsights.map(({ slug, title, excerpt }) => (
-              <article key={slug} className="rounded-xl border border-primary/10 p-4">
-                <h3 className="text-sm font-semibold text-primary">
-                  <Link href={`/resources/blogs/${slug}`} className="hover:text-secondary hover:underline">{title}</Link>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-body">{excerpt}</p>
-              </article>
+            {latestInsights.map(({ slug, title }) => (
+              <Link key={slug} href={`/resources/blogs/${slug}`} prefetch={false} className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/10 p-3.5 text-sm font-semibold leading-snug text-primary hover:border-secondary/40 hover:text-secondary">
+                <FileText className="size-5 shrink-0 text-secondary" aria-hidden="true" />
+                {title}
+              </Link>
             ))}
           </div>
+          <DescriptionIndex items={latestInsights.map(({ title, excerpt }) => ({ title, text: excerpt }))} label="Article summaries" />
         </div>
       </section>
 

@@ -37,17 +37,13 @@ function Hero() {
     <section id="home" className="hero-soft-bg w-full min-w-0 px-4 pb-9 pt-28 sm:px-6 lg:px-8 lg:pb-14 lg:pt-32">
       <div className="mx-auto grid w-full min-w-0 max-w-7xl items-center gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12">
         <div className="landing-hero-copy min-w-0 text-center lg:text-left">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
-            From first concept to ongoing evolution
-          </p>
           <h1 className="text-[clamp(1.95rem,7vw,3.65rem)] font-medium leading-[1.13] tracking-[-0.045em] text-primary">
             AI-Powered Product{" "}
             <span className="soft-gradient-text">Engineering Company</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-body sm:text-base lg:mx-0">
-            We own the full product lifecycle, from concept, UX and architecture through development, integration, validation, launch and continuous evolution. Work with our architects on a complete product or a specific engineering workstream.
+            Architect-led product engineering from concept through launch and scale.
           </p>
-          <p className="mt-4 text-sm font-medium text-secondary">Web · Mobile · APIs · Embedded · IoT · Cloud · AI</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <Link href="/contact-us" className={primaryButton}>
               Discuss Your Roadmap <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -68,8 +64,8 @@ function Hero() {
 function LifecycleSection() {
   return (
     <section id="services" aria-labelledby="product-lifecycle-heading" className="px-4 py-9 sm:px-6 md:py-12 lg:px-8">
-      <div className="mx-auto max-w-7xl rounded-3xl border border-primary/10 bg-surface px-5 py-7 sm:px-8 md:px-10 md:py-9">
-        <header className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+      <div className="mx-auto max-w-7xl">
+        <header className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="product-lifecycle-heading" className="text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl">
             The product engineering lifecycle
           </h2>
@@ -83,9 +79,9 @@ function LifecycleSection() {
 
 function ValuePositioning() {
   const pillars = [
-    { icon: Target, title: "End-to-end ownership", text: "Accountability from concept to production." },
-    { icon: Layers3, title: "Cross-domain expertise", text: "Hardware, software, AI and cloud in one engineering ecosystem." },
-    { icon: HeartHandshake, title: "Outcome-focused partnership", text: "Transparent collaboration, quality by design and delivery confidence." },
+    { icon: Target, title: "End-to-end ownership" },
+    { icon: Layers3, title: "Hardware, software & cloud expertise" },
+    { icon: HeartHandshake, title: "Direct access to your architects" },
   ];
   return (
     <section aria-labelledby="why-elevro-heading" className="px-4 py-8 sm:px-6 md:py-10 lg:px-8">
@@ -96,22 +92,18 @@ function ValuePositioning() {
             <h2 id="why-elevro-heading" className="max-w-xl text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl md:text-4xl">
               Your product. Our engineering ownership.
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-body">
-              Our architects work with your team to make design decisions, align engineering work and see the product through release.
-            </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link href="/about-us" className={textLink}>Why partner with us <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href="/resources/case-studies" className={textLink}>Engineering portfolio <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
           <div className="grid min-w-0 gap-4 sm:grid-cols-3">
-            {pillars.map(({ icon: Icon, title, text }) => (
+            {pillars.map(({ icon: Icon, title }) => (
               <div key={title} className="min-w-0">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-secondary/10 text-secondary" aria-hidden="true">
                   <Icon className="h-6 w-6" strokeWidth={1.7} />
                 </span>
                 <h3 className="mt-3 text-sm font-semibold leading-snug text-primary">{title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-body">{text}</p>
               </div>
             ))}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-primary/10 pt-4 sm:col-span-3">
