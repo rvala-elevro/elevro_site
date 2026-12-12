@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Fragment } from "react";
 import ContentDetails from "@/components/ContentDetails";
+import ExploreWithAI from "@/components/ExploreWithAI";
 import DescriptionIndex from "@/components/DescriptionIndex";
 import {
   ArrowLeft,
@@ -321,6 +322,9 @@ export default async function ResourceDetailPage({ params }: PageProps) {
               {outline.length > 0 && <ArticleContents items={outline} className="lg:hidden" />}
               <ArticleSections sections={resource.sections} />
 
+              {resource.type === "blogs" && resource.exploreWithAi && (
+                <ExploreWithAI blogUrl={`${siteUrl}/resources/${resource.type}/${resource.slug}`} />
+              )}
               <AuthorBio resource={resource} />
               <RelatedPosts resource={resource} />
               {(resource.type === "blogs" || resource.type === "case-studies") && <TalkToElevro />}
