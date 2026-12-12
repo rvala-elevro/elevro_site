@@ -1,3 +1,24 @@
+.playback {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: #f5edf2;
+  color: var(--secondary);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.playback[data-ready="false"] { visibility: hidden; }
+.playback:hover { background: #eadce7; }
+@media (min-width: 640px) {
+  .playback { width: 6.25rem; }
+}
+
 .roadmap {
   display: grid;
   min-inline-size: 0;
@@ -24,6 +45,7 @@
   cursor: pointer;
 }
 .stop > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.progress { position: absolute; }
 .station {
   z-index: 1;
   display: grid;
@@ -41,18 +63,21 @@
 .choice:checked + .stop { border-color: #d9c3d1; }
 .choice:checked + .stop .station { border-color: var(--secondary); background: var(--secondary); color: white; }
 .choice:focus-visible + .stop { outline: 2px solid var(--secondary); outline-offset: 2px; }
+/* Overlap the panels so even the longest stage fits without moving the page. */
 .panel {
-  display: none;
+  display: grid;
+  visibility: hidden;
   min-width: 0;
   grid-column: 1 / -1;
   grid-row: var(--panel-row);
+  grid-template-rows: auto 1fr auto;
   margin-top: .5rem;
   overflow: hidden;
   border: 1px solid #e5dce4;
   border-radius: 1.25rem;
   background: white;
 }
-.choice:checked + .stop + .panel { display: grid; }
+.choice:checked + .stop + .panel { visibility: visible; }
 .art {
   display: grid;
   align-content: center;
@@ -69,6 +94,13 @@
 .detail { padding: 1.25rem; }
 .outcome { display: flex; align-items: center; gap: .7rem; padding: .85rem 1.25rem; background: #eff6f2; color: #244b40; line-height: 1.5; }
 .outcome strong { margin-right: .45rem; }
+@media (max-width: 479px) {
+  .roadmap { margin-top: 1rem; }
+  .stop { gap: .4rem; padding: .4rem .45rem; font-size: .9375rem; }
+  .station { width: 1.65rem; height: 1.65rem; font-size: .8125rem; }
+  .detail { padding: 1rem; }
+  .outcome { padding: .75rem 1rem; }
+}
 @media (min-width: 700px) {
   .roadmap {
     position: relative;
@@ -92,9 +124,31 @@
 }
 @media (min-width: 1000px) {
   .roadmap { grid-template-columns: minmax(12rem, .27fr) minmax(0, 1fr); column-gap: 2rem; }
-  .panel { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .panel { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: 1fr auto; }
   .detail { padding: 1.6rem; }
   .outcome { grid-column: 1 / -1; }
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .playback { display: inline-flex; }
+  /* The progress animation drives playback, so reduced motion keeps the manual controls only. */
+  .progress {
+    inset: auto .75rem 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--secondary);
+    transform-origin: left;
+    animation: progress 8s linear both;
+  }
+  .roadmap:has(.panel a:hover) .progress { animation-play-state: paused; }
+  .stop, .station { transition: background-color .25s, border-color .25s, color .25s; }
+  .panel > * { opacity: 0; }
+  .panel .art > svg { transform: translateY(.4rem); }
+  .choice:checked + .stop + .panel > * { opacity: 1; transition: opacity .35s ease-out; }
+  .choice:checked + .stop + .panel .art > svg { transform: none; transition: transform .45s ease-out; }
 }
 @media (forced-colors: active) {
   .choice:checked + .stop { outline: 2px solid Highlight; }
@@ -102,5 +156,5 @@
 @media print {
   .roadmap { display: block; }
   .stop, .roadmap::before { display: none; }
-  .panel { display: grid; margin: 1rem 0; break-inside: avoid; }
+  .panel { visibility: visible; margin: 1rem 0; break-inside: avoid; }
 }
