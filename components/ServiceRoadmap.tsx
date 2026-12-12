@@ -1,8 +1,8 @@
-import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import type { EngineeringRoadmap } from "@/lib/roadmap-types";
 import RoadmapArtwork from "./RoadmapArtwork";
+import RoadmapPlayer from "./RoadmapPlayer";
 import styles from "./ServiceRoadmap.module.css";
 
 const colors = [styles.rose, styles.violet, styles.green, styles.blue];
@@ -13,22 +13,18 @@ export default function ServiceRoadmap({ roadmap, headingId = "capabilities-head
   legacyAnchor?: string;
 }) {
   const { id, title, stages } = roadmap;
-  const gridStyle = { "--panel-row": Math.ceil(stages.length / 2) + 1, "--stage-count": stages.length } as CSSProperties;
 
   return (
     <section id={id} aria-labelledby={headingId} className="scroll-mt-28 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <div id={legacyAnchor} className="mx-auto max-w-7xl scroll-mt-28">
-        <h2 id={headingId} className="scroll-mt-28 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">{title}</h2>
-        <p className="mt-2 text-base text-muted">Select a stage to explore its technical scope, tools and outcome.</p>
-        <fieldset className={styles.roadmap} style={gridStyle}>
-          <legend className="sr-only">{title} stages</legend>
-          {stages.map(({ id: stageId, label, title: stageTitle, icon: Icon, scope, tools, outcome, diagram, links }, index) => (
-            <Fragment key={stageId}>
-              <input className={`sr-only ${styles.choice}`} type="radio" name={`${id}-stage`} id={`choose-${stageId}`} aria-controls={`stage-${stageId}`} defaultChecked={index === 0} />
-              <label className={styles.stop} htmlFor={`choose-${stageId}`} style={{ "--row": index + 1 } as CSSProperties}>
-                <span className={styles.station} aria-hidden="true">{index + 1}</span>
-                <span>{label}</span>
-              </label>
+        <RoadmapPlayer
+          id={id}
+          title={title}
+          headingId={headingId}
+          stages={stages.map(({ id: stageId, label, title: stageTitle, icon: Icon, scope, tools, outcome, diagram, links }, index) => ({
+            id: stageId,
+            label,
+            panel: (
               <section id={`stage-${stageId}`} aria-labelledby={`title-${stageId}`} className={styles.panel}>
                 <div className={`${styles.art} ${colors[index % colors.length]}`}>
                   <RoadmapArtwork diagram={diagram} />
@@ -57,9 +53,9 @@ export default function ServiceRoadmap({ roadmap, headingId = "capabilities-head
                 </div>
                 <p className={styles.outcome}><CheckCircle2 size={20} className="shrink-0 text-[#28604e]" aria-hidden="true" /><span><strong>Outcome</strong> {outcome}</span></p>
               </section>
-            </Fragment>
-          ))}
-        </fieldset>
+            ),
+          }))}
+        />
       </div>
     </section>
   );
