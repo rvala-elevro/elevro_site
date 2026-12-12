@@ -1,8 +1,4 @@
-import {
-  AppWindow, AudioLines, Barcode, Blocks, BookOpenText, BrainCircuit, CircuitBoard,
-  ClipboardCheck, CloudCog, Cpu, Database, Factory, GitBranch, Handshake, ListChecks,
-  MessageSquareText, Monitor, RefreshCw, Route, ScanSearch, Smartphone, UsersRound,
-} from "lucide-react";
+import { Blocks, Handshake, Route, UsersRound } from "lucide-react";
 import { caseStudyDetails } from "./case-studies";
 import { lifecyclePhases } from "./product-lifecycle";
 import { serviceLinks, type ServiceSlug } from "./service-catalog";
@@ -44,45 +40,6 @@ export const technologies = [
   ["Embedded systems", "FreeRTOS, embedded Linux, I²C, SPI, CAN bus"],
   ["Connectivity & IoT", "BLE, Wi-Fi, Matter, Zigbee, MQTT, NFC, LoRaWAN"],
 ];
-
-export const productSolutions = [
-  {
-    title: "Offline field service apps",
-    href: `${serviceLinks.digital.href}#mobile-apps`,
-    flow: [["Mobile app", Smartphone], ["Sync API", RefreshCw], ["Web portal", Monitor]],
-    description: "Technicians close jobs offline. When a phone reconnects, the app syncs work orders with the dispatch portal.",
-  },
-  {
-    title: "SaaS modernization",
-    href: serviceLinks.cloud.href,
-    flow: [["Web app", AppWindow], ["Job queue", ListChecks], ["Workers", CloudCog]],
-    description: "A job queue sends large exports to cloud workers so reporting can scale independently of order processing.",
-  },
-  {
-    title: "AI-assisted support",
-    href: serviceLinks.ai.href,
-    flow: [["Manuals", BookOpenText], ["AI draft", BrainCircuit], ["Review", MessageSquareText]],
-    description: "Generative AI drafts replies with links to the relevant sections of product manuals so agents can verify each answer.",
-  },
-  {
-    title: "Connected audio systems",
-    href: serviceLinks.embedded.href,
-    flow: [["PCB design", CircuitBoard], ["Firmware", Cpu], ["Audio app", AudioLines]],
-    description: "We design the board, write embedded firmware and build the app for Bluetooth pairing and Wi-Fi playback.",
-  },
-  {
-    title: "Industrial IoT & traceability",
-    href: serviceLinks.hardware.href,
-    flow: [["Unit ID", Barcode], ["Flash & test", Factory], ["Cloud log", Database]],
-    description: "Scan a serial number to trace a device’s firmware, factory configuration and test history in the cloud.",
-  },
-  {
-    title: "Predictive testing in CI/CD",
-    href: serviceLinks.delivery.href,
-    flow: [["Commit", GitBranch], ["Risk model", ScanSearch], ["Test gate", ClipboardCheck]],
-    description: "A local ML model ranks tests by defect risk. The pipeline checks apps, APIs and real devices before release.",
-  },
-] as const;
 
 export const comparison = [
   ["Ownership", "Own the product from discovery through operation.", "Deliver the features in a defined scope."],

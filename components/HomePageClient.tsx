@@ -9,7 +9,7 @@ import { industries } from "@/lib/elevro-data";
 import { founderProfile } from "@/lib/founder-profile";
 import {
   comparison, engagementModels, featuredStudies, homeFaqs, industryChallenges,
-  processSteps, productSolutions, serviceDescriptions, technologies,
+  processSteps, serviceDescriptions, technologies,
 } from "@/lib/homepage";
 
 export type HomeBlogPreview = {
@@ -33,7 +33,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
         <Hero />
         <LifecycleSection />
         <Services />
-        <Solutions />
+        <ProductComparison />
         <IndustryExperience />
         <ValuePositioning />
         <Resources blogs={latestBlogs} />
@@ -124,63 +124,32 @@ function Services() {
   );
 }
 
-function Solutions() {
+function ProductComparison() {
   return (
-    <section aria-labelledby="solutions-heading" className={`soft-section-alt ${section}`}>
+    <section aria-labelledby="comparison-heading" className={`soft-section-alt ${section}`}>
       <div className="mx-auto max-w-7xl">
-        <h2 id="solutions-heading" className={heading}>Product engineering solutions for modern enterprises</h2>
-        <ul role="list" className="mt-7 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-12">
-          {productSolutions.map(({ title, href, flow, description }) => (
-            <li key={title} className="group relative min-w-0">
-              <h3 className="text-lg font-semibold leading-snug tracking-tight text-primary group-hover:text-secondary">
-                <Link href={href} prefetch={false} className="inline-flex items-center gap-1.5 after:absolute after:inset-0 after:z-10">
-                  {title} <ArrowUpRight className="size-4 shrink-0 text-secondary" aria-hidden="true" />
-                </Link>
-              </h3>
-              <ol role="list" className="relative my-3 grid grid-cols-3 rounded-xl bg-white py-3">
-                {flow.map(([label, Icon], index) => (
-                  <li key={label} className="flex flex-col items-center gap-1 px-1 text-center text-xs font-medium text-primary">
-                    <Icon className="size-6 text-secondary" strokeWidth={1.65} aria-hidden="true" />
-                    {index > 0 && (
-                      <ArrowRight className={`absolute top-4 size-4 -translate-x-1/2 text-secondary ${index === 1 ? "left-1/3" : "left-2/3"}`} aria-hidden="true" />
-                    )}
-                    {label}
-                  </li>
-                ))}
-              </ol>
-              <p className="text-sm text-muted">{description}</p>
-            </li>
-          ))}
-        </ul>
-        <details className="group mt-7 border-t border-primary/15">
-          <summary className="list-none [&::-webkit-details-marker]:hidden">
-            <h3 className={summary}>
-              Product engineering vs. traditional software development
-              <ChevronDown className={chevron} aria-hidden="true" />
-            </h3>
-          </summary>
-          <table className="w-full table-fixed text-left text-xs leading-snug [overflow-wrap:anywhere] sm:text-sm">
-            <caption className="pb-3 text-left text-muted">
-              Typical responsibilities vary with the scope of each engagement.
-            </caption>
-            <thead className="bg-white text-primary max-sm:block">
-              <tr className="max-sm:grid max-sm:grid-cols-2">
-                <th scope="col" className="max-sm:sr-only sm:w-1/5 sm:py-3 sm:pl-4">Focus</th>
-                <th scope="col" className="p-2 sm:px-4">Product engineering</th>
-                <th scope="col" className="p-2 sm:px-4">Traditional software development</th>
+        <h2 id="comparison-heading" className={heading}>Product engineering vs. traditional software development</h2>
+        <table className="w-full table-fixed text-left text-xs leading-snug [overflow-wrap:anywhere] sm:text-sm">
+          <caption className="pb-3 pt-3 text-left text-muted">
+            Typical responsibilities vary with the scope of each engagement.
+          </caption>
+          <thead className="bg-white text-primary max-sm:block">
+            <tr className="max-sm:grid max-sm:grid-cols-2">
+              <th scope="col" className="max-sm:sr-only sm:w-1/5 sm:py-3 sm:pl-4">Focus</th>
+              <th scope="col" className="p-2 sm:px-4">Product engineering</th>
+              <th scope="col" className="p-2 sm:px-4">Traditional software development</th>
+            </tr>
+          </thead>
+          <tbody className="max-sm:block">
+            {comparison.map(([focus, product, project]) => (
+              <tr key={focus} className="border-t border-primary/10 align-top max-sm:grid max-sm:grid-cols-2">
+                <th scope="row" className="col-span-2 pl-2 pt-3 text-primary sm:pb-3 sm:pl-4">{focus}</th>
+                <td className="px-2 pb-3 pt-1 sm:px-4 sm:pt-3">{product}</td>
+                <td className="px-2 pb-3 pt-1 sm:px-4 sm:pt-3">{project}</td>
               </tr>
-            </thead>
-            <tbody className="max-sm:block">
-              {comparison.map(([focus, product, project]) => (
-                <tr key={focus} className="border-t border-primary/10 align-top max-sm:grid max-sm:grid-cols-2">
-                  <th scope="row" className="col-span-2 pl-2 pt-3 text-primary sm:pb-3 sm:pl-4">{focus}</th>
-                  <td className="px-2 pb-3 pt-1 sm:px-4 sm:pt-3">{product}</td>
-                  <td className="px-2 pb-3 pt-1 sm:px-4 sm:pt-3">{project}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );
