@@ -164,7 +164,7 @@ export const serviceRoadmaps: Record<ServiceSlug, EngineeringRoadmap> = {
         tools: ["Python and Pytest", "Robot Framework", "Reusable adapters"],
         outcome: "Reusable scenarios and adapters for additional product variants and test suites.",
         diagram: { kind: "layers", nodes: [["Scenarios & fixtures", ListChecks], ["Product adapters", Braces], ["Runners & lab control", Settings2]], alt: "Reusable scenarios call product adapters, while runners and lab controls handle execution." },
-        links: [{ label: "Framework components", href: `#${automationSections.framework}` }],
+        links: [{ label: "Framework components", sectionId: automationSections.framework }],
       },
       {
         id: "execution", label: "Run across platforms", title: "Exercise the product across its interfaces", icon: TestTubeDiagonal,
@@ -172,7 +172,7 @@ export const serviceRoadmaps: Record<ServiceSlug, EngineeringRoadmap> = {
         tools: ["Playwright", "Appium", "Device labs and HIL"],
         outcome: "Repeatable execution with logs and failures traced to the product interface.",
         diagram: { kind: "network", left: ["CI build", "Schedule"], center: "Runner", right: ["Apps", "Device lab"], alt: "Builds and scheduled runs trigger a runner that targets applications or a physical device lab." },
-        links: [{ label: "Product automation coverage", href: `#${automationSections.coverage}` }],
+        links: [{ label: "Product automation coverage", sectionId: automationSections.coverage }],
       },
       {
         id: "evidence", label: "Gate the release", title: "Make a release decision from the evidence", icon: ShieldCheck,

@@ -23,7 +23,7 @@ export const lifecyclePhases = [
     tools: ["Figma", "System diagrams", "Proofs of concept"],
     outcome: "A usable prototype and an architecture the delivery team can implement.",
     diagram: { kind: "layers", nodes: [["User experience", AppWindow], ["Interfaces & data", Network], ["Product architecture", Blocks]], alt: "The user experience, interfaces and product architecture define what the team will build." },
-    links: [{ label: "Strategy roadmap", href: `${serviceLinks.strategy.href}#strategy-roadmap` }, { label: "Hardware & systems", href: serviceLinks.hardware.href }],
+    links: [{ label: "Strategy roadmap", href: serviceLinks.strategy.href, sectionId: "strategy-roadmap" }, { label: "Hardware & systems", href: serviceLinks.hardware.href }],
   },
   {
     id: "build", label: "Build & Integrate", icon: Blocks, caption: "Apps · Devices · Cloud · AI",

@@ -1,3 +1,4 @@
+import type { SectionDestination } from "./service-catalog";
 import type { LucideIcon } from "lucide-react";
 import type { StrategyStageId } from "./strategy-roadmap";
 
@@ -22,7 +23,7 @@ export type RoadmapStage = {
   tools: readonly string[];
   outcome: string;
   diagram: EngineeringDiagram | { kind: "strategy"; stage: StrategyStageId };
-  links?: readonly { label: string; href: string }[];
+  links?: readonly ({ label: string } & SectionDestination)[];
 };
 
 export type EngineeringRoadmap = {

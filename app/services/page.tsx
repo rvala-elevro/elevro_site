@@ -10,6 +10,7 @@ import {
   FileText,
 } from "lucide-react";
 import DescriptionIndex from "@/components/DescriptionIndex";
+import { SectionLink } from "@/components/SectionNavigation";
 import ServiceRoadmap from "@/components/ServiceRoadmap";
 import { lifecycleRoadmap } from "@/lib/product-lifecycle";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
@@ -44,9 +45,9 @@ export const metadata: Metadata = {
 };
 
 const productAreas = [
-  { label: "Enterprise web", icon: Monitor, href: `${serviceLinks.digital.href}#enterprise-web` },
-  { label: "Mobile apps", icon: Smartphone, href: `${serviceLinks.digital.href}#mobile-apps` },
-  { label: "Backends & APIs", icon: Braces, href: `${serviceLinks.digital.href}#backends-apis` },
+  { label: "Enterprise web", icon: Monitor, sectionId: "enterprise-web" },
+  { label: "Mobile apps", icon: Smartphone, sectionId: "mobile-apps" },
+  { label: "Backends & APIs", icon: Braces, sectionId: "backends-apis" },
 ];
 
 const faqs = [
@@ -120,24 +121,24 @@ export default function ServicesPage() {
               Architect-led engineering for a single workstream or your entire product.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href="#core-services" className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
+              <SectionLink sectionId="core-services" className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-primary">
                 Explore Services <ArrowDown className="size-4" aria-hidden="true" />
-              </Link>
-              <Link href="#lifecycle" className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-secondary hover:underline">
+              </SectionLink>
+              <SectionLink sectionId={lifecycleRoadmap.id} className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-secondary hover:underline">
                 Explore the roadmap <ArrowDown className="size-4" aria-hidden="true" />
-              </Link>
+              </SectionLink>
             </div>
           </div>
 
           <div className="brand-panel rounded-2xl p-4 sm:p-5">
             <p className="text-sm font-semibold text-primary">Web, mobile & APIs</p>
             <ul role="list" className="mt-3 grid gap-2 sm:grid-cols-3">
-              {productAreas.map(({ label, icon: Icon, href }) => (
+              {productAreas.map(({ label, icon: Icon, sectionId }) => (
                 <li key={label} className="min-w-0">
-                  <Link href={href} prefetch={false} className="flex h-full min-w-0 items-center gap-2 rounded-xl border border-primary/10 bg-white px-2.5 py-3 text-sm font-semibold leading-snug text-primary transition-colors hover:border-secondary/50 hover:text-secondary sm:flex-col sm:items-start sm:p-3">
+                  <SectionLink href={serviceLinks.digital.href} sectionId={sectionId} className="flex h-full min-w-0 items-center gap-2 rounded-xl border border-primary/10 bg-white px-2.5 py-3 text-sm font-semibold leading-snug text-primary transition-colors hover:border-secondary/50 hover:text-secondary sm:flex-col sm:items-start sm:p-3">
                     <Icon className="size-5 shrink-0 text-secondary" strokeWidth={1.7} aria-hidden="true" />
                     {label}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>
@@ -147,7 +148,7 @@ export default function ServicesPage() {
 
       <ServiceRoadmap roadmap={lifecycleRoadmap} headingId="lifecycle-heading" />
 
-      <section id="core-services" aria-labelledby="core-services-heading" className="soft-section-alt scroll-mt-24 px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
+      <section id="core-services" tabIndex={-1} aria-labelledby="core-services-heading" className="soft-section-alt scroll-mt-24 px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
         <div className="mx-auto max-w-7xl">
           <h2 id="core-services-heading" className="mb-5 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
             Engineering service offerings

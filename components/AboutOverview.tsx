@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Blocks, CheckCircle2, CloudCog, Compass, Cpu, ShieldCheck } from "lucide-react";
+import { SectionLink } from "./SectionNavigation";
 import { PageCTA } from "./PageBlocks";
 import { fadeUp, staggerParent } from "@/lib/animation-variants";
 import { founderProfile } from "@/lib/founder-profile";
@@ -91,12 +92,13 @@ function AboutHero() {
               Talk to Elevro <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
-            <Link
-              href="/#services"
+            <SectionLink
+              href="/services"
+              sectionId="core-services"
               className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.05] px-6 py-3.5 text-sm font-semibold text-primary transition hover:bg-primary/[0.1]"
             >
               Explore Services
-            </Link>
+            </SectionLink>
           </motion.div>
         </motion.div>
 

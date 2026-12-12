@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { SectionNavigation, SkipToContent } from "@/components/SectionNavigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { seoPages, siteConfig } from "@/lib/site-config";
@@ -117,12 +118,10 @@ export default function RootLayout({
           }}
         />
 
-        <a href="#main-content" className="sr-only z-[60] rounded-md bg-white p-3 font-semibold text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          Skip to content
-        </a>
+        <SkipToContent />
         <Navbar />
         <div id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
-          {children}
+          <SectionNavigation>{children}</SectionNavigation>
         </div>
         <Footer />
         <Analytics />

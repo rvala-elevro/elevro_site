@@ -5,6 +5,7 @@ import ContentDetails from "@/components/ContentDetails";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { ArrowRight, Blocks, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { SectionLink } from "@/components/SectionNavigation";
 import { PageCTA, PageHero } from "@/components/PageBlocks";
 import { industries } from "@/lib/elevro-data";
 import { serviceLinks } from "@/lib/service-catalog";
@@ -78,9 +79,9 @@ export default async function IndustryDetailPage({
         <div className="mx-auto max-w-7xl">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
             <h2 id="industry-capabilities" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">What we deliver</h2>
-            <Link href="/services#lifecycle" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
+            <SectionLink href="/services" sectionId="lifecycle" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
               See the product lifecycle <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
-            </Link>
+            </SectionLink>
           </div>
           <ul role="list" className="grid min-w-0 gap-3 lg:grid-cols-3">
             {scope.map(({ title, icon: Icon, items, href, link }) => (
