@@ -114,7 +114,7 @@ export default async function ResourceTypePage({
             >
               {detail?.heroImage ? (
                 <div className="relative aspect-[16/8] overflow-hidden rounded-t-2xl bg-surface">
-                  <Image src={detail.heroImage} alt={detail.heroImageAlt ?? title} fill sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw" className="object-cover" />
+                  <Image src={detail.heroImage} alt={detail.heroImageAlt ?? title} fill sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw" className={detail.thumbnailImageFit === "contain" ? "object-contain" : "object-cover"} />
                 </div>
               ) : (
                 <span className="m-4 mb-0 grid size-12 place-items-center rounded-xl bg-secondary/10 text-secondary">

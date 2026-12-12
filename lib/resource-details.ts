@@ -1,6 +1,7 @@
 import { caseStudyDetails } from "./case-studies";
 import { aiOpsVsDevOps } from "./aiops-vs-devops";
 import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
+import { releaseEngineering } from "./release-engineering";
 
 export type RichTextPart = {
   text: string;
@@ -112,12 +113,14 @@ export type ResourceDetail = {
     takeaways: string[];
   };
   relatedPostSlugs?: string[];
+  exploreWithAi?: boolean;
   readTime: string;
 
   heroImage?: string;
   heroImageAlt?: string;
   heroImageAspectRatio?: string;
   heroImageCaption?: string;
+  thumbnailImageFit?: "cover" | "contain";
   socialImage?: {
     url: string;
     width: number;
@@ -129,6 +132,7 @@ export type ResourceDetail = {
 };
 export const resourceDetails: ResourceDetail[] = [
   ...caseStudyDetails,
+  releaseEngineering,
   aiOpsVsDevOps,
   ciCdPipelineBestPractices,
   {

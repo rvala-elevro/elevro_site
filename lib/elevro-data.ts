@@ -141,6 +141,11 @@ export const resourcePreview = [
 export const resourceGroups = {
   blogs: [
     {
+      title: "Why Release Engineering Matters for Modern Product Teams",
+      summary: "Learn why release engineering matters for product teams: faster, repeatable, traceable releases, plus how release automation services fit in.",
+      icon: Rocket,
+    },
+    {
       title: "AIOps vs DevOps: What's the Difference and When Do You Need Both?",
       summary: "AIOps and DevOps: differences, use cases and how they work together.",
       icon: BrainCircuit,
