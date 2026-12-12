@@ -8,8 +8,8 @@ import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { industries } from "@/lib/elevro-data";
 import { founderProfile } from "@/lib/founder-profile";
 import {
-  challenges, comparison, engagementModels, featuredStudies, homeFaqs,
-  industryChallenges, processSteps, serviceDescriptions, technologies,
+  comparison, engagementModels, featuredStudies, homeFaqs, industryChallenges,
+  processSteps, productSolutions, serviceDescriptions, technologies,
 } from "@/lib/homepage";
 
 export type HomeBlogPreview = {
@@ -88,7 +88,7 @@ function LifecycleSection() {
         <h2 id="product-lifecycle-heading" className="mb-3 mt-6 scroll-mt-28 text-lg font-semibold tracking-tight text-primary">
           Our end-to-end product engineering process
         </h2>
-        <EngineeringFlow steps={processSteps} />
+        <EngineeringFlow steps={processSteps} showNumbers={false} />
       </div>
     </section>
   );
@@ -129,14 +129,26 @@ function Solutions() {
     <section aria-labelledby="solutions-heading" className={`soft-section-alt ${section}`}>
       <div className="mx-auto max-w-7xl">
         <h2 id="solutions-heading" className={heading}>Product engineering solutions for modern enterprises</h2>
-        <ul role="list" className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {challenges.map(({ title, solution, icon: Icon }) => (
-            <li key={title} className="flex items-start gap-3">
-              <Icon className="mt-0.5 size-6 shrink-0 text-secondary" strokeWidth={1.7} aria-hidden="true" />
-              <div>
-                <h3 className="font-semibold text-primary">{title}</h3>
-                <p className="mt-1 text-muted">{solution}</p>
-              </div>
+        <ul role="list" className="mt-7 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-12">
+          {productSolutions.map(({ title, href, flow, description }) => (
+            <li key={title} className="group relative min-w-0">
+              <h3 className="text-lg font-semibold leading-snug tracking-tight text-primary group-hover:text-secondary">
+                <Link href={href} prefetch={false} className="inline-flex items-center gap-1.5 after:absolute after:inset-0 after:z-10">
+                  {title} <ArrowUpRight className="size-4 shrink-0 text-secondary" aria-hidden="true" />
+                </Link>
+              </h3>
+              <ol role="list" className="relative my-3 grid grid-cols-3 rounded-xl bg-white py-3">
+                {flow.map(([label, Icon], index) => (
+                  <li key={label} className="flex flex-col items-center gap-1 px-1 text-center text-xs font-medium text-primary">
+                    <Icon className="size-6 text-secondary" strokeWidth={1.65} aria-hidden="true" />
+                    {index > 0 && (
+                      <ArrowRight className={`absolute top-4 size-4 -translate-x-1/2 text-secondary ${index === 1 ? "left-1/3" : "left-2/3"}`} aria-hidden="true" />
+                    )}
+                    {label}
+                  </li>
+                ))}
+              </ol>
+              <p className="text-sm text-muted">{description}</p>
             </li>
           ))}
         </ul>
