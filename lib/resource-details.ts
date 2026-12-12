@@ -120,6 +120,7 @@ export type ResourceDetail = {
   heroImageAlt?: string;
   heroImageAspectRatio?: string;
   heroImageCaption?: string;
+  thumbnailImageFit?: "cover" | "contain";
   socialImage?: {
     url: string;
     width: number;

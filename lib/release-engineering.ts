@@ -77,23 +77,24 @@ export const releaseEngineering: ResourceDetail = {
     "building-cicd-quality-gates-for-embedded-sdks"
   ],
   "readTime": "9 min read",
-  "heroImage": "/resources/blogs/why-release-engineering-matters/hero.svg",
-  "heroImageAlt": "Release engineering connects source code, automated builds, quality gates, versioned artifacts and controlled releases across web, mobile, cloud and connected devices.",
-  "heroImageAspectRatio": "1200 / 630",
+  "heroImage": "/resources/blogs/why-release-engineering-matters/hero.webp",
+  "heroImageAlt": "From Commit to Customer: release engineering connects source code, quality gates and versioned artifacts with controlled delivery to web, mobile, cloud APIs and connected devices.",
+  "heroImageAspectRatio": "1672 / 941",
+  "thumbnailImageFit": "contain",
   "socialImage": {
-    "url": "/og-image.png",
-    "width": 1200,
-    "height": 630,
-    "alt": "Elevro product engineering"
+    "url": "/resources/blogs/why-release-engineering-matters/hero.webp",
+    "width": 1672,
+    "height": 941,
+    "alt": "From Commit to Customer: release engineering connects source code, quality gates and versioned artifacts with controlled delivery to web, mobile, cloud APIs and connected devices."
   },
   "exploreWithAi": true,
   faqs,
   sections: [
   {
     "type": "image",
-    "src": "/resources/blogs/why-release-engineering-matters/release-workflow.svg",
+    "src": "/resources/blogs/why-release-engineering-matters/release-workflow.png",
     "alt": "Source code moves through reproducible builds, quality gates, versioned artifacts and controlled releases to web, mobile, cloud/API and embedded IoT products.",
-    "aspectRatio": "1200 / 520"
+    "aspectRatio": "756 / 325"
   },
   {
     "type": "text",
@@ -210,9 +211,9 @@ export const releaseEngineering: ResourceDetail = {
     "sections": [
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/release-ownership.svg",
+        "src": "/resources/blogs/why-release-engineering-matters/release-ownership.png",
         "alt": "Release engineering owns branching, pinned toolchains, build orchestration, artifact storage, evidence and rollback.",
-        "aspectRatio": "1200 / 520"
+        "aspectRatio": "756 / 325"
       },
       {
         "type": "bullets",
@@ -283,9 +284,9 @@ export const releaseEngineering: ResourceDetail = {
       },
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/human-approval.svg",
+        "src": "/resources/blogs/why-release-engineering-matters/human-approval.png",
         "alt": "Automated build, static analysis, unit and regression tests, evidence and packaging feed a human go/no-go decision.",
-        "aspectRatio": "1200 / 520"
+        "aspectRatio": "756 / 327"
       }
     ]
   },
@@ -341,9 +342,9 @@ export const releaseEngineering: ResourceDetail = {
       },
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/quality-gates.svg",
+        "src": "/resources/blogs/why-release-engineering-matters/quality-gates.png",
         "alt": "Build, test, static analysis, standards and hardware checks produce traceable evidence and a pass, review or stop outcome.",
-        "aspectRatio": "1200 / 520"
+        "aspectRatio": "756 / 327"
       },
       {
         "type": "text",
@@ -395,9 +396,9 @@ export const releaseEngineering: ResourceDetail = {
       },
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/firmware-release.svg",
+        "src": "/resources/blogs/why-release-engineering-matters/firmware-release.png",
         "alt": "Firmware SDK build matrix, GitLab CI, MISRA checks, Jira/Xray traceability, hardware-in-the-loop testing and S3/Nexus artifacts support controlled OTA rollout.",
-        "aspectRatio": "1200 / 520"
+        "aspectRatio": "756 / 328"
       }
     ]
   },
@@ -452,9 +453,9 @@ export const releaseEngineering: ResourceDetail = {
     "sections": [
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/maturity-journey.svg",
+        "src": "/resources/blogs/why-release-engineering-matters/maturity-journey.png",
         "alt": "A fragmented manual release process evolves through mapping, policy definition, automation, measurement and extension into a scalable release platform.",
-        "aspectRatio": "1200 / 520"
+        "aspectRatio": "756 / 328"
       },
       {
         "type": "steps",
