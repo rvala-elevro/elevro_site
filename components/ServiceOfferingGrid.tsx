@@ -15,6 +15,7 @@ const iconColors: Record<ServiceSlug, string> = {
 };
 
 const tiles = serviceOfferings.map(({ slug, label, href }) => ({
+  slug,
   label,
   href,
   icon: serviceDetails[slug].icon,
@@ -22,10 +23,10 @@ const tiles = serviceOfferings.map(({ slug, label, href }) => ({
   iconColor: iconColors[slug],
 }));
 
-export default function ServiceOfferingGrid() {
+export default function ServiceOfferingGrid({ descriptions }: { descriptions?: Record<ServiceSlug, string> }) {
   return (
     <ul role="list" className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {tiles.map(({ label, href, icon: Icon, caption, iconColor }) => (
+      {tiles.map(({ slug, label, href, icon: Icon, caption, iconColor }) => (
         <li
           key={href}
           className="relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-2xl border border-primary/12 bg-white p-4 transition-colors hover:bg-surface focus-within:border-secondary/50 hover:border-secondary/50 sm:flex sm:flex-col sm:p-5"
@@ -41,7 +42,7 @@ export default function ServiceOfferingGrid() {
               {label}
             </Link>
           </h3>
-          <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted sm:mt-2">{caption}</p>
+          <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted sm:mt-2">{descriptions?.[slug] ?? caption}</p>
         </li>
       ))}
     </ul>
