@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { SectionLink } from "./SectionNavigation";
 import { ArrowDown, ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
 import styles from "./EngineeringFlow.module.css";
 
@@ -7,7 +7,7 @@ export type EngineeringStep = {
   title: string;
   icon: LucideIcon;
   caption: string;
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; sectionId?: string }[];
 };
 
 export default function EngineeringFlow({
@@ -36,10 +36,10 @@ export default function EngineeringFlow({
             <p className="mt-1.5 text-sm leading-snug text-muted">{caption}</p>
             {links && (
               <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
-                {links.map(({ href, label }) => (
-                  <Link key={href} href={href} prefetch={false} className="inline-flex items-center gap-1 rounded-sm py-1 text-sm font-semibold text-secondary underline-offset-4 hover:underline">
+                {links.map(({ href, sectionId, label }) => (
+                  <SectionLink key={href} href={href} sectionId={sectionId} className="inline-flex items-center gap-1 rounded-sm py-1 text-sm font-semibold text-secondary underline-offset-4 hover:underline">
                     {label} <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
-                  </Link>
+                  </SectionLink>
                 ))}
               </div>
             )}

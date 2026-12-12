@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SectionLink } from "./SectionNavigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import type { EngineeringRoadmap } from "@/lib/roadmap-types";
 import RoadmapArtwork from "./RoadmapArtwork";
@@ -15,7 +15,7 @@ export default function ServiceRoadmap({ roadmap, headingId = "capabilities-head
   const { id, title, stages } = roadmap;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-28 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <section id={id} tabIndex={-1} aria-labelledby={headingId} className="scroll-mt-28 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <div id={legacyAnchor} className="mx-auto max-w-7xl scroll-mt-28">
         <RoadmapPlayer
           id={id}
@@ -43,10 +43,10 @@ export default function ServiceRoadmap({ roadmap, headingId = "capabilities-head
                   </dl>
                   {links && (
                     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-                      {links.map(({ label, href }) => (
-                        <Link key={href} href={href} prefetch={false} className="inline-flex items-center gap-1 rounded-sm py-1 text-sm font-semibold text-secondary underline-offset-4 hover:underline">
+                      {links.map(({ label, ...destination }) => (
+                        <SectionLink key={label} {...destination} className="inline-flex items-center gap-1 rounded-sm py-1 text-sm font-semibold text-secondary underline-offset-4 hover:underline">
                           {label} <ArrowUpRight size={15} aria-hidden="true" />
-                        </Link>
+                        </SectionLink>
                       ))}
                     </div>
                   )}

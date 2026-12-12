@@ -1,6 +1,7 @@
 export type SearchEntry = {
   title: string;
   href: string;
+  sectionId?: string;
   category: string;
   keywords?: string;
 };

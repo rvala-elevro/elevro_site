@@ -15,6 +15,10 @@ export const serviceLinks = {
 
 export const serviceOfferings = Object.values(serviceLinks);
 
+export type SectionDestination =
+  | { href: string; sectionId?: string }
+  | { href?: never; sectionId: string };
+
 export const automationSections = {
   framework: "test-automation-framework",
   coverage: "automation-coverage",

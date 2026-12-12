@@ -59,7 +59,7 @@ const coverage = [
 export default function ProductAutomation() {
   return (
     <>
-      <section id={automationSections.framework} aria-labelledby="framework-heading" className="scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <section id={automationSections.framework} tabIndex={-1} aria-labelledby="framework-heading" className="scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="mx-auto max-w-7xl">
           <h2 id="framework-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
             Reusable Test Automation Framework
@@ -89,7 +89,7 @@ export default function ProductAutomation() {
         </div>
       </section>
 
-      <section id={automationSections.coverage} aria-labelledby="automation-coverage-heading" className="scroll-mt-24 bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <section id={automationSections.coverage} tabIndex={-1} aria-labelledby="automation-coverage-heading" className="scroll-mt-24 bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="mx-auto max-w-7xl">
           <h2 id="automation-coverage-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
             Automation Across the Product

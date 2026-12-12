@@ -55,7 +55,11 @@ export default async function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema).replace(/</g, "\\u003c") }}
       />
-      <AboutOverviewContent story={<CompanyStory />} offerings={<ServiceOfferingGrid />} lifecycle={<ProductLifecycle />} />
+      <AboutOverviewContent
+        story={<CompanyStory />}
+        offerings={<ServiceOfferingGrid />}
+        lifecycle={<ProductLifecycle showNumbers={false} />}
+      />
     </>
   );
 }

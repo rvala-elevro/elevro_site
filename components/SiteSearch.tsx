@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SectionLink } from "./SectionNavigation";
 import { ArrowRight, Search } from "lucide-react";
 import { useState } from "react";
 import { searchPages, type SearchEntry } from "@/lib/site-search";
@@ -10,7 +10,7 @@ const browseLinks = new Set(["/services", "/industries", "/resources/case-studie
 export default function SiteSearch({ entries, initialQuery }: { entries: SearchEntry[]; initialQuery: string }) {
   const [input, setInput] = useState(initialQuery);
   const query = input.trim();
-  const results = query ? searchPages(entries, query) : entries.filter(({ href }) => browseLinks.has(href));
+  const results = query ? searchPages(entries, query) : entries.filter(({ href, sectionId }) => !sectionId && browseLinks.has(href));
 
   return (
     <>
@@ -37,15 +37,15 @@ export default function SiteSearch({ entries, initialQuery }: { entries: SearchE
       </p>
       {results.length ? (
         <ul role="list" className="mt-3 divide-y divide-primary/10 border-y border-primary/10">
-          {results.map(({ title, href, category }) => (
-            <li key={href} className="min-w-0">
-              <Link href={href} prefetch={false} className="flex items-center gap-4 px-2 py-4 transition-colors hover:bg-surface">
+          {results.map(({ title, href, sectionId, category }) => (
+            <li key={sectionId ?? href} className="min-w-0">
+              <SectionLink href={href} sectionId={sectionId} className="flex items-center gap-4 px-2 py-4 transition-colors hover:bg-surface">
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm text-muted">{category}</span>
                   <span className="block text-base font-semibold leading-snug text-primary">{title}</span>
                 </span>
                 <ArrowRight size={18} className="shrink-0 text-secondary" aria-hidden="true" />
-              </Link>
+              </SectionLink>
             </li>
           ))}
         </ul>

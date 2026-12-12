@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import ContentDetails from "@/components/ContentDetails";
+import { SectionLink } from "@/components/SectionNavigation";
 import ServiceRoadmap from "@/components/ServiceRoadmap";
 import ProductAutomation from "@/components/ProductAutomation";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
@@ -76,7 +77,7 @@ function TechnicalReference({ detail }: { detail: (typeof serviceDetails)[keyof 
             <h2 className="mb-4 text-2xl font-semibold tracking-tight text-primary">Application capabilities</h2>
             <ul role="list" className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
               {linkedAreas.map(({ id, icon: Icon, title, text }) => (
-                <li key={id} id={id} className="scroll-mt-28 border-t border-primary/15 py-3">
+                <li key={id} id={id} tabIndex={-1} className="scroll-mt-28 border-t border-primary/15 py-3">
                   <Icon size={23} className="text-secondary" aria-hidden="true" />
                   <h3 className="mt-2 font-semibold text-primary">{title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-body"><CapabilityText text={text} /></p>
@@ -134,17 +135,17 @@ export default async function ServiceDetailPage({
       />
       <section className="hero-soft-bg border-b border-primary/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pb-12 lg:pt-32">
         <div className="mx-auto max-w-7xl">
-          <Link href="/services#core-services" className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-secondary hover:underline">
+          <SectionLink href="/services" sectionId="core-services" className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-secondary hover:underline">
             <ArrowLeft className="size-4 shrink-0" aria-hidden="true" /> All engineering services
-          </Link>
+          </SectionLink>
           <h1 className="mt-4 max-w-3xl text-[clamp(2rem,5vw,3.55rem)] font-medium leading-[1.12] tracking-[-0.045em] text-primary">
             {service.label}
           </h1>
           <p className="mt-3 max-w-lg text-base leading-relaxed text-body">{detail.short}</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={`#${roadmap.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-5 py-2 font-semibold text-on-brand hover:bg-primary">
+            <SectionLink sectionId={roadmap.id} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-5 py-2 font-semibold text-on-brand hover:bg-primary">
               Explore the roadmap <ArrowDown size={16} aria-hidden="true" />
-            </Link>
+            </SectionLink>
             <Link href="/contact-us" className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary hover:underline">
               Discuss your product <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -156,8 +157,8 @@ export default async function ServiceDetailPage({
           </div>
           {showAutomation && (
             <nav aria-label="Automation topics" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-secondary">
-              <Link href={`#${automationSections.framework}`} className="py-1 hover:underline">Reusable framework</Link>
-              <Link href={`#${automationSections.coverage}`} className="py-1 hover:underline">Automation coverage</Link>
+              <SectionLink sectionId={automationSections.framework} className="py-1 hover:underline">Reusable framework</SectionLink>
+              <SectionLink sectionId={automationSections.coverage} className="py-1 hover:underline">Automation coverage</SectionLink>
             </nav>
           )}
         </div>

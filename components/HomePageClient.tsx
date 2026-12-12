@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import EngineeringFlow from "@/components/EngineeringFlow";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
+import { SectionLink } from "@/components/SectionNavigation";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { industries } from "@/lib/elevro-data";
 import { founderProfile } from "@/lib/founder-profile";
@@ -61,9 +62,9 @@ function Hero() {
             <Link href="/contact-us" className={primaryButton}>
               Discuss Your Roadmap <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="#services" className="inline-flex items-center justify-center rounded-full border border-primary/15 bg-white px-5 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-surface">
+            <SectionLink sectionId="services" className="inline-flex items-center justify-center rounded-full border border-primary/15 bg-white px-5 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-surface">
               Explore Services
-            </Link>
+            </SectionLink>
           </div>
         </div>
         <div className="landing-hero-visual relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">
@@ -96,7 +97,7 @@ function LifecycleSection() {
 
 function Services() {
   return (
-    <section id="services" aria-labelledby="home-services-heading" className={section}>
+    <section id="services" tabIndex={-1} aria-labelledby="home-services-heading" className={section}>
       <div className="mx-auto max-w-7xl">
         <header className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="home-services-heading" className={heading}>Our product engineering services</h2>

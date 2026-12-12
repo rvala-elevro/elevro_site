@@ -20,7 +20,7 @@ const resourceLabels = { blogs: "Blogs", "case-studies": "Case studies", whitepa
 const entries: SearchEntry[] = [
   { title: "Home", href: "/", category: "Company", keywords: "AI-powered product engineering company" },
   { title: "Services", href: "/services", category: "Engineering", keywords: "end-to-end product engineering service catalog" },
-  { title: "Product engineering lifecycle", href: "/services#lifecycle", category: "Engineering", keywords: "roadmap discovery design development validation launch release scale" },
+  { title: "Product engineering lifecycle", href: "/services", sectionId: "lifecycle", category: "Engineering", keywords: "roadmap discovery design development validation launch release scale" },
   { title: "Industries", href: "/industries", category: "Engineering", keywords: "industries we serve" },
   { title: "About Elevro", href: "/about-us", category: "Company", keywords: "team company founder Rahul Vala" },
   { title: "Company story and values", href: "/about-us#company-story", category: "Company", keywords: "culture ownership partnership people growth learning teamwork" },
@@ -41,7 +41,8 @@ const entries: SearchEntry[] = [
     const { id, title, stages } = serviceRoadmaps[slug];
     return {
       title: slug === serviceLinks.strategy.slug ? "Product strategy roadmap" : `${label} roadmap`,
-      href: `${href}#${id}`,
+      href,
+      sectionId: id,
       category: "Services",
       keywords: [label, title, seoPages.services[slug].metaDescription, "technical scope outcomes tools",
         ...stages.flatMap(stage => [stage.label, stage.title, ...stage.tools])].join(" "),
@@ -55,13 +56,15 @@ const entries: SearchEntry[] = [
   },
   {
     title: "Reusable Test Automation Framework",
-    href: `${serviceLinks.quality.href}#${automationSections.framework}`,
+    href: serviceLinks.quality.href,
+    sectionId: automationSections.framework,
     category: "Quality engineering",
     keywords: "fixtures test data adapters runners test frameworks framework components",
   },
   {
     title: "Automation Across the Product",
-    href: `${serviceLinks.quality.href}#${automationSections.coverage}`,
+    href: serviceLinks.quality.href,
+    sectionId: automationSections.coverage,
     category: "Quality engineering",
     keywords: "coverage web mobile API embedded firmware devices wireless IoT cloud industrial automotive performance",
   },
