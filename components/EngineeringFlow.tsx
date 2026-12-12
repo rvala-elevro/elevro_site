@@ -10,14 +10,20 @@ export type EngineeringStep = {
   links?: { label: string; href: string }[];
 };
 
-export default function EngineeringFlow({ steps }: { steps: readonly EngineeringStep[] }) {
+export default function EngineeringFlow({
+  steps,
+  showNumbers = true,
+}: {
+  steps: readonly EngineeringStep[];
+  showNumbers?: boolean;
+}) {
   return (
     <ol className={styles.flow} role="list" style={{ "--step-count": steps.length } as CSSProperties}>
       {steps.map(({ title, icon: Icon, caption, links }, index) => (
         <li key={title} className={styles.step}>
           <span className={styles.marker} aria-hidden="true">
             <Icon size={25} strokeWidth={1.65} />
-            <span className={styles.number}>{index + 1}</span>
+            {showNumbers && <span className={styles.number}>{index + 1}</span>}
           </span>
           {index < steps.length - 1 && (
             <span className={styles.connector} aria-hidden="true">

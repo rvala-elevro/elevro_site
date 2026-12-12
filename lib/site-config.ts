@@ -16,7 +16,7 @@ export const seoPages = {
     path: "/",
     metaTitle: "AI-Powered Product Engineering Company | Elevro",
     metaDescription:
-      "Elevro owns end-to-end product engineering from concept to launch across web, mobile, APIs, embedded, IoT, cloud and AI, with quality engineering and test automation.",
+      "Elevro’s AI-powered product engineering services span web, mobile, APIs, cloud, embedded systems and IoT, from design to test automation and launch.",
     h1: "AI-Powered Product Engineering Company",
   },
 
