@@ -308,7 +308,9 @@ export default async function ResourceDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const outline = getArticleOutline(resource.sections);
+  const isBlog = resource.type === "blogs";
+  const sections = isBlog ? getBlogSections(resource) : resource.sections;
+  const outline = getArticleOutline(sections, isBlog);
 
   return (
     <main className="overflow-x-clip">
@@ -320,9 +322,9 @@ export default async function ResourceDetailPage({ params }: PageProps) {
           <div className={outline.length ? "mx-auto grid max-w-6xl min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_275px]" : "mx-auto max-w-4xl"}>
             <div className="clean-reading min-w-0">
               {outline.length > 0 && <ArticleContents items={outline} className="lg:hidden" />}
-              <ArticleSections sections={resource.sections} />
+              <ArticleSections sections={sections} useSharedContents={isBlog && outline.length > 0} />
 
-              {resource.type === "blogs" && resource.exploreWithAi && (
+              {isBlog && (
                 <ExploreWithAI blogUrl={`${siteUrl}/resources/${resource.type}/${resource.slug}`} />
               )}
               <AuthorBio resource={resource} />
@@ -354,7 +356,11 @@ function ResourceHero({
 }: {
   resource: ResourceDetail;
 }) {
-  const breadcrumbs = getResourceBreadcrumbs(resource);
+  // Display the standard blog breadcrumb when no breadcrumb was configured.
+  // Keep the original breadcrumb helper and structured data unchanged.
+  const breadcrumbs = getResourceBreadcrumbs(resource.type === "blogs"
+    ? { ...resource, showBreadcrumbs: true }
+    : resource);
   return (
     <section className="hero-soft-bg clean-page-hero relative overflow-hidden px-4 pb-10 pt-28 md:px-8 md:pb-14 md:pt-36">
       <div className="relative z-10 mx-auto max-w-5xl">
@@ -393,8 +399,8 @@ function ResourceHero({
         </h1>
 
         {resource.answerSummary ? (
-          <div className="mt-5 max-w-3xl">
-            <p className="text-base leading-relaxed text-body md:text-lg">{resource.answerSummary.definition}</p>
+          <div className={resource.type === "blogs" ? "mt-7 max-w-3xl" : "mt-5 max-w-3xl"}>
+            <p className={resource.type === "blogs" ? "text-lg leading-8 text-body md:text-xl" : "text-base leading-relaxed text-body md:text-lg"}>{resource.answerSummary.definition}</p>
             <ContentDetails label="Key takeaways">
               <ul className="mt-2 grid gap-2 text-sm leading-relaxed text-body">
                 {resource.answerSummary.takeaways.map((takeaway) => <li key={takeaway} className="flex items-start gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" /><span>{takeaway}</span></li>)}
@@ -410,7 +416,7 @@ function ResourceHero({
         <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-body">
           {resource.datePublished ? (
             <span>Published <time dateTime={resource.datePublished}>{resource.publishedAt}</time></span>
-          ) : <span>{resource.publishedAt}</span>}
+          ) : <span>{resource.type === "blogs" && "Published "}{resource.publishedAt}</span>}
 
           {resource.dateModified && resource.dateModified !== resource.datePublished && (
             <>
@@ -427,7 +433,7 @@ function ResourceHero({
 
           {resource.author ? (
             <a href={resource.author.url} rel="author" className="text-secondary hover:text-primary">By {resource.author.name}</a>
-          ) : <span>Elevro Insight</span>}
+          ) : <span className={resource.type === "blogs" ? "text-secondary" : undefined}>Elevro Insight</span>}
         </div>
         {resource.heroImage && (
           <figure className="mt-7">
@@ -828,13 +834,31 @@ function ReleaseDecisionDiagram() {
 
 type OutlineItem = { id: string; label: string };
 
+// Some older blogs already have FAQ schema data but no visible FAQ section.
+// Render that same data in the standard accordion without modifying the resource.
+function getBlogSections(resource: ResourceDetail): ResourceSection[] {
+  const hasFaq = (sections: ResourceSection[]): boolean => sections.some((section) =>
+    section.type === "faq" || (section.type === "group" && hasFaq(section.sections)));
+  if (!resource.faqs?.length || hasFaq(resource.sections)) return resource.sections;
+  return [...resource.sections, {
+    type: "faq",
+    id: "frequently-asked-questions",
+    title: "Frequently Asked Questions",
+    items: resource.faqs,
+  }];
+}
+
 function sectionAnchor(section: ResourceSection, index: number, headingLevel: 2 | 3) {
   if ("id" in section && section.id) return section.id;
   return headingLevel === 2 && "title" in section && section.title ? `article-section-${index + 1}` : undefined;
 }
 
-function getArticleOutline(sections: ResourceSection[]): OutlineItem[] {
-  if (sections.some(({ type }) => type === "contents")) return [];
+function getArticleOutline(sections: ResourceSection[], useSharedContents = false): OutlineItem[] {
+  const explicitContents = sections.find((section) => section.type === "contents");
+  if (explicitContents?.type === "contents") {
+    // Preserve curated labels and anchor targets while moving the list into the shared layout.
+    return useSharedContents ? explicitContents.items : [];
+  }
   const items = sections.flatMap((section, index) => {
     if (!("title" in section) || !section.title) return [];
     const id = sectionAnchor(section, index, 2);
@@ -874,13 +898,17 @@ function ArticleContents({ items, className = "" }: { items: OutlineItem[]; clas
 function ArticleSections({
   sections,
   headingLevel = 2,
+  useSharedContents = false,
 }: {
   sections: ResourceSection[];
   headingLevel?: 2 | 3;
+  useSharedContents?: boolean;
 }) {
   let topicNumber = 0;
 
   return sections.map((section, index) => {
+    // Do not filter the array: generated section anchors depend on the original index.
+    if (useSharedContents && section.type === "contents") return null;
     const hasHeading = "title" in section && Boolean(section.title);
     const label = hasHeading
       ? formatTopicLabel(++topicNumber, headingLevel)
@@ -1199,14 +1227,21 @@ function getRelatedPosts(slugs: string[] = []) {
 }
 
 function AuthorBio({ resource }: { resource: ResourceDetail }) {
-  if (!resource.author) return null;
+  if (!resource.author && resource.type !== "blogs") return null;
+  const author = resource.author;
   return (
     <section id="author" aria-labelledby="author-heading" className="mt-12 scroll-mt-28 rounded-[2rem] border border-primary/10 bg-primary/[0.045] p-6 md:p-8">
       <h2 id="author-heading" className="text-xl font-medium text-primary">About the author</h2>
-      <p className="mt-4 font-medium text-secondary"><a href={resource.author.url} rel="author" className="hover:text-primary">{resource.author.name}</a></p>
-      <p className="mt-1 text-sm text-body">{resource.author.role}</p>
-      {resource.author.bio.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-7 text-body">{paragraph}</p>)}
-      {resource.author.linkedinUrl && <a href={resource.author.linkedinUrl} rel="me" className="mt-4 inline-block text-sm font-medium text-secondary hover:text-primary">Connect on LinkedIn</a>}
+      <p className="mt-4 font-medium text-secondary">{author
+        ? <a href={author.url} rel="author" className="hover:text-primary">{author.name}</a>
+        : "Elevro Insight"}</p>
+      {author && (
+        <>
+          <p className="mt-1 text-sm text-body">{author.role}</p>
+          {author.bio.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-7 text-body">{paragraph}</p>)}
+          {author.linkedinUrl && <a href={author.linkedinUrl} rel="me" className="mt-4 inline-block text-sm font-medium text-secondary hover:text-primary">Connect on LinkedIn</a>}
+        </>
+      )}
     </section>
   );
 }
