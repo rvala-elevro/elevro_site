@@ -26,7 +26,6 @@ import {
   Database,
   FileCheck2,
   Rocket,
-  ZoomIn,
 } from "lucide-react";
 
 import {
@@ -1072,7 +1071,7 @@ function RenderSection({
     case "image":
       return (
         <figure className="my-8">
-          <div className="surface-panel relative overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
+          <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
             <div
               className="relative aspect-[16/8] overflow-hidden rounded-[1.6rem] bg-surface"
               style={{ aspectRatio: section.aspectRatio }}
@@ -1085,18 +1084,6 @@ function RenderSection({
                 sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 88px), (max-width: 1343px) calc(100vw - 424px), 920px"
               />
             </div>
-            {section.fullSizeLabel && (
-              <a
-                href={section.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-auto mt-2 flex w-fit items-center gap-1.5 rounded px-2 py-1 text-sm font-medium text-secondary after:absolute after:inset-0 after:cursor-zoom-in hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
-              >
-                <ZoomIn className="size-4" aria-hidden="true" />
-                {section.fullSizeLabel}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
           </div>
 
           {section.caption && (

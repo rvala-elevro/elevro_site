@@ -128,7 +128,6 @@ export const releaseEngineering: ResourceDetail = {
       {
         "type": "image",
         "src": "/resources/blogs/why-release-engineering-matters/release-engineering-workflow.webp",
-        "fullSizeLabel": "View full-size workflow",
         "alt": "A Git commit passes security and quality gates before the build. Signed artifacts move through staging, automated tests, reports and approval for rollout.",
         "caption": "In this pipeline, software composition analysis (SCA) checks dependencies and static application security testing (SAST) scans the source code before the build.",
         "aspectRatio": "3024 / 1300"
@@ -223,7 +222,6 @@ export const releaseEngineering: ResourceDetail = {
       {
         "type": "image",
         "src": "/resources/blogs/why-release-engineering-matters/release-artifact-traceability.webp",
-        "fullSizeLabel": "View full-size artifact diagram",
         "alt": "An exploded release archive links the Git revision and build inputs to signed artifacts, test records, approval and rollback instructions.",
         "aspectRatio": "3024 / 1300"
       },
@@ -298,7 +296,6 @@ export const releaseEngineering: ResourceDetail = {
       {
         "type": "image",
         "src": "/resources/blogs/why-release-engineering-matters/human-release-approval.webp",
-        "fullSizeLabel": "View approval checklist",
         "alt": "An engineer reviews signed artifacts, scan reports, test results and a rollback plan on a tablet before choosing Hold or Approve.",
         "aspectRatio": "1907 / 825"
       }
@@ -359,7 +356,6 @@ export const releaseEngineering: ResourceDetail = {
       {
         "type": "image",
         "src": "/resources/blogs/why-release-engineering-matters/release-quality-gate-decisions.webp",
-        "fullSizeLabel": "View full-size gate diagram",
         "alt": "Code quality, security, build checks, regression tests and release readiness determine whether a build passes, needs review or stops.",
         "aspectRatio": "3024 / 1307"
       },
@@ -415,7 +411,6 @@ export const releaseEngineering: ResourceDetail = {
       {
         "type": "image",
         "src": "/resources/blogs/why-release-engineering-matters/firmware-regression-bench.webp",
-        "fullSizeLabel": "View firmware test setup",
         "alt": "A test controller connects by USB to two wireless boards in separate fixtures to flash firmware and collect regression test logs.",
         "aspectRatio": "1904 / 826"
       }
@@ -517,7 +512,6 @@ export const releaseEngineering: ResourceDetail = {
       {
         "type": "image",
         "src": "/resources/blogs/why-release-engineering-matters/mobile-app-testing-lab.webp",
-        "fullSizeLabel": "View mobile test lab",
         "alt": "An engineer runs an automation workflow beside four mounted phones showing different app screens and a compact rack with two test boards.",
         "aspectRatio": "1944 / 809"
       },
