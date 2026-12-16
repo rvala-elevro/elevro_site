@@ -2,8 +2,9 @@ import Link from "next/link";
 import DescriptionIndex from "./DescriptionIndex";
 import { ArrowRight, FolderOpen } from "lucide-react";
 import { caseStudyDetails } from "@/lib/case-studies";
+import type { ServiceSlug } from "@/lib/service-catalog";
 
-export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serviceSlug?: string; industrySlug?: string }) {
+export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serviceSlug?: ServiceSlug; industrySlug?: string }) {
   const studies = caseStudyDetails.filter((study) =>
     (serviceSlug && study.serviceSlugs.includes(serviceSlug)) ||
     (industrySlug && study.industrySlugs.includes(industrySlug))

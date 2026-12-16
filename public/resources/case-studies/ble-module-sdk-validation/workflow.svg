@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="440" viewBox="0 0 1920 440" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="title description"><title id="title">BLE Module &amp; SDK Validation for Connected Health Devices</title><desc id="description">After discovery and subscription, a GPIO-controlled button press triggers the example measurement. The server sends an indication and the client confirms it. A separate check validates the decoded fields.</desc><g inkscape:groupmode="layer" inkscape:label="Engineering workflow" transform="translate(0 0)"><rect x="0" y="0" width="1920" height="440" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<g aria-label="GPIO-driven test fixture" inkscape:label="GPIO-driven test fixture">
+<rect x="49" y="32" width="463" height="373" rx="20" fill="#f5f5f8" stroke="none" stroke-width="2"/>
+<g transform="translate(84.5 67.5) scale(1.5416666666666667)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M11 9h4a2 2 0 0 0 2-2V3"/><circle cx="9" cy="9" r="2"/><path d="M7 21v-4a2 2 0 0 1 2-2h4"/><circle cx="15" cy="15" r="2"/></g>
+<text x="140" y="96.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="start">Raspberry Pi GPIO</text>
+<path d="M103 120 L103 154" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(103 164) rotate(90)"/>
+<g transform="translate(84.5 180.5) scale(1.5416666666666667)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></g>
+<text x="140" y="209.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="start">Actuator driver</text>
+<path d="M103 233 L103 267" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(103 277) rotate(90)"/>
+<g transform="translate(84.5 294.5) scale(1.5416666666666667)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g>
+<text x="140" y="323.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="start">Button press</text>
+<text x="80" y="378.2" font-size="25.5" font-weight="500" fill="#544e61" text-anchor="start">Trigger a measurement</text>
+</g>
+<path d="M520 314 H548 V224 H575" fill="none" stroke="#692d58" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(586 224) rotate(0)"/>
+<g aria-label="Blood pressure GATT exchange" inkscape:label="Blood pressure GATT exchange">
+<rect x="597" y="32" width="323" height="374" rx="19" fill="#3a1a3d" stroke="none" stroke-width="2"/>
+<g transform="translate(724 83) scale(2.8333333333333335)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="758" y="211.2" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">BLE module</text>
+<text x="758" y="261.4" font-size="26" font-weight="500" fill="#ecdeed" text-anchor="middle">GATT server</text>
+<text x="758" y="322.4" font-size="26" font-weight="500" fill="#ecdeed" text-anchor="middle">Blood pressure</text>
+<text x="758" y="357.4" font-size="26" font-weight="500" fill="#ecdeed" text-anchor="middle">service</text>
+<rect x="1540" y="32" width="330" height="374" rx="20" fill="#e2f4ef" stroke="none" stroke-width="2"/>
+<g transform="translate(1671 83) scale(2.8333333333333335)" fill="none" stroke="#006b69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></g>
+<text x="1705" y="211.2" font-size="31" font-weight="700" fill="#241b31" text-anchor="middle">Android or iOS</text>
+<text x="1705" y="261.4" font-size="26" font-weight="500" fill="#544e61" text-anchor="middle">GATT client</text>
+<text x="1705" y="322.4" font-size="26" font-weight="500" fill="#006b69" text-anchor="middle">Decode fields</text>
+<text x="1230" y="64.7" font-size="27" font-weight="600" fill="#692d58" text-anchor="middle">Discover service and characteristic</text>
+<path d="M1519 91 L951 91" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(941 91) rotate(180)"/>
+<text x="1230" y="149.7" font-size="27" font-weight="600" fill="#692d58" text-anchor="middle">Enable indications via CCCD</text>
+<path d="M1519 176 L951 176" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(941 176) rotate(180)"/>
+<text x="1230" y="273.7" font-size="27" font-weight="600" fill="#006b69" text-anchor="middle">Blood pressure indication</text>
+<path d="M941 300 L1509 300" fill="none" stroke="#006b69" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#006b69" transform="translate(1519 300) rotate(0)"/>
+<text x="1230" y="355.7" font-size="27" font-weight="600" fill="#692d58" text-anchor="middle">Confirm receipt</text>
+<path d="M1519 382 L951 382" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(941 382) rotate(180)"/>
+</g></g></svg>
