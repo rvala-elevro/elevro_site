@@ -1,10 +1,9 @@
 // lib/elevro-data.ts
 
+import { caseStudyDetails } from "./case-studies";
 import type { LucideIcon } from "lucide-react";
 import { serviceLinks } from "@/lib/service-catalog";
 import {
-  Activity,
-  Bot,
   BrainCircuit,
   BriefcaseBusiness,
   Car,
@@ -21,7 +20,6 @@ import {
   ShoppingCart,
   Smartphone,
   Users,
-  Volume2,
   Wifi,
 } from "lucide-react";
 
@@ -204,62 +202,7 @@ export const resourceGroups = {
       icon: Layers3,
     },
   ],
-  "case-studies": [
-    {
-      title: "Cloud & IoT Development Case Study",
-      summary:
-        "FOTA, scalable group command execution, real-time IoT ingestion, Terraform IaC, and Azure DevOps pipelines.",
-      icon: CloudCog,
-    },
-    {
-      title: "CI/CD for Low Power Wi-Fi & BLE IoT Module SDK",
-      summary:
-        "Firmware SDK generation, GitLab CI, Coverity, MISRA-2012 compliance, Jira, Xray, S3, and Nexus artifacts.",
-      icon: Wifi,
-    },
-    {
-      title: "Boardfarm Hardware Automation",
-      summary:
-        "Boards, devices, utilities, tests, coverage, exception handling, and LSF-based scalable test infrastructure.",
-      icon: CircuitBoard,
-    },
-    {
-      title: "Matter IoT Test Automation Framework",
-      summary:
-        "Mobile app automation, provisioning, voice command testing, interoperability, GPIO control, and reporting.",
-      icon: Bot,
-    },
-    {
-      title: "Wireless Audio Product Engineering Support Tool",
-      summary:
-        "I2C serial control, firmware reverse engineering, logic analyzer debugging, CI/CD, Docker, webserver, API, and MySQL.",
-      icon: Volume2,
-    },
-    {
-      title: "Smart Audio Device Test Automation",
-      summary:
-        "Optical fibre, HDMI eARC, Aux, Bluetooth, Ethernet, Wi-Fi, Alexa, Google, Android kernel, firmware, and API validation.",
-      icon: Volume2,
-    },
-    {
-      title: "Android Auto Automation",
-      summary:
-        "USB, Bluetooth, Wi-Fi, UI automation, media playback, call handling, Jenkins, and GitLab CI.",
-      icon: Car,
-    },
-    {
-      title: "Android Automotive OS Automation",
-      summary:
-        "ADB, Logcat, Fastboot, Android instrumentation tests, CAN bus, and Vehicle HAL validation.",
-      icon: Smartphone,
-    },
-    {
-      title: "BLE Module & SDK Validation for Connected Health Devices",
-      summary:
-        "Raspberry Pi GPIO test bed, unit tests, Android/iOS interoperability, execution reporting, and approval workflows.",
-      icon: Activity,
-    },
-  ],
+  "case-studies": caseStudyDetails,
 };
 
 export const aboutPages = [

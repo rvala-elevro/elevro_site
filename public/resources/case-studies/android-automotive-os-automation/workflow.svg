@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="440" viewBox="0 0 1920 440" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="title description"><title id="title">Android Automotive OS Automation</title><desc id="description">A test interface supplies a CAN stimulus. The Vehicle HAL exposes the door property to CarService, and the embedded UI reflects the change. Instrumentation checks the result.</desc><g inkscape:groupmode="layer" inkscape:label="Engineering workflow" transform="translate(0 0)"><rect x="0" y="0" width="1920" height="440" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<g aria-label="Door property propagation" inkscape:label="Door property propagation">
+<g aria-label="Door latch" inkscape:label="Door latch">
+<rect x="51" y="35" width="313" height="201" rx="18" fill="#f5edf4" stroke="none" stroke-width="2"/>
+<g transform="translate(180 60.5) scale(2.2916666666666665)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/></g>
+<text x="207.5" y="162.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="middle">Door latch</text>
+<text x="207.5" y="205.4" font-size="26" font-weight="500" fill="#544e61" text-anchor="middle">State change</text>
+</g>
+<path d="M371 136 L410 136" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(420 136) rotate(0)"/>
+<g aria-label="Test I/O" inkscape:label="Test I/O">
+<rect x="427" y="35" width="313" height="201" rx="18" fill="#f5edf4" stroke="none" stroke-width="2"/>
+<g transform="translate(556 60.5) scale(2.2916666666666665)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></g>
+<text x="583.5" y="162.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="middle">Test I/O</text>
+<text x="583.5" y="205.4" font-size="26" font-weight="500" fill="#544e61" text-anchor="middle">CAN stimulus</text>
+</g>
+<path d="M747 136 L786 136" fill="none" stroke="#692d58" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#692d58" transform="translate(796 136) rotate(0)"/>
+<g aria-label="Vehicle HAL" inkscape:label="Vehicle HAL">
+<rect x="803" y="35" width="313" height="201" rx="18" fill="#3a1a3d" stroke="none" stroke-width="2"/>
+<g transform="translate(932 60.5) scale(2.2916666666666665)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="959.5" y="162.8" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">Vehicle HAL</text>
+<text x="959.5" y="205.4" font-size="26" font-weight="500" fill="#ecdeed" text-anchor="middle">Door property</text>
+</g>
+<path d="M1123 136 L1162 136" fill="none" stroke="#006b69" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#006b69" transform="translate(1172 136) rotate(0)"/>
+<g aria-label="CarService" inkscape:label="CarService">
+<rect x="1179" y="35" width="313" height="201" rx="18" fill="#e2f4ef" stroke="none" stroke-width="2"/>
+<g transform="translate(1308 60.5) scale(2.2916666666666665)" fill="none" stroke="#006b69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></g>
+<text x="1335.5" y="162.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="middle">CarService</text>
+<text x="1335.5" y="205.4" font-size="26" font-weight="500" fill="#544e61" text-anchor="middle">Property event</text>
+</g>
+<path d="M1499 136 L1538 136" fill="none" stroke="#006b69" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M0 0 L-15 9 L-15 -9 Z" fill="#006b69" transform="translate(1548 136) rotate(0)"/>
+<g aria-label="Embedded UI" inkscape:label="Embedded UI">
+<rect x="1555" y="35" width="313" height="201" rx="18" fill="#e2f4ef" stroke="none" stroke-width="2"/>
+<g transform="translate(1684 60.5) scale(2.2916666666666665)" fill="none" stroke="#006b69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></g>
+<text x="1711.5" y="162.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="middle">Embedded UI</text>
+<text x="1711.5" y="205.4" font-size="26" font-weight="500" fill="#544e61" text-anchor="middle">Door indicator</text>
+</g>
+</g>
+<g aria-label="Test control and diagnosis" inkscape:label="Test control and diagnosis">
+<rect x="50" y="269" width="1820" height="140" rx="18" fill="#f5f5f8" stroke="none" stroke-width="2"/>
+<g transform="translate(94 314) scale(2.0833333333333335)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></g>
+<text x="171" y="326.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="start">Fastboot</text>
+<text x="171" y="374.1" font-size="25.4" font-weight="500" fill="#544e61" text-anchor="start">Prepare target image</text>
+<path d="M580 294 L580 384" fill="none" stroke="#dbd6df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(632 314) scale(2.0833333333333335)" fill="none" stroke="#692d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></g>
+<text x="709" y="326.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="start">ADB + instrumentation</text>
+<text x="709" y="374.1" font-size="25.4" font-weight="500" fill="#544e61" text-anchor="start">Exercise the embedded UI</text>
+<path d="M1195 294 L1195 384" fill="none" stroke="#dbd6df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(1247 314) scale(2.0833333333333335)" fill="none" stroke="#006b69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></g>
+<text x="1324" y="326.8" font-size="30" font-weight="700" fill="#241b31" text-anchor="start">Logcat + test assertions</text>
+<text x="1324" y="374.1" font-size="25.4" font-weight="500" fill="#544e61" text-anchor="start">Compare property and display state</text>
+</g></g></svg>

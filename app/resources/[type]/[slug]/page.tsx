@@ -5,6 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Fragment } from "react";
+import CaseStudyArticle from "@/components/case-studies/CaseStudyArticle";
+import { caseStudyDetails } from "@/lib/case-studies";
 import ContentDetails from "@/components/ContentDetails";
 import ExploreWithAI from "@/components/ExploreWithAI";
 import DescriptionIndex from "@/components/DescriptionIndex";
@@ -302,11 +304,19 @@ function RichContent({ content }: { content: RichText }) {
 export default async function ResourceDetailPage({ params }: PageProps) {
   const { type, slug } = await params;
 
-  const resource = getResourceDetail(type, slug);
-
-  if (!resource) {
-    notFound();
+  if (type === "case-studies") {
+    const study = caseStudyDetails.find((entry) => entry.slug === slug);
+    if (!study) notFound();
+    return (
+      <>
+        <ResourceStructuredData resource={study} />
+        <CaseStudyArticle study={study} />
+      </>
+    );
   }
+
+  const resource = getResourceDetail(type, slug);
+  if (!resource) notFound();
 
   const isBlog = resource.type === "blogs";
   const sections = isBlog ? getBlogSections(resource) : resource.sections;
@@ -329,7 +339,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
               )}
               <AuthorBio resource={resource} />
               <RelatedPosts resource={resource} />
-              {(resource.type === "blogs" || resource.type === "case-studies") && <TalkToElevro />}
+              {isBlog && <TalkToElevro />}
             </div>
 
             {outline.length > 0 && (

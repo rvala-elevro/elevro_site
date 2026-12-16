@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { resourceGroups } from "@/lib/elevro-data";
 import Link from "next/link";
 import Image from "next/image";
+import CaseStudyLibrary from "@/components/case-studies/CaseStudyLibrary";
 import ResourceNavigation from "@/components/ResourceNavigation";
 import DescriptionIndex from "@/components/DescriptionIndex";
 import { resourceDetails } from "@/lib/resource-details";
@@ -28,9 +29,9 @@ const resourceSeo = {
   },
 
   "case-studies": {
-    title: "Engineering Case Studies | Elevro",
+    title: "Product Engineering Case Studies | Elevro",
     description:
-      "Explore Elevro case studies across product engineering, quality automation, embedded systems, IoT, cloud engineering and DevOps.",
+      "Explore product engineering case studies in cloud IoT, embedded CI/CD, Matter, wireless audio, Android Automotive and connected health.",
   },
 } as const;
 
@@ -92,6 +93,8 @@ export default async function ResourceTypePage({
   const { type } = await params;
   if (!Object.prototype.hasOwnProperty.call(resourceGroups, type)) notFound();
   const resourceType = type as ResourceType;
+  if (resourceType === "case-studies") return <CaseStudyLibrary />;
+
   const items = resourceGroups[resourceType].map((item) => ({
     ...item,
     detail: resourceDetails.find((resource) => resource.type === resourceType && resource.title === item.title),
@@ -109,7 +112,6 @@ export default async function ResourceTypePage({
           {items.map(({ title, summary, icon: Icon, detail }) => (
             <article
               key={title}
-              id={resourceType === "case-studies" ? (detail?.slug === "ble-module-sdk-validation" ? "fda-approved-ble-module-sdk-validation" : title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) : undefined}
               className="relative flex min-w-0 scroll-mt-28 flex-col rounded-2xl border border-primary/10 bg-white"
             >
               {detail?.heroImage ? (
