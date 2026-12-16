@@ -66,6 +66,7 @@ export type ResourceSection =
       alt: string;
       caption?: string;
       aspectRatio?: string;
+      fullSizeLabel?: string;
     }
   | {
       type: "faq";
