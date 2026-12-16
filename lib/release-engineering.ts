@@ -35,6 +35,9 @@ const faqs: ResourceFaq[] = [
   }
 ];
 
+const cover = "/resources/blogs/why-release-engineering-matters/release-engineering-cover.webp";
+const coverAlt = "A monitor shows the release pipeline from commit to production above a phone, a room sensor and a wireless test board.";
+
 export const releaseEngineering: ResourceDetail = {
   "type": "blogs",
   "slug": "why-release-engineering-matters",
@@ -77,25 +80,20 @@ export const releaseEngineering: ResourceDetail = {
     "building-cicd-quality-gates-for-embedded-sdks"
   ],
   "readTime": "9 min read",
-  "heroImage": "/resources/blogs/why-release-engineering-matters/hero.webp",
-  "heroImageAlt": "From Commit to Customer: release engineering connects source code, quality gates and versioned artifacts with controlled delivery to web, mobile, cloud APIs and connected devices.",
-  "heroImageAspectRatio": "1672 / 941",
+  "heroImage": cover,
+  "heroImageAlt": coverAlt,
+  "heroImageAspectRatio": "16 / 9",
+  "heroImageCaption": "These illustrations follow a connected product through a coordinated release of its mobile app, cloud services and firmware.",
   "thumbnailImageFit": "contain",
   "socialImage": {
-    "url": "/resources/blogs/why-release-engineering-matters/hero.webp",
-    "width": 1672,
-    "height": 941,
-    "alt": "From Commit to Customer: release engineering connects source code, quality gates and versioned artifacts with controlled delivery to web, mobile, cloud APIs and connected devices."
+    "url": cover,
+    "width": 1664,
+    "height": 936,
+    "alt": coverAlt
   },
   "exploreWithAi": true,
   faqs,
   sections: [
-  {
-    "type": "image",
-    "src": "/resources/blogs/why-release-engineering-matters/release-workflow.png",
-    "alt": "Source code moves through reproducible builds, quality gates, versioned artifacts and controlled releases to web, mobile, cloud/API and embedded IoT products.",
-    "aspectRatio": "756 / 325"
-  },
   {
     "type": "text",
     "paragraphs": [
@@ -103,8 +101,10 @@ export const releaseEngineering: ResourceDetail = {
       "Release engineering is the fix. It defines the path from source code to customer so that shipping stops depending on heroics. This guide explains what release engineering is, why it matters for modern product teams, what to automate, and when release automation services are worth bringing in."
     ]
   },
+  // Preserve published section links now that the workflow sits inside the first topic.
   {
     "type": "group",
+    "id": "article-section-3",
     "title": "What Is Release Engineering?",
     "sections": [
       {
@@ -124,11 +124,19 @@ export const releaseEngineering: ResourceDetail = {
             }
           ]
         ]
+      },
+      {
+        "type": "image",
+        "src": "/resources/blogs/why-release-engineering-matters/release-engineering-workflow.webp",
+        "alt": "A Git commit passes security and quality gates before the build. Signed artifacts move through staging, automated tests, reports and approval for rollout.",
+        "caption": "In this pipeline, software composition analysis (SCA) checks dependencies and static application security testing (SAST) scans the source code before the build.",
+        "aspectRatio": "3024 / 1300"
       }
     ]
   },
   {
     "type": "group",
+    "id": "article-section-4",
     "title": "What Does Product Enablement Mean in an Engineering Context?",
     "sections": [
       {
@@ -142,6 +150,7 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-5",
     "title": "Why Release Engineering Matters",
     "sections": [
       {
@@ -207,13 +216,14 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-6",
     "title": "What Does a Release Engineering Function Own?",
     "sections": [
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/release-ownership.png",
-        "alt": "Release engineering owns branching, pinned toolchains, build orchestration, artifact storage, evidence and rollback.",
-        "aspectRatio": "756 / 325"
+        "src": "/resources/blogs/why-release-engineering-matters/release-artifact-traceability.webp",
+        "alt": "An exploded release archive links the Git revision and build inputs to signed artifacts, test records, approval and rollback instructions.",
+        "aspectRatio": "3024 / 1300"
       },
       {
         "type": "bullets",
@@ -233,6 +243,7 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-7",
     "title": "Release Automation: What to Automate and What to Keep Human",
     "sections": [
       {
@@ -284,14 +295,15 @@ export const releaseEngineering: ResourceDetail = {
       },
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/human-approval.png",
-        "alt": "Automated build, static analysis, unit and regression tests, evidence and packaging feed a human go/no-go decision.",
-        "aspectRatio": "756 / 327"
+        "src": "/resources/blogs/why-release-engineering-matters/human-release-approval.webp",
+        "alt": "An engineer reviews signed artifacts, scan reports, test results and a rollback plan on a tablet before choosing Hold or Approve.",
+        "aspectRatio": "1907 / 825"
       }
     ]
   },
   {
     "type": "group",
+    "id": "article-section-8",
     "title": "When to Bring in Release Automation Services",
     "sections": [
       {
@@ -332,6 +344,7 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-9",
     "title": "Put Quality Gates in the Release Path",
     "sections": [
       {
@@ -342,9 +355,9 @@ export const releaseEngineering: ResourceDetail = {
       },
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/quality-gates.png",
-        "alt": "Build, test, static analysis, standards and hardware checks produce traceable evidence and a pass, review or stop outcome.",
-        "aspectRatio": "756 / 327"
+        "src": "/resources/blogs/why-release-engineering-matters/release-quality-gate-decisions.webp",
+        "alt": "Code quality, security, build checks, regression tests and release readiness determine whether a build passes, needs review or stops.",
+        "aspectRatio": "3024 / 1307"
       },
       {
         "type": "text",
@@ -374,6 +387,7 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-10",
     "title": "Release Engineering for Connected Products and Firmware",
     "sections": [
       {
@@ -396,14 +410,15 @@ export const releaseEngineering: ResourceDetail = {
       },
       {
         "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/firmware-release.png",
-        "alt": "Firmware SDK build matrix, GitLab CI, MISRA checks, Jira/Xray traceability, hardware-in-the-loop testing and S3/Nexus artifacts support controlled OTA rollout.",
-        "aspectRatio": "756 / 328"
+        "src": "/resources/blogs/why-release-engineering-matters/firmware-regression-bench.webp",
+        "alt": "A test controller connects by USB to two wireless boards in separate fixtures to flash firmware and collect regression test logs.",
+        "aspectRatio": "1904 / 826"
       }
     ]
   },
   {
     "type": "group",
+    "id": "article-section-11",
     "title": "Warning Signs Your Release Process Needs Engineering",
     "sections": [
       {
@@ -422,6 +437,7 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-12",
     "title": "Release Engineering Maturity Checklist",
     "sections": [
       {
@@ -449,14 +465,9 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-13",
     "title": "How to Get Started",
     "sections": [
-      {
-        "type": "image",
-        "src": "/resources/blogs/why-release-engineering-matters/maturity-journey.png",
-        "alt": "A fragmented manual release process evolves through mapping, policy definition, automation, measurement and extension into a scalable release platform.",
-        "aspectRatio": "756 / 328"
-      },
       {
         "type": "steps",
         "items": [
@@ -499,6 +510,12 @@ export const releaseEngineering: ResourceDetail = {
         ]
       },
       {
+        "type": "image",
+        "src": "/resources/blogs/why-release-engineering-matters/mobile-app-testing-lab.webp",
+        "alt": "An engineer runs an automation workflow beside four mounted phones showing different app screens and a compact rack with two test boards.",
+        "aspectRatio": "1944 / 809"
+      },
+      {
         "type": "text",
         "paragraphs": [
           "Start early where you can. Google's SRE guidance advises planning for release engineering at the beginning of a product, because retrofitting it later costs more."
@@ -514,6 +531,7 @@ export const releaseEngineering: ResourceDetail = {
   },
   {
     "type": "group",
+    "id": "article-section-15",
     "title": "Conclusion",
     "sections": [
       {
