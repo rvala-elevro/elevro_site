@@ -2554,17 +2554,17 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lab.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/local-ml-and-generative-ai-test-orchestration.webp",
     heroImageAlt:
-      "An engineer reviews test priorities on a laptop connected to an embedded board beside a phone and a Wi-Fi access point.",
+      "A laptop shows local ML test ranking, generative AI script proposals and TestRail controls beside an embedded board, a phone and a Wi-Fi access point.",
     heroImageAspectRatio: "16 / 9",
     heroImageCaption:
-      "In this illustration, an engineer reviews the tests AI recommends for a Wi-Fi firmware change before running them on the device and mobile app.",
+      "In this illustration, a local model ranks tests for each commit. Generative AI uses the automation framework and manual test cases to draft scripts for engineers to review.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lab.webp",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/local-ml-and-generative-ai-test-orchestration.webp",
       width: 1664,
       height: 936,
-      alt: "A laptop displays the AI test orchestration workflow beside a development board, smartphone and Wi-Fi access point.",
+      alt: "A connected-device test bench showing how local ML prioritizes regression tests and generative AI drafts test scripts for review.",
     },
 
     faqs: [
