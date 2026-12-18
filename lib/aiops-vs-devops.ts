@@ -75,15 +75,15 @@ export const aiOpsVsDevOps: ResourceDetail = {
     "continuous-testing-in-devops",
     "building-cicd-quality-gates-for-embedded-sdks"
   ],
-  "heroImage": "/resources/blogs/aiops-vs-devops/aiops-vs-devops-delivery-and-operations.webp",
-  "heroImageAlt": "A release pipeline feeds cloud services behind a web and mobile product. Production telemetry converges into an incident and feeds back into the next release.",
-  "heroImageCaption": "DevOps delivers changes to the product. AIOps helps teams understand what those changes do in production.",
+  "heroImage": "/resources/blogs/aiops-vs-devops/aiops-vs-devops-release-feedback.webp",
+  "heroImageAlt": "A monitor shows a feedback loop from DevOps deployment through AIOps incident response to a new regression test.",
+  "heroImageCaption": "In this illustration, AIOps links production alerts to a deployment. Engineers investigate the cause and add a regression test to the next DevOps build.",
   "heroImageAspectRatio": "16 / 9",
   "socialImage": {
-    "url": "/resources/blogs/aiops-vs-devops/aiops-vs-devops-social-1200x630.jpg",
+    "url": "/resources/blogs/aiops-vs-devops/aiops-vs-devops-release-feedback-1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "AIOps vs DevOps comparison for modern engineering teams"
+    "alt": "A monitor shows a feedback loop from DevOps deployment through AIOps incident response to a new regression test."
   },
   "faqs": faqs,
   "sections": [
