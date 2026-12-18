@@ -2554,18 +2554,17 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-selection-wifi-recovery.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-development-lifecycle.webp",
     heroImageAlt:
-      "A monitor shows an AI test plan above two embedded boards, a wireless access point and a phone reconnecting to Wi-Fi.",
+      "AI helps teams find requirements gaps, map architectural dependencies, review code, prioritize tests, assess release risk and detect anomalies in production.",
     heroImageAspectRatio: "16 / 9",
     heroImageCaption:
-      "In this illustration, a change to Wi-Fi reconnection logic prompts AI to suggest tests for network recovery, stale app state, duplicate events and cloud sync.",
-    thumbnailImageFit: "contain",
+      "This illustration shows how AI supports the product lifecycle. Issues detected in production can guide the next round of requirements and regression tests.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-selection-wifi-recovery.webp",
-      width: 1664,
-      height: 936,
-      alt: "AI test selection for a Wi-Fi firmware change across the device, mobile app, API and cloud.",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-development-lifecycle.webp",
+      width: 1920,
+      height: 1080,
+      alt: "AI at the center of six product lifecycle stages, from requirements and architecture through development, testing, release and operations.",
     },
 
     faqs: [
