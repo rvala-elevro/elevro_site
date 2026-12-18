@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 416" width="600" height="416" fill="none">
+  <title>Connected product circuit board</title>
+  <defs>
+    <linearGradient id="mask" x2="1" y2="1">
+      <stop stop-color="#795375"/><stop offset=".5" stop-color="#50274e"/><stop offset="1" stop-color="#321c43"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".9" y2=".4">
+      <stop stop-color="#bcb4c2"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#c9c3d4"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#371331" stop-opacity=".22"/><stop offset="1" stop-color="#371331" stop-opacity="0"/>
+    </radialGradient>
+    <rect id="pcb" width="340" height="230" rx="18"/>
+    <g id="mount">
+      <circle r="11" fill="#ebbd82"/><circle r="7" fill="#301836"/><ellipse cy="2" rx="6.4" ry="4.5" fill="#ede3ed"/>
+    </g>
+    <g id="pads" fill="#ffd08b">
+      <circle r="4.3"/><circle cx="13" r="4.3"/><circle cx="26" r="4.3"/><circle cx="39" r="4.3"/><circle cx="52" r="4.3"/><circle cx="65" r="4.3"/>
+    </g>
+    <g id="pins" stroke="#d4c4ce" stroke-width="3.2">
+      <path d="M-33-47v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11m6-11v11"/>
+    </g>
+    <g id="package">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+      <rect x="-39" y="-39" width="78" height="78" rx="4" fill="#130f22"/>
+      <path d="M-48 29v-72l9 9v72z" fill="#3b344b"/>
+      <rect x="-48" y="-48" width="78" height="78" rx="4" fill="#282338" stroke="#92839c" stroke-width="1.5"/>
+      <circle cx="-38" cy="-38" r="3.5" fill="#b9a6bc"/>
+    </g>
+    <g id="smd">
+      <rect width="19" height="9" rx="1" fill="#231632"/>
+      <rect x="-3" y="-3" width="19" height="9" rx="1" fill="url(#metal)"/>
+      <rect x="1" y="-3" width="11" height="9" fill="#b08e7b"/>
+    </g>
+    <g id="bank">
+      <use href="#smd"/><use href="#smd" y="14"/><use href="#smd" y="28"/>
+    </g>
+    <g id="via">
+      <circle r="2.8" fill="#c79f80"/><circle r="1.5" fill="#281934"/>
+    </g>
+    <g id="vias">
+      <use href="#via"/><use href="#via" x="10"/><use href="#via" x="20"/><use href="#via" x="30"/>
+    </g>
+  </defs>
+  <ellipse cx="291" cy="275" rx="287" ry="93" fill="url(#shadow)" transform="rotate(9 291 275)"/>
+  <g transform="matrix(.98 .45 -.83 .54 224 64)">
+    <use href="#pcb" x="12" y="14" fill="#271533"/>
+    <use href="#pcb" x="9" y="10" fill="#bd928a"/>
+    <use href="#pcb" x="8" y="9" fill="#381e42"/>
+    <use href="#pcb" x="4" y="5" fill="#966d82"/>
+    <use href="#pcb" fill="url(#mask)" stroke="#93728f" stroke-width="2"/>
+    <g stroke="#ba91b1" stroke-opacity=".72" stroke-width="1.65" stroke-linejoin="round">
+      <path d="M81 86V51l12-12h48l14 14v25M87 82V55l10-10h41l11 11v21M94 94V58l7-7h33l9 9v15"/>
+      <path d="M88 124v24l18 18h26l11-11v-12M95 124v21l15 15h18l9-9v-10M102 128v14l11 11h14"/>
+      <path d="M111 91h26m-26 6h26m-26 6h26m-26 6h26m-26 6h26m-26 6h26m-26 6h26"/>
+      <path d="M161 76V49l-17-17H90L77 19H40M167 77V45l-19-19H99l-14-14H40M173 69V40l-19-20h-35"/>
+      <path d="M179 74V43l23-23h48M185 77V46l20-20h42M191 77V49l17-17h36"/>
+      <path d="M213 86h17l22-22h33M211 92h23l22-22h22M210 98h28l22-22h20"/>
+      <path d="M210 108h52l17-17h36M211 114h55l17-17h33M211 120h59l17-17h30M204 126h75l16-16h22"/>
+      <path d="M210 132h15l20 20h49l14-14h21M208 138h14l20 20h53l15-15h18M198 144h20l20 20h61"/>
+      <path d="M170 146v20l-16 16v16m-52 0v-16l-29-29v-24M196 150v20l24 24h84M190 150v25l25 25h84M184 150v30l26 26h69"/>
+      <path d="M115 201v-17l-36-36v-18M128 201v-23h15l15-15v-16M141 201v-13l23-23v-19M167 201v-20l9-9v-19"/>
+    </g>
+    <g stroke="#e3b8ce" stroke-width="1.5" opacity=".8">
+      <path d="M48 65h74v80H48zM118 59h102v101h-18M222 134h103v48H222z"/>
+      <rect x="93" y="190" width="84" height="30" rx="4"/>
+    </g>
+    <use href="#mount" x="19" y="19"/><use href="#mount" x="321" y="19"/>
+    <use href="#mount" x="19" y="211"/><use href="#mount" x="321" y="211"/>
+    <!-- Edge antenna and radio -->
+    <path d="M61 105H15V92h23V79H15V66h23V53H15V40h21" stroke="#ffcf88" stroke-width="5.5" stroke-linejoin="round"/>
+    <use href="#package" transform="translate(86 105) scale(.59)"/>
+    <use href="#bank" x="48" y="37" transform="rotate(-90 48 37)"/>
+    <use href="#vias" x="13" y="125"/><use href="#vias" x="13" y="136"/>
+    <use href="#bank" x="32" y="157"/><use href="#bank" x="55" y="157"/>
+    <use href="#vias" x="44" y="208"/>
+    <!-- Controller, test pads and passives -->
+    <use href="#package" x="170" y="110"/>
+    <path d="M140 121V88h36M189 88v33h-36" stroke="#948098" stroke-width="1.4"/>
+    <use href="#pads" x="102" y="199"/><use href="#pads" x="102" y="211"/>
+    <use href="#vias" x="205" y="11"/><use href="#vias" x="251" y="216"/>
+    <use href="#smd" x="223" y="71"/><use href="#smd" x="223" y="86"/>
+    <use href="#bank" transform="translate(224 179) rotate(-90)"/>
+    <use href="#bank" transform="translate(270 179) rotate(-90)"/>
+    <!-- Power stage -->
+    <use href="#package" transform="translate(276 64) scale(.52)"/>
+    <use href="#bank" x="310" y="44"/>
+    <rect x="242" y="18" width="39" height="26" rx="4" fill="#75667f"/>
+    <rect x="234" y="9" width="39" height="26" rx="4" fill="url(#metal)" stroke="#fff"/>
+    <use href="#vias" x="297" y="120"/><use href="#vias" x="297" y="129"/>
+  </g>
+  <g stroke="#835974" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+    <path d="M181 117 131 67H34M299 188V86l42-42h117M442 214l69 69v40h65M190 236v58l-44 44H32"/>
+    <g fill="#fff" stroke-width="2.5">
+      <circle cx="181" cy="117" r="5"/><circle cx="299" cy="188" r="5"/>
+      <circle cx="442" cy="214" r="5"/><circle cx="190" cy="236" r="5"/>
+    </g>
+  </g>
+  <g fill="#492246" font-family="system-ui,sans-serif" font-size="19" font-weight="600">
+    <text x="34" y="55">Antenna</text><text x="344" y="33">Processor</text>
+    <text x="578" y="350" text-anchor="end">Power supply</text><text x="32" y="366">Test points</text>
+  </g>
+</svg>

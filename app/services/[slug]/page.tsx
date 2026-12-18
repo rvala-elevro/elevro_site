@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import HardwareEngineering from "@/components/HardwareEngineering";
 import ContentDetails from "@/components/ContentDetails";
 import { SectionLink } from "@/components/SectionNavigation";
 import ServiceRoadmap from "@/components/ServiceRoadmap";
@@ -112,11 +113,6 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const detail = serviceDetails[service.slug];
-  const roadmap = serviceRoadmaps[service.slug];
-  const hasPipelineHeading = service.slug === serviceLinks.cloud.slug || service.slug === serviceLinks.delivery.slug;
-  const pairedService = service.slug === serviceLinks.embedded.slug ? serviceLinks.hardware
-    : service.slug === serviceLinks.hardware.slug ? serviceLinks.embedded : undefined;
-  const showAutomation = service.slug === serviceLinks.quality.slug;
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -133,6 +129,20 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
       />
+      {service.slug === serviceLinks.hardware.slug ? <HardwareEngineering /> : <ServiceOverview service={service} />}
+    </main>
+  );
+}
+
+function ServiceOverview({ service }: { service: (typeof serviceLinks)[keyof typeof serviceLinks] }) {
+  const detail = serviceDetails[service.slug];
+  const roadmap = serviceRoadmaps[service.slug];
+  const hasPipelineHeading = service.slug === serviceLinks.cloud.slug || service.slug === serviceLinks.delivery.slug;
+  const pairedService = service.slug === serviceLinks.embedded.slug ? serviceLinks.hardware : undefined;
+  const showAutomation = service.slug === serviceLinks.quality.slug;
+
+  return (
+    <>
       <section className="hero-soft-bg border-b border-primary/10 px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pb-12 lg:pt-32">
         <div className="mx-auto max-w-7xl">
           <SectionLink href="/services" sectionId="core-services" className="inline-flex items-center gap-2 py-1 text-sm font-semibold text-secondary hover:underline">
@@ -172,6 +182,6 @@ export default async function ServiceDetailPage({
       {service.slug !== serviceLinks.strategy.slug && <TechnicalReference detail={detail} />}
       <RelatedCaseStudies serviceSlug={service.slug} />
       <PageCTA />
-    </main>
+    </>
   );
 }
