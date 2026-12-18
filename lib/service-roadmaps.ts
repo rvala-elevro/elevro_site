@@ -13,7 +13,7 @@ import { strategyStages } from "./strategy-roadmap";
 
 export const serviceRoadmaps: Record<ServiceSlug, EngineeringRoadmap> = {
   [serviceLinks.strategy.slug]: {
-    id: "strategy-roadmap", title: "From product idea to build plan",
+    id: "strategy-roadmap", title: "From Product Idea to Build Plan in Four Stages",
     stages: strategyStages.map(stage => ({ ...stage, diagram: { kind: "strategy", stage: stage.id } })),
   },
   [serviceLinks.hardware.slug]: {

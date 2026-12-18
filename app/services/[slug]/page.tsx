@@ -1,7 +1,9 @@
+import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import ProductStrategy from "@/components/ProductStrategy";
 import HardwareEngineering from "@/components/HardwareEngineering";
 import ContentDetails from "@/components/ContentDetails";
 import { SectionLink } from "@/components/SectionNavigation";
@@ -9,12 +11,17 @@ import ServiceRoadmap from "@/components/ServiceRoadmap";
 import ProductAutomation from "@/components/ProductAutomation";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { PageCTA } from "@/components/PageBlocks";
-import { automationSections, serviceLinks } from "@/lib/service-catalog";
+import { automationSections, serviceLinks, type ServiceSlug } from "@/lib/service-catalog";
 import { serviceDetails } from "@/lib/service-details";
 import { serviceRoadmaps } from "@/lib/service-roadmaps";
 import { seoPages, siteConfig } from "@/lib/site-config";
 
 export const dynamicParams = false;
+
+const servicePages: Partial<Record<ServiceSlug, ComponentType>> = {
+  [serviceLinks.strategy.slug]: ProductStrategy,
+  [serviceLinks.hardware.slug]: HardwareEngineering,
+};
 
 export function generateStaticParams() {
   return Object.values(serviceLinks).map(({ slug }) => ({ slug }));
@@ -113,6 +120,7 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const detail = serviceDetails[service.slug];
+  const ServicePage = servicePages[service.slug];
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -129,7 +137,7 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
       />
-      {service.slug === serviceLinks.hardware.slug ? <HardwareEngineering /> : <ServiceOverview service={service} />}
+      {ServicePage ? <ServicePage /> : <ServiceOverview service={service} />}
     </main>
   );
 }
@@ -179,7 +187,7 @@ function ServiceOverview({ service }: { service: (typeof serviceLinks)[keyof typ
         legacyAnchor={hasPipelineHeading ? "capabilities-heading" : undefined}
       />
       {showAutomation && <ProductAutomation />}
-      {service.slug !== serviceLinks.strategy.slug && <TechnicalReference detail={detail} />}
+      <TechnicalReference detail={detail} />
       <RelatedCaseStudies serviceSlug={service.slug} />
       <PageCTA />
     </>
