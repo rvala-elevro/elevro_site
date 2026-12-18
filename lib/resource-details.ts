@@ -2554,6 +2554,20 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-selection-wifi-recovery.webp",
+    heroImageAlt:
+      "A monitor shows an AI test plan above two embedded boards, a wireless access point and a phone reconnecting to Wi-Fi.",
+    heroImageAspectRatio: "16 / 9",
+    heroImageCaption:
+      "In this illustration, a change to Wi-Fi reconnection logic prompts AI to suggest tests for network recovery, stale app state, duplicate events and cloud sync.",
+    thumbnailImageFit: "contain",
+    socialImage: {
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-selection-wifi-recovery.webp",
+      width: 1664,
+      height: 936,
+      alt: "AI test selection for a Wi-Fi firmware change across the device, mobile app, API and cloud.",
+    },
+
     faqs: [
       {
         question: "Is AI based testing a replacement for test automation?",
