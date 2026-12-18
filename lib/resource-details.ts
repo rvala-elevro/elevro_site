@@ -2080,6 +2080,20 @@ export const resourceDetails: ResourceDetail[] = [
     // ~4,300 words in the supplied document.
     readTime: "20 min read",
 
+    heroImage: "/resources/blogs/protocol-automation-connected-devices/protocol-automation-test-bench.webp",
+    heroImageAlt:
+      "A phone running a climate app beside a controller board, temperature sensor, logic analyzer and wireless gateway. The monitor shows a gap in Wi-Fi and MQTT activity.",
+    heroImageAspectRatio: "16 / 9",
+    heroImageCaption:
+      "In this illustrated recovery test, the bench monitors the controller over UART and the sensor over I²C while Wi-Fi and MQTT reconnect.",
+    thumbnailImageFit: "contain",
+    socialImage: {
+      url: "/resources/blogs/protocol-automation-connected-devices/protocol-automation-test-bench.webp",
+      width: 1664,
+      height: 936,
+      alt: "Protocol automation test bench with a climate app, controller, sensor and gateway beneath an MQTT, Wi-Fi, UART and I²C timeline.",
+    },
+
     faqs: [
       {
         question: "Is a successful connection enough to pass a protocol test?",
