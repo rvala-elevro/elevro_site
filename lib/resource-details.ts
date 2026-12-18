@@ -2554,17 +2554,17 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-and-automation.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lab.webp",
     heroImageAlt:
-      "A central brain icon links requirements analysis, test case generation, the automation framework, CI build validation, change impact, defect prediction, test prioritization, automated execution, failure triage and release review.",
+      "An engineer reviews test priorities on a laptop connected to an embedded board beside a phone and a Wi-Fi access point.",
     heroImageAspectRatio: "16 / 9",
     heroImageCaption:
-      "In this illustration, AI uses code changes and past failures to estimate defect risk and prioritize tests for each CI build. The automation framework runs approved tests and collects evidence for release review.",
+      "In this illustration, an engineer reviews the tests AI recommends for a Wi-Fi firmware change before running them on the device and mobile app.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-and-automation.webp",
-      width: 1920,
-      height: 1080,
-      alt: "AI test orchestration across the product testing lifecycle, including test case generation, CI builds, defect prediction, test prioritization and automated execution.",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lab.webp",
+      width: 1664,
+      height: 936,
+      alt: "A laptop displays the AI test orchestration workflow beside a development board, smartphone and Wi-Fi access point.",
     },
 
     faqs: [
