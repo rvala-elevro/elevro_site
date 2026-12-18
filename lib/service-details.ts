@@ -23,6 +23,7 @@ import {
   Smartphone,
   Workflow,
 } from "lucide-react";
+import { hardwareDetail } from "@/lib/hardware-engineering";
 import { strategyStages } from "@/lib/strategy-roadmap";
 import { serviceLinks, type ServiceSlug } from "@/lib/service-catalog";
 
@@ -100,41 +101,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     outcomes: ["Consistent user journeys", "Reusable, documented APIs", "Maintainable application architecture", "Products designed to scale"],
     tools: ["Figma", "JavaScript", "TypeScript", "React", "Next.js", "iOS", "Android", "REST APIs", "MySQL"],
   },
-  [serviceLinks.hardware.slug]: {
-    icon: CircuitBoard,
-    short: "Take a physical product from system requirements to a working board and a repeatable production test.",
-    hero: "Define how power, electronics, mechanics and firmware fit together. We select components, bring up prototype boards and verify physical interfaces before manufacturing.",
-    highlights: ["PCB & electronics", "System integration", "Manufacturing readiness"],
-    capabilities: [
-      {
-        icon: Layers3,
-        title: "System Architecture & Component Selection",
-        text: "Map the power budget, signal paths, sensors and wireless interfaces. Evaluate parts against size, availability, cost and operating constraints.",
-      },
-      {
-        icon: CircuitBoard,
-        title: "PCB Design & Board Bring-Up",
-        text: "Develop schematics, PCB layouts and prototypes. Check power rails, clocking and peripheral interfaces on the bench.",
-      },
-      {
-        icon: Radio,
-        title: "Mechanical, Wireless & Audio Integration",
-        text: "Coordinate enclosure fit, antenna placement and audio signal paths. Verify the assembled system under its intended operating conditions.",
-      },
-      {
-        icon: Factory,
-        title: "Production & Test Readiness",
-        text: [
-          { text: "Define fixtures and test points for programming and end-of-line checks. Coordinate board diagnostics and provisioning with " },
-          { text: "Device Software Engineering", href: serviceLinks.embedded.href },
-          { text: "." },
-        ],
-      },
-    ],
-    deliverables: ["System block diagram and BOM", "Schematics and PCB layout", "Working board and bring-up notes", "Assembly and production test plan"],
-    outcomes: ["Verified hardware interfaces", "Power and form-factor trade-offs understood", "Repeatable production checks"],
-    tools: ["ECAD schematics", "PCB layout", "Oscilloscopes", "Logic analyzers", "Bench fixtures"],
-  },
+  [serviceLinks.hardware.slug]: hardwareDetail,
   [serviceLinks.embedded.slug]: {
     icon: Cpu,
     short: "Build the firmware, drivers and connectivity that make a device work in the field.",
