@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import AboutOverviewContent from "@/components/AboutOverview";
 import { CompanyStory } from "@/components/CompanyCulture";
+import Leadership from "@/components/Leadership";
 import ProductLifecycle from "@/components/ProductLifecycle";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
-import { founderProfile } from "@/lib/founder-profile";
+import { leaders } from "@/lib/leadership";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -33,29 +34,31 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function AboutPage() {
-  const founderSchema = {
+export default function AboutPage() {
+  const leadershipSchema = leaders.map(({ id, name, role, bio, background, linkedin }) => ({
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${siteConfig.url}/about-us#founder`,
-    name: founderProfile.name,
-    jobTitle: founderProfile.role,
-    description: founderProfile.bio,
-    url: `${siteConfig.url}/about-us#founder`,
-    sameAs: [founderProfile.linkedin],
+    "@id": `${siteConfig.url}/about-us#${id}`,
+    name,
+    jobTitle: role,
+    description: `${bio} ${background}`,
+    url: `${siteConfig.url}/about-us#${id}`,
+    sameAs: [linkedin],
     worksFor: {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
     },
-  };
+  }));
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(leadershipSchema).replace(/</g, "\\u003c") }}
       />
       <AboutOverviewContent
+        leadership={<Leadership />}
         story={<CompanyStory />}
         offerings={<ServiceOfferingGrid />}
         lifecycle={<ProductLifecycle showNumbers={false} />}

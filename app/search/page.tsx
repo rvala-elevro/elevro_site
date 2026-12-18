@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteSearch from "@/components/SiteSearch";
 import { industries } from "@/lib/elevro-data";
+import { leaders } from "@/lib/leadership";
 import { resourceDetails } from "@/lib/resource-details";
 import { automationSections, serviceLinks, serviceOfferings } from "@/lib/service-catalog";
 import { reusableAccelerators } from "@/lib/resource-navigation";
@@ -22,7 +23,13 @@ const entries: SearchEntry[] = [
   { title: "Services", href: "/services", category: "Engineering", keywords: "end-to-end product engineering service catalog" },
   { title: "Product engineering lifecycle", href: "/services", sectionId: "lifecycle", category: "Engineering", keywords: "roadmap discovery design development validation launch release scale" },
   { title: "Industries", href: "/industries", category: "Engineering", keywords: "industries we serve" },
-  { title: "About Elevro", href: "/about-us", category: "Company", keywords: "team company founder Rahul Vala" },
+  { title: "About Elevro", href: "/about-us", category: "Company", keywords: "team company" },
+  ...leaders.map(({ id, name, role, focus }) => ({
+    title: `${name} · ${role}`,
+    href: `/about-us#${id}`,
+    category: "Company",
+    keywords: `Elevro leadership ${id} ${focus}`,
+  })),
   { title: "Company story and values", href: "/about-us#company-story", category: "Company", keywords: "culture ownership partnership people growth learning teamwork" },
   { title: "Why work with Elevro", href: "/careers#why-work-with-elevro", category: "Careers", keywords: "culture careers work teams values" },
   { title: "Careers", href: "/careers", category: "Company", keywords: "jobs hiring open positions openings roles apply Keka" },
