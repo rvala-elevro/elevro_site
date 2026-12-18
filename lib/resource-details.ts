@@ -2554,17 +2554,18 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-prioritized-wifi-recovery-test.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-testing-lifecycle.webp",
     heroImageAlt:
-      "A robotic probe taps Reconnect on a phone beside a circuit board and a display showing Wi-Fi recovery as the AI test priority.",
+      "A lab display connects AI test orchestration to test generation, defect prediction, prioritization, automation and reporting.",
     heroImageAspectRatio: "16 / 9",
+    thumbnailImageFit: "contain",
     heroImageCaption:
-      "In this illustration, a local AI model prioritizes Wi-Fi recovery after a firmware change. The test checks whether the app and cloud agree on the device’s connection status.",
+      "In this illustration, generative AI drafts test cases and a local model predicts defect risk to prioritize them. The automation framework runs approved tests and reports results by build.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-prioritized-wifi-recovery-test.webp",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-testing-lifecycle.webp",
       width: 1664,
       height: 936,
-      alt: "A robotic probe taps Reconnect on a phone beside a circuit board and a display showing Wi-Fi recovery as the AI test priority.",
+      alt: "A lab display connects AI test orchestration to test generation, defect prediction, prioritization, automation and reporting.",
     },
 
     faqs: [
