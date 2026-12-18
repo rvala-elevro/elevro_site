@@ -15,8 +15,8 @@ export default function Leadership() {
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-relaxed">
-            Rahul leads product architecture and Santosh oversees delivery. Together, they help you
-            assess how design decisions affect product reliability, cost and your launch date.
+            With <strong className="font-semibold text-primary">35+ years of combined engineering experience</strong>,
+            Rahul and Santosh help you assess how design choices affect reliability, cost and time to market.
           </p>
         </header>
 
