@@ -2554,17 +2554,17 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/local-ml-and-generative-ai-test-orchestration.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-prioritized-wifi-recovery-test.webp",
     heroImageAlt:
-      "A laptop shows local ML test ranking, generative AI script proposals and TestRail controls beside an embedded board, a phone and a Wi-Fi access point.",
+      "A robotic probe taps Reconnect on a phone beside a circuit board and a display showing Wi-Fi recovery as the AI test priority.",
     heroImageAspectRatio: "16 / 9",
     heroImageCaption:
-      "In this illustration, a local model ranks tests for each commit. Generative AI uses the automation framework and manual test cases to draft scripts for engineers to review.",
+      "In this illustration, a local AI model prioritizes Wi-Fi recovery after a firmware change. The test checks whether the app and cloud agree on the device’s connection status.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/local-ml-and-generative-ai-test-orchestration.webp",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-prioritized-wifi-recovery-test.webp",
       width: 1664,
       height: 936,
-      alt: "A connected-device test bench showing how local ML prioritizes regression tests and generative AI drafts test scripts for review.",
+      alt: "A robotic probe taps Reconnect on a phone beside a circuit board and a display showing Wi-Fi recovery as the AI test priority.",
     },
 
     faqs: [
