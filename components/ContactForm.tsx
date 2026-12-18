@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Loader2 } from "lucide-react";
 
@@ -26,7 +26,8 @@ const initialForm: FormState = {
   subject: "",
 };
 
-export default function ContactForm() {
+export default function ContactForm({ presetSubject }: { presetSubject?: string }) {
+  const messageId = useId();
   const [form, setForm] = useState<FormState>(initialForm);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{
@@ -62,7 +63,7 @@ export default function ContactForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify(presetSubject ? { ...form, subject: presetSubject } : form),
       });
 
       const data = await response.json();
@@ -92,6 +93,7 @@ export default function ContactForm() {
 
   return (
     <motion.form
+      method="post"
       onSubmit={handleSubmit}
       initial={false}
       whileInView={{ opacity: 1, y: 0 }}
@@ -129,39 +131,48 @@ export default function ContactForm() {
         required
       />
 
-      <Field
-        label="Phone"
-        name="phone"
-        value={form.phone}
-        onChange={updateField}
-        placeholder="+91..."
-      />
+      {!presetSubject && (
+        <>
+          <Field
+            label="Phone"
+            name="phone"
+            value={form.phone}
+            onChange={updateField}
+            placeholder="+91..."
+          />
 
-      <Field
-        label="Company"
-        name="company"
-        value={form.company}
-        onChange={updateField}
-        placeholder="Company name"
-      />
-      <Field
-        label="Subject"
-        name="subject"
-        value={form.subject}
-        onChange={updateField}
-        placeholder="What is your inquiry about?"
-      />
+          <Field
+            label="Company"
+            name="company"
+            value={form.company}
+            onChange={updateField}
+            placeholder="Company name"
+          />
+          <Field
+            label="Subject"
+            name="subject"
+            value={form.subject}
+            onChange={updateField}
+            placeholder="What is your inquiry about?"
+          />
+        </>
+      )}
+
       <div>
-        <label className="mb-2 block text-sm font-medium text-body">
+        <label htmlFor={messageId} className="mb-2 block text-sm font-medium text-body">
           Message
         </label>
 
         <textarea
+          id={messageId}
           name="message"
           value={form.message}
           onChange={updateField}
-          rows={6}
-          placeholder="Tell us what you want to build, your current stage and where you need engineering support."
+          rows={presetSubject ? 3 : 6}
+          minLength={10}
+          placeholder={presetSubject
+            ? "What are you building, and which decision do you need help with?"
+            : "Tell us what you want to build, your current stage and where you need engineering support."}
           required
           className="w-full resize-none rounded-xl border border-primary/15 bg-white px-3 py-3 text-body outline-none transition placeholder:text-muted focus:border-secondary"
         />
@@ -169,6 +180,7 @@ export default function ContactForm() {
 
       {status ? (
         <div
+          role={status.type === "error" ? "alert" : "status"}
           className={`mt-5 rounded-2xl border px-4 py-3 text-sm ${
             status.type === "success"
               ? "border-green-400/30 bg-green-400/10 text-green-800"
@@ -184,7 +196,7 @@ export default function ContactForm() {
         disabled={loading}
         whileHover={!loading ? { scale: 1.02 } : undefined}
         whileTap={!loading ? { scale: 0.98 } : undefined}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary py-3 text-sm font-semibold text-on-brand shadow-soft"
+        className={`${presetSubject ? "" : "mt-6"} inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary py-3 text-sm font-semibold text-on-brand shadow-soft`}
       >
         {loading ? (
           <>
@@ -201,6 +213,13 @@ export default function ContactForm() {
     </motion.form>
   );
 }
+
+const autofill: Partial<Record<keyof FormState, string>> = {
+  name: "name",
+  email: "email",
+  company: "organization",
+  phone: "tel",
+};
 
 function Field({
   label,
@@ -219,14 +238,18 @@ function Field({
   type?: string;
   required?: boolean;
 }) {
+  const inputId = useId();
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-body">
+      <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-body">
         {label}
       </label>
 
       <input
+        id={inputId}
         name={name}
+        autoComplete={autofill[name]}
+        minLength={name === "name" ? 2 : undefined}
         value={value}
         onChange={onChange}
         placeholder={placeholder}

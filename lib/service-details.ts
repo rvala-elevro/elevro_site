@@ -24,6 +24,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { hardwareDetail } from "@/lib/hardware-engineering";
+import { strategyServices, deliverables } from "@/lib/product-strategy";
 import { strategyStages } from "@/lib/strategy-roadmap";
 import { serviceLinks, type ServiceSlug } from "@/lib/service-catalog";
 
@@ -48,11 +49,11 @@ type ServiceDetail = {
 export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   [serviceLinks.strategy.slug]: {
     icon: Compass,
-    short: "Turn a product idea into a defined roadmap, a viable architecture and a plan to build it.",
-    hero: "Clarify user needs, define the first release and test the riskiest assumptions before committing to development. Elevro’s architects turn those decisions into requirements, prototypes and a delivery plan your team can act on.",
+    short: "Define your first release, test the riskiest assumption and give your hardware, software and cloud teams one build plan.",
+    hero: "Elevro’s IoT consulting services help product and engineering teams turn a user need into a minimum viable product (MVP), a system architecture and a roadmap for delivery.",
     highlights: ["Discovery", "System design", "Proof of concept"],
-    capabilities: strategyStages.map(({ icon, label, scope }) => ({ icon, title: label, text: scope.join(" ") })),
-    deliverables: ["Product requirements and MVP roadmap", "Clickable UX prototype", "System architecture and interface definitions", "Feasibility evidence and release plan"],
+    capabilities: strategyServices,
+    deliverables: deliverables.map(([name]) => name),
     outcomes: strategyStages.map(({ outcome }) => outcome),
     tools: strategyStages.flatMap(({ tools }) => [...tools]),
   },

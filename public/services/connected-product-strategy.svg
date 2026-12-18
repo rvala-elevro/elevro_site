@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 416" width="600" height="416" fill="none" font-family="system-ui, sans-serif">
+  <title>Thermostat, web dashboard and mobile control linked by a cloud API</title>
+  <defs>
+    <linearGradient id="plum" x2=".9" y2=".6">
+      <stop stop-color="#382043"/><stop offset="1" stop-color="#793b59"/>
+    </linearGradient>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#b9688a" stop-opacity=".36"/><stop offset="1" stop-color="#ebc6d8" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".8" y2=".75">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#e8e1e9"/><stop offset=".7" stop-color="#c1b4c7"/><stop offset="1" stop-color="#f3ebf1"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#41243e" stop-opacity=".22"/><stop offset="1" stop-color="#41243e" stop-opacity="0"/>
+    </radialGradient>
+    <path id="signal" d="M-11-4q11-10 22 0m-18 4q7-6 14 0M-2 4q2-2 4 0" stroke-width="2.5" stroke-linecap="round"/>
+    <path id="curve" d="M97 232c22 1 28-26 47-26s30 16 51 6 28-43 51-42 27 17 47 15 32-32 49-32 25 11 37 6"/>
+  </defs>
+  <ellipse cx="299" cy="354" rx="291" ry="42" fill="url(#shade)"/>
+  <g stroke="#995a80" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round">
+    <path d="M308 73V51q0-14 14-14h115M505 86v46M176 333h228"/>
+  </g>
+  <g stroke="#773f60" stroke-width="2" fill="#fff">
+    <circle cx="308" cy="66" r="5"/><circle cx="505" cy="118" r="5"/>
+    <circle cx="283" cy="333" r="5"/><circle cx="370" cy="333" r="5"/>
+  </g>
+  <!-- Web dashboard -->
+  <rect x="60" y="77" width="393" height="233" rx="19" fill="#e9dfe8"/>
+  <rect x="55" y="68" width="393" height="234" rx="17" fill="#fff" stroke="#d0bdce" stroke-width="2"/>
+  <path d="M55 85q0-17 17-17h359q17 0 17 17v23H55Z" fill="url(#plum)"/>
+  <g fill="#f8e5ed">
+    <circle cx="78" cy="88" r="4"/><circle cx="92" cy="88" r="4" opacity=".65"/><circle cx="106" cy="88" r="4" opacity=".45"/>
+  </g>
+  <path d="M401 83h24m-24 6h24m-24 6h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <text x="86" y="144" fill="#351b40" font-size="20" font-weight="650">Home climate</text>
+  <g stroke="#ede4ed" stroke-width="1.4">
+    <path d="M91 162h300m-300 31h300m-300 31h300m-300 31h300M97 162v93m48-93v93m48-93v93m48-93v93m48-93v93m48-93v93m48-93v93"/>
+  </g>
+  <path d="M97 232c22 1 28-26 47-26s30 16 51 6 28-43 51-42 27 17 47 15 32-32 49-32 25 11 37 6v96H97Z" fill="url(#fill)"/>
+  <use href="#curve" stroke="#873e66" stroke-width="4" stroke-linecap="round"/>
+  <path d="M97 192h287" stroke="#43817b" stroke-width="2" stroke-dasharray="6 5"/>
+  <g fill="#873e66" stroke="#fff" stroke-width="2.5">
+    <circle cx="144" cy="206" r="5"/><circle cx="246" cy="170" r="5"/><circle cx="342" cy="153" r="5"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="5">
+    <path d="M216 277h21" stroke="#873e66"/><path d="M300 277h21" stroke="#43817b"/>
+    <path d="M248 277h32m52 0h32" stroke="#dacedc"/>
+  </g>
+  <!-- Cloud API -->
+  <path d="M438 85a29 29 0 0 1-2-58 42 42 0 0 1 76 9 25 25 0 1 1 2 49Z" fill="#e7dde6" transform="translate(1 5)"/>
+  <path d="M438 85a29 29 0 0 1-2-58 42 42 0 0 1 76 9 25 25 0 1 1 2 49Z" fill="#fff" stroke="#925777" stroke-width="2.4"/>
+  <text x="474" y="63" text-anchor="middle" fill="#67304e" font-size="24" font-weight="650">API</text>
+  <!-- Thermostat -->
+  <ellipse cx="114" cy="380" rx="111" ry="20" fill="url(#shade)"/>
+  <circle cx="115" cy="306" r="78" fill="url(#metal)" stroke="#ab9bae" stroke-width="2"/>
+  <circle cx="109" cy="302" r="78" fill="url(#metal)" stroke="white" stroke-width="2"/>
+  <circle cx="109" cy="302" r="68" fill="url(#plum)" stroke="#765373" stroke-width="2"/>
+  <circle cx="109" cy="302" r="59" stroke="#cfa7bd" stroke-width="4.5" stroke-dasharray="1 6"/>
+  <path d="M61 277a54 54 0 0 1 93-6" stroke="#ffca8c" stroke-width="4" stroke-linecap="round"/>
+  <text x="111" y="316" text-anchor="middle" fill="#fff" font-size="40" font-weight="550">22°</text>
+  <use href="#signal" x="109" y="336" stroke="#c6eee3"/>
+  <!-- Mobile set point -->
+  <rect x="394" y="114" width="180" height="282" rx="29" fill="#26172f"/>
+  <rect x="389" y="110" width="180" height="282" rx="29" fill="#432847" stroke="#80637d" stroke-width="1.5"/>
+  <rect x="396" y="117" width="166" height="268" rx="23" fill="#fff"/>
+  <path d="M456 123h46q0 9-9 9h-28q-9 0-9-9" fill="#432847"/>
+  <g text-anchor="middle">
+    <text x="479" y="163" font-size="18" font-weight="650" fill="#3e2348">Living room</text>
+    <circle cx="479" cy="241" r="54" fill="#faf7fa"/>
+    <path d="M438 277a55 55 0 1 1 82 0" stroke="#ece0e9" stroke-width="8" stroke-linecap="round"/>
+    <path d="M438 277a55 55 0 0 1 76-78" stroke="#914c70" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="514" cy="199" r="6" fill="#fff" stroke="#70334f" stroke-width="3"/>
+    <text x="482" y="250" font-size="36" font-weight="600" fill="#3e2348">22°</text>
+    <g fill="#f5edf3">
+      <circle cx="442" cy="308" r="17"/><circle cx="516" cy="308" r="17"/>
+    </g>
+    <path d="M435 308h14m60 0h14m-7-7v14" stroke="#70334f" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="416" y="339" width="126" height="28" rx="14" fill="#e4f3ed"/>
+    <circle cx="436" cy="353" r="4" fill="#307463"/>
+    <text x="486" y="358" fill="#255649" font-size="15" font-weight="600">Connected</text>
+  </g>
+</svg>

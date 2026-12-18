@@ -24,7 +24,7 @@ export const seoPages = {
     "product-strategy-architecture": {
       metaTitle: "Product Strategy & Software Architecture Services | Elevro",
       metaDescription:
-        "Define your product roadmap, MVP, UX design and system architecture with Elevro. Validate technical choices through prototyping and proofs of concept.",
+        "Plan your connected product with Elevro’s IoT consulting services. Scope the MVP, prototype the user experience and validate the device-to-cloud architecture.",
     },
 
     "digital-engineering": {
