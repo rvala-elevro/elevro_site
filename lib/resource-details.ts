@@ -2554,17 +2554,17 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lifecycle.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-and-automation.webp",
     heroImageAlt:
-      "A central brain icon connects AI test orchestration to requirements, change impact, test design, test execution, failure triage and release review.",
+      "A central brain icon links requirements analysis, test case generation, the automation framework, CI build validation, change impact, defect prediction, test prioritization, automated execution, failure triage and release review.",
     heroImageAspectRatio: "16 / 9",
     heroImageCaption:
-      "In this illustration, AI prioritizes tests based on what changed, coordinates approved runs and links failure traces so engineers can assess release risk.",
+      "In this illustration, AI uses code changes and past failures to estimate defect risk and prioritize tests for each CI build. The automation framework runs approved tests and collects evidence for release review.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lifecycle.webp",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-and-automation.webp",
       width: 1920,
       height: 1080,
-      alt: "AI orchestration across the product testing lifecycle, from finding coverage gaps to summarizing risk for release review.",
+      alt: "AI test orchestration across the product testing lifecycle, including test case generation, CI builds, defect prediction, test prioritization and automated execution.",
     },
 
     faqs: [
