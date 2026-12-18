@@ -138,6 +138,14 @@ export const resourceDetails: ResourceDetail[] = [
   {
     "type": "blogs",
     "slug": "continuous-testing-in-devops",
+    "author": {
+      "name": "Rahul Vala",
+      "role": "Founder & CEO, Elevro Solutions",
+      "url": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "linkedinUrl": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "bio": []
+    },
+
     "category": "DevOps & Quality Engineering",
     "title": "Continuous Testing in DevOps: A Practical Guide for Faster Releases",
     "excerpt": "A practical guide to integrating continuous testing into CI/CD pipelines, from automated validation and QAOps to quality gates, connected products, and AI-assisted testing.",
@@ -1777,6 +1785,14 @@ export const resourceDetails: ResourceDetail[] = [
     type: "blogs",
 
     slug: "building-cicd-quality-gates-for-embedded-sdks",
+    "author": {
+      "name": "Rahul Vala",
+      "role": "Founder & CEO, Elevro Solutions",
+      "url": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "linkedinUrl": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "bio": []
+    },
+
     heroImage: "/resources/blogs/embedded-sdk-quality-gates/hero.png",
     category: "Connected Device Quality Engineering",
 
@@ -2026,6 +2042,13 @@ export const resourceDetails: ResourceDetail[] = [
     type: "blogs",
 
     slug: "protocol-automation-for-connected-devices",
+    "author": {
+      "name": "Rahul Vala",
+      "role": "Founder & CEO, Elevro Solutions",
+      "url": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "linkedinUrl": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "bio": []
+    },
 
     category: "Connected Device Quality Engineering",
 
@@ -2498,6 +2521,13 @@ export const resourceDetails: ResourceDetail[] = [
     type: "blogs",
 
     slug: "ai-based-testing-for-modern-product-teams",
+    "author": {
+      "name": "Rahul Vala",
+      "role": "Founder & CEO, Elevro Solutions",
+      "url": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "linkedinUrl": "https://www.linkedin.com/in/rahul-vala-0352993b/",
+      "bio": []
+    },
 
     category: "AI & Quality Engineering",
 
