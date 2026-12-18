@@ -61,15 +61,15 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
     "building-cicd-quality-gates-for-embedded-sdks",
     "how-generative-ai-is-transforming-software-quality-assurance"
   ],
-  "heroImage": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-commit-to-production.webp",
-  "heroImageAlt": "A monitor shows a CI/CD pipeline from commit to deployment, with monitoring feedback returning to the next change.",
+  "heroImage": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-lifecycle.webp",
+  "heroImageAlt": "A monitor shows a CI/CD pipeline from commit through release and monitoring above a laptop, phone, embedded board and servers.",
   "heroImageAspectRatio": "16 / 9",
-  "heroImageCaption": "In this illustration, the pipeline builds, tests and scans each change. It signs the artifact before deployment, and production monitoring informs the next commit.",
+  "heroImageCaption": "This illustration follows a change through build, testing, security scans, signing and release. Monitoring feeds the next development cycle.",
   "socialImage": {
-    "url": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-commit-to-production-1200x630.jpg",
+    "url": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-lifecycle-1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "A monitor shows a CI/CD pipeline from commit to deployment, with monitoring feedback returning to the next change."
+    "alt": "A monitor shows a CI/CD pipeline from commit through release and monitoring above a laptop, phone, embedded board and servers."
   },
   "faqs": faqs,
   "sections": [
@@ -128,13 +128,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
       "sections": [
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-release-paths.webp",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-delivery-paths.webp",
           "mobileImage": {
-            "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-release-paths-mobile.webp",
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-delivery-paths-mobile.webp",
             "aspectRatio": "4 / 3"
           },
-          "alt": "A reviewed change can send a web bundle to a CDN, an app to a store, containers to a cluster, a migration to a database or firmware to devices.",
-          "caption": "A change triggers only the affected pipelines. Teams can release each component on its own schedule while keeping API and event contracts compatible.",
+          "alt": "A reviewed change branches into builds for web, mobile, desktop, cloud services, firmware and SDKs.",
+          "caption": "Each target needs its own checks and release package. A web build produces a bundle, a firmware build produces a binary, and an SDK build produces a versioned library.",
           "aspectRatio": "16 / 9"
         },
         {
@@ -209,13 +209,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-parallel-checks-timeline.webp",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-parallel-build-and-test-gates.webp",
               "mobileImage": {
-                "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-parallel-checks-timeline-mobile.webp",
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-parallel-build-and-test-gates-mobile.webp",
                 "aspectRatio": "4 / 3"
               },
-              "alt": "Web, mobile, API, database and infrastructure jobs take 3, 5, 4, 2 and 3 minutes respectively. They finish in 5 minutes in parallel or 17 in sequence.",
-              "caption": "With a runner for each job, the mobile build sets the earliest merge time. All five checks must pass. This example excludes queue and startup delays.",
+              "alt": "Unit tests, a build, static analysis, dependency checks and a secret scan take 17 minutes in sequence or 5 minutes in parallel.",
+              "caption": "In this example, five independent jobs start together. The five-minute build finishes last, and every check must pass before merge. Times exclude queue and startup delays.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -276,13 +276,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/signed-container-promotion.webp",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-signed-artifact-promotion.webp",
               "mobileImage": {
-                "src": "/resources/blogs/ci-cd-pipeline-best-practices/signed-container-promotion-mobile.webp",
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-signed-artifact-promotion-mobile.webp",
                 "aspectRatio": "4 / 3"
               },
-              "alt": "Development, staging and production use the same signed orders-api image digest with different runtime settings.",
-              "caption": "Promote the signed image by digest and supply each environment’s configuration at deployment. The shortened digest is illustrative.",
+              "alt": "The signed artifact keeps the same digest through development, staging and production while each environment supplies different settings.",
+              "caption": "Promote the same tested artifact through each environment. The matching digests identify the exact build, and the configuration stays separate.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -327,13 +327,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-rollout-and-rollback.webp",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-progressive-rollout.webp",
               "mobileImage": {
-                "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-rollout-and-rollback-mobile.webp",
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-progressive-rollout-mobile.webp",
                 "aspectRatio": "4 / 3"
               },
-              "alt": "The router sends 95% of requests to stable v1 and 5% to canary v2. Error rate and p95 latency guide the rollout.",
-              "caption": "Compare the canary’s error rate and 95th-percentile latency with the stable version. Increase canary traffic only while both stay within limits. Otherwise, return all traffic to v1.",
+              "alt": "A 5% canary group receives the new release while 95% remain on the stable version. Health checks determine whether to expand or pause.",
+              "caption": "A canary can cover a share of requests, users or devices. Compare error rates, latency or device health with the stable group before expanding the rollout.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -688,13 +688,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
         },
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/order-trace-and-worker-recovery.webp",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-release-traceability-and-recovery.webp",
           "mobileImage": {
-            "src": "/resources/blogs/ci-cd-pipeline-best-practices/order-trace-and-worker-recovery-mobile.webp",
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-release-traceability-and-recovery-mobile.webp",
             "aspectRatio": "4 / 3"
           },
-          "alt": "An order passes through the API, queue and worker to the database. The recovery steps cover retries, rollback and order completion.",
-          "caption": "When queue age rises, use the order trace to investigate worker retries. After restoring a healthy worker, verify that the queue drains and the orders complete.",
+          "alt": "A release record links the commit, build, tests and artifact to the target. An alert triggers a pause, rollback and recovery check.",
+          "caption": "Trace a health alert to the deployed build and its test reports. Pause the rollout, restore a known good version where supported, and verify recovery.",
           "aspectRatio": "16 / 9"
         }
       ]
