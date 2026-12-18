@@ -11,12 +11,12 @@ export default function Leadership() {
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Our leadership</p>
             <h2 id="leadership-heading" className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
-              The people behind our commitments
+              Accountability for quality and delivery
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-relaxed">
-            Santosh was Rahul’s first mentor. They went on to work side by side on engineering
-            projects and now lead Elevro together.
+            Rahul leads product architecture and Santosh oversees delivery. Together, they help you
+            assess how design decisions affect product reliability, cost and your launch date.
           </p>
         </header>
 
