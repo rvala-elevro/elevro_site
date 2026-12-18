@@ -2554,17 +2554,17 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-development-lifecycle.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lifecycle.webp",
     heroImageAlt:
-      "AI helps teams find requirements gaps, map architectural dependencies, review code, prioritize tests, assess release risk and detect anomalies in production.",
+      "A central brain icon connects AI test orchestration to requirements, change impact, test design, test execution, failure triage and release review.",
     heroImageAspectRatio: "16 / 9",
     heroImageCaption:
-      "This illustration shows how AI supports the product lifecycle. Issues detected in production can guide the next round of requirements and regression tests.",
+      "In this illustration, AI prioritizes tests based on what changed, coordinates approved runs and links failure traces so engineers can assess release risk.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-development-lifecycle.webp",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-lifecycle.webp",
       width: 1920,
       height: 1080,
-      alt: "AI at the center of six product lifecycle stages, from requirements and architecture through development, testing, release and operations.",
+      alt: "AI orchestration across the product testing lifecycle, from finding coverage gaps to summarizing risk for release review.",
     },
 
     faqs: [
