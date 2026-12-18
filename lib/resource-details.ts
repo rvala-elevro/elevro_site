@@ -2554,6 +2554,20 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-feedback-loop.webp",
+    heroImageAlt:
+      "AI test orchestration connects requirements analysis, test generation, CI builds, defect prediction, prioritization, the automation framework, execution, failure analysis and reporting in a loop.",
+    heroImageAspectRatio: "16 / 9",
+    thumbnailImageFit: "contain",
+    heroImageCaption:
+      "In this illustration, generative AI drafts tests and a local model ranks them by defect risk for each CI build. After the framework runs approved tests, engineers use failure reports to refine requirements and test coverage.",
+    socialImage: {
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-feedback-loop.webp",
+      width: 1664,
+      height: 936,
+      alt: "AI test orchestration connects requirements analysis, test generation, CI builds, defect prediction, prioritization, the automation framework, execution, failure analysis and reporting in a loop.",
+    },
+
     faqs: [
       {
         question: "Is AI based testing a replacement for test automation?",
