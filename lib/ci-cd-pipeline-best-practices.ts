@@ -61,15 +61,15 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
     "building-cicd-quality-gates-for-embedded-sdks",
     "how-generative-ai-is-transforming-software-quality-assurance"
   ],
-  "heroImage": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-ecosystem.webp",
-  "heroImageAlt": "A web storefront and mobile app connect to cloud services, a queue, a worker and a database beneath a commit-to-deployment pipeline.",
+  "heroImage": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-commit-to-production.webp",
+  "heroImageAlt": "A monitor shows a CI/CD pipeline from commit to deployment, with monitoring feedback returning to the next change.",
   "heroImageAspectRatio": "16 / 9",
-  "heroImageCaption": "A release spans the storefront, mobile app and cloud services that process orders.",
+  "heroImageCaption": "In this illustration, the pipeline builds, tests and scans each change. It signs the artifact before deployment, and production monitoring informs the next commit.",
   "socialImage": {
-    "url": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-ecosystem-social-1200x630.jpg",
+    "url": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-commit-to-production-1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "CI CD automation services workflow for faster releases"
+    "alt": "A monitor shows a CI/CD pipeline from commit to deployment, with monitoring feedback returning to the next change."
   },
   "faqs": faqs,
   "sections": [
@@ -128,9 +128,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
       "sections": [
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-ecosystem-release-paths.webp",
-          "alt": "A reviewed change can ship a web bundle to a CDN, a mobile app to a store, containers to a cloud cluster, a schema migration or firmware over the air.",
-          "caption": "Web, mobile, cloud, database and edge changes follow distinct release paths and share interface contracts.",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-release-paths.webp",
+          "mobileImage": {
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-release-paths-mobile.webp",
+            "aspectRatio": "4 / 3"
+          },
+          "alt": "A reviewed change can send a web bundle to a CDN, an app to a store, containers to a cluster, a migration to a database or firmware to devices.",
+          "caption": "A change triggers only the affected pipelines. Teams can release each component on its own schedule while keeping API and event contracts compatible.",
           "aspectRatio": "16 / 9"
         },
         {
@@ -205,9 +209,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-parallel-checks.webp",
-              "alt": "Five required CI jobs run in parallel. In this example they finish in 5 minutes, compared with 17 minutes if run sequentially.",
-              "caption": "When independent jobs start together, the slowest required check determines when the merge can proceed.",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-parallel-checks-timeline.webp",
+              "mobileImage": {
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-parallel-checks-timeline-mobile.webp",
+                "aspectRatio": "4 / 3"
+              },
+              "alt": "Web, mobile, API, database and infrastructure jobs take 3, 5, 4, 2 and 3 minutes respectively. They finish in 5 minutes in parallel or 17 in sequence.",
+              "caption": "With a runner for each job, the mobile build sets the earliest merge time. All five checks must pass. This example excludes queue and startup delays.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -268,9 +276,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-promote-signed-image.webp",
-              "alt": "Development, staging and production deploy the same signed orders-api image digest. Only the environment configuration changes.",
-              "caption": "Development, staging and production use the same orders API image digest with different runtime configuration.",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/signed-container-promotion.webp",
+              "mobileImage": {
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/signed-container-promotion-mobile.webp",
+                "aspectRatio": "4 / 3"
+              },
+              "alt": "Development, staging and production use the same signed orders-api image digest with different runtime settings.",
+              "caption": "Promote the signed image by digest and supply each environment’s configuration at deployment. The shortened digest is illustrative.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -315,9 +327,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-canary-traffic-and-rollback.webp",
-              "alt": "A router sends 95% of API traffic to the stable version and 5% to the canary. Error rate and p95 latency guide expansion or rollback.",
-              "caption": "Compare the canary’s error rate and latency with stable before expanding or reversing the traffic split.",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-rollout-and-rollback.webp",
+              "mobileImage": {
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-rollout-and-rollback-mobile.webp",
+                "aspectRatio": "4 / 3"
+              },
+              "alt": "The router sends 95% of requests to stable v1 and 5% to canary v2. Error rate and p95 latency guide the rollout.",
+              "caption": "Compare the canary’s error rate and 95th-percentile latency with the stable version. Increase canary traffic only while both stay within limits. Otherwise, return all traffic to v1.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -672,9 +688,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
         },
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-trace-order-and-recover-worker.webp",
-          "alt": "An order moves from a client to the API, event queue, worker and database. The runbook checks retries and confirms that the queue drains after recovery.",
-          "caption": "Link an order to worker retries, restore the healthy version and verify that queued orders complete.",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/order-trace-and-worker-recovery.webp",
+          "mobileImage": {
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/order-trace-and-worker-recovery-mobile.webp",
+            "aspectRatio": "4 / 3"
+          },
+          "alt": "An order passes through the API, queue and worker to the database. The recovery steps cover retries, rollback and order completion.",
+          "caption": "When queue age rises, use the order trace to investigate worker retries. After restoring a healthy worker, verify that the queue drains and the orders complete.",
           "aspectRatio": "16 / 9"
         }
       ]

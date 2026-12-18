@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import CaseStudyArticle from "@/components/case-studies/CaseStudyArticle";
 import { caseStudyDetails } from "@/lib/case-studies";
 import ContentDetails from "@/components/ContentDetails";
@@ -1082,10 +1082,16 @@ function RenderSection({
       return (
         <figure className="my-8">
           <div className="surface-panel overflow-hidden rounded-[2rem] border border-primary/10 p-2 shadow-soft md:p-3">
-            <div
-              className="relative aspect-[16/8] overflow-hidden rounded-[1.6rem] bg-surface"
-              style={{ aspectRatio: section.aspectRatio }}
+            <picture
+              className="relative block aspect-(--image-ratio) overflow-hidden rounded-[1.6rem] bg-surface max-sm:aspect-(--mobile-ratio)"
+              style={{
+                "--image-ratio": section.aspectRatio ?? "16 / 8",
+                "--mobile-ratio": section.mobileImage?.aspectRatio ?? "var(--image-ratio)",
+              } as CSSProperties}
             >
+              {section.mobileImage && (
+                <source media="(width < 40rem)" srcSet={section.mobileImage.src} />
+              )}
               <Image
                 src={section.src}
                 alt={section.alt}
@@ -1093,7 +1099,7 @@ function RenderSection({
                 loading="lazy"
                 sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 88px), (max-width: 1343px) calc(100vw - 424px), 920px"
               />
-            </div>
+            </picture>
           </div>
 
           {section.caption && (
