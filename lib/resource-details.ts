@@ -2554,18 +2554,18 @@ export const resourceDetails: ResourceDetail[] = [
 
     readTime: "12 min read",
 
-    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-testing-lifecycle.webp",
+    heroImage: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-feedback-loop.webp",
     heroImageAlt:
-      "A lab display connects AI test orchestration to test generation, defect prediction, prioritization, automation and reporting.",
+      "AI test orchestration connects requirements analysis, test generation, CI builds, defect prediction, prioritization, the automation framework, execution, failure analysis and reporting in a loop.",
     heroImageAspectRatio: "16 / 9",
     thumbnailImageFit: "contain",
     heroImageCaption:
-      "In this illustration, generative AI drafts test cases and a local model predicts defect risk to prioritize them. The automation framework runs approved tests and reports results by build.",
+      "In this illustration, generative AI drafts tests and a local model ranks them by defect risk for each CI build. After the framework runs approved tests, engineers use failure reports to refine requirements and test coverage.",
     socialImage: {
-      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-product-testing-lifecycle.webp",
+      url: "/resources/blogs/ai-based-testing-modern-product-teams/ai-test-orchestration-feedback-loop.webp",
       width: 1664,
       height: 936,
-      alt: "A lab display connects AI test orchestration to test generation, defect prediction, prioritization, automation and reporting.",
+      alt: "AI test orchestration connects requirements analysis, test generation, CI builds, defect prediction, prioritization, the automation framework, execution, failure analysis and reporting in a loop.",
     },
 
     faqs: [
