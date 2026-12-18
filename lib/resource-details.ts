@@ -63,6 +63,7 @@ export type ResourceSection =
   | {
       type: "image";
       src: string;
+      mobileImage?: { src: string; aspectRatio: string };
       alt: string;
       caption?: string;
       aspectRatio?: string;

@@ -61,15 +61,15 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
     "building-cicd-quality-gates-for-embedded-sdks",
     "how-generative-ai-is-transforming-software-quality-assurance"
   ],
-  "heroImage": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-product-ecosystem.webp",
-  "heroImageAlt": "A web storefront and mobile app connect to cloud services, a queue, a worker and a database beneath a commit-to-deployment pipeline.",
+  "heroImage": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-engineering-workbench.webp",
+  "heroImageAlt": "A CI/CD workbench links a laptop and automated checks to a build, a phone, a development board and servers.",
   "heroImageAspectRatio": "16 / 9",
-  "heroImageCaption": "A release spans the storefront, mobile app and cloud services that process orders.",
+  "heroImageCaption": "This illustration shows how a code change moves through automated checks to a release for an app, a device or a cloud service.",
   "socialImage": {
-    "url": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-ecosystem-social-1200x630.jpg",
+    "url": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-engineering-workbench-1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "CI CD automation services workflow for faster releases"
+    "alt": "A CI/CD workbench links a laptop and automated checks to a build, a phone, a development board and servers."
   },
   "faqs": faqs,
   "sections": [
@@ -128,9 +128,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
       "sections": [
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-ecosystem-release-paths.webp",
-          "alt": "A reviewed change can ship a web bundle to a CDN, a mobile app to a store, containers to a cloud cluster, a schema migration or firmware over the air.",
-          "caption": "Web, mobile, cloud, database and edge changes follow distinct release paths and share interface contracts.",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/software-release-targets.webp",
+          "mobileImage": {
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/software-release-targets-mobile.webp",
+            "aspectRatio": "8 / 5"
+          },
+          "alt": "A source branch connects to six release targets labeled Web, Mobile, Desktop, Cloud, Firmware and SDK.",
+          "caption": "One change can reach six different targets. Each needs its own checks and release package, such as a web bundle, firmware binary or versioned SDK.",
           "aspectRatio": "16 / 9"
         },
         {
@@ -205,9 +209,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-parallel-checks.webp",
-              "alt": "Five required CI jobs run in parallel. In this example they finish in 5 minutes, compared with 17 minutes if run sequentially.",
-              "caption": "When independent jobs start together, the slowest required check determines when the merge can proceed.",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/parallel-ci-job-times.webp",
+              "mobileImage": {
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/parallel-ci-job-times-mobile.webp",
+                "aspectRatio": "3 / 2"
+              },
+              "alt": "Five CI jobs take 17 minutes in sequence or 5 in parallel. The build takes 5 minutes, unit tests 3, SAST 4, SCA 2 and secret scanning 3.",
+              "caption": "In this example, running all five checks together cuts feedback time from 17 minutes to 5. The merge waits for all five to pass. Times exclude queue and startup delays.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -268,9 +276,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-promote-signed-image.webp",
-              "alt": "Development, staging and production deploy the same signed orders-api image digest. Only the environment configuration changes.",
-              "caption": "Development, staging and production use the same orders API image digest with different runtime configuration.",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/one-build-three-environments.webp",
+              "mobileImage": {
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/one-build-three-environments-mobile.webp",
+                "aspectRatio": "8 / 5"
+              },
+              "alt": "One signed build with the same digest goes to three environments, development, staging and production.",
+              "caption": "Verify the same digest in all three environments and supply configuration at deployment. The illustration shows a shortened SHA-256 digest.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -315,9 +327,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-canary-traffic-and-rollback.webp",
-              "alt": "A router sends 95% of API traffic to the stable version and 5% to the canary. Error rate and p95 latency guide expansion or rollback.",
-              "caption": "Compare the canary’s error rate and latency with stable before expanding or reversing the traffic split.",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-and-stable-traffic-split.webp",
+              "mobileImage": {
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-and-stable-traffic-split-mobile.webp",
+                "aspectRatio": "8 / 5"
+              },
+              "alt": "A tablet shows 100 requests. Five amber dots represent 5% sent to the canary and 95 teal dots represent 95% sent to the stable version.",
+              "caption": "In this rollout example, the canary receives 5 of every 100 requests. The other 95 go to the stable version. Compare error rates and p95 latency before expanding the rollout.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -672,9 +688,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
         },
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/ci-cd-trace-order-and-recover-worker.webp",
-          "alt": "An order moves from a client to the API, event queue, worker and database. The runbook checks retries and confirms that the queue drains after recovery.",
-          "caption": "Link an order to worker retries, restore the healthy version and verify that queued orders complete.",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/rollback-duration-comparison.webp",
+          "mobileImage": {
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/rollback-duration-comparison-mobile.webp",
+            "aspectRatio": "7 / 5"
+          },
+          "alt": "A tablet compares rollback times of 30 seconds and 3 hours and shows the steps from alert through recovery checks.",
+          "caption": "The two examples show why rollback time matters. A 30-second rollback can limit disruption. A 3-hour rollback can prolong an incident. Verify service health after restoring the previous build.",
           "aspectRatio": "16 / 9"
         }
       ]
