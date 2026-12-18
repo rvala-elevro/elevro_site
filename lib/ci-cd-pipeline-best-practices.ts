@@ -134,7 +134,7 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
             "aspectRatio": "8 / 5"
           },
           "alt": "A source branch connects to six release targets labeled Web, Mobile, Desktop, Cloud, Firmware and SDK.",
-          "caption": "Each product needs its own checks and release package. A web build might produce a bundle, a firmware build a binary and an SDK build a versioned library.",
+          "caption": "One change can reach six different targets. Each needs its own checks and release package, such as a web bundle, firmware binary or versioned SDK.",
           "aspectRatio": "16 / 9"
         },
         {
@@ -209,13 +209,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/parallel-ci-runners-and-merge-gate.webp",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/parallel-ci-job-times.webp",
               "mobileImage": {
-                "src": "/resources/blogs/ci-cd-pipeline-best-practices/parallel-ci-runners-and-merge-gate-mobile.webp",
-                "aspectRatio": "7 / 5"
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/parallel-ci-job-times-mobile.webp",
+                "aspectRatio": "3 / 2"
               },
-              "alt": "Five CI runners for the build, unit tests, static analysis, dependency analysis and secret scanning feed one merge gate.",
-              "caption": "In this example, five independent jobs take 17 minutes in sequence or 5 minutes in parallel, excluding queue and startup time. All five must pass before merge.",
+              "alt": "Five CI jobs take 17 minutes in sequence or 5 in parallel. The build takes 5 minutes, unit tests 3, SAST 4, SCA 2 and secret scanning 3.",
+              "caption": "In this example, running all five checks together cuts feedback time from 17 minutes to 5. The merge waits for all five to pass. Times exclude queue and startup delays.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -276,13 +276,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/signed-build-across-environments.webp",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/one-build-three-environments.webp",
               "mobileImage": {
-                "src": "/resources/blogs/ci-cd-pipeline-best-practices/signed-build-across-environments-mobile.webp",
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/one-build-three-environments-mobile.webp",
                 "aspectRatio": "8 / 5"
               },
-              "alt": "A single signed build connects to development, staging and production servers.",
-              "caption": "Check the artifact’s digest in each environment to verify that production receives the build that passed staging. Supply configuration separately at deployment.",
+              "alt": "One signed build with the same digest goes to three environments, development, staging and production.",
+              "caption": "Verify the same digest in all three environments and supply configuration at deployment. The illustration shows a shortened SHA-256 digest.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -327,13 +327,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
           "sections": [
             {
               "type": "image",
-              "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-and-stable-rollout.webp",
+              "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-and-stable-traffic-split.webp",
               "mobileImage": {
-                "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-and-stable-rollout-mobile.webp",
-                "aspectRatio": "3 / 2"
+                "src": "/resources/blogs/ci-cd-pipeline-best-practices/canary-and-stable-traffic-split-mobile.webp",
+                "aspectRatio": "8 / 5"
               },
-              "alt": "A feature flag separates one phone running a canary release from a group running the stable version.",
-              "caption": "A canary rollout might send 5% of traffic to the new version and keep 95% on the stable version. Compare errors and latency before increasing that share.",
+              "alt": "A tablet shows 100 requests. Five amber dots represent 5% sent to the canary and 95 teal dots represent 95% sent to the stable version.",
+              "caption": "In this rollout example, the canary receives 5 of every 100 requests. The other 95 go to the stable version. Compare error rates and p95 latency before expanding the rollout.",
               "aspectRatio": "16 / 9"
             },
             {
@@ -688,13 +688,13 @@ export const ciCdPipelineBestPractices: ResourceDetail = {
         },
         {
           "type": "image",
-          "src": "/resources/blogs/ci-cd-pipeline-best-practices/release-record-and-rollback.webp",
+          "src": "/resources/blogs/ci-cd-pipeline-best-practices/rollback-duration-comparison.webp",
           "mobileImage": {
-            "src": "/resources/blogs/ci-cd-pipeline-best-practices/release-record-and-rollback-mobile.webp",
-            "aspectRatio": "3 / 2"
+            "src": "/resources/blogs/ci-cd-pipeline-best-practices/rollback-duration-comparison-mobile.webp",
+            "aspectRatio": "7 / 5"
           },
-          "alt": "An engineer reviews a release alert, the source, build, test reports, signature and rollback option on a tablet beside two servers.",
-          "caption": "Trace the alert to the deployed build and its test reports. Pause the rollout, restore a known good version where supported, and verify recovery.",
+          "alt": "A tablet compares rollback times of 30 seconds and 3 hours and shows the steps from alert through recovery checks.",
+          "caption": "The two examples show why rollback time matters. A 30-second rollback can limit disruption. A 3-hour rollback can prolong an incident. Verify service health after restoring the previous build.",
           "aspectRatio": "16 / 9"
         }
       ]
