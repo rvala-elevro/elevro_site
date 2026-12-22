@@ -40,9 +40,9 @@ export const seoPages = {
     },
 
     "embedded-iot-engineering": {
-      metaTitle: "Device Software Engineering for Embedded & IoT Products | Elevro",
+      metaTitle: "IoT Firmware & Device Software Engineering Services | Elevro",
       metaDescription:
-        "Build embedded firmware, drivers and SDKs for connected hardware with FreeRTOS, embedded Linux, wireless and Matter integration, audio and industrial IoT.",
+        "Elevro’s IoT firmware development services cover embedded drivers, FreeRTOS, Linux, Matter, hardware testing and field updates for connected devices.",
     },
 
     "cloud-engineering": {

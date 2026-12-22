@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import DeviceSoftware from "@/components/DeviceSoftware";
+import { CapabilityText } from "@/components/ServiceSections";
 import ProductStrategy from "@/components/ProductStrategy";
 import HardwareEngineering from "@/components/HardwareEngineering";
 import ContentDetails from "@/components/ContentDetails";
@@ -21,6 +23,7 @@ export const dynamicParams = false;
 const servicePages: Partial<Record<ServiceSlug, ComponentType>> = {
   [serviceLinks.strategy.slug]: ProductStrategy,
   [serviceLinks.hardware.slug]: HardwareEngineering,
+  [serviceLinks.embedded.slug]: DeviceSoftware,
 };
 
 export function generateStaticParams() {
@@ -57,20 +60,6 @@ export async function generateMetadata({
       images: ["/og-image.png"],
     },
   };
-}
-
-function CapabilityText({ text }: { text: string | { text: string; href?: string }[] }) {
-  if (typeof text === "string") return text;
-
-  return text.map((part, index) =>
-    part.href ? (
-      <Link key={index} href={part.href} className="font-medium text-secondary underline underline-offset-4 hover:text-primary">
-        {part.text}
-      </Link>
-    ) : (
-      <span key={index}>{part.text}</span>
-    ),
-  );
 }
 
 function TechnicalReference({ detail }: { detail: (typeof serviceDetails)[keyof typeof serviceDetails] }) {
@@ -146,7 +135,6 @@ function ServiceOverview({ service }: { service: (typeof serviceLinks)[keyof typ
   const detail = serviceDetails[service.slug];
   const roadmap = serviceRoadmaps[service.slug];
   const hasPipelineHeading = service.slug === serviceLinks.cloud.slug || service.slug === serviceLinks.delivery.slug;
-  const pairedService = service.slug === serviceLinks.embedded.slug ? serviceLinks.hardware : undefined;
   const showAutomation = service.slug === serviceLinks.quality.slug;
 
   return (
@@ -167,11 +155,6 @@ function ServiceOverview({ service }: { service: (typeof serviceLinks)[keyof typ
             <Link href="/contact-us" className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary hover:underline">
               Discuss your product <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            {pairedService && (
-              <Link href={pairedService.href} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
-                Explore {pairedService.label} <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            )}
           </div>
           {showAutomation && (
             <nav aria-label="Automation topics" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-secondary">

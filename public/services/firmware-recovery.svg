@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
+  <title>Firmware recovery on a connected board</title>
+  <defs>
+    <linearGradient id="pcb" x2=".85" y2="1">
+      <stop stop-color="#87496b"/><stop offset=".5" stop-color="#572a4f"/><stop offset="1" stop-color="#301c3c"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#f3eef6"/><stop offset=".36" stop-color="#bdb7c6"/><stop offset=".75" stop-color="#f7f4f8"/><stop offset="1" stop-color="#92879c"/>
+    </linearGradient>
+    <linearGradient id="chip" x2=".7" y2="1">
+      <stop stop-color="#463853"/><stop offset="1" stop-color="#20182d"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#392040" stop-opacity=".24"/><stop offset="1" stop-color="#392040" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pads" width="19" height="16" patternUnits="userSpaceOnUse">
+      <rect x="3" y="1" width="13" height="14" rx="3" fill="#eabf92"/>
+      <circle cx="9.5" cy="8" r="3.5" fill="#3b1f39"/>
+    </pattern>
+    <g id="hole">
+      <circle r="10" fill="#dcb18f"/><circle r="6.1" fill="#f9f5fa" stroke="#412746" stroke-width="2"/>
+    </g>
+    <path id="pins" d="M-36-46v-12m8 12v-12m8 12v-12m8 12v-12m8 12v-12m8 12v-12m8 12v-12m8 12v-12m8 12v-12m8 12v-12" stroke="#d8cedb" stroke-width="4"/>
+    <g id="cap">
+      <rect width="10" height="21" rx="2" fill="url(#metal)"/><path d="M0 5h10v11H0z" fill="#b98269"/>
+    </g>
+  </defs>
+  <ellipse cx="231" cy="349" rx="226" ry="45" fill="url(#shade)"/>
+  <g transform="translate(36 126) rotate(-9 170 113)">
+    <rect y="8" width="340" height="228" rx="21" fill="#2b1936"/>
+    <rect width="340" height="228" rx="21" fill="url(#pcb)" stroke="#9b6788" stroke-width="2"/>
+    <g stroke="#e5a9b7" stroke-width="2" opacity=".55" stroke-linejoin="round">
+      <path d="M64 23v24l36 36h25M83 23v20l29 29h18M102 23v15l29 29M121 23v12l19 19v18M140 23v9l8 8v27M159 23v48M178 23v24l-10 10v18M197 23v28l-21 21M216 23v29l-22 22v12"/>
+      <path d="M118 107H81L57 83H31V46M114 115H68L48 95H30M126 124H44M114 133H74L47 160H21M120 141H82l-23 23v41M127 149H95l-16 16v40M132 157h-24l-10 10v38M143 163l-25 25v18M151 153v22l-14 14v16M160 155v50M168 155v20l11 11v19M179 153v10l19 19v23"/>
+      <path d="M192 149h30l29 29h60M199 141h30l23 23h64M192 131h44l16 16h58M199 120h47l18-18h52M199 110h39l30-30h52M196 101h32l24-24V25"/>
+    </g>
+    <rect x="38" y="16" width="266" height="16" fill="url(#pads)"/>
+    <rect x="38" y="192" width="266" height="16" fill="url(#pads)"/>
+    <use href="#hole" x="20" y="19"/><use href="#hole" x="20" y="208"/>
+    <use href="#hole" x="320" y="19"/><use href="#hole" x="320" y="208"/>
+    <g transform="translate(156 113)">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+      <rect x="-47" y="-47" width="94" height="94" rx="7" fill="url(#chip)" stroke="#190f26" stroke-width="3"/>
+      <circle cx="-34" cy="-34" r="3" fill="#c2a7bd"/>
+      <path d="M-26 3h11v-16H2v26h14V-2h10" stroke="#f3eaf4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(-7 86)">
+      <rect x="2" y="3" width="48" height="63" rx="6" fill="#291931"/>
+      <rect width="48" height="62" rx="5" fill="url(#metal)"/>
+      <rect x="-3" width="9" height="62" rx="4.5" fill="#4d405b" stroke="#eee7f1" stroke-width="3"/>
+      <path d="M25 15h13M25 47h13" stroke="#69586a" stroke-width="5"/>
+    </g>
+    <use href="#cap" x="53" y="44"/><use href="#cap" x="70" y="44"/>
+    <use href="#cap" x="57" y="163"/><use href="#cap" x="74" y="163"/>
+    <use href="#cap" x="224" y="146"/><use href="#cap" x="241" y="146"/>
+    <circle cx="23" cy="59" r="13" fill="#59eec6" opacity=".2"/><circle cx="23" cy="59" r="6" fill="#8af3ce"/>
+    <rect x="26" y="162" width="18" height="18" rx="3" fill="url(#metal)"/><circle cx="35" cy="171" r="6" fill="#362842"/>
+  </g>
+  <ellipse cx="424" cy="298" rx="171" ry="54" fill="url(#shade)"/>
+  <rect x="269" y="55" width="312" height="258" rx="22" fill="#381831" opacity=".11"/>
+  <rect x="269" y="47" width="312" height="258" rx="22" fill="#fff" stroke="#ddcddc" stroke-width="2"/>
+  <path d="M269 101V69q0-22 22-22h268q22 0 22 22v32z" fill="#38203f"/>
+  <path d="m293 67 8 7-8 7m12 0h9" stroke="#e5b5ce" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="326" y="81" fill="#fff" font-weight="600" font-size="20">Firmware recovery</text>
+  <path d="M302 132v86" stroke="#d4bfd2" stroke-width="2"/>
+  <circle cx="302" cy="133" r="6" fill="#86506f" stroke="#fff" stroke-width="2"/>
+  <circle cx="302" cy="175" r="10" fill="#f8e5d8"/>
+  <path d="M302 170v5m0 4v.3" stroke="#964928" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M297 214a8 8 0 1 1-2 9m-1-12v6h7" stroke="#70334f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+  <g font-size="18" fill="#36243d" font-weight="500">
+    <text x="325" y="139">Trial boot started</text>
+    <text x="325" y="181">Startup check failed</text>
+    <text x="325" y="223">Previous image restored</text>
+  </g>
+  <rect x="289" y="245" width="272" height="42" rx="11" fill="#e8f5f1"/>
+  <path d="m307 266 5 5 10-11" stroke="#22654f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="334" y="273" font-size="18" font-weight="600" fill="#225d4d">Device online</text>
+</svg>

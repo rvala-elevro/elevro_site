@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ChevronDown, MapPin } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
+import { studiesPath, type caseStudyDetails } from "@/lib/case-studies";
+import ContactForm from "./ContactForm";
 import { SectionLink } from "./SectionNavigation";
 
 export const section = "px-4 py-9 sm:px-6 lg:px-8 lg:py-12";
@@ -9,10 +11,12 @@ export const split = "grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:g
 export const heading = "text-2xl font-semibold tracking-tight text-primary sm:text-3xl";
 export const subheading = "text-lg font-semibold leading-snug tracking-tight text-primary";
 export const textLink = "inline-flex min-h-11 items-center gap-2 font-semibold text-secondary underline-offset-4 hover:underline";
+export const label = "text-xs font-semibold text-secondary";
 export const locations = "Austin, TX · Ahmedabad, India";
 
-export function ConnectedServiceHero({ title, description, contactLabel, processLabel, roadmapId, image, alt }: {
+export function ConnectedServiceHero({ title, accent = "for Connected Products", description, contactLabel, processLabel, roadmapId, image, alt }: {
   title: string;
+  accent?: string;
   description: string;
   contactLabel: string;
   processLabel: string;
@@ -28,7 +32,7 @@ export function ConnectedServiceHero({ title, description, contactLabel, process
             <ArrowLeft size={16} aria-hidden="true" /> All engineering services
           </SectionLink>
           <h1 className="mt-3 max-w-3xl text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.1] tracking-[-0.045em] text-primary">
-            {title} <span className="soft-gradient-text">for Connected Products</span>
+            {title} <span className="soft-gradient-text">{accent}</span>
           </h1>
           <p className="mt-5 max-w-2xl leading-relaxed text-body sm:text-lg">{description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -78,6 +82,123 @@ export function ServiceFaq({ id, title, items }: {
               <p className="pb-4 leading-relaxed">{answer}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CapabilityText({ text }: { text: string | { text: string; href?: string }[] }) {
+  if (typeof text === "string") return text;
+
+  return text.map((part, index) =>
+    part.href ? (
+      <Link key={index} href={part.href} className="font-medium text-secondary underline underline-offset-4 hover:text-primary">
+        {part.text}
+      </Link>
+    ) : (
+      <span key={index}>{part.text}</span>
+    ),
+  );
+}
+
+export function ServiceTable({ id, title, headers, rows, note }: {
+  id: string;
+  title: string;
+  headers: [string, string, string];
+  rows: readonly (readonly [string, string, string])[];
+  note?: string;
+}) {
+  return (
+    <section className={section}>
+      <div className={container}>
+        <h2 className={`${heading} scroll-mt-28`} tabIndex={-1} id={id}>{title}</h2>
+        <div className="mt-6 overflow-hidden rounded-2xl border border-primary/15">
+          <table aria-labelledby={id} className="w-full table-fixed text-left max-md:block">
+            <thead className="bg-surface text-primary max-md:sr-only">
+              <tr>
+                {headers.map(header => (
+                  <th key={header} scope="col" className="px-5 py-3 font-semibold first:w-1/4">{header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="max-md:block">
+              {rows.map(([name, ...cells]) => (
+                <tr key={name} className="border-primary/10 align-top max-md:block max-md:p-4 max-md:even:bg-surface md:border-t">
+                  <th scope="row" className="font-semibold text-primary max-md:block md:px-5 md:py-3">{name}</th>
+                  {cells.map((cell, i) => (
+                    <td key={headers[i + 1]} className="max-md:mt-2 max-md:block md:px-5 md:py-3">
+                      <span aria-hidden="true" className={`${label} mr-2 md:hidden`}>{headers[i + 1]}</span>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {note && <p className="mt-4 max-w-4xl text-muted">{note}</p>}
+      </div>
+    </section>
+  );
+}
+
+export function ServiceCaseStudies({ title, studies }: {
+  title: string;
+  studies: typeof caseStudyDetails;
+}) {
+  const compact = studies.length === 4;
+  return (
+    <section className={section} aria-labelledby="related-case-studies">
+      <div className={container}>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4">
+          <h2 className={`${heading} scroll-mt-28`} tabIndex={-1} id="related-case-studies">{title}</h2>
+          <Link href={studiesPath} className={textLink}>All case studies <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <div className={`grid gap-7 md:grid-cols-2 ${compact ? "xl:grid-cols-4" : ""}`}>
+          {studies.map(({ slug, heroImage, photoAlt, title, excerpt, tools }) => (
+            <article key={slug} className="group relative flex flex-col">
+              <Image src={heroImage} width={960} height={480} alt={photoAlt} loading="lazy"
+                sizes={compact
+                  ? "(min-width: 1280px) 300px, (min-width: 768px) 48vw, 100vw"
+                  : "(min-width: 1344px) 626px, (min-width: 768px) 48vw, 100vw"}
+                className="aspect-[2/1] w-full rounded-2xl object-cover" />
+              <h3 className={`${subheading} mt-4 flex justify-between gap-3 group-hover:text-secondary`}>
+                <Link href={`${studiesPath}/${slug}`} prefetch={false}
+                  className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-0 focus-visible:after:outline-2 focus-visible:after:outline-secondary">
+                  {title}
+                </Link>
+                <ArrowUpRight size={21} className="mt-1 shrink-0" aria-hidden="true" />
+              </h3>
+              <p className="mb-4 mt-2">{excerpt}</p>
+              <p className={`${label} mt-auto`}>{tools.slice(0, 3).join(" · ")}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ServiceContact({ id, title, description, subject }: {
+  id: string;
+  title: string;
+  description: string;
+  subject: string;
+}) {
+  return (
+    <section className={section} aria-labelledby={id}>
+      <div className={`${container} grid items-center gap-6 rounded-2xl bg-primary p-4 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10`}>
+        <div className="px-1 py-3 text-on-brand">
+          <h2 id={id} className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+          <p className="mt-4 max-w-lg text-soft">{description}</p>
+          <p className="mt-5 flex items-center gap-2 text-xs"><MapPin size={16} aria-hidden="true" /> {locations}</p>
+          <Link href="/contact-us" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline focus-visible:outline-white">
+            Contact us <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="min-w-0 [@media(scripting:none)]:hidden">
+          <ContactForm presetSubject={subject} />
         </div>
       </div>
     </section>
