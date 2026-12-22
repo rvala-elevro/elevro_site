@@ -145,7 +145,7 @@ function IndustryWork() {
               />
               <p className="mt-5 font-medium text-secondary">{featured.title}</p>
               <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-balance text-primary sm:text-3xl">
-                Which devices actually installed the update?
+                Tracking firmware updates across a device fleet
               </h3>
               <p className="mt-3 text-body">{featured.excerpt}</p>
               <Link href={`${studiesPath}/${featured.slug}`} prefetch={false} className={`mt-2 ${textLink}`}>
@@ -203,18 +203,17 @@ export default function IndustriesPage() {
               Industry expertise
             </p>
             <h1 className="mt-4 text-[clamp(1.875rem,8.8vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.05em] text-primary md:text-[clamp(2.125rem,4.3vw,3.875rem)]">
-              Product engineering <span className="block text-secondary">for your industry</span>
+              Product engineering <span className="block text-secondary">across industries</span>
             </h1>
             <p className="mt-5 max-w-[48ch] text-[1.0625rem] leading-relaxed text-body lg:text-lg">
-              From mobile checkout to in-car navigation, we design and build the apps, devices, cloud services and AI features your customers use every day.
+              From consumer electronics to enterprise software, the way people use a product influences where it processes data, how it connects and how it evolves after launch.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 lg:gap-x-6">
               <a href="#industry-expertise" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-secondary px-4 py-3 font-semibold text-on-brand transition-colors hover:bg-primary motion-reduce:transition-none lg:px-5">
                 Explore industries <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <Link href="/contact-us" className={textLink}>
-                <span className="lg:hidden">Talk to us</span>
-                <span className="hidden lg:inline">Discuss your product</span>
+              <Link href={studiesPath} className={textLink}>
+                Case studies
                 <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
@@ -234,9 +233,9 @@ export default function IndustriesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-x-5 gap-y-2">
             <div className="max-w-3xl">
-              <h2 id="industry-services-heading" className={heading}>How we work with your team</h2>
+              <h2 id="industry-services-heading" className={heading}>From early design to everyday use</h2>
               <p className="mt-3 text-body sm:text-lg">
-                Choose a single engineering service or ask our architects to lead your product from concept through launch and ongoing operations. We use AI to flag risky changes and prioritize tests before release.
+                Prototypes help teams explore which ideas are practical. After launch, usage patterns, support requests and performance data can reveal where the original design holds up and where it needs another look.
               </p>
             </div>
             <Link href="/services" className={textLink}>
