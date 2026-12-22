@@ -1,41 +1,44 @@
-.pin {
-  position: absolute;
+.scene {
+  --marker-bottom: 20%;
+  position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  scroll-margin-top: 8.5rem;
+  border-radius: 1rem;
+  scroll-margin-top: 6rem;
+}
+
+.scene:focus-visible {
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px white;
 }
 
 .marker {
+  position: absolute;
+  left: 13%;
+  bottom: var(--marker-bottom);
   display: grid;
   place-items: center;
-  width: clamp(1.875rem, 3vw, 2.375rem);
+  width: clamp(1.5rem, 2.2vw, 1.875rem);
   aspect-ratio: 1;
-  color: white;
-  background: var(--secondary);
+  color: var(--primary);
+  background: white;
   border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 0 0 4px #ffffff63, 0 3px 12px #35142f66;
+  box-shadow: 0 0 0 1px #2b14381a, 0 2px 6px #2b143842;
 }
 
-.pin:is(:hover, :focus-visible) {
+.scene:is(:hover, :focus-visible) {
   z-index: 1;
 }
 
-.pin:is(:hover, :focus-visible) .marker {
+.scene:is(:hover, :focus-visible) .marker {
+  color: white;
   background: var(--primary);
-  transform: scale(1.1);
+  transform: translate(2px, -2px);
 }
 
 .tooltip {
   position: absolute;
-  bottom: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  bottom: calc(var(--marker-bottom) + 2.5rem);
   width: max-content;
   max-width: min(15rem, 65vw);
   padding: 0.5rem 0.75rem;
@@ -43,17 +46,17 @@
   color: white;
   font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.4;
   border-radius: 0.625rem;
   opacity: 0;
   pointer-events: none;
   transform: translateY(4px);
 }
 
-.tooltip[data-align="left"] { left: 0; }
-.tooltip[data-align="right"] { right: 0; }
-.tooltip svg { flex-shrink: 0; }
+.scene:nth-child(3n + 1) .tooltip { left: 5%; }
+.scene:nth-child(3n) .tooltip { right: 5%; }
 
-.pin:is(:hover, :focus-visible) .tooltip {
+.scene:is(:hover, :focus-visible) .tooltip {
   opacity: 1;
   transform: none;
 }

@@ -9,7 +9,7 @@ import { caseStudyDetails, studiesPath } from "@/lib/case-studies";
 import { industries } from "@/lib/elevro-data";
 import { resourceDetails } from "@/lib/resource-details";
 import { siteConfig } from "@/lib/site-config";
-import IndustryExplorer, { IndustryMap } from "./IndustryExplorer";
+import IndustryExplorer, { IndustryShowcase } from "./IndustryExplorer";
 
 export const metadata: Metadata = {
   title: "Industry-Specific Product Engineering Solutions | Elevro",
@@ -218,7 +218,7 @@ export default function IndustriesPage() {
               </Link>
             </div>
           </div>
-          <IndustryMap />
+          <IndustryShowcase />
         </div>
       </section>
 

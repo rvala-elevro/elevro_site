@@ -6,7 +6,6 @@ import { industries } from "@/lib/elevro-data";
 import styles from "./Industries.module.css";
 
 type IndustryOverview = {
-  location: [left: number, top: number];
   products: string;
   heading: string;
   description: string;
@@ -16,7 +15,6 @@ type IndustryOverview = {
 
 const overviews: Partial<Record<string, IndustryOverview>> = {
   "consumer-electronics": {
-    location: [44, 50],
     products: "Wireless audio · Wearables · Connected accessories",
     heading: "How connected products evolve",
     description:
@@ -24,7 +22,6 @@ const overviews: Partial<Record<string, IndustryOverview>> = {
     alt: "A phone with music controls beside a wireless soundbar and TV.",
   },
   "healthcare-medtech": {
-    location: [19, 23],
     products: "Fitness wearables · Health monitors · Patient apps",
     heading: "Health and fitness data over time",
     description:
@@ -33,7 +30,6 @@ const overviews: Partial<Record<string, IndustryOverview>> = {
     alt: "A fitness watch’s optical sensor beside a phone showing heart rate and activity during a workout.",
   },
   "ecommerce-retail": {
-    location: [17, 57],
     products: "Storefronts · Seller portals · Order management",
     heading: "How orders move across channels",
     description:
@@ -41,7 +37,6 @@ const overviews: Partial<Record<string, IndustryOverview>> = {
     alt: "A retailer scans a parcel beside the online store’s product catalog.",
   },
   "automotive-infotainment": {
-    location: [54, 71],
     products: "Android Auto · Android Automotive OS · Vehicle interfaces",
     heading: "Where the phone and the vehicle meet",
     description:
@@ -49,7 +44,6 @@ const overviews: Partial<Record<string, IndustryOverview>> = {
     alt: "An incoming call appears next to a navigation map on a car dashboard.",
   },
   "smart-home-iot-matter": {
-    location: [84, 39],
     products: "Lighting · Smart locks · Sensors · Voice assistants",
     heading: "How devices share a home",
     description:
@@ -57,7 +51,6 @@ const overviews: Partial<Record<string, IndustryOverview>> = {
     alt: "A smart home hub and phone control the lighting in a living room.",
   },
   "cloud-saas-platforms": {
-    location: [58, 12],
     products: "Enterprise SaaS · Industrial IoT · AI applications",
     heading: "Shared infrastructure, different workloads",
     description:
@@ -66,39 +59,38 @@ const overviews: Partial<Record<string, IndustryOverview>> = {
   },
 };
 
-export function IndustryMap() {
+// Follow the artwork from left to right so keyboard focus moves in visual order.
+const scenes = [
+  "consumer-electronics", "cloud-saas-platforms", "healthcare-medtech",
+  "ecommerce-retail", "automotive-infotainment", "smart-home-iot-matter",
+];
+
+export function IndustryShowcase() {
   return (
     <nav aria-label="Industry pages" className="relative mx-auto w-full max-w-xl md:max-w-none print:hidden">
       <Image
-        src="/industries/connected-city.webp"
-        alt="A shop, clinic, cloud platform, connected car and smart home linked by circuit traces."
-        width={1440}
-        height={960}
+        src="/industries/industry-experiences.webp"
+        alt="A listener wearing headphones, a cloud dashboard, a fitness watch, mobile shopping, in-car navigation and smart home controls."
+        width={1536}
+        height={1024}
         preload
-        sizes="(min-width: 1344px) 662px, (min-width: 768px) 51vw, 100vw"
+        sizes="(min-width: 1344px) 662px, (min-width: 768px) 51vw, (min-width: 616px) 576px, calc(100vw - 40px)"
         className="h-auto w-full"
       />
-      {industries.map(({ slug, title, href, icon: Icon }) => {
-        const overview = overviews[slug];
-        if (!overview) return null;
-        const [left, top] = overview.location;
-        return (
-          <Link
-            key={slug}
-            href={href}
-            prefetch={false}
-            style={{ left: `${left}%`, top: `${top}%` }}
-            className={styles.pin}
-          >
-            <span className={styles.marker}>
-              <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
-            </span>
-            <span className={styles.tooltip} data-align={left < 30 ? "left" : left > 70 ? "right" : "center"}>
-              {title} <ArrowUpRight size={15} aria-hidden="true" />
-            </span>
-          </Link>
-        );
-      })}
+      <div className="absolute inset-0 grid grid-cols-[30fr_38fr_32fr] grid-rows-2">
+        {scenes.map((slug) => {
+          const industry = industries.find((item) => item.slug === slug);
+          if (!industry) return null;
+          return (
+            <Link key={slug} href={industry.href} prefetch={false} className={styles.scene}>
+              <span className={styles.marker}>
+                <ArrowUpRight size={16} strokeWidth={2.25} aria-hidden="true" />
+              </span>
+              <span className={styles.tooltip}>{industry.title}</span>
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }
