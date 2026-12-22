@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import EngineeringFlow from "@/components/EngineeringFlow";
+import FirstNoteQuiz from "@/components/FirstNoteQuiz";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import { SectionLink } from "@/components/SectionNavigation";
@@ -33,6 +34,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       <main className="home-page flex min-h-screen w-full min-w-0 flex-col text-body">
         <Hero />
         <LifecycleSection />
+        <FirstNoteQuiz />
         <Services />
         <ProductComparison />
         <IndustryExperience />
