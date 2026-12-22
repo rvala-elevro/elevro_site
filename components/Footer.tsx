@@ -36,7 +36,7 @@ const industries = [
     href: "/industries/consumer-electronics",
   },
   {
-    name: "Healthcare & MedTech",
+    name: "Healthcare, Fitness & MedTech",
     href: "/industries/healthcare-medtech",
   },
   {

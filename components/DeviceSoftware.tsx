@@ -173,7 +173,7 @@ function FirmwareRelease() {
 const productNeeds: Record<string, string> = {
   "consumer-electronics": "Bring up sensors, power modes and companion app controls.",
   "smart-home-iot-matter": "Commission devices and check control across hubs, phones and voice assistants.",
-  "healthcare-medtech": "Check that BLE measurements reach the right field in the mobile app.",
+  "healthcare-medtech": "Record workout data offline and sync it to the app when BLE reconnects.",
   "cloud-saas-platforms": "Reconcile device status, commands and firmware versions across a fleet.",
 };
 const productAreas = [

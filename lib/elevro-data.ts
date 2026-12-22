@@ -2,7 +2,7 @@
 
 import { caseStudyDetails } from "./case-studies";
 import type { LucideIcon } from "lucide-react";
-import { serviceLinks } from "@/lib/service-catalog";
+import type { seoPages } from "@/lib/site-config";
 import {
   BrainCircuit,
   BriefcaseBusiness,
@@ -251,17 +251,13 @@ export const aboutPages = [
 
 
 export type IndustryItem = {
-  slug: string;
+  slug: keyof typeof seoPages.industries;
   title: string;
   href: string;
   icon: LucideIcon;
   value: string;
-  intro: string;
   whereElevroHelps: string[];
   engineering: string[];
-  validation: string[];
-  serviceHref: string;
-  relevantExperience: string;
 };
 
 export const industries: IndustryItem[] = [
@@ -272,9 +268,6 @@ export const industries: IndustryItem[] = [
     icon: Smartphone,
     value:
       "Develop consumer devices across hardware, firmware, wireless, mobile apps and cloud integration, with a clear path from prototype to production.",
-    intro:
-      "Elevro supports smart audio, wearables and connected devices with product architecture, system integration and manufacturing readiness. Consumer electronics software testing covers device behavior, wireless connectivity and end-to-end user workflows.",
-    serviceHref: serviceLinks.hardware.href,
     whereElevroHelps: [
       "Smart audio devices",
       "BLE-enabled products",
@@ -288,54 +281,27 @@ export const industries: IndustryItem[] = [
       "Embedded firmware, SDKs and wireless audio integration",
       "Companion apps, cloud interfaces and device configuration tools",
     ],
-    validation: [
-      "Embedded and firmware validation",
-      "BLE, Wi-Fi, USB, Ethernet, serial, and GPIO-based testing",
-      "Mobile app automation for iOS and Android",
-      "Device-to-app and device-to-cloud workflow validation",
-      "Smart audio, wireless module, and SDK verification",
-      "Regression automation and execution reporting",
-      "Hardware-in-loop and Raspberry Pi-based test automation",
-      "CI/CD integration for continuous device validation",
-    ],
-    relevantExperience:
-      "Smart audio device automation, BLE module and SDK verification, wireless audio device engineering support, firmware behavior validation, mobile app integration, API testing, and CI/CD-enabled automation.",
   },
   {
     slug: "healthcare-medtech",
-    title: "Healthcare & MedTech",
+    title: "Healthcare, Fitness & MedTech",
     href: "/industries/healthcare-medtech",
     icon: HeartPulse,
     value:
-      "Engineer healthcare applications and connected health products around reliable workflows, data accuracy and traceability.",
-    intro:
-      "Elevro brings together web and mobile development, backend APIs and connected-device integration for healthcare and MedTech teams. Software testing covers application workflows, database accuracy, BLE health profiles and release evidence.",
-    serviceHref: serviceLinks.digital.href,
+      "We build fitness wearables, connected health monitors and healthcare platforms. Our engineers integrate sensors, develop low-power firmware and connect devices to mobile apps over Bluetooth Low Energy (BLE).",
     whereElevroHelps: [
-      "Healthcare platforms",
-      "Connected health devices",
+      "Fitness bands, trackers and smartwatches with integrated sensors",
+      "Heart-rate monitors, blood pressure monitors and connected scales",
+      "Companion apps, patient portals and healthcare platforms",
       "Healthcare eCommerce",
       "B2B and B2C workflows",
-      "Mobile applications",
       "Backend and admin systems",
     ],
     engineering: [
-      "Healthcare portals and mobile applications",
-      "Backend APIs for operational workflows and data integration",
-      "BLE connected-device and companion app integration",
+      "Low-power firmware for wearables with heart-rate sensors and accelerometers",
+      "Bluetooth Low Energy (BLE) pairing and GATT services",
+      "Android and iOS apps, backend APIs and portal integration",
     ],
-    validation: [
-      "Healthcare platform QA and automation",
-      "Consumer, seller, backend, and admin portal validation",
-      "Order, inventory, pricing, and workflow verification",
-      "API and database validation",
-      "BLE health profile verification",
-      "Mobile app and connected device testing",
-      "Regression suite development and execution tracking",
-      "Test reporting, defect governance, and release readiness",
-    ],
-    relevantExperience:
-      "Healthcare eCommerce platform automation, consumer and seller portal validation, backend/admin workflows, database checks, and BLE health profile verification including heart rate, glucose, SpO2, temperature, and weight scale.",
   },
   {
     slug: "ecommerce-retail",
@@ -344,9 +310,6 @@ export const industries: IndustryItem[] = [
     icon: ShoppingCart,
     value:
       "Build commerce products across storefronts, seller portals and the backend systems that connect inventory, payments and orders.",
-    intro:
-      "Elevro designs and integrates commerce workflows across web, mobile, APIs, databases and admin tools. eCommerce testing and QA cover checkout, pricing, stock synchronization and critical paths across B2B and B2C journeys.",
-    serviceHref: serviceLinks.digital.href,
     whereElevroHelps: [
       "Catalog workflows",
       "Pricing and inventory systems",
@@ -360,18 +323,6 @@ export const industries: IndustryItem[] = [
       "Product catalog, pricing and inventory services",
       "Checkout, payment and order management integrations",
     ],
-    validation: [
-      "End-to-end eCommerce workflow validation",
-      "Product listing, catalog, pricing, and inventory testing",
-      "Cart, checkout, order, and customer journey validation",
-      "Seller, backend/admin, and consumer portal testing",
-      "API and database validation",
-      "Regression automation across critical business flows",
-      "Cross-browser and cross-platform testing",
-      "Defect tracking, reporting, and test governance",
-    ],
-    relevantExperience:
-      "Healthcare eCommerce B2B/B2C automation across seller portal, backend/admin portal, consumer portal, database validation, inventory synchronization, price management, order verification, and automated regression coverage.",
   },
   {
     slug: "automotive-infotainment",
@@ -380,9 +331,6 @@ export const industries: IndustryItem[] = [
     icon: Car,
     value:
       "Integrate and validate connected infotainment systems across Android Automotive OS, Android Auto, vehicle interfaces and in-car user flows.",
-    intro:
-      "Elevro supports automotive software teams with infotainment architecture, device connectivity, interface integration and delivery workflows. Automotive software testing covers wireless connectivity, media, navigation, Android Auto, AAOS and Vehicle HAL behavior.",
-    serviceHref: serviceLinks.embedded.href,
     whereElevroHelps: [
       "Android Auto",
       "Android Automotive OS",
@@ -396,18 +344,6 @@ export const industries: IndustryItem[] = [
       "Android Automotive OS, Android Auto and connected media workflows",
       "CAN bus, Vehicle HAL and wireless interface integration",
     ],
-    validation: [
-      "Android Auto and AAOS test automation",
-      "Infotainment feature validation",
-      "USB, Bluetooth, and Wi-Fi connectivity testing",
-      "Media, navigation, call, and UI workflow validation",
-      "ADB, Logcat, Fastboot, and Android instrumentation testing",
-      "CAN bus and Vehicle HAL interface validation",
-      "CI/CD integration using Jenkins and GitLab CI",
-      "Regression suite design and execution reporting",
-    ],
-    relevantExperience:
-      "Android Automotive OS testing, Android Auto automation, multi-protocol connectivity validation, Appium-based automation, CI/CD pipeline integration, CAN bus validation, Vehicle HAL verification, and feature coverage across critical infotainment workflows.",
   },
   {
     slug: "smart-home-iot-matter",
@@ -416,9 +352,6 @@ export const industries: IndustryItem[] = [
     icon: House,
     value:
       "Build connected devices and smart home experiences across Matter firmware, hubs, apps, cloud services and wireless networks.",
-    intro:
-      "Elevro works across device architecture, embedded development, commissioning, telemetry and connected applications. IoT and Matter testing covers provisioning, wireless protocols, hub interoperability and voice assistant workflows.",
-    serviceHref: serviceLinks.embedded.href,
     whereElevroHelps: [
       "Matter-enabled devices",
       "BLE and Wi-Fi modules",
@@ -432,19 +365,6 @@ export const industries: IndustryItem[] = [
       "Commissioning, provisioning and firmware updates",
       "Mobile, cloud and voice ecosystem integrations",
     ],
-    validation: [
-      "Matter IoT test automation",
-      "Device provisioning and commissioning validation",
-      "Mobile app automation for iOS and Android",
-      "BLE, Wi-Fi, Thread, Zigbee, LTE, and protocol-level validation",
-      "Voice assistant testing with Alexa, Google Home, and Apple ecosystems",
-      "Multi-hub interoperability testing",
-      "GPIO and hardware interaction automation",
-      "Firmware SDK validation and CI/CD automation",
-      "Device logs, reporting, and regression execution",
-    ],
-    relevantExperience:
-      "Matter IoT automation framework, low-power Wi-Fi and BLE IoT module SDK CI/CD, BLE module verification, Raspberry Pi GPIO-based automation, hub interoperability, voice command testing, mobile app validation, firmware SDK generation, Coverity/MISRA quality gates, and test reporting.",
   },
   {
     slug: "cloud-saas-platforms",
@@ -453,9 +373,6 @@ export const industries: IndustryItem[] = [
     icon: CloudCog,
     value:
       "Design, build and operate SaaS products across user applications, APIs, backend services and cloud infrastructure.",
-    intro:
-      "Elevro combines application and cloud architecture, platform development, integrations and CloudOps for reliable SaaS delivery. Cloud application testing covers APIs, browser behavior, performance, security workflows and release readiness.",
-    serviceHref: serviceLinks.cloud.href,
     whereElevroHelps: [
       "SaaS platforms",
       "Frontend applications",
@@ -469,18 +386,5 @@ export const industries: IndustryItem[] = [
       "Cloud-native services, data integration and scalable infrastructure",
       "CI/CD, deployment automation and CloudOps",
     ],
-    validation: [
-      "SaaS platform QA and automation",
-      "Frontend, backend/admin, and core engine validation",
-      "API automation and integration testing",
-      "SAST/DAST workflow and report validation",
-      "Cross-browser testing across Chrome, Edge, Safari, and Firefox",
-      "Performance and data validation",
-      "Jenkins/GitLab CI integration",
-      "Regression suite development and execution analytics",
-      "Release readiness reporting and quality governance",
-    ],
-    relevantExperience:
-      "SaaS security assessment platform validation, frontend portal testing, backend/admin portal testing, core scanning engine validation, automated security report checks, Selenium-based automation, API automation, performance testing, cross-browser coverage, Jenkins integration, and faster test cycle execution.",
   },
 ];
