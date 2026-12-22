@@ -50,7 +50,7 @@ export const serviceRoadmaps: Record<ServiceSlug, EngineeringRoadmap> = {
     ],
   },
   [serviceLinks.embedded.slug]: {
-    id: "device-software-roadmap", title: "From first boot to field updates",
+    id: "device-software-roadmap", title: "From First Boot to Field Updates in Four Stages",
     stages: [
       {
         id: "boot", label: "Boot the board", title: "Start the firmware on target hardware", icon: Cpu,

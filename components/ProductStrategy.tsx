@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, ArrowUpDown, Braces,
-  Cloud, Cpu, Layers, MapPin, MonitorSmartphone, ShieldCheck, Users,
+  Cloud, Cpu, Layers, MonitorSmartphone, ShieldCheck, Users,
 } from "lucide-react";
-import { caseStudyDetails, studiesPath } from "@/lib/case-studies";
+import { caseStudyDetails } from "@/lib/case-studies";
 import { industries } from "@/lib/elevro-data";
 import { founderProfile } from "@/lib/founder-profile";
 import { challenges, deliverables, strategyFaqs, strategyServices, technologyCriteria } from "@/lib/product-strategy";
@@ -12,16 +11,15 @@ import { getResourceDetail } from "@/lib/resource-details";
 import { serviceLinks } from "@/lib/service-catalog";
 import { serviceDetails } from "@/lib/service-details";
 import { serviceRoadmaps } from "@/lib/service-roadmaps";
-import ContactForm from "./ContactForm";
 import { SectionLink } from "./SectionNavigation";
 import ServiceRoadmap from "./ServiceRoadmap";
 import {
-  ConnectedServiceHero, ServiceFaq, container, heading, locations, section, split, subheading, textLink,
+  ConnectedServiceHero, ServiceCaseStudies, ServiceContact, ServiceFaq, ServiceTable,
+  container, heading, label, section, split, subheading, textLink,
 } from "./ServiceSections";
 
 const detail = serviceDetails[serviceLinks.strategy.slug];
 const roadmap = serviceRoadmaps[serviceLinks.strategy.slug];
-const label = "text-xs font-semibold text-secondary";
 const threeColumns = "mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3";
 const quickLinks = [
   ["strategy-deliverables", "Deliverables"],
@@ -104,47 +102,6 @@ function StrategyScope() {
         </div>
       </section>
     </>
-  );
-}
-
-function StrategyTable({ id, title, headers, rows, note }: {
-  id: string;
-  title: string;
-  headers: [string, string, string];
-  rows: readonly (readonly [string, string, string])[];
-  note?: string;
-}) {
-  return (
-    <section className={section}>
-      <div className={container}>
-        <h2 className={`${heading} scroll-mt-28`} tabIndex={-1} id={id}>{title}</h2>
-        <div className="mt-6 overflow-hidden rounded-2xl border border-primary/15">
-          <table aria-labelledby={id} className="w-full table-fixed text-left max-md:block">
-            <thead className="bg-surface text-primary max-md:sr-only">
-              <tr>
-                {headers.map(header => (
-                  <th key={header} scope="col" className="px-5 py-3 font-semibold first:w-1/4">{header}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="max-md:block">
-              {rows.map(([name, ...cells]) => (
-                <tr key={name} className="border-primary/10 align-top max-md:block max-md:p-4 max-md:even:bg-surface md:border-t">
-                  <th scope="row" className="font-semibold text-primary max-md:block md:px-5 md:py-3">{name}</th>
-                  {cells.map((cell, i) => (
-                    <td key={headers[i + 1]} className="max-md:mt-2 max-md:block md:px-5 md:py-3">
-                      <span aria-hidden="true" className={`${label} mr-2 md:hidden`}>{headers[i + 1]}</span>
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {note && <p className="mt-4 max-w-4xl text-muted">{note}</p>}
-      </div>
-    </section>
   );
 }
 
@@ -287,37 +244,6 @@ const studies = caseStudyDetails.filter(({ slug }) =>
   slug === "cloud-iot-development" || slug === "matter-iot-test-automation-framework"
 );
 
-function StrategyCases() {
-  return (
-    <section className={section} aria-labelledby="related-case-studies">
-      <div className={container}>
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4">
-          <h2 className={`${heading} scroll-mt-28`} tabIndex={-1} id="related-case-studies">Product Strategy and Architecture in Practice</h2>
-          <Link href={studiesPath} className={textLink}>All case studies <ArrowRight size={17} aria-hidden="true" /></Link>
-        </div>
-        <div className="grid gap-7 md:grid-cols-2">
-          {studies.map(({ slug, heroImage, photoAlt, title, excerpt, tools }) => (
-            <article key={slug} className="group relative flex flex-col">
-              <Image src={heroImage} width={960} height={480} alt={photoAlt} loading="lazy"
-                sizes="(min-width: 1344px) 626px, (min-width: 768px) 48vw, 100vw"
-                className="aspect-[2/1] w-full rounded-2xl object-cover" />
-              <h3 className={`${subheading} mt-4 flex justify-between gap-3 group-hover:text-secondary`}>
-                <Link href={`${studiesPath}/${slug}`} prefetch={false}
-                  className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-0 focus-visible:after:outline-2 focus-visible:after:outline-secondary">
-                  {title}
-                </Link>
-                <ArrowUpRight size={21} className="mt-1 shrink-0" aria-hidden="true" />
-              </h3>
-              <p className="mb-4 mt-2">{excerpt}</p>
-              <p className={`${label} mt-auto`}>{tools.slice(0, 3).join(" · ")}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const strengths = [
   { icon: Layers, title: "One team across the product", text: "The architects who define the interfaces work with firmware, app and cloud engineers to prove them on real hardware." },
   { icon: ShieldCheck, title: "Quality and release planning from day one", text: "Every critical journey has acceptance criteria. We use them to plan automated tests, release checks and recovery scenarios." },
@@ -375,26 +301,6 @@ function Insights() {
   );
 }
 
-function StrategyContact() {
-  return (
-    <section className={section} aria-labelledby="strategy-contact">
-      <div className={`${container} grid items-center gap-6 rounded-2xl bg-primary p-4 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10`}>
-        <div className="px-1 py-3 text-on-brand">
-          <h2 id="strategy-contact" className="text-3xl font-semibold tracking-tight sm:text-4xl">What Are You Building Next?</h2>
-          <p className="mt-4 max-w-lg text-soft">Tell us what your users need and what you’ve tried. We’ll review the constraints with you and suggest a starting point, such as a feasibility study, prototype or architecture review.</p>
-          <p className="mt-5 flex items-center gap-2 text-xs"><MapPin size={16} aria-hidden="true" /> {locations}</p>
-          <Link href="/contact-us" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline focus-visible:outline-white">
-            Contact us <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="min-w-0 [@media(scripting:none)]:hidden">
-          <ContactForm presetSubject="Product strategy and architecture enquiry" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function ProductStrategy() {
   return (
     <>
@@ -409,19 +315,24 @@ export default function ProductStrategy() {
       />
       <StrategyScope />
       <ServiceRoadmap roadmap={roadmap} />
-      <StrategyTable id="strategy-deliverables" title="What You Receive"
+      <ServiceTable id="strategy-deliverables" title="What You Receive"
         headers={["Deliverable", "Format", "Used by"]} rows={deliverables} />
       <Architecture />
-      <StrategyTable id="technology-selection" title="How We Compare Technology Choices"
+      <ServiceTable id="technology-selection" title="How We Compare Technology Choices"
         headers={["Decision factor", "Local control", "Cloud control"]} rows={technologyCriteria}
         note="For the thermostat, we’d keep temperature regulation on the device and use the cloud for remote access. An architecture decision record (ADR) captures the alternatives, supporting evidence and when to revisit the choice." />
       <ProofOfConcept />
       <TeamsAndPractices />
-      <StrategyCases />
+      <ServiceCaseStudies title="Product Strategy and Architecture in Practice" studies={studies} />
       <WhyElevro />
       <ServiceFaq id="strategy-faq" title="FAQs About IoT Product Strategy and Architecture" items={strategyFaqs} />
       <Insights />
-      <StrategyContact />
+      <ServiceContact
+        id="strategy-contact"
+        title="What Are You Building Next?"
+        description="Tell us what your users need and what you’ve tried. We’ll review the constraints with you and suggest a starting point, such as a feasibility study, prototype or architecture review."
+        subject="Product strategy and architecture enquiry"
+      />
     </>
   );
 }

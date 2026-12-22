@@ -23,6 +23,7 @@ import {
   Smartphone,
   Workflow,
 } from "lucide-react";
+import { firmwareDeliverables, firmwareTools } from "@/lib/device-software";
 import { hardwareDetail } from "@/lib/hardware-engineering";
 import { strategyServices, deliverables } from "@/lib/product-strategy";
 import { strategyStages } from "@/lib/strategy-roadmap";
@@ -106,53 +107,53 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   [serviceLinks.embedded.slug]: {
     icon: Cpu,
     short: "Build the firmware, drivers and connectivity that make a device work in the field.",
-    hero: "Develop embedded software for connected hardware, smart audio and industrial IoT. Bring up the board, integrate peripherals and wireless stacks, then manage telemetry and firmware updates.",
+    hero: "Our embedded firmware development services cover the software that starts the board, controls its peripherals and connects it to apps and cloud services. We build board support packages (BSPs), device drivers and wireless stacks, then test firmware over-the-air (FOTA) updates on the target hardware.",
     highlights: ["Embedded firmware & SDKs", "Wireless connectivity", "Audio & industrial IoT"],
     capabilities: [
       {
         icon: CircuitBoard,
         title: "Board Support & Device Drivers",
         text: [
-          { text: "Build board support packages, boot paths and peripheral drivers alongside " },
+          { text: "Bring up clocks, memory and peripheral drivers with " },
           { text: "Hardware & System Engineering", href: serviceLinks.hardware.href },
-          { text: ". Validate timing, power states and interfaces on the target device." },
+          { text: ". Trace startup from reset to the first sensor reading." },
         ],
       },
       {
         icon: Braces,
         title: "Embedded Firmware & SDKs",
-        text: "Develop firmware and SDKs for microcontrollers, RTOS platforms and embedded Linux. Integrate drivers, sensors, power management, provisioning and firmware updates.",
+        text: "Build FreeRTOS tasks and Embedded Linux services. Give application developers SDKs with examples for sensor data, power modes and device control.",
       },
       {
         icon: Radio,
         title: "Wireless Connectivity & Matter",
-        text: "Implement and integrate BLE, Wi-Fi, Zigbee, Thread, LoRaWAN, NFC, MQTT and Matter, from commissioning and device control to interoperability and telemetry.",
+        text: "Integrate the wireless stack and test setup, commands and reconnection across phones, gateways and Matter controllers.",
       },
       {
         icon: AudioLines,
         title: "Audio Devices & Systems",
-        text: "Develop and integrate audio devices, firmware, wireless audio modules, configuration tools and companion app interfaces.",
+        text: "Connect wireless audio modules to companion apps and configuration tools. Verify channel routing, playback and source changes.",
       },
       {
         icon: Factory,
         title: "Industrial IoT & Manufacturing Readiness",
-        text: "Integrate sensors, gateways and industrial interfaces with telemetry and production workflows. Build tools for device configuration, firmware flashing and provisioning.",
+        text: "Connect sensors and industrial equipment to gateways. Build tools to flash, configure and verify each unit on the production line.",
       },
       {
         icon: CloudCog,
         title: "Device-to-Cloud Integration",
         text: [
-          { text: "Connect firmware and gateways with " },
+          { text: "Link device telemetry to " },
           { text: "mobile apps and APIs", href: serviceLinks.digital.href },
-          { text: ", cloud backends and telemetry. Prepare the system for " },
+          { text: ". Trace commands back to the device during " },
           { text: "hardware-in-the-loop and protocol validation", href: serviceLinks.quality.href },
           { text: "." },
         ],
       },
     ],
-    deliverables: ["Board support and bring-up software", "Firmware, drivers and SDKs", "Connectivity and interface documentation", "Flashing and provisioning workflows"],
+    deliverables: firmwareDeliverables.map(([name]) => name),
     outcomes: ["Firmware running on target hardware", "Interoperable connected workflows", "Repeatable device provisioning", "Firmware ready for production validation"],
-    tools: ["FreeRTOS", "Embedded Linux", "Matter", "BLE", "Wi-Fi", "Thread", "Zigbee", "LoRaWAN", "NFC", "I²C", "SPI", "UART", "CAN", "Modbus"],
+    tools: [...firmwareTools, "Matter", "BLE", "Wi-Fi", "Thread", "Zigbee", "LoRaWAN", "NFC", "MQTT", "I²C", "SPI", "CAN", "Modbus", "BSP", "FOTA", "HIL"],
   },
   [serviceLinks.cloud.slug]: {
     icon: CloudCog,
