@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Check, ChevronDown, CircleCheck, Clock3, Lightbulb, Users, Wallet } from "lucide-react";
+import { track } from "@vercel/analytics";
+import { ArrowRight, Check, ChevronDown, CircleCheck, Clock3, Lightbulb, Users, Wallet } from "lucide-react";
 import { budget, capacity, concertTime, dollars } from "@/lib/first-note";
 import type { FirstNoteReport } from "@/lib/first-note-report";
 import styles from "./FirstNoteQuiz.module.css";
@@ -110,11 +112,27 @@ function Replay({ actual, review }: { actual: Outcome; review: Review }) {
   );
 }
 
+function consultationCopy({ spent, delay }: Outcome) {
+  if (spent > budget) return {
+    title: "Is rework driving up your product costs?",
+    detail: "Review your roadmap with Elevro’s architects and spot costly design decisions before the next build.",
+  };
+  if (delay > 0) return {
+    title: "What’s holding up your next release?",
+    detail: "Elevro’s engineers can pinpoint integration delays and help you automate the tests that slow down each release.",
+  };
+  return {
+    title: "Will your product hold up on launch day?",
+    detail: "Explore how Elevro tests your apps, devices and cloud services together under peak demand.",
+  };
+}
+
 export default function FirstNoteResults({ report, inDialog }: { report: FirstNoteReport; inDialog: boolean }) {
   const Heading = inDialog ? "h4" : "h3";
   const { actual, reviews, highlight } = report;
   const [index, setIndex] = useState(highlight);
   const selected = reviews[index];
+  const consultation = consultationCopy(actual);
   return (
     <div className={reportStyles.report}>
       <Summary actual={actual} />
@@ -147,6 +165,16 @@ export default function FirstNoteResults({ report, inDialog }: { report: FirstNo
             <Replay actual={actual} review={selected} />
           </div>
         </div>
+      </div>
+      <div className={reportStyles.consultation}>
+        <div>
+          <Heading>{consultation.title}</Heading>
+          <p>{consultation.detail}</p>
+        </div>
+        <Link href="/contact-us" prefetch={false} className={styles.action}
+          onClick={() => track("First Note consultation clicked")}>
+          Book a free consultation <ArrowRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

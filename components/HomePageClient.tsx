@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Play } from "lucide-react";
 import EngineeringFlow from "@/components/EngineeringFlow";
 import quizStyles from "@/components/FirstNoteQuiz.module.css";
 import FirstNoteQuiz from "@/components/FirstNoteQuiz";
@@ -72,10 +72,17 @@ function Hero() {
             </SectionLink>
           </div>
           <Link href={firstNote.href} prefetch={false} className={quizStyles.teaser}>
-            <span aria-hidden="true" className={quizStyles.wave}><i /><i /><i /><i /><i /></span>
-            <span>Can you save the show?</span>
-            <span className={quizStyles.duration}>90s quiz</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            <span>
+              <strong>Can you start the concert on time?</strong>
+              10,000 fans. A broken scanner. <span className="inline-block">A $1,000 budget.</span>
+              <span className={quizStyles.playQuiz}>
+                <span aria-hidden="true" className={quizStyles.wave}><i /><i /><i /><i /><i /></span>
+                Play the 90-second quiz <ArrowRight size={18} aria-hidden="true" />
+              </span>
+            </span>
+            <span aria-hidden="true" className={quizStyles.stub}>
+              <Play fill="currentColor" />
+            </span>
           </Link>
         </div>
         <div className="landing-hero-visual relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">

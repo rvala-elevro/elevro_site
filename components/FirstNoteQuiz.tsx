@@ -32,8 +32,8 @@ export default function FirstNoteQuiz({ canSave }: { canSave: boolean }) {
           <h2 id="first-note-title" className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
             <span className="inline-block">10,000 fans.</span>{" "}<span className="inline-block">10 minutes.</span>{" "}<em>Your call.</em>
           </h2>
-          <p className="mt-3 max-w-md text-[#f6e5f3]">
-            Maya is stuck outside. A scanner fails. Would you hold the show?
+          <p className="mt-3 max-w-md text-lg text-pretty text-[#f6e5f3]">
+            A ticket scanner fails just before the concert. Do you delay the show or leave fans outside?
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button type="button" aria-haspopup="dialog" className={styles.action} onClick={open}>
@@ -41,8 +41,8 @@ export default function FirstNoteQuiz({ canSave }: { canSave: boolean }) {
             </button>
             <span className="text-sm text-[#ffdfd6]">6 decisions · 90 seconds</span>
           </div>
-          <p className="mt-3 text-xs text-[#f3deef]">
-            {canSave ? "Your name and email unlock the report after you play." : "Practice round · Reports are temporarily offline."}
+          <p className="mt-4 max-w-md text-pretty text-[#f3deef]">
+            {canSave ? "Enter your name and email after you play. Your report shows where you could save time or money." : "Practice round · Reports are temporarily offline."}
           </p>
         </div>
         <ConcertTicket />

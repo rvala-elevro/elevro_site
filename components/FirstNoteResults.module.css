@@ -119,9 +119,35 @@
 .replay td { font-weight: 600; }
 .replay tr + tr { border-top: 1px solid var(--line); }
 .replay caption { text-align: left; color: var(--color-muted); margin-bottom: 0.5rem; }
+.consultation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-radius: 1.15rem;
+  padding: 1.25rem 2.5cqi;
+  background: linear-gradient(110deg, #f7ecf5, #ffecdf);
+}
+.consultation :is(h3, h4) {
+  font-size: clamp(1.25rem, 2.15cqi, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.consultation p {
+  color: #544052;
+  margin-top: 0.35rem;
+  max-width: 60ch;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.consultation a { flex-shrink: 0; max-width: 100%; text-align: center; }
+.consultation svg { flex-shrink: 0; }
 @container (max-width: 50rem) {
   .report { padding-inline: 0; }
   .review { display: block; padding-inline: var(--pad); }
+  .consultation { flex-direction: column; align-items: start; gap: 1rem; padding-inline: var(--pad); border-radius: 0; }
   .detail { padding: 1.35rem 0 0; border-left: 0; }
   .choices { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
   .choices button { justify-content: center; background: var(--color-surface); padding-inline: 0; }
@@ -133,6 +159,7 @@
   .focus span { display: inline; }
 }
 @container (max-width: 32rem) {
+  .consultation a { width: 100%; padding-inline: 0.75rem; }
   .stats dt, .stats dd:last-child { font-size: 0.8125rem; }
   .stats dd:first-of-type { font-size: clamp(1.0625rem, 5.35cqi, 1.375rem); }
   .stats svg { display: none; }
