@@ -142,7 +142,7 @@ const applications: Record<string, string> = {
   "consumer-electronics": "Balance battery life, connector access and board size in compact devices.",
   "smart-home-iot-matter": "Check antenna placement and test Matter commissioning over Wi-Fi or Thread.",
   "automotive-infotainment": "Trace wake-up, CAN messages and audio routing across vehicle power states.",
-  "healthcare-medtech": "Compare sensor readings with the measurements a BLE device sends to a mobile app.",
+  "healthcare-medtech": "Integrate optical heart-rate sensors and accelerometers into low-power BLE wearables.",
 };
 
 const products = [

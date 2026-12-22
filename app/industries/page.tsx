@@ -42,7 +42,7 @@ const faqs = [
   {
     question: "Which industries does Elevro serve?",
     answer:
-      "We work with teams in consumer electronics, healthcare and MedTech, eCommerce and retail, automotive and infotainment, smart home and IoT, and cloud and SaaS platforms.",
+      "We work with teams in consumer electronics, healthcare, fitness and MedTech, eCommerce and retail, automotive and infotainment, smart home and IoT, and cloud and SaaS platforms.",
   },
   {
     question: "How does Elevro address industry-specific engineering challenges?",

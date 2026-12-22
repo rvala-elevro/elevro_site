@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ContentDetails from "@/components/ContentDetails";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { ArrowRight, Blocks, ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { SectionLink } from "@/components/SectionNavigation";
 import { PageCTA, PageHero } from "@/components/PageBlocks";
@@ -111,6 +112,27 @@ export default async function IndustryDetailPage({
           </ContentDetails>
         </div>
       </section>
+
+      {industry.productExamples && (
+        <section aria-label="Product engineering examples" className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 lg:gap-12">
+            {industry.productExamples.map(({ title, image, alt, text }) => (
+              <article key={title}>
+                <Image
+                  src={image}
+                  alt={alt}
+                  width={1440}
+                  height={480}
+                  sizes="(min-width: 1344px) 616px, (min-width: 768px) 46vw, 100vw"
+                  className="aspect-[2.35/1] w-full rounded-2xl object-cover lg:aspect-[3/1]"
+                />
+                <h2 className="mt-4 text-xl font-semibold tracking-tight text-primary sm:text-2xl">{title}</h2>
+                <p className="mt-2 max-w-[62ch] text-body">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <RelatedCaseStudies industrySlug={slug} />
       <PageCTA />

@@ -58,7 +58,7 @@ export const engagementModels = [
 
 export const industryChallenges: Record<string, string> = {
   "consumer-electronics": "Test firmware, mobile controls and wireless audio together.",
-  "healthcare-medtech": "Trace connected health data from device to app for quality reviews.",
+  "healthcare-medtech": "Connect fitness wearables and health monitors to mobile apps over BLE.",
   "ecommerce-retail": "Keep checkout, payments and inventory in sync across storefronts.",
   "automotive-infotainment": "Validate calls, media and connectivity on Android Auto and AAOS.",
   "smart-home-iot-matter": "Verify Matter setup and control across apps, hubs and devices.",

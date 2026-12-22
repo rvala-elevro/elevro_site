@@ -24,7 +24,7 @@ See the [service offerings and lifecycle](https://www.elevro.com/services) for t
 ## Industries
 
 - [Consumer Electronics](https://www.elevro.com/industries/consumer-electronics)
-- [Healthcare & MedTech](https://www.elevro.com/industries/healthcare-medtech)
+- [Healthcare, Fitness & MedTech](https://www.elevro.com/industries/healthcare-medtech) covers fitness trackers, integrated sensors, Bluetooth Low Energy (BLE) devices, companion apps and healthcare platforms.
 - [eCommerce & Retail](https://www.elevro.com/industries/ecommerce-retail)
 - [Automotive & Infotainment](https://www.elevro.com/industries/automotive-infotainment)
 - [Smart Home, IoT & Matter](https://www.elevro.com/industries/smart-home-iot-matter)

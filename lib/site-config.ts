@@ -79,10 +79,10 @@ export const seoPages = {
     },
 
     "healthcare-medtech": {
-      metaTitle: "Healthcare & MedTech Engineering & Testing | Elevro",
+      metaTitle: "Healthcare, Fitness & MedTech Engineering & Testing | Elevro",
       metaDescription:
-        "Build and test healthcare applications, connected health devices and APIs with Elevro’s MedTech engineering, software testing and test automation.",
-      h1: "Healthcare & MedTech Product Engineering",
+        "Build and test fitness wearables, BLE health monitors and healthcare apps with Elevro’s expertise in sensor integration, firmware, mobile apps and APIs.",
+      h1: "Healthcare, Fitness & MedTech Product Engineering",
     },
 
     "ecommerce-retail": {

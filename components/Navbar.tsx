@@ -25,7 +25,7 @@ const navigation: NavigationItem[] = [
     href: "/industries",
     children: [
       { label: "Consumer Electronics", href: "/industries/consumer-electronics" },
-      { label: "Healthcare & MedTech", href: "/industries/healthcare-medtech" },
+      { label: "Healthcare, Fitness & MedTech", href: "/industries/healthcare-medtech" },
       { label: "eCommerce & Retail", href: "/industries/ecommerce-retail" },
       { label: "Automotive & Infotainment", href: "/industries/automotive-infotainment" },
       { label: "Smart Home, IoT & Matter", href: "/industries/smart-home-iot-matter" },

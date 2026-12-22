@@ -262,6 +262,7 @@ export type IndustryItem = {
   validation: string[];
   serviceHref: string;
   relevantExperience: string;
+  productExamples?: { title: string; image: string; alt: string; text: string }[];
 };
 
 export const industries: IndustryItem[] = [
@@ -303,39 +304,53 @@ export const industries: IndustryItem[] = [
   },
   {
     slug: "healthcare-medtech",
-    title: "Healthcare & MedTech",
+    title: "Healthcare, Fitness & MedTech",
     href: "/industries/healthcare-medtech",
     icon: HeartPulse,
     value:
-      "Engineer healthcare applications and connected health products around reliable workflows, data accuracy and traceability.",
+      "We build fitness wearables, connected health monitors and healthcare platforms. Our engineers integrate sensors, develop low-power firmware and connect devices to mobile apps over Bluetooth Low Energy (BLE).",
     intro:
-      "Elevro brings together web and mobile development, backend APIs and connected-device integration for healthcare and MedTech teams. Software testing covers application workflows, database accuracy, BLE health profiles and release evidence.",
+      "For wearables, we balance sensor sampling, onboard storage and BLE transfers against battery life. For healthcare applications, we trace readings across mobile apps, backend APIs and patient portals.",
     serviceHref: serviceLinks.digital.href,
     whereElevroHelps: [
-      "Healthcare platforms",
-      "Connected health devices",
+      "Fitness bands, trackers and smartwatches with integrated sensors",
+      "Heart-rate monitors, blood pressure monitors and connected scales",
+      "Companion apps, patient portals and healthcare platforms",
       "Healthcare eCommerce",
       "B2B and B2C workflows",
-      "Mobile applications",
       "Backend and admin systems",
     ],
     engineering: [
-      "Healthcare portals and mobile applications",
-      "Backend APIs for operational workflows and data integration",
-      "BLE connected-device and companion app integration",
+      "Low-power firmware for wearables with heart-rate sensors and accelerometers",
+      "Bluetooth Low Energy (BLE) pairing and GATT services",
+      "Android and iOS apps, backend APIs and portal integration",
     ],
     validation: [
-      "Healthcare platform QA and automation",
-      "Consumer, seller, backend, and admin portal validation",
-      "Order, inventory, pricing, and workflow verification",
-      "API and database validation",
+      "Heart-rate and step-count checks from sensor to app",
+      "BLE reconnection, missing samples and duplicate records",
+      "Mobile, API, database and patient portal testing",
       "BLE health profile verification",
-      "Mobile app and connected device testing",
+      "Consumer, seller and admin portal automation",
+      "Order, inventory, pricing and workflow verification",
       "Regression suite development and execution tracking",
-      "Test reporting, defect governance, and release readiness",
+      "Test reporting, defect governance and release readiness",
     ],
     relevantExperience:
-      "Healthcare eCommerce platform automation, consumer and seller portal validation, backend/admin workflows, database checks, and BLE health profile verification including heart rate, glucose, SpO2, temperature, and weight scale.",
+      "BLE module and SDK validation for heart rate, glucose, SpO2, temperature and weight measurements. Healthcare eCommerce automation across consumer, seller and admin portals.",
+    productExamples: [
+      {
+        title: "A workout sync stops halfway",
+        image: "/industries/fitness-wearable.webp",
+        alt: "Optical sensors on a fitness watch beside a workout summary on a phone.",
+        text: "A fitness band stores heart-rate samples and step counts while the phone is out of range. We interrupt the BLE transfer, reconnect and check that the app fills in missing samples without counting steps twice.",
+      },
+      {
+        title: "A reading reaches the portal later",
+        image: "/industries/healthcare-medtech.webp",
+        alt: "A blood pressure monitor and a phone showing a trend at home.",
+        text: "A home monitor sends a stored reading when the phone reconnects. We follow a test measurement through the BLE profile, app and API to verify that the portal shows the original time, value and units.",
+      },
+    ],
   },
   {
     slug: "ecommerce-retail",

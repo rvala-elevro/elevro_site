@@ -79,7 +79,7 @@ const faqs = [
   {
     question: "Which industries does Elevro support?",
     answer:
-      "Elevro supports consumer electronics, healthcare and MedTech, eCommerce and retail, automotive and infotainment, smart home and IoT, and cloud and SaaS platforms.",
+      "Elevro supports consumer electronics, healthcare, fitness and MedTech, eCommerce and retail, automotive and infotainment, smart home and IoT, and cloud and SaaS platforms.",
   },
   {
     question: "How can businesses get started with Elevro’s engineering services?",

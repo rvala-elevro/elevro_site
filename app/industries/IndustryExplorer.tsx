@@ -10,6 +10,7 @@ type Scenario = {
   products: string;
   question: string;
   approach: string;
+  image?: string;
   alt: string;
 };
 
@@ -24,11 +25,12 @@ const scenarios: Partial<Record<string, Scenario>> = {
   },
   "healthcare-medtech": {
     location: [19, 23],
-    products: "Connected monitors · Patient apps · Healthcare portals",
-    question: "Does the portal show the reading the device sent?",
+    products: "Fitness wearables · Health monitors · Patient apps",
+    question: "Can a fitness band track a run without a phone?",
     approach:
-      "We connect health devices, mobile apps and portal APIs. We trace a test reading over Bluetooth Low Energy (BLE) and verify its value, units and timestamp at each step.",
-    alt: "A blood pressure monitor and a phone showing a trend at home.",
+      "We integrate optical heart-rate sensors and accelerometers into fitness bands. Firmware records the workout offline and syncs it over Bluetooth Low Energy (BLE) when the phone is back in range.",
+    image: "/industries/fitness-wearable.webp",
+    alt: "A fitness watch’s optical sensor beside a phone showing heart rate and activity during a workout.",
   },
   "ecommerce-retail": {
     location: [17, 57],
@@ -140,7 +142,7 @@ export default function IndustryExplorer() {
                   {scenario && (
                     <>
                       <Image
-                        src={`/industries/${slug}.webp`}
+                        src={scenario.image ?? `/industries/${slug}.webp`}
                         alt={scenario.alt}
                         width={1440}
                         height={480}
