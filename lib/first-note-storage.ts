@@ -1,5 +1,5 @@
-// Read only in server components and the submission route. Only the boolean
-// reaches the browser. A project with no store still serves a playable quiz.
+// This is read by the two static pages at build time and by the API at runtime.
+// Never reuse another app's generic DATABASE_URL or expose the URL to clients.
 export function quizStorageConfigured() {
-  return Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
+  return Boolean(process.env.QUIZ_DATABASE_URL);
 }

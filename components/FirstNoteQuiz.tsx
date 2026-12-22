@@ -26,21 +26,24 @@ export default function FirstNoteQuiz({ canSave }: { canSave: boolean }) {
     <section id="first-note" aria-labelledby="first-note-title" className="scroll-mt-24 px-4 pt-8 sm:px-6 lg:px-8 [@media(scripting:none)]:hidden">
       <div className={styles.invite}>
         <div className="max-w-xl">
-          <p className="flex items-center gap-2 text-xs font-semibold text-secondary">
-            <Ticket size={18} aria-hidden="true" /> Product leadership quiz
+          <p className="flex items-center gap-2 text-xs font-semibold text-[#ffcfb4]">
+            <Ticket size={18} aria-hidden="true" /> First Note · Product leadership quiz
           </p>
-          <h2 id="first-note-title" className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-primary sm:text-3xl">
-            Will Maya catch the first note?
+          <h2 id="first-note-title" className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+            <span className="inline-block">10,000 fans.</span>{" "}<span className="inline-block">10 minutes.</span>{" "}<em>Your call.</em>
           </h2>
-          <p className="mt-2 max-w-md text-body">
-            You run ticketing for 10,000 fans. Spend a $1,000 reserve, handle a gate failure and decide if the band should wait.
+          <p className="mt-3 max-w-md text-[#f6e5f3]">
+            A scanner fails. Maya is stuck outside. You have $1,000 to get the gates moving. Would you delay the band?
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button type="button" aria-haspopup="dialog" className={styles.action} onClick={open}>
               <Play size={15} fill="currentColor" aria-hidden="true" /> {label}
             </button>
-            <span className="text-xs text-muted">6 decisions · ~90 sec</span>
+            <span className="text-sm text-[#ffdfd6]">6 decisions · 90 seconds</span>
           </div>
+          <p className="mt-3 text-xs text-[#f3deef]">
+            {canSave ? "Register with your name and email after playing to see your personal report." : "Practice round · Reports are temporarily offline."}
+          </p>
         </div>
         <ConcertTicket />
       </div>

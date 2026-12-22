@@ -1,6 +1,6 @@
-import { randomUUID } from "node:crypto";
-import { put } from "@vercel/blob";
-import { budget, capacity, concertTime, decisionCount, play, showtime, type Pick } from "@/lib/first-note";
+import { decisionCount, play, type Pick } from "@/lib/first-note";
+import { register } from "@/lib/first-note-db";
+import { analyze, type FirstNoteReport } from "@/lib/first-note-report";
 import { quizStorageConfigured } from "@/lib/first-note-storage";
 
 export const runtime = "nodejs";
@@ -21,37 +21,35 @@ function tooFrequent(request: Request) {
   return false;
 }
 
-function reply(status: number) {
-  return Response.json({ ok: status === 201 }, { status, headers: { "Cache-Control": "no-store" } });
+function reply(status: number, report?: FirstNoteReport) {
+  return Response.json({ ok: status === 201, report }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 function parseSubmission(data: unknown) {
   if (!data || typeof data !== "object") return null;
-  const { name, email, night, picks, consent, website } = data as Record<string, unknown>;
+  const { attemptId, name, email, night, picks, consent, website } = data as Record<string, unknown>;
+  if (typeof attemptId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(attemptId)) return null;
   if (website || consent !== true || (night !== "rain" && night !== "train")) return null;
   if (typeof name !== "string" || !name.trim() || name.length > 100 || /\p{Cc}/u.test(name)) return null;
   if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || /\p{Cc}/u.test(email)) return null;
   if (!Array.isArray(picks) || picks.length !== decisionCount ||
     !picks.every((pick): pick is Pick => pick && typeof pick.id === "string" && typeof pick.tech === "boolean")) return null;
 
-  const run = play(night, picks);
+  // Whitelist only the two choice fields, then rebuild all metrics on the server.
+  const selected = picks.map(({ id, tech }) => ({ id, tech }));
+  const run = play(night, selected);
   return {
-    version: 2,
-    submittedAt: new Date().toISOString(),
+    attemptId,
     name: name.trim(),
     email: email.trim(),
-    consent: "Save my name, email and quiz answers with Elevro for review.",
-    night,
+    night: night as "train" | "rain",
+    picks: selected,
+    report: analyze(night, selected),
     answers: run.answers.map(({ question, title, prompt, choice, tech }) => ({
       question, title, prompt, view: tech ? "technical" : "standard",
       answer: choice.label, detail: tech && choice.tech ? choice.tech : choice.plain,
       costUSD: choice.cost ?? 0, minutes: choice.minutes ?? 0, holdMinutes: choice.hold ?? 0,
     })),
-    result: {
-      arrival: concertTime(run.arrival), opening: concertTime(showtime + run.hold),
-      madeFirstNote: run.margin >= 0, inside: capacity - run.outside, outside: run.outside,
-      budgetUSD: budget, spentUSD: run.spent, recommendedService: run.service.label,
-    },
   };
 }
 
@@ -89,18 +87,11 @@ export async function POST(request: Request) {
   }
 
   if (!quizStorageConfigured()) return reply(503);
-  const environment = process.env.VERCEL_ENV || "development";
-  const day = record.submittedAt.slice(0, 10);
   try {
-    await put(`first-note/${environment}/${day}/${randomUUID()}.json`, JSON.stringify(record, null, 2), {
-      access: "private",
-      allowOverwrite: false,
-      contentType: "application/json",
-      abortSignal: AbortSignal.timeout(10_000),
-    });
-    return reply(201);
+    if (!await register(record)) return reply(409);
+    return reply(201, record.report);
   } catch {
-    // Never include an exception, a blob address or the request in the response or logs.
+    // A failed write must never unlock the report or expose database details.
     return reply(503);
   }
 }

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Ticket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import EngineeringFlow from "@/components/EngineeringFlow";
+import quizStyles from "@/components/FirstNoteQuiz.module.css";
 import FirstNoteQuiz from "@/components/FirstNoteQuiz";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
@@ -70,8 +71,11 @@ function Hero() {
               Explore Services
             </SectionLink>
           </div>
-          <Link href={firstNote.href} prefetch={false} className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-secondary hover:underline">
-            <Ticket size={18} aria-hidden="true" /> Play the 90-second product quiz <ArrowRight size={15} aria-hidden="true" />
+          <Link href={firstNote.href} prefetch={false} className={quizStyles.teaser}>
+            <span aria-hidden="true" className={quizStyles.wave}><i /><i /><i /><i /><i /></span>
+            <span>Can you save the show?</span>
+            <span className={quizStyles.duration}>90s quiz</span>
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <div className="landing-hero-visual relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">
