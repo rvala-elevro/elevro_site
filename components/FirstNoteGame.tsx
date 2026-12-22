@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { track } from "@vercel/analytics";
-import { ArrowLeft, AudioLines, ChevronRight, CodeXml, Copy, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, AudioLines, Check, ChevronRight, Copy, LockKeyhole, RotateCcw, Wallet, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { budget, decisionCount, dollars, play, type Night, type Pick } from "@/lib/first-note";
 import { firstNote } from "@/lib/resource-navigation";
 import type { FirstNoteReport } from "@/lib/first-note-report";
+import ConcertTicket from "./ConcertTicket";
 import FirstNoteResults from "./FirstNoteResults";
 import FirstNoteSubmission from "./FirstNoteSubmission";
 import styles from "./FirstNoteQuiz.module.css";
@@ -13,7 +15,7 @@ import styles from "./FirstNoteQuiz.module.css";
 function resultTitle({ margin }: FirstNoteReport["actual"]) {
   const minutes = Math.abs(margin);
   if (!minutes) return "Maya made it on the first note!";
-  return `Maya ${margin > 0 ? "beat" : "missed"} the first note by ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
+  return <>Maya {margin > 0 ? "beat" : "missed"} the first note by <em>{minutes} {minutes === 1 ? "minute" : "minutes"}.</em></>;
 }
 
 function ShareChallenge() {
@@ -53,9 +55,7 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
   const reportedStart = useRef(false);
   const inDialog = Boolean(close);
   const step = picks.length;
-  const { current, answers, spent } = play(night, picks);
-  const phase = ["Plan", "Route", "Ticket", "Recovery", "Entry", "Showtime"][step];
-  const previous = answers.at(-1)?.choice;
+  const { current, spent } = play(night, picks);
   const Heading = close ? "h3" : "h2";
 
   useLayoutEffect(() => {
@@ -63,7 +63,12 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
     if (!node || (!inDialog && !started.current)) return;
     const modal = node.closest("dialog");
     if (modal) modal.scrollTop = 0;
-    else node.closest("section")?.scrollIntoView({ block: "start", behavior: "instant" });
+    else {
+      const game = node.closest("section");
+      if (game && game.getBoundingClientRect().top < 88) {
+        game.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }
     node.focus({ preventScroll: true });
   }, [step, inDialog, report]);
 
@@ -72,7 +77,7 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
     started.current = true;
     setPicks(next);
     const done = next.length === decisionCount;
-    onProgress?.(done ? "Finish registration" : "Resume quiz");
+    onProgress?.(done && canSave ? "Finish registration" : "Resume quiz");
 
     // Report only final choices, so changing an answer doesn't double count it.
     // No contact fields, free text, visitor identifiers or private submission IDs.
@@ -100,86 +105,114 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
 
   return (
     <section aria-label="First Note decisions" className={styles.game}>
-      <div className={styles.header}>
-        <div>
-          <span className="flex items-center gap-2 font-semibold italic">
-            <AudioLines size={21} color="#ffc6c7" aria-hidden="true" /> First Note
-          </span>
-          <span className="block text-xs text-[#ffe1dd]">Showtime · 8 PM</span>
+      {close && (
+        <div className={styles.dismiss}>
+          <button type="button" aria-label="Close quiz" className={styles.close} onClick={close}>
+            <X size={20} aria-hidden="true" />
+          </button>
         </div>
-        <div className="ml-auto text-right tabular-nums">
-          <span className="block font-semibold">{current ? dollars(budget - spent) : report ? "Backstage" : "6 of 6"}</span>
-          <span className="block text-xs text-[#ffe1dd]">{current ? "Budget left" : report ? "Your report" : "Decisions made"}</span>
-        </div>
-        {close && <button type="button" aria-label="Close quiz" className={styles.close} onClick={close}>
-          <X size={20} aria-hidden="true" />
-        </button>}
-      </div>
-      <div className={styles.progress} aria-hidden="true">
-        {Array.from({ length: decisionCount }, (_, index) => <span key={index} data-done={index < step} />)}
-      </div>
-      <div key={step} className={styles.body}>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-secondary">
-          <span>{current ? `Decision ${step + 1} of ${decisionCount} · ${phase}` : report ? "Opening night" : "Backstage pass"}</span>
-          {current ? (
-            <button type="button" role="switch" aria-checked={tech} className={styles.switch} onClick={() => setTech(!tech)}>
-              <CodeXml size={17} aria-hidden="true" /> Tech view <span aria-hidden="true" />
-            </button>
-          ) : <ShareChallenge />}
-        </div>
-        <Heading
-          ref={heading}
-          tabIndex={-1}
-          aria-describedby={current ? "first-note-question" : undefined}
-          className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-tight text-primary outline-none sm:text-3xl"
-        >
-          <span className="sr-only">{current ? `Decision ${step + 1} of ${decisionCount}. ` : report ? "Quiz result. " : "Registration. "}</span>
-          {current ? current.title : report ? resultTitle(report.actual) : "The lights go down. Did Maya get in?"}
-        </Heading>
-        {current ? (
-          <>
-            <p id="first-note-question" className="mt-2 leading-normal" aria-live="polite">{tech ? current.tech : current.prompt}</p>
-            <div className="mt-5 grid gap-2.5">
-              {current.options.map((choice, index) => (
-                <button key={choice.id} type="button" className={styles.choice} onClick={() => choose(choice.id)}>
-                  <span className={styles.letter}>{"ABC"[index]}</span>
-                  <span>{tech && choice.tech ? choice.tech : choice.plain}</span>
-                  {choice.cost !== undefined
-                    ? <span className="text-xs font-semibold text-secondary">{dollars(choice.cost)}</span>
-                    : <ChevronRight size={17} aria-hidden="true" />}
-                </button>
-              ))}
-            </div>
-            <div className={styles.footer}>
-              {previous ? (
-                <>
-                  <button type="button" className={styles.link} onClick={() => {
-                    setPicks(picks.slice(0, -1));
-                    if (step === 1) onProgress?.("Play the quiz");
-                  }}>
-                    <ArrowLeft size={15} aria-hidden="true" /> Back
-                  </button>
-                  <span>{previous.label} · {previous.minutes === undefined ? dollars(previous.cost ?? 0) : `+${previous.minutes} min`}</span>
-                </>
-              ) : <span>{canSave ? "Play at your pace. Name and email unlock your report." : "Practice round · Registration is currently offline."}</span>}
-            </div>
-          </>
-        ) : (
-          <>
+      )}
+      <div className={styles.layout} data-report={Boolean(report)}>
+        <header className={styles.scene}>
+          <ConcertTicket stage />
+          <div className={styles.sceneText}>
+            <p className={styles.brand}>
+              <AudioLines size={22} aria-hidden="true" /> First Note
+              <span>{report ? "Your report" : "90 sec quiz"}</span>
+            </p>
             {report ? (
-              <FirstNoteResults report={report} inDialog={inDialog} />
+              <Heading ref={heading} tabIndex={-1} className={styles.verdict}>
+                {resultTitle(report.actual)}
+              </Heading>
             ) : (
-              <FirstNoteSubmission canSave={canSave} night={night} picks={picks} unlock={value => {
-                setReport(value);
-                onProgress?.("View report");
-              }} />
+              <>
+                <p className={styles.bill}>10,000 fans. <em>10 minutes.</em></p>
+                <p className={styles.mission}>Get Maya in for the 8 PM show. Stay within $1,000.</p>
+              </>
             )}
-            <div className={styles.footer}>
-              <button type="button" className={styles.link} onClick={replay}>
-                <RotateCcw size={16} aria-hidden="true" /> Play another night
-              </button>
+          </div>
+        </header>
+        {report ? (
+          <FirstNoteResults report={report} inDialog={inDialog} />
+        ) : (
+          <div className={styles.body}>
+            {current ? (
+              <div className={styles.controls}>
+                <div className={styles.progress}>
+                  <span>{step + 1} of {decisionCount}</span>
+                  <div aria-hidden="true">
+                    {Array.from({ length: decisionCount }, (_, i) => <i key={i} data-active={i <= step} />)}
+                  </div>
+                </div>
+                <button type="button" role="switch" aria-checked={tech} className={styles.switch} onClick={() => setTech(!tech)}>
+                  Tech view <span aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <p className={styles.completed}><Check size={18} aria-hidden="true" /> All {decisionCount} decisions made</p>
+            )}
+            <div key={step} className={styles.question}>
+              <Heading
+                ref={heading}
+                tabIndex={-1}
+                aria-describedby={current ? "first-note-question" : undefined}
+                className={styles.title}
+              >
+                <span className="sr-only">{current ? `Decision ${step + 1} of ${decisionCount}. ` : "Registration. "}</span>
+                {current ? current.title : "Did Maya make it?"}
+              </Heading>
+              {current ? (
+                <>
+                  <p id="first-note-question" className={styles.prompt} aria-live="polite">{tech ? current.tech : current.prompt}</p>
+                  <div className={styles.choices}>
+                    {current.options.map((choice, index) => (
+                      <button key={choice.id} type="button" className={styles.choice} onClick={() => choose(choice.id)}>
+                        <span className={styles.letter}>{"ABC"[index]}</span>
+                        <span>{tech && choice.tech ? choice.tech : choice.plain}</span>
+                        {choice.cost !== undefined
+                          ? <span className={styles.cost}>{dollars(choice.cost)}</span>
+                          : <ChevronRight size={17} aria-hidden="true" />}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.footer}>
+                    {step > 0 ? (
+                      <button type="button" className={styles.link} onClick={() => {
+                        setPicks(picks.slice(0, -1));
+                        if (step === 1) onProgress?.("Play the quiz");
+                      }}>
+                        <ArrowLeft size={16} aria-hidden="true" /> Back
+                      </button>
+                    ) : (
+                      <span className={styles.notice}>
+                        <LockKeyhole size={15} aria-hidden="true" />
+                        {canSave ? "Name and email for results" : "Practice round · Reports offline"}
+                      </span>
+                    )}
+                    <span className={styles.funds}><Wallet size={17} aria-hidden="true" /> {dollars(budget - spent)} left</span>
+                  </div>
+                </>
+              ) : (
+                <FirstNoteSubmission canSave={canSave} night={night} picks={picks} unlock={value => {
+                  setReport(value);
+                  onProgress?.("View report");
+                }} />
+              )}
             </div>
-          </>
+          </div>
+        )}
+        {!current && (
+          <div className={styles.actions}>
+            <button type="button" className={styles.link} onClick={replay}>
+              <RotateCcw size={16} aria-hidden="true" /> Play another night
+            </button>
+            {report && (
+              <Link href={report.service.href} prefetch={false} className={styles.link}>
+                {report.service.label} <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            )}
+            <ShareChallenge />
+          </div>
         )}
       </div>
     </section>

@@ -9,6 +9,7 @@ The homepage invitation and `/resources/first-note` use the same six-decision ga
 ## Connection details
 
 - In Vercel, use the project’s Storage tab to add the [Neon integration](https://vercel.com/marketplace/neon/neon). Choose **Preview** only and use **QUIZ** as the custom prefix. If the dashboard requires Production or payment, pause for approval. The API supports passwordless Marketplace connections through `neon/QUIZ` and standard password-based PostgreSQL connection strings.
+- The server sets `sslmode=verify-full` on Vercel before PostgreSQL parses the connection string. The integration can keep its original URL. Certificate and hostname validation stay enabled.
 - Set `QUIZ_DATABASE_URL` only on the server. This feature ignores unrelated databases and Blob stores. The two static pages check whether it exists at build time, so redeploy after connecting. Without it the quiz runs in practice mode and collects no contact details. A write failure leaves the report locked and allows a retry.
 - The first valid registration creates the table in the dedicated database if it is missing. The role needs schema creation privileges for this step. Further registrations use parameterized inserts. A retry with the same attempt ID and same details will not create a duplicate.
 - For an approved launch, use a separate Production database. Keep visitor data isolated from preview branches. Limit database access to authorized staff and review retention and deletion regularly. There is no public report lookup, management page or automatic expiry. The API includes a honeypot and a per-instance burst limit. Consider a Vercel Firewall rule for sustained traffic.
@@ -26,6 +27,6 @@ ORDER BY registered_at DESC
 LIMIT 50;
 ```
 
-The report uses the actual six choices and the fictional event’s costs and timings. It compares one change at a time. Another gate also changes the ticket issue, so the gate review compares walking and waiting alone. The replay ranks alternatives by budget overrun, whether Maya made it, attendance, delay, spend and arrival time. Run `pnpm test:first-note` to check every route and comparison.
+Version 4 keeps the existing table and adds the comparison values to each decision in the saved report. Earlier rows remain unchanged. The report uses the actual six choices and the fictional event’s costs and timings. It compares one change at a time. Another gate also changes the ticket issue, so the gate review compares walking and waiting alone. The replay ranks alternatives by budget overrun, whether Maya made it, attendance, delay, spend and arrival time. Run `pnpm test:first-note` to check every route and comparison.
 
 **Web Analytics → Events** shows anonymous starts, decisions, completions and registrations when custom events are enabled. Decisions are emitted only after the last choice. Names, emails and attempt IDs stay out of analytics, share links and report responses.

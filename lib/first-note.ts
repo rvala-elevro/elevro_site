@@ -1,4 +1,5 @@
 export const showtime = 8 * 60;
+export const startTime = showtime - 10;
 export const budget = 1000;
 export const decisionCount = 6;
 export const registrationConsent = "I agree that Elevro may save my name, email and six decisions to provide and review this report.";
@@ -43,16 +44,16 @@ type Answer = {
 
 // All time, spend and queue figures belong to this fictional concert.
 function backup(night: Night): Scene {
-  const incident = night === "rain" ? "Rain will send everyone under cover." : "Two trains are due at once.";
+  const incident = night === "rain" ? "Rain is pushing the crowd under cover." : "Two trains arrive at once.";
   return {
     id: "budget",
     title: "What’s your backup plan?",
-    prompt: `${incident} You have $1,000 for a sold-out show. What do you book before the rush?`,
-    tech: `${incident} You have $1,000 for peak load and recovery. Which contingency do you fund?`,
+    prompt: `${incident} How do you prepare?`,
+    tech: `${incident} How will you handle peak load if a reader fails?`,
     options: [
-      { id: "spares", label: "Spare scanners", plain: "Keep spare scanners ready", tech: "Pre-provision standby readers", cost: 300 },
-      { id: "people", label: "Extra staff", plain: "Station extra staff between gates", tech: "Staff a manual failover lane", cost: 200 },
-      { id: "reserve", label: "Cash reserve", plain: "Wait until a problem appears", tech: "Use on-demand support", cost: 0 },
+      { id: "spares", label: "Spare scanners", plain: "Reserve spare scanners", tech: "Set up standby readers", cost: 300 },
+      { id: "people", label: "Extra staff", plain: "Bring in extra staff", tech: "Staff a manual failover lane", cost: 200 },
+      { id: "reserve", label: "Cash reserve", plain: "Keep the money in reserve", tech: "Use on-demand support", cost: 0 },
     ],
   };
 }
@@ -61,9 +62,9 @@ function route(night: Night): Scene {
   const waits = night === "train" ? [6, 1, 0] : [3, 4, 1];
   return {
     id: "route",
-    title: "Which gate for Maya?",
-    prompt: "Maya has ten minutes. Your app predicts the line when she arrives. Which route do you recommend?",
-    tech: "The forecast gives queue size on arrival. Include walking time and each gate’s scan rate.",
+    title: "Which gate gets Maya in fastest?",
+    prompt: "Maya has ten minutes. The app shows the walk and the expected wait at each gate.",
+    tech: "Add walking time to the time each gate needs to scan its queue.",
     options: waits.map((wait, i) => {
       const walk = 1 + 2 * i;
       const rate = [10, 12, 8][i];
@@ -81,7 +82,7 @@ function ticket(gate: string): Scene {
   if (gate === "a") return {
     id: "transfer",
     title: "Two names, one ticket.",
-    prompt: "At Gate A, Maya’s app still shows the friend who sent her the ticket. How do you confirm it belongs to her?",
+    prompt: "Maya’s pass shows her friend’s name. How will Gate A confirm the transfer?",
     tech: "The app cached the previous ticket holder. The transfer service is online. Which source should the reader use?",
     options: [
       { id: "desk", label: "Box office", plain: "Send both friends to the box office", tech: "Reissue the pass after a manual audit", minutes: 4 },
@@ -92,7 +93,7 @@ function ticket(gate: string): Scene {
   if (gate === "c") return {
     id: "battery",
     title: "Her phone just died.",
-    prompt: "At Gate C, Maya has ID and her booking number. How do you help her without creating a second usable ticket?",
+    prompt: "Maya has ID and a booking number at Gate C. How do you let her in and keep just one ticket valid?",
     tech: "Her device is offline. Staff verified identity. How do you recover access while preserving a single valid credential?",
     options: [
       { id: "charge", label: "Charging point", plain: "Charge the phone at the kiosk", minutes: 4 },
@@ -103,7 +104,7 @@ function ticket(gate: string): Scene {
   return {
     id: "signal",
     title: "No mobile data at Gate B.",
-    prompt: "Maya can still get texts. The gate scanner is online. Which feature gets her ticket on screen fastest?",
+    prompt: "The scanner is online. Maya can get texts. How can she show her pass fastest?",
     tech: "SMS works. The reader can check validity with the server. How should the app present the pass?",
     options: [
       { id: "text", label: "Text link", plain: "Text her a link to the ticket", tech: "Send a fresh ticket URL by SMS", minutes: 4 },
@@ -119,12 +120,12 @@ function outage(plan: string): Scene {
   return {
     id: "outage",
     title: "A reader goes dark.",
-    prompt: `${spare ? "Your spare is ready." : staffed ? "Your extra staff are on site." : "You kept the full reserve."} A whole lane stops. How do you get people moving?`,
+    prompt: `${spare ? "Your spare is ready." : staffed ? "Your extra staff are on site." : "You kept the full reserve."} How do you reopen the lane?`,
     tech: "One reader has failed. Replacement restores full capacity. Rerouting shifts load to the remaining lanes.",
     options: [
-      { id: "repair", label: "Restart", plain: "Restart the reader · 4 min", tech: "Recover in place · 4 min", minutes: 4, cost: 0, queue: 6 },
-      { id: "swap", label: "Reader swap", plain: spare ? "Swap in your spare · 1 min" : "Call in a replacement · 3 min", minutes: spare ? 1 : 3, cost: spare ? 0 : 500, queue: 3 },
-      { id: "redirect", label: "Reroute", plain: staffed ? "Use your extra staff · 1 min" : "Call in extra staff · 2 min", minutes: staffed ? 1 : 2, cost: staffed ? 0 : 300, queue: 4 },
+      { id: "repair", label: "Restart", plain: "Restart the reader · 4 min", tech: "Recover in place · 4 min", minutes: 4, cost: 0, queue: 6 },
+      { id: "swap", label: "Reader swap", plain: spare ? "Swap in your spare · 1 min" : "Replace it · 3 min", minutes: spare ? 1 : 3, cost: spare ? 0 : 500, queue: 3 },
+      { id: "redirect", label: "Reroute", plain: staffed ? "Use your extra staff · 1 min" : "Call in extra staff · 2 min", minutes: staffed ? 1 : 2, cost: staffed ? 0 : 300, queue: 4 },
     ],
   };
 }
@@ -132,7 +133,7 @@ function outage(plan: string): Scene {
 const scanner: Scene = {
   id: "scan",
   title: "One scan. No reply.",
-  prompt: "The scanner sent Maya’s ticket, but the reply got lost. The gate stayed shut. How do you check her in just once?",
+  prompt: "The gate stays shut after Maya scans her pass. How do you confirm entry just once?",
   tech: "Check-in committed, but the reader timed out. The API stores results by request ID. How should the reader recover?",
   options: [
     { id: "retry", label: "Same scan", plain: "Ask again with the original scan number", tech: "Retry with the original idempotency key", minutes: 1 },
@@ -142,17 +143,17 @@ const scanner: Scene = {
 };
 
 export const fansPerMinute = 60;
-const holdCost = 120;
+export const holdCost = 120;
 
 function opening(queue: number): Scene {
   const crowd = queue * fansPerMinute;
   return {
     id: "opening",
     title: "Does the band wait?",
-    prompt: `The promoter is on the phone. At 8 PM, ${crowd} fans will still be outside. Each extra minute lets 60 in and costs $120.`,
+    prompt: `At 8 PM, ${crowd} fans will still be outside. Each extra minute lets 60 in and costs $120.`,
     tech: `The 8 PM backlog is ${crowd} fans. Throughput is 60/min. Delay costs $120/min. What do you tell the promoter?`,
     options: [
-      { id: "start", label: "On schedule", plain: "Start at 8 PM as promised", cost: 0, hold: 0 },
+      { id: "start", label: "On schedule", plain: "Start at 8 PM", cost: 0, hold: 0 },
       { id: "pause", label: "Short hold", plain: "Hold for 2 minutes", cost: 2 * holdCost, hold: 2 },
       { id: "all", label: "Full house", plain: `Wait ${queue} minutes for everyone`, cost: queue * holdCost, hold: queue },
     ],
@@ -163,7 +164,7 @@ function opening(queue: number): Scene {
 // labels, timings, scores or prices are trusted when saving a submission.
 export function play(night: Night, picks: Pick[]) {
   const answers: Answer[] = [];
-  let arrival = showtime - 10;
+  let arrival = startTime;
   let spent = 0;
   let queue = 0;
   let hold = 0;

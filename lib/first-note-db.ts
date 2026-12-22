@@ -4,13 +4,15 @@ import { Pool } from "pg";
 import { parseIntoClientConfig } from "pg-connection-string";
 import { registrationConsent, type Night, type Pick } from "./first-note";
 import type { FirstNoteReport } from "./first-note-report";
+import { quizConnectionString } from "./first-note-storage";
 
 let pool: Pool | undefined;
 let ready: Promise<void> | undefined;
 
 function getPool() {
   if (pool) return pool;
-  const config = parseIntoClientConfig(process.env.QUIZ_DATABASE_URL!);
+  const url = quizConnectionString(process.env.QUIZ_DATABASE_URL!, Boolean(process.env.VERCEL));
+  const config = parseIntoClientConfig(url);
   pool = new Pool({
     ...config,
     // Marketplace connections may use short-lived tokens instead of passwords.
@@ -72,7 +74,7 @@ export async function register(data: Registration) {
   const result = await db.query(`
     INSERT INTO public.first_note_registrations
       (attempt_id, environment, name, email, consent, scenario, picks, answers, report, version)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 3)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 4)
     ON CONFLICT (attempt_id) DO NOTHING`, params);
 
   if (result.rowCount === 1) return true;

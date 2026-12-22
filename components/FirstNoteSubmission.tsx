@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useRef, useState, type SubmitEvent } from "react";
 import { track } from "@vercel/analytics";
 import { registrationConsent, type Night, type Pick } from "@/lib/first-note";
@@ -53,24 +53,17 @@ export default function FirstNoteSubmission({ night, picks, canSave, unlock }: P
 
   return (
     <>
-      <p className="mt-2 text-sm leading-relaxed">
-        See who got in, where your budget went and how one different call could change the night.
-      </p>
-      <div className={styles.locked}>
-        <LockKeyhole size={20} aria-hidden="true" />
-        <span>6 decision reviews <span aria-hidden="true">·</span> Interactive replay</span>
-      </div>
       {canSave ? (
         <form method="post" onSubmit={save} className={styles.submit}>
           <fieldset disabled={status === "saving"}>
-            <legend className="font-semibold text-primary">Register for free to view your report</legend>
+            <legend className={styles.prompt}>Register free to see your results and try a different decision.</legend>
             <input type="text" hidden name="website" tabIndex={-1} autoComplete="off" />
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <label>Name<input required name="name" autoComplete="name" maxLength={100} pattern=".*\S.*" /></label>
               <label>Email<input required type="email" name="email" autoComplete="email" maxLength={254} pattern=".+@.+\..+" /></label>
             </div>
-            <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-2">
-              <input type="checkbox" name="consent" required className="mt-0.5 size-4 shrink-0 accent-secondary" />
+            <label className={styles.consent}>
+              <input type="checkbox" name="consent" required className="mt-0.5 size-[18px] shrink-0 accent-secondary" />
               {registrationConsent}
             </label>
             <button type="submit" className={styles.action}>
