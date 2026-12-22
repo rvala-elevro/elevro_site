@@ -1,6 +1,7 @@
 import { caseStudyDetails } from "./case-studies";
 import { aiOpsVsDevOps } from "./aiops-vs-devops";
 import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
+import { cloudOpsVsDevOps } from "./cloudops-vs-devops";
 import { releaseEngineering } from "./release-engineering";
 
 export type RichTextPart = {
@@ -93,6 +94,7 @@ export type ResourceDetail = {
   keywords?: string[];
   articleSeo?: {
     section: string;
+    inLanguage?: string;
     schemaType?: "Article" | "BlogPosting";
     organization: { name: string; url: string; logo: string };
   };
@@ -133,6 +135,7 @@ export type ResourceDetail = {
 };
 export const resourceDetails: ResourceDetail[] = [
   ...caseStudyDetails,
+  cloudOpsVsDevOps,
   releaseEngineering,
   aiOpsVsDevOps,
   ciCdPipelineBestPractices,

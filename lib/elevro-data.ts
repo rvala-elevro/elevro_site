@@ -139,6 +139,11 @@ export const resourcePreview = [
 export const resourceGroups = {
   blogs: [
     {
+      title: "CloudOps vs DevOps: Key Differences Every Engineering Leader Should Know",
+      summary: "See who owns releases, cloud costs and incident response across five delivery handoffs.",
+      icon: CloudCog,
+    },
+    {
       title: "Why Release Engineering Matters for Modern Product Teams",
       summary: "Learn why release engineering matters for product teams: faster, repeatable, traceable releases, plus how release automation services fit in.",
       icon: Rocket,
