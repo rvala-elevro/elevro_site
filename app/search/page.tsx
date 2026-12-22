@@ -37,7 +37,7 @@ const entries: SearchEntry[] = [
   ...Object.entries(resourceLabels).map(([slug, title]) => ({ title, href: `/resources/${slug}`, category: "Resources" })),
   {
     title: firstNote.label, href: firstNote.href, category: "Resources",
-    keywords: "product engineering leadership business technical quiz game play challenge concert stakeholder simulation",
+    keywords: "First Note product leadership engineering business technical game play challenge concert stakeholder simulation decisions under pressure time budget customer value",
   },
   ...serviceOfferings.map(({ slug, label, href }) => {
     const { highlights, capabilities, tools } = serviceDetails[slug];

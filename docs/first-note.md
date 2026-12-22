@@ -1,10 +1,10 @@
 # First Note registration and reports
 
-The homepage invitation and `/resources/first-note` use the same six-decision game. Visitors play first, then register with a name, email and explicit consent. The server validates the answers and saves one PostgreSQL row before returning the report. Registration is for this round. It creates no password, verifies no email ownership and sends no marketing email.
+The homepage invitation and `/resources/product-launch-quiz` use the same six-decision game. Visitors play first, then register with a name, email and explicit consent. The server validates the answers and saves one PostgreSQL row before returning the report. Registration is for this round. It creates no password, verifies no email ownership and sends no marketing email.
 
 ## Connection prompt
 
-> Connect to the Elevro team’s `elevro-site` project in Vercel. Create a dedicated free Neon PostgreSQL database named `elevro-first-note-preview` from the Marketplace. Connect only Preview with the custom prefix `QUIZ` so the deployment receives `QUIZ_DATABASE_URL`. Keep all credentials private. Leave Production, existing connections and paid plans unchanged. Redeploy `feat/launch-day-quiz` and test `/resources/first-note` using a fictional name and an example.test email. Verify that registration saves one row in `public.first_note_registrations`, unlocks the six decision reviews and enables the replay comparison. Report the preview URL and test outcome. Stop for approval if there is a charge or production change.
+> Connect to the Elevro team’s `elevro-site` project in Vercel. Create a dedicated free Neon PostgreSQL database named `elevro-first-note-preview` from the Marketplace. Connect only Preview with the custom prefix `QUIZ` so the deployment receives `QUIZ_DATABASE_URL`. Keep all credentials private. Leave Production, existing connections and paid plans unchanged. Redeploy `feat/launch-day-quiz` and test `/resources/product-launch-quiz` using a fictional name and an example.test email. Verify that registration saves one row in `public.first_note_registrations`, unlocks the six decision reviews and enables the replay comparison. Report the preview URL and test outcome. Stop for approval if there is a charge or production change.
 
 ## Connection details
 

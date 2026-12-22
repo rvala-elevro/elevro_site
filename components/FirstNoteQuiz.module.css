@@ -121,7 +121,7 @@ html:has(.dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .page {
   min-height: 86svh;
-  padding: clamp(6.25rem, 14vh, 9rem) clamp(0.75rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+  padding: clamp(6.25rem, 12vh, 8rem) clamp(0.75rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
 }
 
 .panel, .dialog {

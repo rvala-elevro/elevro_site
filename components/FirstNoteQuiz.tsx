@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { Play, Ticket } from "lucide-react";
+import { firstNote } from "@/lib/resource-navigation";
 import ConcertTicket from "./ConcertTicket";
 import styles from "./FirstNoteQuiz.module.css";
 
@@ -27,7 +28,7 @@ export default function FirstNoteQuiz({ canSave }: { canSave: boolean }) {
       <div className={styles.invite}>
         <div className="max-w-xl">
           <p className="flex items-center gap-2 text-xs font-semibold text-[#ffcfb4]">
-            <Ticket size={18} aria-hidden="true" /> First Note · Product leadership quiz
+            <Ticket size={18} aria-hidden="true" /> First Note · {firstNote.label}
           </p>
           <h2 id="first-note-title" className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
             <span className="inline-block">10,000 fans.</span>{" "}<span className="inline-block">10 minutes.</span>{" "}<em>Your call.</em>

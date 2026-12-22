@@ -1,5 +1,5 @@
 export const reusableAccelerators = { label: "Reusable Accelerators", href: "/resources/reusable-accelerators" } as const;
-export const firstNote = { label: "First Note Quiz", href: "/resources/first-note" } as const;
+export const firstNote = { label: "Product Launch Quiz", href: "/resources/product-launch-quiz" } as const;
 
 export const resourceLinks = [
   { label: "Blogs", href: "/resources/blogs" },
