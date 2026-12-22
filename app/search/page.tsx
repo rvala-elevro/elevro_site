@@ -4,7 +4,7 @@ import { industries } from "@/lib/elevro-data";
 import { leaders } from "@/lib/leadership";
 import { resourceDetails } from "@/lib/resource-details";
 import { automationSections, serviceLinks, serviceOfferings } from "@/lib/service-catalog";
-import { reusableAccelerators } from "@/lib/resource-navigation";
+import { firstNote, reusableAccelerators } from "@/lib/resource-navigation";
 import { serviceRoadmaps } from "@/lib/service-roadmaps";
 import { serviceDetails } from "@/lib/service-details";
 import { seoPages } from "@/lib/site-config";
@@ -35,6 +35,10 @@ const entries: SearchEntry[] = [
   { title: "Careers", href: "/careers", category: "Company", keywords: "jobs hiring open positions openings roles apply Keka" },
   { title: "Contact Us", href: "/contact-us", category: "Company", keywords: "enquiry message phone email address office Ahmedabad Austin" },
   ...Object.entries(resourceLabels).map(([slug, title]) => ({ title, href: `/resources/${slug}`, category: "Resources" })),
+  {
+    title: firstNote.label, href: firstNote.href, category: "Resources",
+    keywords: "product engineering leadership business technical quiz game play challenge concert stakeholder simulation",
+  },
   ...serviceOfferings.map(({ slug, label, href }) => {
     const { highlights, capabilities, tools } = serviceDetails[slug];
     return {

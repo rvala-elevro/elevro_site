@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Ticket } from "lucide-react";
 import EngineeringFlow from "@/components/EngineeringFlow";
 import FirstNoteQuiz from "@/components/FirstNoteQuiz";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
@@ -9,6 +9,8 @@ import { SectionLink } from "@/components/SectionNavigation";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { industries } from "@/lib/elevro-data";
 import { founderProfile } from "@/lib/founder-profile";
+import { firstNote } from "@/lib/resource-navigation";
+import { quizStorageConfigured } from "@/lib/first-note-storage";
 import {
   comparison, engagementModels, featuredStudies, homeFaqs, industryChallenges,
   processSteps, serviceDescriptions, technologies,
@@ -34,7 +36,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       <main className="home-page flex min-h-screen w-full min-w-0 flex-col text-body">
         <Hero />
         <LifecycleSection />
-        <FirstNoteQuiz />
+        <FirstNoteQuiz canSave={quizStorageConfigured()} />
         <Services />
         <ProductComparison />
         <IndustryExperience />
@@ -68,6 +70,9 @@ function Hero() {
               Explore Services
             </SectionLink>
           </div>
+          <Link href={firstNote.href} prefetch={false} className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-secondary hover:underline">
+            <Ticket size={18} aria-hidden="true" /> Play the 90-second product quiz <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
         <div className="landing-hero-visual relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">
           <ProductEngineeringHero />
