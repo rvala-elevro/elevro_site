@@ -1,8 +1,47 @@
+import Image from "next/image";
 import Link from "next/link";
 import DescriptionIndex from "./DescriptionIndex";
-import { ArrowRight, FolderOpen } from "lucide-react";
-import { caseStudyDetails } from "@/lib/case-studies";
+import { ArrowRight, ArrowUpRight, FolderOpen } from "lucide-react";
+import { caseStudyDetails, studiesPath, type CaseStudyDetail } from "@/lib/case-studies";
 import type { ServiceSlug } from "@/lib/service-catalog";
+
+function IndustryStudies({ studies }: { studies: CaseStudyDetail[] }) {
+  const single = studies.length === 1;
+  return (
+    <section className="bg-surface px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14" aria-labelledby="related-case-studies">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <h2 id="related-case-studies" className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
+            {single ? "Related case study" : "Related case studies"}
+          </h2>
+          <Link href={studiesPath} prefetch={false} className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary hover:underline">
+            All case studies <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul role="list" className={`grid gap-x-12 ${single ? "" : "lg:grid-cols-2"}`}>
+          {studies.map(({ slug, title, heroImage, heroImageAlt, excerpt, summary }) => (
+            <li key={slug} className={single ? "" : "border-t border-primary/10"}>
+              <Link href={`${studiesPath}/${slug}`} prefetch={false}
+                className={`group grid h-full items-center gap-4 sm:gap-6 ${single
+                  ? "sm:grid-cols-[36%_1fr] lg:gap-12"
+                  : "grid-cols-[4.5rem_1fr] py-5 sm:grid-cols-[8rem_1fr]"}`}>
+                <Image src={heroImage} alt={heroImageAlt} width={960} height={480}
+                  sizes={single ? "(min-width: 1344px) 461px, (min-width: 640px) 36vw, 100vw" : "(min-width: 640px) 128px, 72px"}
+                  className={`w-full rounded-xl object-cover ${single ? "aspect-[2/1]" : "aspect-square sm:aspect-[4/3]"}`} />
+                <div>
+                  <h3 className={`flex items-baseline gap-2 text-balance font-semibold leading-snug tracking-tight text-primary group-hover:text-secondary ${single ? "text-2xl sm:text-3xl" : "text-lg"}`}>
+                    {title} <ArrowUpRight className="size-4 shrink-0 text-secondary" aria-hidden="true" />
+                  </h3>
+                  <p className="mt-2 leading-snug text-body">{single ? excerpt : summary}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serviceSlug?: ServiceSlug; industrySlug?: string }) {
   const studies = caseStudyDetails.filter((study) =>
@@ -10,6 +49,7 @@ export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serv
     (industrySlug && study.industrySlugs.includes(industrySlug))
   );
   if (!studies.length) return null;
+  if (industrySlug) return <IndustryStudies studies={studies} />;
 
   return (
     <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="related-case-studies">

@@ -1,140 +1,183 @@
-// app/industries/[slug]/page.tsx
-
-import { notFound } from "next/navigation";
-import ContentDetails from "@/components/ContentDetails";
-import RelatedCaseStudies from "@/components/RelatedCaseStudies";
-import { ArrowRight, Blocks, ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
+import { PageCTA } from "@/components/PageBlocks";
+import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { SectionLink } from "@/components/SectionNavigation";
-import { PageCTA, PageHero } from "@/components/PageBlocks";
-import { industries } from "@/lib/elevro-data";
+import { industries, type IndustryItem } from "@/lib/elevro-data";
 import { serviceLinks } from "@/lib/service-catalog";
-import { seoPages } from "@/lib/site-config";
+import { seoPages, siteConfig } from "@/lib/site-config";
+import { profiles } from "./profiles";
 
 export const dynamicParams = false;
 
+type PageProps = { params: Promise<{ slug: string }> };
+
 export function generateStaticParams() {
-  return industries.map((industry) => ({
-    slug: industry.slug,
-  }));
+  return industries.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+async function getIndustry(params: PageProps["params"]) {
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
   if (!industry) notFound();
-  const seo = seoPages.industries[slug as keyof typeof seoPages.industries];
+  return industry;
+}
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug, href } = await getIndustry(params);
+  const { metaTitle: title, metaDescription: description } = seoPages.industries[slug];
+  const social = { title, description, images: ["/og-image.png"] };
   return {
-    title: seo?.metaTitle ?? `${industry?.title ?? "Industry"} | Elevro`,
-    description: seo?.metaDescription ?? industry?.intro,
-    alternates: {
-      canonical: `/industries/${slug}`,
-    },
-    openGraph: {
-      title: seo?.metaTitle ?? `${industry?.title ?? "Industry"} | Elevro`,
-      description: seo?.metaDescription ?? industry?.intro,
-      url: `https://www.elevro.com/industries/${slug}`,
-      siteName: "Elevro",
-      images: ["/og-image.png"],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seo?.metaTitle ?? `${industry?.title ?? "Industry"} | Elevro`,
-      description: seo?.metaDescription ?? industry?.intro,
-      images: ["/og-image.png"],
-    },
+    title,
+    description,
+    alternates: { canonical: href },
+    openGraph: { ...social, url: new URL(href, siteConfig.url), siteName: siteConfig.name },
+    twitter: { ...social, card: "summary_large_image" },
   };
 }
 
-export default async function IndustryDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const industry = industries.find((item) => item.slug === slug);
+const section = "px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16";
+const heading = "text-balance text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl";
+const textLink = "inline-flex min-h-11 items-center gap-2 font-semibold text-secondary underline-offset-4 hover:underline";
 
-  if (!industry) notFound();
+function Hero({ industry }: { industry: IndustryItem }) {
+  const { slug, href, title } = industry;
+  const { heroAlt, intro } = profiles[slug];
+  const { h1 } = seoPages.industries[slug];
+  const [subject, practice] = h1.split(/ ((?:Product |Application )?Engineering)$/);
+  const parents = [{ name: "Home", href: "/" }, { name: "Industries", href: "/industries" }];
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [...parents, { name: title, href }].map((link, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: link.name,
+      item: new URL(link.href, siteConfig.url).href,
+    })),
+  };
 
-  const scope = [
-    { title: "Products & systems", icon: industry.icon, items: industry.whereElevroHelps.slice(0, 3) },
-    { title: "Development & integration", icon: Blocks, items: industry.engineering, href: industry.serviceHref, link: "Explore engineering services" },
-    { title: "Quality engineering & validation", icon: ShieldCheck, items: industry.validation.slice(0, 3), href: serviceLinks.quality.href, link: "Explore quality engineering" },
-  ];
-  const seo = seoPages.industries[slug as keyof typeof seoPages.industries];
   return (
-    <main>
-      <PageHero
-        eyebrow="Industry"
-        title={seo?.h1 ?? industry.title}
-        text={industry.value}
-      />
-
-      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="industry-capabilities">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="industry-capabilities" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">What we deliver</h2>
-            <SectionLink href="/services" sectionId="lifecycle" className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
-              See the product lifecycle <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
-            </SectionLink>
-          </div>
-          <ul role="list" className="grid min-w-0 gap-3 lg:grid-cols-3">
-            {scope.map(({ title, icon: Icon, items, href, link }) => (
-              <li key={title} className="min-w-0 rounded-2xl border border-primary/10 bg-surface p-4 sm:p-5">
-                <span className="grid size-11 place-items-center rounded-xl border border-primary/10 bg-white text-secondary">
-                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <h3 className="mt-3 font-semibold text-primary">{title}</h3>
-                <ul role="list" className="mt-2 space-y-1.5 text-sm leading-snug text-body">
-                  {items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-                {href && (
-                  <Link href={href} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline">
-                    {link} <ArrowRight size={15} aria-hidden="true" />
+    <header className="px-5 pb-9 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-8 lg:pt-32">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+      <div className="mx-auto grid max-w-7xl items-center gap-6 md:grid-cols-[49fr_51fr] lg:gap-12">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center gap-2 text-sm font-medium text-secondary">
+              {parents.map((link) => (
+                <li key={link.href} className="flex items-center gap-2">
+                  <Link href={link.href} prefetch={false} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                    {link.name}
                   </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-          <ContentDetails label="Industry scope and relevant experience">
-            <p className="max-w-3xl">{industry.intro}</p>
-            <dl className="description-index">
-              <div><dt>Additional products &amp; systems</dt><dd>{industry.whereElevroHelps.slice(3).join(" · ")}</dd></div>
-              <div><dt>Additional testing &amp; validation</dt><dd>{industry.validation.slice(3).join(" · ")}</dd></div>
-              <div><dt>Relevant engineering experience</dt><dd>{industry.relevantExperience}</dd></div>
-            </dl>
-          </ContentDetails>
+                  <ChevronRight className={`size-4 shrink-0 ${link.href === "/" ? "" : "hidden lg:block"}`} aria-hidden="true" />
+                </li>
+              ))}
+              <li aria-current="page" className="sr-only text-muted lg:not-sr-only">{title}</li>
+            </ol>
+          </nav>
+          <h1 className="mt-3 text-[clamp(1.75rem,8.65vw,2.65rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-primary md:text-[clamp(1.95rem,4vw,3.5rem)]">
+            {subject}{practice && <> <span className="block text-secondary">{practice}</span></>}
+          </h1>
+          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-body lg:text-lg">{intro}</p>
         </div>
-      </section>
+        <Image
+          src={`/industries/heroes/${slug}.webp`}
+          alt={heroAlt}
+          width={1536}
+          height={1024}
+          sizes="(min-width: 1344px) 629px, (min-width: 768px) 49vw, (min-width: 616px) 576px, calc(100vw - 40px)"
+          preload
+          className="mx-auto h-auto w-full max-w-xl md:max-w-none"
+        />
+      </div>
+    </header>
+  );
+}
 
-      {industry.productExamples && (
-        <section aria-label="Product engineering examples" className="bg-surface px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 lg:gap-12">
-            {industry.productExamples.map(({ title, image, alt, text }) => (
-              <article key={title}>
+function ProductFlow({ slug }: Pick<IndustryItem, "slug">) {
+  const { flowTitle, stages } = profiles[slug];
+  return (
+    <section className={`${section} bg-surface`} aria-labelledby="product-flow">
+      <div className="mx-auto max-w-7xl">
+        <h2 id="product-flow" className={heading}>{flowTitle}</h2>
+        <ul role="list" className="mt-7 grid gap-y-7 sm:grid-cols-2 sm:gap-x-8 lg:mt-10 lg:grid-cols-4">
+          {stages.map(({ title, text, icon: Icon }, index) => (
+            <li key={title} className="group relative flex gap-4 sm:block">
+              <div className="flex shrink-0 justify-center sm:items-center sm:justify-start">
+                <Icon className="size-8 text-secondary sm:size-9" strokeWidth={1.6} aria-hidden="true" />
+                {index < stages.length - 1 && (
+                  <span aria-hidden="true" className="absolute -bottom-4 top-11 w-px bg-secondary/25 sm:static sm:ml-5 sm:h-px sm:w-auto sm:flex-1 sm:group-even:hidden lg:group-even:block" />
+                )}
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold leading-snug tracking-tight text-primary sm:mt-4">{title}</h3>
+                <p className="mt-2 leading-relaxed text-body">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function IndustryPractice({ slug }: Pick<IndustryItem, "slug">) {
+  const { workTitle, examples, disciplines } = profiles[slug];
+  return (
+    <section className={section} aria-labelledby="industry-capabilities">
+      <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 id="industry-capabilities" className={heading}>{workTitle}</h2>
+          <div className={`mt-6 grid gap-6 ${examples.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            {examples.map(({ image, alt, text }) => (
+              <figure key={image}>
                 <Image
                   src={image}
                   alt={alt}
                   width={1440}
                   height={480}
-                  sizes="(min-width: 1344px) 616px, (min-width: 768px) 46vw, 100vw"
-                  className="aspect-[2.35/1] w-full rounded-2xl object-cover lg:aspect-[3/1]"
+                  sizes={examples.length > 1
+                    ? "(min-width: 1024px) 292px, (min-width: 640px) 46vw, 100vw"
+                    : "(min-width: 1344px) 608px, (min-width: 1024px) 46vw, 100vw"}
+                  className={`w-full rounded-2xl bg-surface object-cover ${examples.length > 1 ? "aspect-[2.35/1] sm:aspect-[1.65/1]" : "aspect-[2.35/1]"}`}
                 />
-                <h2 className="mt-4 text-xl font-semibold tracking-tight text-primary sm:text-2xl">{title}</h2>
-                <p className="mt-2 max-w-[62ch] text-body">{text}</p>
-              </article>
+                <figcaption className="mt-4 leading-relaxed text-body">{text}</figcaption>
+              </figure>
             ))}
           </div>
-        </section>
-      )}
+          <SectionLink href="/services" sectionId="lifecycle" className={`mt-3 ${textLink}`}>
+            See the product lifecycle <ArrowRight size={17} aria-hidden="true" />
+          </SectionLink>
+        </div>
+        <div>
+          <h3 className="text-xl font-semibold tracking-tight text-primary sm:text-2xl">Engineering disciplines</h3>
+          <ul role="list" className="mt-3 divide-y divide-primary/10">
+            {disciplines.map(({ service, text }) => (
+              <li key={service} className="pb-4 pt-3 first:pt-0 last:pb-0">
+                <Link href={serviceLinks[service].href} prefetch={false} className={textLink}>
+                  {serviceLinks[service].label} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+                <p className="text-body">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      <RelatedCaseStudies industrySlug={slug} />
+export default async function IndustryDetailPage({ params }: PageProps) {
+  const industry = await getIndustry(params);
+  return (
+    <main>
+      <Hero industry={industry} />
+      <ProductFlow slug={industry.slug} />
+      <IndustryPractice slug={industry.slug} />
+      <RelatedCaseStudies industrySlug={industry.slug} />
       <PageCTA />
     </main>
   );
