@@ -1,13 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Play } from "lucide-react";
 import EngineeringFlow from "@/components/EngineeringFlow";
+import quizStyles from "@/components/FirstNoteQuiz.module.css";
+import FirstNoteQuiz from "@/components/FirstNoteQuiz";
 import HomeLandingIntro from "@/components/HomeLandingIntro";
 import ProductEngineeringHero from "@/components/ProductEngineeringHero";
 import { SectionLink } from "@/components/SectionNavigation";
 import ServiceOfferingGrid from "@/components/ServiceOfferingGrid";
 import { industries } from "@/lib/elevro-data";
 import { founderProfile } from "@/lib/founder-profile";
+import { firstNote } from "@/lib/resource-navigation";
+import { quizStorageConfigured } from "@/lib/first-note-storage";
 import {
   comparison, engagementModels, featuredStudies, homeFaqs, industryChallenges,
   processSteps, serviceDescriptions, technologies,
@@ -33,6 +37,7 @@ export default function HomePageClient({ latestBlogs }: { latestBlogs: HomeBlogP
       <main className="home-page flex min-h-screen w-full min-w-0 flex-col text-body">
         <Hero />
         <LifecycleSection />
+        <FirstNoteQuiz canSave={quizStorageConfigured()} />
         <Services />
         <ProductComparison />
         <IndustryExperience />
@@ -66,6 +71,19 @@ function Hero() {
               Explore Services
             </SectionLink>
           </div>
+          <Link href={firstNote.href} prefetch={false} className={quizStyles.teaser}>
+            <span>
+              <strong>Can you start the concert on time?</strong>
+              10,000 fans. A broken scanner. <span className="inline-block">A $1,000 budget.</span>
+              <span className={quizStyles.playQuiz}>
+                <span aria-hidden="true" className={quizStyles.wave}><i /><i /><i /><i /><i /></span>
+                Play the 90-second quiz <ArrowRight size={18} aria-hidden="true" />
+              </span>
+            </span>
+            <span aria-hidden="true" className={quizStyles.stub}>
+              <Play fill="currentColor" />
+            </span>
+          </Link>
         </div>
         <div className="landing-hero-visual relative mx-auto w-full min-w-0 max-w-[640px] [container-type:inline-size]">
           <ProductEngineeringHero />
