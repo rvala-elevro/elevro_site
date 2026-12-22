@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { track } from "@vercel/analytics";
+import { quizEvent } from "@/lib/quiz-analytics";
 import { ArrowLeft, ArrowUpRight, AudioLines, Check, ChevronRight, Copy, LockKeyhole, RotateCcw, Wallet, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { budget, decisionCount, dollars, play, type Night, type Pick } from "@/lib/first-note";
@@ -48,7 +49,8 @@ type GameProps = {
 export default function FirstNoteGame({ canSave, close, onProgress }: GameProps) {
   const [night, setNight] = useState<Night>("train");
   const [picks, setPicks] = useState<Pick[]>([]);
-  const [report, setReport] = useState<FirstNoteReport | null>(null);
+  const [result, setResult] = useState<{ report: FirstNoteReport; attemptId: string } | null>(null);
+  const report = result?.report;
   const [tech, setTech] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
@@ -83,19 +85,19 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
     // No contact fields, free text, visitor identifiers or private submission IDs.
     if (!reportedStart.current) {
       reportedStart.current = true;
-      track("First Note started", { entry: close ? "homepage" : "quiz page", night });
+      quizEvent("quiz_start", { entry: close ? "homepage" : "quiz page", night });
     }
     if (done) {
       const final = play(night, next);
       for (const answer of final.answers) {
         track("First Note decision", { question: answer.question, answer: answer.choice.label });
       }
-      track("First Note completed", { night, tech: next.some(pick => pick.tech) });
+      quizEvent("quiz_complete", { night, tech: next.some(pick => pick.tech) });
     }
   }
 
   function replay() {
-    setReport(null);
+    setResult(null);
     reportedStart.current = false;
     setPicks([]);
     setNight(night === "train" ? "rain" : "train");
@@ -132,8 +134,8 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
             )}
           </div>
         </header>
-        {report ? (
-          <FirstNoteResults report={report} inDialog={inDialog} />
+        {result ? (
+          <FirstNoteResults report={result.report} attemptId={result.attemptId} inDialog={inDialog} />
         ) : (
           <div className={styles.body}>
             {current ? (
@@ -193,8 +195,8 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
                   </div>
                 </>
               ) : (
-                <FirstNoteSubmission canSave={canSave} night={night} picks={picks} unlock={value => {
-                  setReport(value);
+                <FirstNoteSubmission canSave={canSave} night={night} picks={picks} unlock={(report, attemptId) => {
+                  setResult({ report, attemptId });
                   onProgress?.("View report");
                 }} />
               )}

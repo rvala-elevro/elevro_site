@@ -4,6 +4,33 @@ import { parseIntoClientConfig } from "pg-connection-string";
 import { capacity, decisionCount, play, showtime, type Night, type Pick } from "../lib/first-note";
 import { analyze } from "../lib/first-note-report";
 import { quizConnectionString } from "../lib/first-note-storage";
+import { scoreCard, scoreKey } from "../lib/first-note-card";
+import { publicScore } from "../lib/first-note-scores";
+import { campaignTags, isQuizAttempt } from "../lib/quiz-campaign";
+
+test("campaign attribution accepts only bounded, public tags", () => {
+  const tags = { utm_source: "linkedin", utm_medium: "paid_social", utm_content: "A-1",
+    utm_term: "VP Engineering", utm_campaign: "product_launch_quiz" };
+  assert.deepEqual(campaignTags(new URLSearchParams({ ...tags, email: "private@example.test" })), tags);
+  assert.deepEqual(campaignTags({ ...tags, utm_source: "  linkedin ", password: "ignore" }), tags);
+  assert.deepEqual(campaignTags({ utm_source: "an@email.test", utm_campaign: "a".repeat(65),
+    utm_medium: ["foo"], utm_content: "https://example.test", utm_term: "=formula" }), {});
+  assert.deepEqual(campaignTags(null), {});
+  assert.ok(isQuizAttempt("abdfbd5f-4365-4821-9b8c-459a32101ca6"));
+  assert.equal(isQuizAttempt("abdfbd5f-4365-4821-9b8c-459a32101ca6 "), false);
+});
+
+test("public cards expose only a reachable aggregate score", () => {
+  const score = { inside: 10000, spent: 1020, delay: 6 };
+  const card = scoreCard(score);
+  assert.equal(card.path, "/resources/product-launch-quiz/results/10000-1020-6");
+  assert.ok(card.summary.includes("8:06 PM"));
+  assert.equal(card.lineTwo, "$20 over budget.");
+  assert.deepEqual(publicScore("10000-1020-6"), score);
+  for (const bad of ["10000-0-0", "10000-1020-06", "10000-1020-6-name", "9999-100-3", "me@example.test"]) {
+    assert.equal(publicScore(bad), undefined);
+  }
+});
 
 test("quiz connections verify the host before pg interprets SSL aliases", () => {
   for (const mode of ["require", "prefer", "verify-ca", "verify-full", "disable", "no-verify"]) {
@@ -57,6 +84,7 @@ test("all rounds and one-decision comparisons reproduce their outcomes", () => {
       return;
     }
     const { actual, reviews, highlight } = analyze(night, picks);
+    assert.deepEqual(publicScore(scoreKey(actual)), { inside: actual.inside, spent: actual.spent, delay: actual.delay });
     assert.equal(reviews.length, decisionCount);
     assert.equal(reviews[highlight].keep, reviews.every(review => review.keep));
     assert.deepEqual(actual, analyze(night, picks.map(pick => ({ ...pick, tech: true }))).actual);

@@ -3,11 +3,19 @@ import styles from "./FirstNoteQuiz.module.css";
 // The stage is decorative. Reuse the silhouettes and light beams in the SVG
 // so the invitation doesn't require a video, a font download or a timer.
 export default function ConcertTicket({ stage = false }: { stage?: boolean }) {
-  // The home invitation and the open game can share a document.
-  const prefix = stage ? "game" : "invite";
   return (
     <div className={styles.art} aria-hidden="true">
-      <svg viewBox="0 0 640 350" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <ConcertArtwork stage={stage} />
+    </div>
+  );
+}
+
+// Reuse the same illustration in the browser and on the social PNG.
+export function ConcertArtwork({ stage, card = false }: { stage: boolean; card?: boolean }) {
+  const prefix = stage ? "game" : "invite";
+  return (
+      <svg viewBox="0 0 640 350" preserveAspectRatio="xMidYMid slice" focusable="false"
+        width={card ? 960 : undefined} height={card ? 525 : undefined}>
         <defs>
           <radialGradient id={prefix + "fnSky"} cx=".52" cy=".74" r=".76">
             <stop stopColor="#fff1bd" />
@@ -93,6 +101,5 @@ export default function ConcertTicket({ stage = false }: { stage?: boolean }) {
         <use href={`#${prefix}fnStar`} x="110" y="296" /><use href={`#${prefix}fnStar`} x="521" y="269" />
         <use href={`#${prefix}fnStar`} x="440" y="318" />
       </svg>
-    </div>
   );
 }

@@ -144,7 +144,41 @@
 }
 .consultation a { flex-shrink: 0; max-width: 100%; text-align: center; }
 .consultation svg { flex-shrink: 0; }
+.share {
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3cqi, 2rem);
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.card {
+  width: 100%;
+  height: auto;
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 18px #2b14381a;
+}
+.share .heading { margin: 0; font-size: 1.25rem; }
+.share p { margin-top: 0.3rem; color: var(--color-muted); font-size: 0.9375rem; }
+.shareActions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.8rem; }
+.linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding-inline: 1rem;
+  border: 1px solid #0a66c2;
+  border-radius: 2rem;
+  color: #07559e;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.linkedin:hover { background: #edf6ff; }
 @container (max-width: 50rem) {
+  .share { grid-template-columns: 1fr; padding: 1.25rem var(--pad) 0.65rem; text-align: center; }
+  .card { max-width: 25rem; margin-inline: auto; }
+  .shareActions { justify-content: center; }
   .report { padding-inline: 0; }
   .review { display: block; padding-inline: var(--pad); }
   .consultation { flex-direction: column; align-items: start; gap: 1rem; padding-inline: var(--pad); border-radius: 0; }
@@ -159,6 +193,7 @@
   .focus span { display: inline; }
 }
 @container (max-width: 32rem) {
+  .linkedin { width: 100%; }
   .consultation a { width: 100%; padding-inline: 0.75rem; }
   .stats dt, .stats dd:last-child { font-size: 0.8125rem; }
   .stats dd:first-of-type { font-size: clamp(1.0625rem, 5.35cqi, 1.375rem); }

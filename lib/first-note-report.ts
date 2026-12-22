@@ -26,7 +26,7 @@ const lessons: Record<string, string> = {
   all: "Waiting for everyone cost $120 per minute. A shorter hold would cut the bill and leave some fans outside for the first song.",
 };
 
-function outcome(run: Run) {
+export function outcome(run: Run) {
   const outside = (run.queue - run.hold) * fansPerMinute;
   const opening = showtime + run.hold;
   return {

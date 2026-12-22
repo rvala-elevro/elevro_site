@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Suspense } from "react";
+import QuizAttribution from "@/components/QuizAttribution";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SectionNavigation, SkipToContent } from "@/components/SectionNavigation";
@@ -124,6 +126,7 @@ export default function RootLayout({
           <SectionNavigation>{children}</SectionNavigation>
         </div>
         <Footer />
+        <Suspense fallback={null}><QuizAttribution /></Suspense>
         <Analytics />
       </body>
     </html>
