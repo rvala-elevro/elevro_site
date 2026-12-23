@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { Play, Ticket } from "lucide-react";
+import { ArrowUpRight, Play, Ticket } from "lucide-react";
 import { firstNote } from "@/lib/resource-navigation";
 import ConcertTicket from "./ConcertTicket";
 import styles from "./FirstNoteQuiz.module.css";
@@ -24,12 +25,14 @@ export default function FirstNoteQuiz({ canSave }: { canSave: boolean }) {
   }
 
   return (
-    <section id="first-note" aria-labelledby="first-note-title" className="scroll-mt-24 px-4 pt-8 sm:px-6 lg:px-8 [@media(scripting:none)]:hidden">
+    <section id="first-note" aria-labelledby="first-note-title" className="scroll-mt-24 px-4 sm:px-6 lg:px-8 [@media(scripting:none)]:hidden">
       <div className={styles.invite}>
         <div className="max-w-xl">
-          <p className="flex items-center gap-2 text-xs font-semibold text-[#ffcfb4]">
+          <Link href={firstNote.href} prefetch={false}
+            className="relative z-2 flex min-h-6 w-fit items-center gap-2 text-xs font-semibold text-[#ffcfb4] hover:underline focus-visible:outline-white">
             <Ticket size={18} aria-hidden="true" /> First Note · {firstNote.label}
-          </p>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
           <h2 id="first-note-title" className="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
             <span className="inline-block">10,000 fans.</span>{" "}<span className="inline-block">10 minutes.</span>{" "}<em>Your call.</em>
           </h2>
