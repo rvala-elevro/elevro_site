@@ -30,7 +30,7 @@ export const strategyServices = [
   {
     icon: Rocket, title: "Delivery & release planning",
     text: "Sequence board builds, firmware, apps and APIs around integration tests and release criteria.",
-    href: serviceLinks.delivery.href, link: "Explore release engineering",
+    href: serviceLinks.delivery.href, link: "Explore release engineering services",
   },
 ];
 

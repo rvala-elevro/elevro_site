@@ -7,6 +7,7 @@ import DeviceSoftware from "@/components/DeviceSoftware";
 import { CapabilityText } from "@/components/ServiceSections";
 import ProductStrategy from "@/components/ProductStrategy";
 import HardwareEngineering from "@/components/HardwareEngineering";
+import ReleaseEngineeringServices from "@/components/ReleaseEngineeringServices";
 import ContentDetails from "@/components/ContentDetails";
 import { SectionLink } from "@/components/SectionNavigation";
 import ServiceRoadmap from "@/components/ServiceRoadmap";
@@ -24,6 +25,7 @@ const servicePages: Partial<Record<ServiceSlug, ComponentType>> = {
   [serviceLinks.strategy.slug]: ProductStrategy,
   [serviceLinks.hardware.slug]: HardwareEngineering,
   [serviceLinks.embedded.slug]: DeviceSoftware,
+  [serviceLinks.delivery.slug]: ReleaseEngineeringServices,
 };
 
 export function generateStaticParams() {
@@ -114,7 +116,7 @@ export default async function ServiceDetailPage({
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.label,
-    serviceType: service.label,
+    serviceType: detail.serviceType ?? service.label,
     description: detail.hero,
     url: new URL(service.href, siteConfig.url).href,
     provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
@@ -134,7 +136,7 @@ export default async function ServiceDetailPage({
 function ServiceOverview({ service }: { service: (typeof serviceLinks)[keyof typeof serviceLinks] }) {
   const detail = serviceDetails[service.slug];
   const roadmap = serviceRoadmaps[service.slug];
-  const hasPipelineHeading = service.slug === serviceLinks.cloud.slug || service.slug === serviceLinks.delivery.slug;
+  const hasPipelineHeading = service.slug === serviceLinks.cloud.slug;
   const showAutomation = service.slug === serviceLinks.quality.slug;
 
   return (
