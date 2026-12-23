@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
+  <title>Oldest pending job age falls as a worker pool scales out</title>
+  <defs>
+    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#331a40"/><stop offset="1" stop-color="#843f62"/></linearGradient>
+    <linearGradient id="area" x2="0" y2="1"><stop stop-color="#bd7597" stop-opacity=".38"/><stop offset="1" stop-color="#bd7597" stop-opacity=".02"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#372034" stop-opacity=".2"/><stop offset="1" stop-color="#372034" stop-opacity="0"/></radialGradient>
+    <g id="worker">
+      <rect width="115" height="29" rx="7" fill="#fff" fill-opacity=".16" stroke="#efd7e7" stroke-opacity=".6"/>
+      <circle cx="17" cy="14.5" r="4.5" fill="#85e4cc"/>
+      <path d="M39 14h38m12 0h10" stroke="#f2e7ef" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="285" cy="360" rx="280" ry="40" fill="url(#shadow)"/>
+  <rect x="31" y="46" width="479" height="292" rx="23" fill="#43253c" opacity=".07"/>
+  <rect x="31" y="38" width="479" height="292" rx="23" fill="#fff" stroke="#ded2de" stroke-width="2"/>
+  <text x="60" y="86" fill="#311839" font-weight="650" font-size="24">Oldest pending job</text>
+  <g fill="#69586f" font-size="17">
+    <text x="61" y="138">15m</text><text x="70" y="179">10m</text><text x="78" y="220">5m</text><text x="90" y="261">0</text>
+  </g>
+  <path d="M119 132h255M119 173h255M119 214h255M119 255h255" stroke="#e0d1df" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <path d="M119 241 146 231 162 235 186 212 205 209 227 141 244 148 259 133 279 170 295 177 321 215 338 222 356 243 374 245V255H119Z" fill="url(#area)"/>
+  <path d="M119 241 146 231 162 235 186 212 205 209 227 141 244 148 259 133 279 170 295 177 321 215 338 222 356 243 374 245" stroke="#783958" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M259 132v125" stroke="#844663" stroke-width="2.2" stroke-dasharray="5 6"/>
+  <circle cx="259" cy="133" r="7" fill="#813d63" stroke="#fff" stroke-width="2"/>
+  <text x="259" y="292" text-anchor="middle" fill="#70334f" font-size="18" font-weight="600">Workers added</text>
+  <rect x="391" y="162" width="190" height="220" rx="22" fill="#371940" opacity=".1"/>
+  <rect x="391" y="154" width="190" height="220" rx="22" fill="url(#plum)"/>
+  <text x="486" y="193" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Worker pool</text>
+  <use href="#worker" x="429" y="211"/><use href="#worker" x="429" y="250"/><use href="#worker" x="429" y="289"/>
+  <text x="486" y="351" text-anchor="middle" fill="#c7fae9" font-weight="600" font-size="18">Queue draining</text>
+</svg>

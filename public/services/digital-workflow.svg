@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
+  <title>A purchase order approved on mobile and confirmed in a web portal</title>
+  <defs>
+    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#301836"/><stop offset="1" stop-color="#884262"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#381d40" stop-opacity=".21"/><stop offset="1" stop-color="#381d40" stop-opacity="0"/></radialGradient>
+    <g id="tick"><circle r="12" fill="#26735d"/><path d="m-5 0 3.5 4L6-4" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <ellipse cx="296" cy="371" rx="294" ry="39" fill="url(#shadow)"/>
+  <rect x="16" y="42" width="491" height="320" rx="23" fill="#361b43" opacity=".09"/>
+  <rect x="16" y="34" width="491" height="320" rx="23" fill="#fff" stroke="#e0d4de" stroke-width="2"/>
+  <path d="M16 81V57q0-23 23-23h445q23 0 23 23v24" fill="url(#plum)"/>
+  <g fill="#edd9e7"><circle cx="43" cy="58" r="5"/><circle cx="60" cy="58" r="5"/><circle cx="77" cy="58" r="5"/></g>
+  <rect x="145" y="51" width="229" height="14" rx="7" fill="#fff" opacity=".16"/>
+  <text x="46" y="130" font-size="26" font-weight="650" fill="#301638">Purchase orders</text>
+  <rect x="38" y="154" width="335" height="58" rx="10" fill="#edf7f3"/>
+  <g fill="#34223e" font-size="20" font-weight="600">
+    <text x="53" y="190">PO–1042</text><text x="53" y="250">PO–1041</text><text x="53" y="310">PO–1040</text>
+  </g>
+  <use href="#tick" x="216" y="183"/>
+  <text x="237" y="190" fill="#225c4d" font-size="19" font-weight="600">Approved</text>
+  <g fill="#74647b" font-size="19">
+    <text x="205" y="250">In review</text><text x="205" y="310">Shipped</text>
+  </g>
+  <path d="M48 273h313" stroke="#e4dce5" stroke-width="2"/>
+  <rect x="383" y="87" width="193" height="306" rx="35" fill="#311638" opacity=".12"/>
+  <rect x="392" y="79" width="191" height="305" rx="34" fill="#fff" stroke="#351e3c" stroke-width="9"/>
+  <rect x="456" y="90" width="64" height="10" rx="5" fill="#351e3c"/>
+  <text x="487" y="145" text-anchor="middle" fill="#34183f" font-size="22" font-weight="650">PO–1042</text>
+  <circle cx="487" cy="216" r="52" fill="#faf2f7"/>
+  <g stroke="#763953" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m453 198 34-17 34 17v36l-34 17-34-17z" fill="#ecd8e5"/>
+    <path d="m453 198 34 17 34-17-34-17z" fill="#fff"/>
+    <path d="M487 215v36m-17-61 34 17v12"/>
+  </g>
+  <rect x="411" y="293" width="153" height="47" rx="13" fill="#e6f5ef"/>
+  <use href="#tick" x="433" y="317"/>
+  <text x="454" y="323" font-size="18" fill="#225c4d" font-weight="600">Approved</text>
+  <path d="M459 362h57" stroke="#312339" stroke-width="5" stroke-linecap="round"/>
+</svg>

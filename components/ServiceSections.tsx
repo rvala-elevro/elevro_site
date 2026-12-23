@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
@@ -14,7 +15,8 @@ export const textLink = "inline-flex min-h-11 items-center gap-2 font-semibold t
 export const label = "text-xs font-semibold text-secondary";
 export const locations = "Austin, TX · Ahmedabad, India";
 
-export function ConnectedServiceHero({ title, accent = "for Connected Products", description, contactLabel, processLabel, roadmapId, image, alt }: {
+export function ConnectedServiceHero({ title, accent = "for Connected Products", description, contactLabel, processLabel, roadmapId, image, alt, children }: {
+  children?: ReactNode;
   title: string;
   accent?: string;
   description: string;
@@ -43,6 +45,7 @@ export function ConnectedServiceHero({ title, accent = "for Connected Products",
               {processLabel} <ArrowDown size={17} aria-hidden="true" />
             </SectionLink>
           </div>
+          {children}
           <p className="mt-5 flex items-center gap-2 text-xs text-muted">
             <MapPin size={16} className="shrink-0 text-secondary" aria-hidden="true" /> {locations}
           </p>
@@ -148,6 +151,7 @@ export function ServiceCaseStudies({ title, studies }: {
   studies: typeof caseStudyDetails;
 }) {
   const compact = studies.length === 4;
+  const single = studies.length === 1;
   return (
     <section className={section} aria-labelledby="related-case-studies">
       <div className={container}>
@@ -155,23 +159,25 @@ export function ServiceCaseStudies({ title, studies }: {
           <h2 className={`${heading} scroll-mt-28`} tabIndex={-1} id="related-case-studies">{title}</h2>
           <Link href={studiesPath} className={textLink}>All case studies <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
-        <div className={`grid gap-7 md:grid-cols-2 ${compact ? "xl:grid-cols-4" : ""}`}>
+        <div className={`grid gap-7 ${single ? "" : "md:grid-cols-2"} ${compact ? "xl:grid-cols-4" : ""}`}>
           {studies.map(({ slug, heroImage, photoAlt, title, excerpt, tools }) => (
-            <article key={slug} className="group relative flex flex-col">
+            <article key={slug} className={`group relative flex flex-col ${single ? "md:grid md:grid-cols-2 md:items-center md:gap-x-8" : ""}`}>
               <Image src={heroImage} width={960} height={480} alt={photoAlt} loading="lazy"
                 sizes={compact
                   ? "(min-width: 1280px) 300px, (min-width: 768px) 48vw, 100vw"
                   : "(min-width: 1344px) 626px, (min-width: 768px) 48vw, 100vw"}
                 className="aspect-[2/1] w-full rounded-2xl object-cover" />
-              <h3 className={`${subheading} mt-4 flex justify-between gap-3 group-hover:text-secondary`}>
-                <Link href={`${studiesPath}/${slug}`} prefetch={false}
-                  className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-0 focus-visible:after:outline-2 focus-visible:after:outline-secondary">
-                  {title}
-                </Link>
-                <ArrowUpRight size={21} className="mt-1 shrink-0" aria-hidden="true" />
-              </h3>
-              <p className="mb-4 mt-2">{excerpt}</p>
-              <p className={`${label} mt-auto`}>{tools.slice(0, 3).join(" · ")}</p>
+              <div className={single ? "mt-4 md:mt-0" : "mt-4 flex flex-1 flex-col"}>
+                <h3 className={`${subheading} flex justify-between gap-3 group-hover:text-secondary`}>
+                  <Link href={`${studiesPath}/${slug}`} prefetch={false}
+                    className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-0 focus-visible:after:outline-2 focus-visible:after:outline-secondary">
+                    {title}
+                  </Link>
+                  <ArrowUpRight size={21} className="mt-1 shrink-0" aria-hidden="true" />
+                </h3>
+                <p className="mb-4 mt-2">{excerpt}</p>
+                <p className={`${label} mt-auto`}>{tools.slice(0, 3).join(" · ")}</p>
+              </div>
             </article>
           ))}
         </div>

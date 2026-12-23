@@ -10,6 +10,7 @@ import {
   Cpu,
   Database,
   Factory,
+  Gauge,
   GitBranch,
   Layers3,
   LayoutTemplate,
@@ -23,6 +24,7 @@ import {
   Smartphone,
   Workflow,
 } from "lucide-react";
+import { serviceGuides } from "./service-guides";
 import { firmwareDeliverables, firmwareTools } from "@/lib/device-software";
 import { hardwareDetail } from "@/lib/hardware-engineering";
 import { strategyServices, deliverables } from "@/lib/product-strategy";
@@ -61,8 +63,9 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   [serviceLinks.digital.slug]: {
     icon: MonitorSmartphone,
-    short: "Design and build enterprise web apps, iOS and Android apps, backends and APIs.",
-    hero: "Build enterprise web, mobile and SaaS products with a team that owns the user experience, application architecture, backend development and integrations. Engage Elevro for one application or for delivery across the stack.",
+    serviceType: "Digital Engineering Services",
+    short: "Build web and mobile applications that share business rules, data and APIs, from the first prototype to a production rollout.",
+    hero: "Digital product engineering connects user experience, application development and backend integration. Elevro builds enterprise portals, SaaS platforms and iOS and Android apps. We can own one application or the full journey across systems.",
     highlights: ["Enterprise web", "Mobile apps", "Backends & APIs"],
     capabilities: [
       {
@@ -99,8 +102,13 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
           { text: ". Plan updates around the workflows your users depend on." },
         ],
       },
+      {
+        icon: Database,
+        title: "SaaS Platform Engineering",
+        text: "Design tenant boundaries, account administration, usage reporting and permission checks across shared services.",
+      },
     ],
-    deliverables: ["Web and mobile applications", "Backend services and API documentation", "Reusable UI components", "Integrated build ready for validation"],
+    deliverables: serviceGuides[serviceLinks.digital.slug].deliverables.map(([name]) => name),
     outcomes: ["Consistent user journeys", "Reusable, documented APIs", "Maintainable application architecture", "Products designed to scale"],
     tools: ["Figma", "JavaScript", "TypeScript", "React", "Next.js", "iOS", "Android", "REST APIs", "MySQL"],
   },
@@ -158,8 +166,9 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   [serviceLinks.cloud.slug]: {
     icon: CloudCog,
-    short: "Build cloud-native platforms and operate them with CloudOps, observability and cost controls.",
-    hero: "Architect, develop and operate scalable cloud platforms for SaaS, enterprise and connected products. Elevro designs the services, data flows and infrastructure that run the product and supports them through launch and growth.",
+    serviceType: "Cloud Engineering Services & CloudOps",
+    short: "Build and operate cloud platforms for SaaS, enterprise and IoT products. Track service health, recovery and cost as usage changes.",
+    hero: "Cloud engineering covers architecture, infrastructure and the services that run your product. CloudOps keeps those workloads healthy after launch through observability, incident response, recovery planning and cost management.",
     highlights: ["Infrastructure as code", "Observability", "Cost & scale"],
     capabilities: [
       {
@@ -191,15 +200,21 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
           { text: " to promote tested builds across environments, enforce approval policies and rehearse rollback." },
         ],
       },
+      {
+        icon: Gauge,
+        title: "Capacity & Cost Optimization",
+        text: "Relate cloud spend to demand, compare scaling strategies and test the effect of changes on latency and throughput.",
+      },
     ],
-    deliverables: ["Cloud architecture and platform services", "Versioned infrastructure and environment setup", "Operational dashboards, alerts and runbooks", "Scaling and cost management plan"],
+    deliverables: serviceGuides[serviceLinks.cloud.slug].deliverables.map(([name]) => name),
     outcomes: ["Repeatable cloud environments", "Observable services", "Capacity aligned to demand", "Reliable cloud releases"],
     tools: ["AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform", "Ansible", "Puppet", "Azure IoT Hub"],
   },
   [serviceLinks.ai.slug]: {
     icon: BrainCircuit,
-    short: "Add predictive, generative and workflow intelligence to products and engineering systems.",
-    hero: "Develop AI and machine learning capabilities for products, operational workflows and engineering teams. Start with the right use case and data, evaluate a proof of concept and integrate the model into the product or workflow.",
+    serviceType: "AI Engineering Services",
+    short: "Build predictive models and generative AI features with a clear way to measure their accuracy, cost and impact on the people using them.",
+    hero: "AI engineering turns a business decision into a working product feature. Elevro selects an approach, prepares representative data, compares results with the current process and integrates the model into an application or engineering workflow.",
     highlights: ["Predictive ML", "Generative AI", "Model evaluation"],
     capabilities: [
       {
@@ -226,15 +241,26 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
           { text: "." },
         ],
       },
+      {
+        icon: Database,
+        title: "Data Preparation & Retrieval",
+        text: "Prepare representative examples, check labels and connect assistants to approved sources with version and access controls.",
+      },
+      {
+        icon: ShieldCheck,
+        title: "AI Evaluation & Monitoring",
+        text: "Test edge cases and unsupported answers before deployment. Track quality, drift and operating costs as inputs change.",
+      },
     ],
-    deliverables: ["Use-case and data assessment", "Evaluated AI proof of concept", "Model or AI feature integration", "Evaluation criteria and monitoring plan"],
+    deliverables: serviceGuides[serviceLinks.ai.slug].deliverables.map(([name]) => name),
     outcomes: ["Measurable model performance", "Less repetitive engineering work", "Earlier visibility into operational risk", "AI features with defined review criteria"],
     tools: ["Python", "Machine learning", "Generative AI", "Model evaluation", "API integration", "Local or cloud deployment"],
   },
   [serviceLinks.quality.slug]: {
     icon: ShieldCheck,
-    short: "Reusable QA and test automation across applications, devices, cloud and releases.",
-    hero: "Build one quality engineering practice across web, mobile, APIs, cloud, firmware, hardware and connected devices. Elevro combines functional and non-functional testing, reusable test automation framework components, automation accelerators and QAOps.",
+    serviceType: "Quality Engineering & Test Automation Services",
+    short: "Find failures that cross application, API, cloud and device boundaries. Give release owners evidence they can trace to the build under review.",
+    hero: "Intelligent quality engineering combines risk-based software testing, reusable test automation and AI-assisted analysis. Elevro connects each critical user journey to checks at the interface, service and hardware levels, with results available in CI/CD.",
     highlights: ["QA", "Reusable test frameworks", "QAOps"],
     capabilities: [
       {
@@ -282,8 +308,13 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
           { text: " so teams can make release decisions using traceable evidence." },
         ],
       },
+      {
+        icon: Gauge,
+        title: "Performance & Resilience Testing",
+        text: "Exercise peak demand, slow dependencies and interrupted connections. Measure user response times, data consistency and recovery.",
+      },
     ],
-    deliverables: ["Risk-based test strategy and coverage map", "Reusable automation suites and lab workflows", "Continuous regression and CI/CD quality gates", "Defect reports and release evidence"],
+    deliverables: serviceGuides[serviceLinks.quality.slug].deliverables.map(([name]) => name),
     outcomes: ["Earlier defect detection", "Repeatable regression coverage", "Consistent quality gates", "Traceable release decisions"],
     tools: ["Python", "Pytest", "Robot Framework", "Playwright", "Cypress", "Selenium", "Appium", "XCUITest", "Jenkins", "GitLab CI"],
   },

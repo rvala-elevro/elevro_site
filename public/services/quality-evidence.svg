@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
+  <title>Release check on a build with a duplicate order</title>
+  <defs>
+    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#31193b"/><stop offset="1" stop-color="#763855"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#391b42" stop-opacity=".2"/><stop offset="1" stop-color="#391b42" stop-opacity="0"/></radialGradient>
+    <g id="ok">
+      <circle r="16" fill="#e1f3ed"/><path d="m-7 0 5 5 9-11" stroke="#24725b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="order">
+      <rect width="102" height="42" rx="9" fill="#fff" stroke="#deb998" stroke-width="1.5"/>
+      <path d="M17 12h30M17 20h64M17 29h49" stroke="#ae7657" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="300" cy="368" rx="278" ry="37" fill="url(#shadow)"/>
+  <rect x="25" y="42" width="431" height="301" rx="23" fill="#361636" opacity=".08"/>
+  <rect x="25" y="34" width="431" height="301" rx="23" fill="#fff" stroke="#e2d6e0" stroke-width="2"/>
+  <path d="M25 103V57q0-23 23-23h385q23 0 23 23v46z" fill="url(#plum)"/>
+  <g stroke="#efddea" stroke-width="2.8" stroke-linecap="round">
+    <circle cx="57" cy="57" r="4"/><circle cx="57" cy="80" r="4"/><circle cx="75" cy="57" r="4"/>
+    <path d="M57 61v15m18-15q0 11-18 11"/>
+  </g>
+  <text x="98" y="77" fill="#fff" font-size="24" font-weight="600">Build 248 · Test run</text>
+  <use href="#ok" x="65" y="144"/><use href="#ok" x="65" y="209"/>
+  <path d="M65 161v31m0 34v32" stroke="#dbccdc" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="65" cy="277" r="16" fill="#fce7d3"/>
+  <path d="M65 269v9m0 6v1" stroke="#984c27" stroke-width="3.5" stroke-linecap="round"/>
+  <g font-size="21" font-weight="550" fill="#35223c">
+    <text x="98" y="151">Checkout confirmed</text>
+    <text x="98" y="216">API accepted retry</text>
+    <text x="98" y="284">Duplicate order</text>
+  </g>
+  <rect x="328" y="148" width="255" height="225" rx="20" fill="#3b203f" opacity=".11"/>
+  <rect x="328" y="140" width="255" height="225" rx="20" fill="#fff" stroke="#e1d1df" stroke-width="2"/>
+  <text x="350" y="177" font-weight="650" font-size="22" fill="#381f42">Order records</text>
+  <use href="#order" x="348" y="196"/><use href="#order" x="461" y="196"/>
+  <text x="350" y="273" font-size="18" fill="#634c62">Expected 1 · Found 2</text>
+  <rect x="348" y="294" width="215" height="49" rx="12" fill="#fff0dd"/>
+  <path d="M372 312v14m7-14v14" stroke="#87461c" stroke-width="4" stroke-linecap="round"/>
+  <text x="399" y="325" font-size="20" font-weight="650" fill="#803d17">Release held</text>
+</svg>

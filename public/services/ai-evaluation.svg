@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
+  <title>Policy retrieval with a source reference and a human review step</title>
+  <defs>
+    <linearGradient id="title" x2="1" y2=".4"><stop stop-color="#351b43"/><stop offset="1" stop-color="#763652"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#361635" stop-opacity=".19"/><stop offset="1" stop-color="#361635" stop-opacity="0"/></radialGradient>
+    <g id="doc">
+      <rect width="184" height="204" rx="16" fill="#fff" stroke="#dfd0df" stroke-width="2"/>
+      <path d="M22 86h134M22 109h108M22 132h125M22 155h95" stroke="#e6dfe8" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="306" cy="365" rx="293" ry="39" fill="url(#shadow)"/>
+  <g transform="translate(16 85) rotate(-9 90 112)">
+    <use href="#doc"/><text x="20" y="40" fill="#635470" font-size="19" font-weight="600">Policy v1</text>
+  </g>
+  <g transform="translate(53 145)">
+    <rect x="-4" y="8" width="184" height="204" rx="16" fill="#3c2140" opacity=".07"/>
+    <use href="#doc"/>
+    <text x="20" y="39" fill="#3f2147" font-size="20" font-weight="650">Policy v2</text>
+    <path d="M20 56h142" stroke="#d9ccd9" stroke-width="2"/>
+    <rect x="14" y="95" width="154" height="52" rx="6" fill="#e1f3ed"/>
+    <path d="M23 109h111M23 131h126" stroke="#4d927f" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="152" cy="31" r="12" fill="#246b57"/><path d="m147 31 4 4 7-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M238 268h24q13 0 13-13V143q0-13 13-13h27" stroke="#9b7591" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="275" cy="204" r="27" fill="#f9f0f6" stroke="#dbbdce" stroke-width="2"/>
+  <g stroke="#70334f" stroke-width="3" stroke-linecap="round"><circle cx="271" cy="200" r="10"/><path d="m279 208 10 10"/></g>
+  <rect x="313" y="57" width="271" height="286" rx="23" fill="#2c1334" opacity=".09"/>
+  <rect x="313" y="49" width="271" height="286" rx="23" fill="white" stroke="#dfd0df" stroke-width="2"/>
+  <path d="M313 113V72q0-23 23-23h225q23 0 23 23v41Z" fill="url(#title)"/>
+  <path d="M343 66q1 14 15 15-14 1-15 15-1-14-15-15 14-1 15-15" fill="#f5deec"/>
+  <text x="370" y="89" fill="#fff" font-size="21" font-weight="600">AI assistant</text>
+  <g font-weight="600" fill="#37203f" font-size="21">
+    <text x="336" y="151">Return exception</text>
+    <text x="336" y="224" font-size="18" font-weight="500" fill="#66586f">Outside policy terms</text>
+  </g>
+  <rect x="334" y="165" width="187" height="33" rx="7" fill="#f5edf4"/>
+  <text x="345" y="188" font-size="17" font-weight="600" fill="#70334f">Source · Policy v2</text>
+  <rect x="333" y="252" width="229" height="56" rx="12" fill="#fff0dd"/>
+  <g stroke="#874814" stroke-width="2.5" stroke-linecap="round"><circle cx="358" cy="274" r="6"/><path d="M347 292q1-10 11-10t11 10"/></g>
+  <text x="381" y="287" font-weight="600" font-size="19" fill="#7e4017">Human review</text>
+</svg>

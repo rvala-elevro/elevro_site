@@ -28,9 +28,9 @@ export const seoPages = {
     },
 
     "digital-engineering": {
-      metaTitle: "Digital Engineering Services & Solutions | Elevro",
+      metaTitle: "Digital Engineering Services for Web, Mobile & APIs | Elevro",
       metaDescription:
-        "Build enterprise web apps, iOS and Android mobile applications, backends and APIs with Elevro’s digital product engineering services.",
+        "Elevro’s digital engineering services cover enterprise web and mobile app development, SaaS platforms, API integration and application modernization.",
     },
 
     "hardware-system-engineering": {
@@ -46,21 +46,21 @@ export const seoPages = {
     },
 
     "cloud-engineering": {
-      metaTitle: "Cloud Engineering Services & Solutions | Elevro",
+      metaTitle: "Cloud Engineering Services & CloudOps | Elevro",
       metaDescription:
-        "Design and build cloud-native services with Elevro’s cloud engineering, infrastructure as code, multi-cloud, CloudOps and IoT cloud expertise.",
+        "Elevro’s cloud engineering services cover AWS, Azure and Google Cloud, from migration and infrastructure as code to CloudOps, recovery and cost control.",
     },
 
     "artificial-intelligence": {
-      metaTitle: "AI Engineering Services & Solutions | Elevro",
+      metaTitle: "AI Engineering Services for ML & Generative AI | Elevro",
       metaDescription:
-        "Build AI products and workflows with applied machine learning, generative AI, model evaluation, AI-powered testing and intelligent automation.",
+        "Develop and evaluate AI features with Elevro. Our AI engineering services cover machine learning, generative AI, retrieval, integration and monitoring.",
     },
 
     "intelligent-quality-engineering": {
-      metaTitle: "Quality Engineering Services & Solutions | Elevro",
+      metaTitle: "Quality Engineering Services & Test Automation | Elevro",
       metaDescription:
-        "Elevro builds reusable QA test automation frameworks and automation accelerators for web, mobile, APIs, embedded devices, IoT, cloud and CI/CD.",
+        "Elevro’s quality engineering services combine AI-assisted testing, reusable test automation and CI/CD quality gates across web, mobile, APIs, cloud and devices.",
     },
 
     "product-enablement": {
