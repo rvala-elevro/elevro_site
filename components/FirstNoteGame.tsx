@@ -6,7 +6,7 @@ import { quizEvent } from "@/lib/quiz-analytics";
 import { ArrowLeft, ArrowUpRight, AudioLines, Check, ChevronRight, Copy, LockKeyhole, RotateCcw, Wallet, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { budget, decisionCount, dollars, play, type Night, type Pick } from "@/lib/first-note";
-import { firstNote } from "@/lib/resource-navigation";
+import { publicQuizUrl } from "@/lib/first-note-card";
 import type { FirstNoteReport } from "@/lib/first-note-report";
 import ConcertTicket from "./ConcertTicket";
 import FirstNoteResults from "./FirstNoteResults";
@@ -23,14 +23,14 @@ function ShareChallenge() {
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
   async function copy() {
     try {
-      await navigator.clipboard.writeText(window.location.origin + firstNote.href);
+      await navigator.clipboard.writeText(publicQuizUrl);
       setState("copied");
     } catch {
       setState("manual");
     }
   }
   if (state === "manual") return (
-    <input aria-label="Quiz link" readOnly value={window.location.origin + firstNote.href}
+    <input aria-label="Quiz link" readOnly value={publicQuizUrl}
       onFocus={(event) => event.currentTarget.select()} className="max-w-full rounded-md border p-2" />
   );
   return (

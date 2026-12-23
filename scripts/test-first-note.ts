@@ -4,7 +4,7 @@ import { parseIntoClientConfig } from "pg-connection-string";
 import { capacity, decisionCount, play, showtime, type Night, type Pick } from "../lib/first-note";
 import { analyze } from "../lib/first-note-report";
 import { quizConnectionString } from "../lib/first-note-storage";
-import { scoreCard, scoreKey } from "../lib/first-note-card";
+import { publicQuizUrl, resultShare, scoreCard, scoreKey } from "../lib/first-note-card";
 import { publicScore } from "../lib/first-note-scores";
 import { campaignTags, isQuizAttempt } from "../lib/quiz-campaign";
 
@@ -29,6 +29,30 @@ test("public cards expose only a reachable aggregate score", () => {
   assert.deepEqual(publicScore("10000-1020-6"), score);
   for (const bad of ["10000-0-0", "10000-1020-06", "10000-1020-6-name", "9999-100-3", "me@example.test"]) {
     assert.equal(publicScore(bad), undefined);
+  }
+});
+
+test("LinkedIn and copied posts use public Elevro links on every host", () => {
+  const score = { inside: 10000, spent: 660, delay: 3 };
+  const live = "https://www.elevro.com";
+  const quiz = live + "/resources/product-launch-quiz";
+  const result = quiz + "/results/10000-660-3";
+  assert.equal(publicQuizUrl, quiz);
+  for (const origin of [live, "https://elevro-site-preview.vercel.app", "http://localhost:3000", live + ".example.test"]) {
+    const { preview, linkedin, post, card } = resultShare(score, origin);
+    assert.equal(preview, origin !== live);
+    assert.equal(card.publicUrl, result);
+    const composer = new URL(linkedin);
+    assert.equal(composer.origin + composer.pathname, "https://www.linkedin.com/sharing/share-offsite/");
+    assert.deepEqual([...composer.searchParams.keys()], ["url"]);
+    const target = new URL(composer.searchParams.get("url")!);
+    assert.equal(target.origin + target.pathname, origin === live ? result : quiz);
+    assert.deepEqual(Object.fromEntries(target.searchParams), {
+      utm_source: "linkedin", utm_medium: "organic_social", utm_campaign: "product_launch_quiz", utm_content: "result_card",
+    });
+    assert.ok(post.endsWith("\n" + target.href));
+    assert.ok(post.includes("$660"));
+    assert.doesNotMatch(post, /vercel\.|localhost|example\.test/);
   }
 });
 

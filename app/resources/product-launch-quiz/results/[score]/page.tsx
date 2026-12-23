@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { scoreCard, resultCampaign } from "@/lib/first-note-card";
 import { publicScore } from "@/lib/first-note-scores";
 import { firstNote } from "@/lib/resource-navigation";
-import { siteConfig } from "@/lib/site-config";
 import styles from "@/components/FirstNoteQuiz.module.css";
 
 type Props = { params: Promise<{ score: string }> };
@@ -20,9 +19,7 @@ async function result({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const card = await result(props);
-  const origin = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
-    ? "https://" + process.env.VERCEL_URL : siteConfig.url;
-  const url = origin + card.path;
+  const url = card.publicUrl;
   const image = { url: url + "/card", width: 1200, height: 630, type: "image/png", alt: card.summary };
   const title = card.title;
   const description = card.summary + " " + card.challenge;
