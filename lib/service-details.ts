@@ -38,6 +38,7 @@ type Capability = {
 
 type ServiceDetail = {
   icon: LucideIcon;
+  serviceType?: string;
   short: string;
   hero: string;
   highlights: string[];
@@ -185,9 +186,9 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         icon: Workflow,
         title: "DevOps & Continuous Delivery",
         text: [
-          { text: "Connect environments with " },
-          { text: "DevOps and release engineering", href: serviceLinks.delivery.href },
-          { text: " for automated CI/CD, release approvals, repeatable deployments and rollback." },
+          { text: "Use our " },
+          { text: "release engineering services", href: serviceLinks.delivery.href },
+          { text: " to promote tested builds across environments, enforce approval policies and rehearse rollback." },
         ],
       },
     ],
@@ -288,36 +289,37 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   [serviceLinks.delivery.slug]: {
     icon: Rocket,
-    short: "Ship software and firmware through repeatable CI/CD, staged deployments and release controls.",
-    hero: "Move software and firmware from build to production with repeatable CI/CD, release approvals and recovery plans. Elevro’s product enablement and DevOps services connect build automation, environments and production rollout.",
-    highlights: ["CI/CD", "Release gates", "Rollbacks"],
+    serviceType: "Release Engineering Services",
+    short: "Elevro builds and runs CI/CD pipelines for cloud services, mobile apps and firmware. Your team can verify which build passed testing, roll it out in stages and recover if a release fails.",
+    hero: "Our release engineering services start with a review of a recent deployment. We trace the build from source to production, identify delays at manual handoffs and agree with your team on when to pause a rollout.",
+    highlights: ["CI/CD", "Release readiness", "Rollbacks"],
     capabilities: [
       {
         icon: GitBranch,
-        title: "CI/CD & Build Infrastructure",
-        text: "Design, set up and manage CI/CD for web, mobile, cloud and firmware. Automate reproducible builds, artifact versioning, environment promotion and build infrastructure administration.",
+        title: "Build and packaging automation",
+        text: "We pin toolchain versions, automate packaging and record the source revision and dependencies in a release manifest. Each environment receives the same tested artifact.",
       },
       {
         icon: Rocket,
-        title: "Release Readiness & Deployment",
-        text: "Prepare release packages, deployment plans, release approvals and rollback procedures. Support staged software deployments, app releases and firmware rollout.",
+        title: "Release planning and deployment",
+        text: "We map dependencies across APIs, apps and devices, then configure the rollout order, pilot groups and approval steps. Your release owner can see which versions can ship together.",
       },
       {
         icon: ShieldCheck,
-        title: "Quality Gates & Release Evidence",
+        title: "Quality gates and approvals",
         text: [
-          { text: "Integrate the gates and test reporting defined by " },
-          { text: serviceLinks.quality.label, href: serviceLinks.quality.href },
-          { text: " into the delivery pipeline so release decisions reflect build and validation evidence." },
+          { text: "We connect " },
+          { text: "automated tests", href: serviceLinks.quality.href },
+          { text: " and dependency checks to the build ID. Reviewers get the results, open exceptions and a record of who approved the candidate." },
         ],
       },
       {
         icon: Activity,
-        title: "Operational Handover",
+        title: "Rollback and production support",
         text: [
-          { text: "Define readiness checks, runbooks and handover for " },
-          { text: "CloudOps and platform operations", href: serviceLinks.cloud.href },
-          { text: ", including monitoring, production alerts and AIOps where applicable." },
+          { text: "We work with " },
+          { text: "CloudOps", href: serviceLinks.cloud.href },
+          { text: " to compare each rollout with the stable version. We rehearse recovery and hand over a runbook with stop conditions, owners and verification steps." },
         ],
       },
     ],

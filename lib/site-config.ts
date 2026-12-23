@@ -64,9 +64,9 @@ export const seoPages = {
     },
 
     "product-enablement": {
-      metaTitle: "Product Enablement & DevOps Engineering Services | Elevro",
+      metaTitle: "Release Engineering Services & DevOps Automation | Elevro",
       metaDescription:
-        "Ship products with Elevro’s product enablement, DevOps engineering, CI/CD automation, release engineering, QAOps integration and AIOps capabilities.",
+        "Elevro’s release engineering services help cloud, mobile and firmware teams automate CI/CD, verify builds, stage deployments and test recovery plans.",
     },
   },
 
