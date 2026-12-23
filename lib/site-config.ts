@@ -30,7 +30,7 @@ export const seoPages = {
     "digital-engineering": {
       metaTitle: "Digital Engineering Services for Web, Mobile & APIs | Elevro",
       metaDescription:
-        "Elevro’s digital engineering services cover enterprise web and mobile app development, SaaS platforms, API integration and application modernization.",
+        "Elevro’s digital engineering services span enterprise applications, web and mobile development, SaaS platforms, backend services, APIs and connected products.",
     },
 
     "hardware-system-engineering": {

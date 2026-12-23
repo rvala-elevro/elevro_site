@@ -1,39 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
-  <title>A purchase order approved on mobile and confirmed in a web portal</title>
+  <title>Web and mobile applications share a backend with enterprise and device integrations</title>
   <defs>
-    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#301836"/><stop offset="1" stop-color="#884262"/></linearGradient>
-    <radialGradient id="shadow"><stop stop-color="#381d40" stop-opacity=".21"/><stop offset="1" stop-color="#381d40" stop-opacity="0"/></radialGradient>
-    <g id="tick"><circle r="12" fill="#26735d"/><path d="m-5 0 3.5 4L6-4" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <linearGradient id="plum" x2="1" y2=".4"><stop stop-color="#31193e"/><stop offset="1" stop-color="#803f60"/></linearGradient>
+    <linearGradient id="trend" x2="0" y2="1"><stop stop-color="#994b72" stop-opacity=".32"/><stop offset="1" stop-color="#994b72" stop-opacity=".03"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#492442" stop-opacity=".16"/><stop offset="1" stop-color="#492442" stop-opacity="0"/></radialGradient>
+    <g id="port">
+      <circle r="6" fill="#fff" stroke="#498876" stroke-width="2.5"/>
+      <circle r="2.5" fill="#307661"/>
+    </g>
+    <g id="person">
+      <circle r="14" fill="currentColor" stroke="#fff" stroke-width="2"/>
+      <circle cy="-4" r="4" fill="#fff"/>
+      <path d="M-7 7a7 7 0 0 1 14 0" fill="#fff"/>
+    </g>
   </defs>
-  <ellipse cx="296" cy="371" rx="294" ry="39" fill="url(#shadow)"/>
-  <rect x="16" y="42" width="491" height="320" rx="23" fill="#361b43" opacity=".09"/>
-  <rect x="16" y="34" width="491" height="320" rx="23" fill="#fff" stroke="#e0d4de" stroke-width="2"/>
-  <path d="M16 81V57q0-23 23-23h445q23 0 23 23v24" fill="url(#plum)"/>
-  <g fill="#edd9e7"><circle cx="43" cy="58" r="5"/><circle cx="60" cy="58" r="5"/><circle cx="77" cy="58" r="5"/></g>
-  <rect x="145" y="51" width="229" height="14" rx="7" fill="#fff" opacity=".16"/>
-  <text x="46" y="130" font-size="26" font-weight="650" fill="#301638">Purchase orders</text>
-  <rect x="38" y="154" width="335" height="58" rx="10" fill="#edf7f3"/>
-  <g fill="#34223e" font-size="20" font-weight="600">
-    <text x="53" y="190">PO–1042</text><text x="53" y="250">PO–1041</text><text x="53" y="310">PO–1040</text>
+  <ellipse cx="308" cy="395" rx="276" ry="19" fill="url(#shadow)"/>
+  <g stroke="#498876" stroke-width="3">
+    <path d="M190 202v40m299-21v2q0 10-10 10h-65q-12 0-12 12v4"/>
+    <path d="M215 297v15q0 12-12 12h-53q-10 0-10 10v5m245-42v15q0 12 12 12h53q10 0 10 10v5"/>
   </g>
-  <use href="#tick" x="216" y="183"/>
-  <text x="237" y="190" fill="#225c4d" font-size="19" font-weight="600">Approved</text>
-  <g fill="#74647b" font-size="19">
-    <text x="205" y="250">In review</text><text x="205" y="310">Shipped</text>
+  <!-- Browser workspace -->
+  <rect x="22" y="25" width="350" height="182" rx="17" fill="#3f1e3e" opacity=".08"/>
+  <rect x="22" y="19" width="350" height="182" rx="17" fill="#fff" stroke="#dacbdb" stroke-width="2"/>
+  <path d="M22 54V36q0-17 17-17h316q17 0 17 17v18Z" fill="url(#plum)"/>
+  <g fill="#e5cbde"><circle cx="44" cy="37" r="4"/><circle cx="58" cy="37" r="4"/><circle cx="72" cy="37" r="4"/></g>
+  <rect x="112" y="31" width="173" height="12" rx="6" fill="#fff" opacity=".2"/>
+  <g fill="#f2edf4">
+    <path d="M23 54h49v146H39q-16 0-16-16Z"/>
+    <rect x="32" y="66" width="31" height="30" rx="7" fill="#decce0"/>
   </g>
-  <path d="M48 273h313" stroke="#e4dce5" stroke-width="2"/>
-  <rect x="383" y="87" width="193" height="306" rx="35" fill="#311638" opacity=".12"/>
-  <rect x="392" y="79" width="191" height="305" rx="34" fill="#fff" stroke="#351e3c" stroke-width="9"/>
-  <rect x="456" y="90" width="64" height="10" rx="5" fill="#351e3c"/>
-  <text x="487" y="145" text-anchor="middle" fill="#34183f" font-size="22" font-weight="650">PO–1042</text>
-  <circle cx="487" cy="216" r="52" fill="#faf2f7"/>
-  <g stroke="#763953" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="m453 198 34-17 34 17v36l-34 17-34-17z" fill="#ecd8e5"/>
-    <path d="m453 198 34 17 34-17-34-17z" fill="#fff"/>
-    <path d="M487 215v36m-17-61 34 17v12"/>
+  <g stroke="#6e4468" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 87v-6m7 6V74m7 13v-9"/>
+    <circle cx="47" cy="116" r="5"/><path d="M39 129a8 6 0 0 1 16 0M40 151h15m-15 7h15m-15 7h8"/>
   </g>
-  <rect x="411" y="293" width="153" height="47" rx="13" fill="#e6f5ef"/>
-  <use href="#tick" x="433" y="317"/>
-  <text x="454" y="323" font-size="18" fill="#225c4d" font-weight="600">Approved</text>
-  <path d="M459 362h57" stroke="#312339" stroke-width="5" stroke-linecap="round"/>
+  <text x="90" y="86" fill="#321b3e" font-size="21" font-weight="650">SaaS workspace</text>
+  <use href="#person" x="298" y="78" color="#7f3b60"/>
+  <use href="#person" x="318" y="78" color="#745483"/>
+  <use href="#person" x="338" y="78" color="#337865"/>
+  <path d="M92 114h255M92 146h255M92 178h255" stroke="#e7dde8" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <path d="M92 164 119 154 145 157 178 127 203 136 233 114 266 128 292 118 310 122 342 103V179H92Z" fill="url(#trend)"/>
+  <path d="M92 164 119 154 145 157 178 127 203 136 233 114 266 128 292 118 310 122 342 103" stroke="#844061" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m92 175 27-4 26-11 33 6 25-11 30 6 33-17 26 5 18-12 32-6" stroke="#357d69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="342" cy="103" r="5.5" fill="#844061" stroke="#fff" stroke-width="2"/>
+  <use href="#port" x="190" y="201"/>
+  <!-- Mobile app -->
+  <rect x="415" y="17" width="144" height="207" rx="24" fill="#351b3d" opacity=".11"/>
+  <rect x="417" y="10" width="144" height="207" rx="24" stroke="#35203e" stroke-width="7" fill="#fff"/>
+  <path d="M469 21h40m-40 184h40" stroke="#35203e" stroke-width="5" stroke-linecap="round"/>
+  <text x="489" y="57" text-anchor="middle" font-size="19" font-weight="650" fill="#351b40">Mobile app</text>
+  <circle cx="489" cy="111" r="35" fill="#f7f0f6" stroke="#eadfea" stroke-width="7"/>
+  <path d="M489 76a35 35 0 1 1-32 49" stroke="#34816b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M467 112h10l5-11 8 21 6-15 5 5h10" stroke="#83395f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="441" y="165" width="96" height="26" rx="13" fill="#e4f3ee"/>
+  <circle cx="462" cy="178" r="5" fill="#277458"/>
+  <text x="477" y="184" fill="#235f51" font-size="17" font-weight="600">Live</text>
+  <!-- Shared backend and integration points -->
+  <rect x="112" y="248" width="376" height="59" rx="17" fill="#391f41" opacity=".09"/>
+  <rect x="112" y="242" width="376" height="59" rx="17" fill="url(#plum)"/>
+  <path d="m149 263-9 9 9 9m23-18 9 9-9 9m-8-21-7 24" stroke="#afe9d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="199" y="279" fill="white" font-size="22" font-weight="650">Backend services &amp; APIs</text>
+  <g fill="#fff" stroke="#ddcfdf" stroke-width="2">
+    <rect x="6" y="339" width="279" height="58" rx="15"/>
+    <rect x="305" y="339" width="289" height="58" rx="15"/>
+  </g>
+  <g stroke="#733855" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 382h32m-29 0v-27h17v27m0-17h9v17m-20-20h5m-5 7h5m-5 7h5"/>
+    <rect x="326" y="363" width="29" height="20" rx="5" fill="#f2eaf1"/>
+    <path d="M331 356q10-8 19 0m-14 3q5-4 9 0"/>
+  </g>
+  <circle cx="341" cy="373" r="4" fill="#32745e"/>
+  <g font-size="19" fill="#361f40" font-weight="600">
+    <text x="65" y="375">Enterprise systems</text>
+    <text x="367" y="375">Connected products</text>
+  </g>
+  <use href="#port" x="140" y="339"/><use href="#port" x="460" y="339"/>
 </svg>
