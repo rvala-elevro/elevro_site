@@ -1,7 +1,9 @@
 // app/api/contact/route.ts
 
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { isQuizAttempt } from "@/lib/quiz-campaign";
+import { quizStorageConfigured } from "@/lib/first-note-storage";
 
 export const runtime = "nodejs";
 
@@ -14,6 +16,7 @@ type ContactPayload = {
   message?: string;
   website?: string;
   subject?: string;
+  quizAttemptId?: string;
 };
 
 function clean(value: unknown) {
@@ -164,6 +167,19 @@ Message:
 ${message}
       `,
     });
+
+    const { quizAttemptId } = body;
+    if (isQuizAttempt(quizAttemptId) && quizStorageConfigured()) {
+      // Mail delivery is authoritative. Never block it on optional analytics.
+      after(async () => {
+        try {
+          const { recordConsultation } = await import("@/lib/first-note-db");
+          await recordConsultation(quizAttemptId, "submitted");
+        } catch {
+          console.error("Could not record quiz consultation");
+        }
+      });
+    }
 
     return NextResponse.json({
       ok: true,

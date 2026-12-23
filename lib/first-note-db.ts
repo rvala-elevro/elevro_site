@@ -2,7 +2,8 @@ import { attachDatabasePool } from "@vercel/functions";
 import { getIntegrationToken } from "@vercel/integrations";
 import { Pool } from "pg";
 import { parseIntoClientConfig } from "pg-connection-string";
-import { registrationConsent, type Night, type Pick } from "./first-note";
+import { legacyRegistrationConsent, marketingConsent, registrationConsent, type Night, type Pick } from "./first-note";
+import type { Campaign } from "./quiz-campaign";
 import type { FirstNoteReport } from "./first-note-report";
 import { quizConnectionString } from "./first-note-storage";
 
@@ -24,11 +25,13 @@ function getPool() {
   return pool;
 }
 
-// Only bootstrap on a missing table in the dedicated database. Concurrent cold
-// starts serialize schema creation. Existing tables and grants stay untouched.
+// Fresh databases and pre-campaign installations take the same additive path.
+// Skip DDL entirely on subsequent cold starts once the last column exists.
 async function initialize(db: Pool) {
-  const { rows } = await db.query("SELECT to_regclass('public.first_note_registrations') AS existing");
-  if (rows[0].existing) return;
+  const { rowCount } = await db.query(`SELECT 1 FROM pg_attribute
+    WHERE attrelid = to_regclass('public.first_note_registrations')
+      AND attname = 'consultation_submitted_at' AND NOT attisdropped`);
+  if (rowCount) return;
   const client = await db.connect();
   try {
     await client.query("BEGIN");
@@ -46,6 +49,19 @@ async function initialize(db: Pool) {
       report jsonb NOT NULL,
       version smallint NOT NULL
     )`);
+    await client.query(`ALTER TABLE public.first_note_registrations
+      ADD COLUMN IF NOT EXISTS designation varchar(100),
+      ADD COLUMN IF NOT EXISTS company varchar(150),
+      ADD COLUMN IF NOT EXISTS utm_source varchar(64),
+      ADD COLUMN IF NOT EXISTS utm_medium varchar(64),
+      ADD COLUMN IF NOT EXISTS utm_campaign varchar(64),
+      ADD COLUMN IF NOT EXISTS utm_content varchar(64),
+      ADD COLUMN IF NOT EXISTS utm_term varchar(64),
+      ADD COLUMN IF NOT EXISTS marketing_opt_in boolean NOT NULL DEFAULT false,
+      ADD COLUMN IF NOT EXISTS marketing_consent text,
+      ADD COLUMN IF NOT EXISTS marketing_opt_in_at timestamptz,
+      ADD COLUMN IF NOT EXISTS consultation_clicked_at timestamptz,
+      ADD COLUMN IF NOT EXISTS consultation_submitted_at timestamptz`);
     await client.query("COMMIT");
   } catch (error) {
     await client.query("ROLLBACK");
@@ -57,32 +73,61 @@ async function initialize(db: Pool) {
 
 type Registration = {
   attemptId: string; name: string; email: string; night: Night; picks: Pick[];
-  answers: object[]; report: FirstNoteReport;
+  answers: object[]; report: FirstNoteReport; designation: string | null; company: string | null;
+  marketingOptIn: boolean | undefined; campaign: Campaign;
 };
 
-export async function register(data: Registration) {
+async function database() {
   const db = getPool();
-  const params = [
-    data.attemptId, process.env.VERCEL_ENV || "development", data.name, data.email, registrationConsent,
-    data.night, JSON.stringify(data.picks), JSON.stringify(data.answers), JSON.stringify(data.report),
-  ];
   ready ??= initialize(db).catch(error => {
     ready = undefined;
     throw error;
   });
   await ready;
+  return db;
+}
+
+export async function register(data: Registration) {
+  const db = await database();
+  const { utm_source, utm_medium, utm_campaign, utm_content, utm_term } = data.campaign;
+  const params = [
+    data.attemptId, process.env.VERCEL_ENV || "development", data.name, data.email,
+    data.marketingOptIn === undefined ? legacyRegistrationConsent : registrationConsent,
+    data.night, JSON.stringify(data.picks), data.designation, data.company,
+    utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+    data.marketingOptIn ?? false, data.marketingOptIn ? marketingConsent : null,
+  ];
   const result = await db.query(`
     INSERT INTO public.first_note_registrations
-      (attempt_id, environment, name, email, consent, scenario, picks, answers, report, version)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 4)
-    ON CONFLICT (attempt_id) DO NOTHING`, params);
+      (attempt_id, environment, name, email, consent, scenario, picks, designation, company,
+       utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+       marketing_opt_in, marketing_consent, marketing_opt_in_at, answers, report, version)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
+            CASE WHEN $15 THEN now() END, $17, $18, 5)
+    ON CONFLICT (attempt_id) DO NOTHING`, [...params, JSON.stringify(data.answers), JSON.stringify(data.report)]);
 
   if (result.rowCount === 1) return true;
-
-  // A timeout may occur after the write. Accept an exact retry without ever
-  // returning a different person's information or overwriting their record.
+  // A timed-out write can be retried. Never overwrite identity or consent.
   const retry = await db.query(`SELECT 1 FROM public.first_note_registrations
     WHERE attempt_id = $1 AND environment = $2 AND name = $3 AND email = $4
-      AND consent = $5 AND scenario = $6 AND picks = $7::jsonb`, params.slice(0, 7));
+      AND consent = $5 AND scenario = $6 AND picks = $7::jsonb
+      AND (designation, company, utm_source, utm_medium, utm_campaign, utm_content, utm_term,
+           marketing_opt_in, marketing_consent)
+      IS NOT DISTINCT FROM ($8, $9, $10, $11, $12, $13, $14, $15, $16)`, params);
   return retry.rowCount === 1;
+}
+
+// Keep the latest click until the first delivered enquiry. Count rows, not
+// repeat clicks. Only the contact API can confirm an enquiry after delivery.
+export async function recordConsultation(attemptId: string, action: "click" | "submitted") {
+  const db = await database();
+  const params = [attemptId, process.env.VERCEL_ENV || "development"];
+  if (action === "click") {
+    await db.query(`UPDATE public.first_note_registrations SET consultation_clicked_at = now()
+      WHERE attempt_id = $1 AND environment = $2 AND consultation_submitted_at IS NULL`, params);
+  } else {
+    await db.query(`UPDATE public.first_note_registrations SET consultation_submitted_at = now()
+      WHERE attempt_id = $1 AND environment = $2 AND consultation_submitted_at IS NULL
+        AND consultation_clicked_at >= now() - interval '30 minutes'`, params);
+  }
 }

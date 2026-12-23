@@ -3,6 +3,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { finishConsultation, pendingConsultation } from "@/lib/quiz-analytics";
 import { motion } from "motion/react";
 import { ArrowRight, Loader2 } from "lucide-react";
 
@@ -58,12 +59,13 @@ export default function ContactForm({ presetSubject }: { presetSubject?: string 
     setStatus(null);
 
     try {
+      const referral = !presetSubject && !form.website ? pendingConsultation() : undefined;
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(presetSubject ? { ...form, subject: presetSubject } : form),
+        body: JSON.stringify({ ...form, subject: presetSubject || form.subject, quizAttemptId: referral?.attemptId }),
       });
 
       const data = await response.json();
@@ -72,6 +74,7 @@ export default function ContactForm({ presetSubject }: { presetSubject?: string 
         throw new Error(data.error || "Failed to send message.");
       }
 
+      if (referral) finishConsultation(referral.campaign);
       setStatus({
         type: "success",
         message: "Thank you. Your message has been sent successfully.",

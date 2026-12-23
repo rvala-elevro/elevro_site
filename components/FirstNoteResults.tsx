@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { track } from "@vercel/analytics";
+import { startConsultation } from "@/lib/quiz-analytics";
+import FirstNoteShare from "./FirstNoteShare";
 import { ArrowRight, Check, ChevronDown, CircleCheck, Clock3, Lightbulb, Users, Wallet } from "lucide-react";
 import { budget, capacity, concertTime, dollars } from "@/lib/first-note";
 import type { FirstNoteReport } from "@/lib/first-note-report";
@@ -127,7 +128,9 @@ function consultationCopy({ spent, delay }: Outcome) {
   };
 }
 
-export default function FirstNoteResults({ report, inDialog }: { report: FirstNoteReport; inDialog: boolean }) {
+type ResultsProps = { report: FirstNoteReport; attemptId: string; inDialog: boolean };
+
+export default function FirstNoteResults({ report, attemptId, inDialog }: ResultsProps) {
   const Heading = inDialog ? "h4" : "h3";
   const { actual, reviews, highlight } = report;
   const [index, setIndex] = useState(highlight);
@@ -172,10 +175,11 @@ export default function FirstNoteResults({ report, inDialog }: { report: FirstNo
           <p>{consultation.detail}</p>
         </div>
         <Link href="/contact-us" prefetch={false} className={styles.action}
-          onClick={() => track("First Note consultation clicked")}>
+          onClick={() => startConsultation(attemptId)}>
           Book a free consultation <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
+      <FirstNoteShare actual={actual} inDialog={inDialog} />
     </div>
   );
 }

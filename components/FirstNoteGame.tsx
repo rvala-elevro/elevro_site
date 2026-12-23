@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { track } from "@vercel/analytics";
+import { quizEvent } from "@/lib/quiz-analytics";
 import { ArrowLeft, ArrowUpRight, AudioLines, Check, ChevronRight, Copy, LockKeyhole, RotateCcw, Wallet, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { budget, decisionCount, dollars, play, type Night, type Pick } from "@/lib/first-note";
-import { firstNote } from "@/lib/resource-navigation";
+import { publicQuizUrl } from "@/lib/first-note-card";
 import type { FirstNoteReport } from "@/lib/first-note-report";
 import ConcertTicket from "./ConcertTicket";
 import FirstNoteResults from "./FirstNoteResults";
@@ -22,14 +23,14 @@ function ShareChallenge() {
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
   async function copy() {
     try {
-      await navigator.clipboard.writeText(window.location.origin + firstNote.href);
+      await navigator.clipboard.writeText(publicQuizUrl);
       setState("copied");
     } catch {
       setState("manual");
     }
   }
   if (state === "manual") return (
-    <input aria-label="Quiz link" readOnly value={window.location.origin + firstNote.href}
+    <input aria-label="Quiz link" readOnly value={publicQuizUrl}
       onFocus={(event) => event.currentTarget.select()} className="max-w-full rounded-md border p-2" />
   );
   return (
@@ -48,7 +49,8 @@ type GameProps = {
 export default function FirstNoteGame({ canSave, close, onProgress }: GameProps) {
   const [night, setNight] = useState<Night>("train");
   const [picks, setPicks] = useState<Pick[]>([]);
-  const [report, setReport] = useState<FirstNoteReport | null>(null);
+  const [result, setResult] = useState<{ report: FirstNoteReport; attemptId: string } | null>(null);
+  const report = result?.report;
   const [tech, setTech] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
@@ -83,19 +85,19 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
     // No contact fields, free text, visitor identifiers or private submission IDs.
     if (!reportedStart.current) {
       reportedStart.current = true;
-      track("First Note started", { entry: close ? "homepage" : "quiz page", night });
+      quizEvent("quiz_start", { entry: close ? "homepage" : "quiz page", night });
     }
     if (done) {
       const final = play(night, next);
       for (const answer of final.answers) {
         track("First Note decision", { question: answer.question, answer: answer.choice.label });
       }
-      track("First Note completed", { night, tech: next.some(pick => pick.tech) });
+      quizEvent("quiz_complete", { night, tech: next.some(pick => pick.tech) });
     }
   }
 
   function replay() {
-    setReport(null);
+    setResult(null);
     reportedStart.current = false;
     setPicks([]);
     setNight(night === "train" ? "rain" : "train");
@@ -132,8 +134,8 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
             )}
           </div>
         </header>
-        {report ? (
-          <FirstNoteResults report={report} inDialog={inDialog} />
+        {result ? (
+          <FirstNoteResults report={result.report} attemptId={result.attemptId} inDialog={inDialog} />
         ) : (
           <div className={styles.body}>
             {current ? (
@@ -193,8 +195,8 @@ export default function FirstNoteGame({ canSave, close, onProgress }: GameProps)
                   </div>
                 </>
               ) : (
-                <FirstNoteSubmission canSave={canSave} night={night} picks={picks} unlock={value => {
-                  setReport(value);
+                <FirstNoteSubmission canSave={canSave} night={night} picks={picks} unlock={(report, attemptId) => {
+                  setResult({ report, attemptId });
                   onProgress?.("View report");
                 }} />
               )}
