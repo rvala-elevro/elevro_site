@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   AudioLines,
   Braces,
+  BrainCircuit,
   CircuitBoard,
   CloudCog,
   Factory,
@@ -13,6 +14,7 @@ import {
   Layers3,
   Monitor,
   Radio,
+  Router,
   ShieldCheck,
   Smartphone,
   Workflow,
@@ -29,7 +31,7 @@ const frameworkLayers = [
   {
     title: "Product adapters",
     icon: Layers3,
-    components: ["Page & screen objects", "API & data clients", "Device & protocol drivers", "Mocks & simulators"],
+    components: ["Page & screen objects", "API & data clients", "Device & gateway drivers", "Protocol simulators"],
   },
   {
     title: "Execution & lab control",
@@ -39,17 +41,19 @@ const frameworkLayers = [
   {
     title: "Evidence & quality gates",
     icon: ShieldCheck,
-    components: ["Logs, traces & artifacts", "Reporting & traceability", "CI/CD gates & QAOps"],
+    components: ["Device logs & protocol traces", "Build reports & artifacts", "CI/CD gates & QAOps"],
   },
 ];
 
 const coverage = [
-  { title: "Web & enterprise apps", icon: Monitor, scope: "Browser flows · Accessibility" },
-  { title: "Mobile", icon: Smartphone, scope: "iOS · Android · Device pairing" },
-  { title: "APIs & data", icon: Braces, scope: "Contracts · Databases · Integrations" },
-  { title: "Firmware & hardware", icon: CircuitBoard, scope: "SDKs · HIL · Peripheral interfaces" },
+  { title: "Edge hardware & firmware", icon: CircuitBoard, scope: "SDKs · Peripheral interfaces · HIL" },
   { title: "Wireless & protocols", icon: Radio, scope: "BLE · Wi-Fi · Matter · Serial buses" },
+  { title: "Gateways & networks", icon: Router, scope: "Routing · Offline queues · Reconnection" },
   { title: "Cloud, SaaS & IoT", icon: CloudCog, scope: "IaC · Telemetry · Fleet updates" },
+  { title: "APIs & data", icon: Braces, scope: "Contracts · Databases · Integrations" },
+  { title: "Mobile", icon: Smartphone, scope: "iOS · Android · Device pairing" },
+  { title: "Web & enterprise apps", icon: Monitor, scope: "Browser flows · Roles · Accessibility" },
+  { title: "AI & ML features", icon: BrainCircuit, scope: "Model evaluation · Drift · Fallbacks" },
   { title: "Audio & automotive", icon: AudioLines, scope: "Media · Infotainment · AAOS" },
   { title: "Industrial & manufacturing", icon: Factory, scope: "Line tests · Provisioning · Flashing" },
   { title: "Performance & resilience", icon: Gauge, scope: "Load · Recovery · Security checks" },
@@ -94,7 +98,7 @@ export default function ProductAutomation() {
           <h2 id="automation-coverage-heading" className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
             Automation Across the Product
           </h2>
-          <ul role="list" className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <ul role="list" className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {coverage.map(({ title, icon: Icon, scope }) => (
               <li key={title} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 rounded-xl border border-primary/10 bg-white p-3.5 lg:flex lg:flex-col lg:p-4">
                 <span className="row-span-2 grid size-9 place-items-center rounded-lg bg-[#e8f3f0] text-[#236050]">

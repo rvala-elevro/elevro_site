@@ -1,40 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="416" viewBox="0 0 600 416" fill="none" font-family="system-ui, sans-serif">
-  <title>Release check on a build with a duplicate order</title>
+  <title>End-to-end product testing from edge to cloud and back</title>
   <defs>
-    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#31193b"/><stop offset="1" stop-color="#763855"/></linearGradient>
-    <radialGradient id="shadow"><stop stop-color="#391b42" stop-opacity=".2"/><stop offset="1" stop-color="#391b42" stop-opacity="0"/></radialGradient>
-    <g id="ok">
-      <circle r="16" fill="#e1f3ed"/><path d="m-7 0 5 5 9-11" stroke="#24725b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#321c42"/><stop offset="1" stop-color="#783b5b"/></linearGradient>
+    <linearGradient id="shell" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ecdfed"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#371f42" stop-opacity=".22"/><stop offset="1" stop-color="#371f42" stop-opacity="0"/></radialGradient>
+    <g id="pins" stroke="#ceafc7" stroke-width="3">
+      <path d="M-18-21v-6m9 6v-6m9 6v-6m9 6v-6m9 6v-6M-18 21v6m9-6v6m9-6v6m9-6v6m9-6v6"/>
     </g>
-    <g id="order">
-      <rect width="102" height="42" rx="9" fill="#fff" stroke="#deb998" stroke-width="1.5"/>
-      <path d="M17 12h30M17 20h64M17 29h49" stroke="#ae7657" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="link" stroke="#b899af" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-14 0h28"/><circle cx="-14" r="3" fill="#fff"/><circle cx="14" r="3" fill="#fff"/>
     </g>
+    <path id="wave" d="M0 0h7l5-9 7 18 6-13 4 4h7" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
   </defs>
-  <ellipse cx="300" cy="368" rx="278" ry="37" fill="url(#shadow)"/>
-  <rect x="25" y="42" width="431" height="301" rx="23" fill="#361636" opacity=".08"/>
-  <rect x="25" y="34" width="431" height="301" rx="23" fill="#fff" stroke="#e2d6e0" stroke-width="2"/>
-  <path d="M25 103V57q0-23 23-23h385q23 0 23 23v46z" fill="url(#plum)"/>
-  <g stroke="#efddea" stroke-width="2.8" stroke-linecap="round">
-    <circle cx="57" cy="57" r="4"/><circle cx="57" cy="80" r="4"/><circle cx="75" cy="57" r="4"/>
-    <path d="M57 61v15m18-15q0 11-18 11"/>
+  <ellipse cx="300" cy="376" rx="268" ry="34" fill="url(#shadow)"/>
+  <rect x="9" y="13" width="582" height="328" rx="28" fill="#fff" stroke="#e6dce6" stroke-width="2"/>
+  <!-- Sensor data travels up to the application. Commands travel back to the physical product. -->
+  <g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M350 49h17m-7-7 7 7-7 7" stroke="#308472"/>
+    <path d="M250 250h-17m7-7-7 7 7 7" stroke="#91496c"/>
+    <path d="M78 79V69q0-20 20-20h119m166 0h121q18 0 18 18v12m-7-7 7 7 7-7" stroke="#308472"/>
+    <path d="M522 220v13q0 17-18 17H383m-166 0H96q-18 0-18-17v-13m-7 7 7-7 7 7" stroke="#91496c"/>
   </g>
-  <text x="98" y="77" fill="#fff" font-size="24" font-weight="600">Build 248 · Test run</text>
-  <use href="#ok" x="65" y="144"/><use href="#ok" x="65" y="209"/>
-  <path d="M65 161v31m0 34v32" stroke="#dbccdc" stroke-width="2.5" stroke-dasharray="4 4"/>
-  <circle cx="65" cy="277" r="16" fill="#fce7d3"/>
-  <path d="M65 269v9m0 6v1" stroke="#984c27" stroke-width="3.5" stroke-linecap="round"/>
-  <g font-size="21" font-weight="550" fill="#35223c">
-    <text x="98" y="151">Checkout confirmed</text>
-    <text x="98" y="216">API accepted retry</text>
-    <text x="98" y="284">Duplicate order</text>
+  <g font-size="21" font-weight="600" text-anchor="middle">
+    <text x="286" y="56" fill="#216956">Telemetry</text>
+    <text x="314" y="257" fill="#803759">Commands</text>
   </g>
-  <rect x="328" y="148" width="255" height="225" rx="20" fill="#3b203f" opacity=".11"/>
-  <rect x="328" y="140" width="255" height="225" rx="20" fill="#fff" stroke="#e1d1df" stroke-width="2"/>
-  <text x="350" y="177" font-weight="650" font-size="22" fill="#381f42">Order records</text>
-  <use href="#order" x="348" y="196"/><use href="#order" x="461" y="196"/>
-  <text x="350" y="273" font-size="18" fill="#634c62">Expected 1 · Found 2</text>
-  <rect x="348" y="294" width="215" height="49" rx="12" fill="#fff0dd"/>
-  <path d="M372 312v14m7-14v14" stroke="#87461c" stroke-width="4" stroke-linecap="round"/>
-  <text x="399" y="325" font-size="20" font-weight="650" fill="#803d17">Release held</text>
+  <use href="#link" x="150" y="136"/><use href="#link" x="296" y="136"/><use href="#link" x="445" y="136"/>
+  <!-- Instrumented edge board -->
+  <g transform="translate(78 135)">
+    <rect x="-46" y="-34" width="92" height="74" rx="11" fill="#392040"/>
+    <rect x="-46" y="-39" width="92" height="74" rx="11" fill="url(#plum)"/>
+    <g fill="#f8eaf4"><circle cx="-36" cy="-29" r="3"/><circle cx="36" cy="-29" r="3"/><circle cx="-36" cy="25" r="3"/></g>
+    <circle cx="36" cy="25" r="3.5" fill="#7fe5c6"/>
+    <g transform="translate(0 -2)">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/>
+      <rect x="-21" y="-21" width="42" height="42" rx="6" fill="#2d1638" stroke="#e6cbdc" stroke-width="2"/>
+      <use href="#wave" x="-18" stroke="#9aead1"/>
+    </g>
+  </g>
+  <!-- Gateway with antenna and network activity -->
+  <g transform="translate(222 135)" stroke="#48284f" stroke-linecap="round">
+    <path d="M-37-7v-36m74 36v-36" stroke-width="6"/>
+    <path d="M-21-32q21-18 42 0m-35 8q14-12 28 0m-20 8q6-6 12 0" stroke="#347e70" stroke-width="4"/>
+    <rect x="-48" y="-4" width="96" height="42" rx="10" fill="url(#plum)" stroke-width="2"/>
+    <rect x="-48" y="-7" width="96" height="21" rx="9" fill="url(#shell)" stroke-width="2.5"/>
+    <path d="M-33 26h1m10 0h1m10 0h1" stroke-width="5" stroke="#8ae0c8"/>
+    <path d="M17 26h15" stroke-width="3" stroke="#fff"/>
+  </g>
+  <!-- Cloud services and data -->
+  <g transform="translate(369 135)">
+    <path d="M-28 15a20 20 0 0 1-2-40 28 28 0 0 1 53 5 18 18 0 1 1 6 35z" fill="url(#shell)" stroke="#5e385f" stroke-width="3"/>
+    <path d="m-14-18-8 7 8 7m28-14 8 7-8 7M4-21-4-2" stroke="#7e3a60" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <rect x="-36" y="7" width="72" height="32" rx="6" fill="url(#plum)"/>
+    <path d="M-36 23h72" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M-25 15h14m-14 16h14" stroke="#f8e4ee" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#8fe3cb"><circle cx="25" cy="15" r="3"/><circle cx="25" cy="31" r="3"/></g>
+  </g>
+  <!-- Live application state on web and mobile -->
+  <g transform="translate(519 134)">
+    <rect x="-48" y="-35" width="89" height="61" rx="6" fill="#fff" stroke="#432249" stroke-width="4"/>
+    <path d="M-44-24h81M-7 28v10m-17 1H10" stroke="#432249" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-38-4h46M-38 8h46" stroke="#e7dce8" stroke-width="2"/>
+    <path d="m-37 10 12-10 9 4 11-15 8 6 14-11" stroke="#32816d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="12" y="-12" width="37" height="60" rx="7" fill="url(#shell)" stroke="#432249" stroke-width="4"/>
+    <path d="M25-5h11m-10 46h9" stroke="#432249" stroke-width="3" stroke-linecap="round"/>
+    <use href="#wave" transform="translate(18 18) scale(.7)" stroke="#28715e"/>
+  </g>
+  <g fill="#331c40" font-size="19" font-weight="600" text-anchor="middle">
+    <text x="78" y="207">Edge</text><text x="222" y="207">Gateway</text>
+    <text x="369" y="207">Cloud APIs</text><text x="512" y="207">Mobile &amp; web</text>
+  </g>
+  <rect x="36" y="286" width="528" height="95" rx="20" fill="url(#plum)"/>
+  <g stroke="#a6eed5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="84" cy="333" r="23" stroke-width="2.5"/>
+    <path d="m73 333 8 8 15-17" stroke-width="4"/>
+  </g>
+  <text x="128" y="325" font-size="23" font-weight="650" fill="#fff">Release evidence</text>
+  <text x="128" y="356" font-size="18" fill="#f8e9f2">Device logs · Protocol traces · API &amp; UI checks</text>
 </svg>

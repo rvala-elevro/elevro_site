@@ -60,7 +60,7 @@ export const seoPages = {
     "intelligent-quality-engineering": {
       metaTitle: "Quality Engineering Services & Test Automation | Elevro",
       metaDescription:
-        "Elevro’s quality engineering services combine AI-assisted testing, reusable test automation and CI/CD quality gates across web, mobile, APIs, cloud and devices.",
+        "Elevro’s end-to-end quality engineering services cover edge devices, gateways, cloud APIs, mobile and web apps with AI-assisted test automation and CI/CD.",
     },
 
     "product-enablement": {
