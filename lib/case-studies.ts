@@ -1,3 +1,4 @@
+import { bleStudy } from "./ble-validation";
 import type { ResourceDetail, ResourceSection } from "./resource-details";
 import type { ServiceSlug } from "./service-catalog";
 import { caseStudyArtwork } from "./case-study-artwork";
@@ -7,7 +8,10 @@ export const studiesPath = "/resources/case-studies";
 
 // One record drives the collection, article, metadata, search and cross-links.
 // Examples describe how to exercise a design, never measured customer results.
-type Study = {
+export type Study = {
+  faqs?: ResourceDetail["faqs"];
+  metaDescription?: string;
+  readTime?: string;
   slug: string;
   anchor: string;
   topic: string;
@@ -21,7 +25,11 @@ type Study = {
   illustrationNote: string;
   tools: string[];
   challenge: [heading: string, text: string];
-  implementation: { title: string; text: string }[];
+  implementation: {
+    title: string;
+    text: string;
+    note?: { question: string; answer: string; references?: { href: string; label: string }[] };
+  }[];
   example: {
     title: string;
     setup: string;
@@ -412,53 +420,7 @@ const studies: Study[] = [
     relatedPostSlugs: ["protocol-automation-for-connected-devices", "continuous-testing-in-devops"],
     relatedCase: "android-auto-automation",
   },
-  {
-    slug: "ble-module-sdk-validation",
-    anchor: "fda-approved-ble-module-sdk-validation",
-    topic: "Connected health",
-    category: "Bluetooth interoperability",
-    title: "BLE module and SDK validation for connected health",
-    metaTitle: "BLE Module and SDK Validation for Connected Health | Elevro",
-    summary: "Follow a physical device action through a Bluetooth exchange and check how Android and iOS decode the measurement.",
-    excerpt: "A phone can connect to a Bluetooth Low Energy device and still display the wrong information. Elevro combined a GPIO-controlled test bench, SDK unit tests and mobile interoperability checks to follow each interaction from the device to the app.",
-    photoAlt: "An actuator above a cuff monitor sits alongside a GPIO controller, BLE board and two phones.",
-    diagramAlt: "A mobile GATT client discovers the blood pressure service and enables indications. A fixture triggers the device, the module sends an indication and the client confirms it.",
-    illustrationNote: "The blood pressure profile is a protocol example using test inputs. The fixture provides no clinical measurements or patient data.",
-    tools: ["BLE", "GATT", "Raspberry Pi", "GPIO", "Android", "iOS", "SDK unit testing", "Bluetooth interoperability"],
-    challenge: [
-      "Did the app receive and interpret the same data?",
-      "A successful connection establishes only the link. The mobile client still has to discover the right service, enable the correct characteristic behavior and decode the fields that the SDK supplies. Manual button presses and inconsistent device state make it hard to compare two phone platforms when their behavior differs.",
-    ],
-    implementation: [
-      {
-        title: "Make the physical trigger repeatable",
-        text: "A Raspberry Pi test bed controls equipment through GPIO and reusable device interaction utilities. The fixture provides a consistent action at the right point in a scenario. In the illustrated setup, a driver operates an actuator over the measurement button after the mobile client has completed setup.",
-      },
-      {
-        title: "Check the Bluetooth exchange one step at a time",
-        text: "The test identifies the service and characteristic through the Generic Attribute Profile (GATT). It then verifies the subscription and transfer behavior required by the selected profile. The Bluetooth Blood Pressure Measurement characteristic uses indications, which require client confirmation. That confirmation establishes protocol receipt. The app still needs to interpret the fields correctly.",
-      },
-      {
-        title: "Compare mobile behavior with SDK-level expectations",
-        text: "Unit checks isolate the SDK’s handling of known inputs. Separate Android and iOS regression runs repeat the physical interaction and compare the decoded result with those inputs. Execution reports bring the platform, device condition and observed exchange together for engineering review and approval.",
-      },
-    ],
-    example: {
-      title: "Both phones connect, but only one displays the measurement",
-      setup: "Use a known test payload for the blood pressure profile and repeat the run on each platform. Keep the module firmware and stimulus constant. The test concerns data transport and interpretation.",
-      checks: [
-        ["The service is visible", "Verify that the client enabled indications in the Client Characteristic Configuration Descriptor (CCCD).", "Discovery alone does not subscribe the client to measurements."],
-        ["The fixture triggers the device", "Check for a measurement indication and its confirmation on the active connection.", "A missing indication and an unconfirmed indication lead to different investigations."],
-        ["The client confirms receipt", "Compare flags, units and optional fields in the test payload with the values the app decoded.", "If the payload matches but one app omits the result, inspect its decoding and display logic."],
-      ],
-      conclusion: "Retain the fixture action, protocol observations and decoded fields together. A reviewer can then distinguish a subscription issue from a parsing defect without using patient records.",
-    },
-    outcome: "The team can repeat an interoperability issue on the relevant mobile platform and review it alongside SDK unit coverage. The evidence supports an engineering release decision about communication behavior.",
-    serviceSlugs: ["intelligent-quality-engineering", "digital-engineering", "embedded-iot-engineering"],
-    industrySlugs: ["healthcare-medtech", "consumer-electronics", "smart-home-iot-matter"],
-    relatedPostSlugs: ["protocol-automation-for-connected-devices", "ai-based-testing-for-modern-product-teams"],
-    relatedCase: "matter-iot-test-automation-framework",
-  },
+  bleStudy,
 ];
 
 export const caseStudyDetails = studies.map(({
@@ -483,10 +445,10 @@ export const caseStudyDetails = studies.map(({
   return {
     ...study,
     type: "case-studies" as const,
-    metaDescription: study.summary,
+    metaDescription: study.metaDescription ?? study.summary,
     keywords: [study.topic, study.category, ...study.tools],
     publishedAt: "Engineering portfolio",
-    readTime: `${Math.ceil(text.split(/\s+/).length / 200)} min read`,
+    readTime: study.readTime ?? `${Math.ceil(text.split(/\s+/).length / 200)} min read`,
     heroImage: artwork.photo,
     heroImageAlt: study.photoAlt,
     socialImage: { url: artwork.photo, width: 960, height: 480, alt: study.photoAlt },

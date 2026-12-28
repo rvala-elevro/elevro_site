@@ -6,6 +6,7 @@ import { caseStudyDetails, studiesPath, type CaseStudyDetail } from "@/lib/case-
 import { getResourceDetail } from "@/lib/resource-details";
 import { serviceOfferings } from "@/lib/service-catalog";
 import { industries } from "@/lib/elevro-data";
+import BleValidation from "./BleValidation";
 
 const outline = [
   ["challenge", "The challenge"],
@@ -134,7 +135,6 @@ function RelatedWork({ study }: { study: CaseStudyDetail }) {
 }
 
 export default function CaseStudyArticle({ study }: { study: CaseStudyDetail }) {
-  const [challenge, implementation, , outcome] = study.sections;
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-8 lg:pt-32">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
@@ -144,61 +144,72 @@ export default function CaseStudyArticle({ study }: { study: CaseStudyDetail }) 
         <ChevronRight size={15} aria-hidden="true" />
         <span aria-current="page">{study.category}</span>
       </nav>
-      <article>
-        <header className="mt-6 sm:mt-8">
-          <p className="text-xs font-semibold text-secondary">{study.topic} &nbsp;·&nbsp; {study.readTime}</p>
-          <h1 className="mt-3 max-w-5xl text-[2.3rem] font-semibold leading-[1.08] tracking-[-.045em] text-primary sm:text-5xl lg:text-[3.65rem]">
-            {study.title}
-          </h1>
-          <p className="mt-4 max-w-[76ch] text-[1.0625rem] leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{study.excerpt}</p>
-        </header>
-
-        <TechnicalFigure study={study} />
-
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
-          <aside className="hidden lg:block">
-            <nav aria-label="In this case study" className="sticky top-28 border-l border-primary/15 pl-5">
-              <p className="mb-2 font-semibold text-primary">In this case study</p>
-              {outline.map(([id, label]) => (
-                <SectionLink sectionId={id} key={id} className="block py-2 text-sm text-muted transition hover:text-secondary hover:underline">
-                  {label}
-                </SectionLink>
-              ))}
-            </nav>
-          </aside>
-          <div className="min-w-0 space-y-12">
-            <section id="challenge" className="scroll-mt-28" tabIndex={-1}>
-              <p className={eyebrow}>The challenge</p>
-              <h2 className={`mt-2 ${heading}`}>{challenge.title}</h2>
-              <p className={body}>{challenge.paragraphs[0]}</p>
-            </section>
-            <section className="scroll-mt-28" id="implementation" tabIndex={-1}>
-              <h2 className={heading}>{implementation.title}</h2>
-              {implementation.items.map(({ title, text }) => (
-                <div key={title} className="mt-7">
-                  <h3 className="text-xl font-semibold leading-snug tracking-tight text-primary sm:text-[1.35rem]">{title}</h3>
-                  <p className="mt-2 text-[1.0625rem] leading-[1.75] text-body sm:text-[1.125rem]">{text}</p>
-                </div>
-              ))}
-              <div className="mt-7 border-y border-primary/10 py-5">
-                <h3 className="font-semibold text-primary">Technology stack</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {study.tools.map((tool) => <li key={tool} className="rounded-md bg-surface px-3 py-1.5 text-xs font-medium text-secondary">{tool}</li>)}
-                </ul>
-              </div>
-            </section>
-            <WorkedExample study={study} />
-            <section className="scroll-mt-28 rounded-2xl bg-surface p-6 sm:p-8" id="outcome" tabIndex={-1}>
-              <h2 className={heading}>{outcome.title}</h2>
-              <p className={body}>{outcome.paragraphs[0]}</p>
-              <Link href="/contact-us" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary">
-                Discuss your project <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </section>
-          </div>
-        </div>
-      </article>
+      {study.slug === "ble-module-sdk-validation" ? (
+        <BleValidation study={study} />
+      ) : (
+        <StandardArticle study={study} />
+      )}
       <RelatedWork study={study} />
     </main>
+  );
+}
+
+function StandardArticle({ study }: { study: CaseStudyDetail }) {
+  const [challenge, implementation, , outcome] = study.sections;
+  return (
+    <article>
+      <header className="mt-6 sm:mt-8">
+        <p className="text-xs font-semibold text-secondary">{study.topic} &nbsp;·&nbsp; {study.readTime}</p>
+        <h1 className="mt-3 max-w-5xl text-[2.3rem] font-semibold leading-[1.08] tracking-[-.045em] text-primary sm:text-5xl lg:text-[3.65rem]">
+          {study.title}
+        </h1>
+        <p className="mt-4 max-w-[76ch] text-[1.0625rem] leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{study.excerpt}</p>
+      </header>
+
+      <TechnicalFigure study={study} />
+
+      <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
+        <aside className="hidden lg:block">
+          <nav aria-label="In this case study" className="sticky top-28 border-l border-primary/15 pl-5">
+            <p className="mb-2 font-semibold text-primary">In this case study</p>
+            {outline.map(([id, label]) => (
+              <SectionLink sectionId={id} key={id} className="block py-2 text-sm text-muted transition hover:text-secondary hover:underline">
+                {label}
+              </SectionLink>
+            ))}
+          </nav>
+        </aside>
+        <div className="min-w-0 space-y-12">
+          <section id="challenge" className="scroll-mt-28" tabIndex={-1}>
+            <p className={eyebrow}>The challenge</p>
+            <h2 className={`mt-2 ${heading}`}>{challenge.title}</h2>
+            <p className={body}>{challenge.paragraphs[0]}</p>
+          </section>
+          <section className="scroll-mt-28" id="implementation" tabIndex={-1}>
+            <h2 className={heading}>{implementation.title}</h2>
+            {implementation.items.map(({ title, text }) => (
+              <div key={title} className="mt-7">
+                <h3 className="text-xl font-semibold leading-snug tracking-tight text-primary sm:text-[1.35rem]">{title}</h3>
+                <p className="mt-2 text-[1.0625rem] leading-[1.75] text-body sm:text-[1.125rem]">{text}</p>
+              </div>
+            ))}
+            <div className="mt-7 border-y border-primary/10 py-5">
+              <h3 className="font-semibold text-primary">Technology stack</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {study.tools.map((tool) => <li key={tool} className="rounded-md bg-surface px-3 py-1.5 text-xs font-medium text-secondary">{tool}</li>)}
+              </ul>
+            </div>
+          </section>
+          <WorkedExample study={study} />
+          <section className="scroll-mt-28 rounded-2xl bg-surface p-6 sm:p-8" id="outcome" tabIndex={-1}>
+            <h2 className={heading}>{outcome.title}</h2>
+            <p className={body}>{outcome.paragraphs[0]}</p>
+            <Link href="/contact-us" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary">
+              Discuss your project <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </section>
+        </div>
+      </div>
+    </article>
   );
 }
