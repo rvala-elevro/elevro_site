@@ -1,6 +1,7 @@
 import { caseStudyDetails } from "./case-studies";
 import { aiOpsVsDevOps } from "./aiops-vs-devops";
 import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
+import { cloudNativePerformanceTesting } from "./cloud-native-performance-testing";
 import { cloudOpsVsDevOps } from "./cloudops-vs-devops";
 import { releaseEngineering } from "./release-engineering";
 
@@ -135,6 +136,7 @@ export type ResourceDetail = {
 };
 export const resourceDetails: ResourceDetail[] = [
   ...caseStudyDetails,
+  cloudNativePerformanceTesting,
   cloudOpsVsDevOps,
   releaseEngineering,
   aiOpsVsDevOps,

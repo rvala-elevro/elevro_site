@@ -139,6 +139,11 @@ export const resourcePreview = [
 export const resourceGroups = {
   blogs: [
     {
+      title: "Performance Testing for Cloud-Native Applications: What Really Matters?",
+      summary: "Test p95 and p99 latency, autoscaling delays and recovery under uneven tenant and device traffic.",
+      icon: CloudCog,
+    },
+    {
       title: "CloudOps vs DevOps: Key Differences Every Engineering Leader Should Know",
       summary: "See who owns releases, cloud costs and incident response across five delivery handoffs.",
       icon: CloudCog,
