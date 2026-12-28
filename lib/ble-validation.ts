@@ -6,19 +6,19 @@ export const bleStudy = {
   anchor: "fda-approved-ble-module-sdk-validation",
   topic: "Health & fitness",
   category: "Bluetooth interoperability",
-  title: "BLE test automation for health and fitness devices",
-  metaTitle: "BLE Module and SDK Testing for Health and Fitness | Elevro",
-  metaDescription: "In a prior role, Elevro’s engineering leadership used BLE test automation on an open bench to validate a health and fitness module and SDK on Android and iOS.",
-  summary: "In a prior role, Elevro’s engineering leadership tested a health and fitness BLE module and SDK using an open test bench, packet captures and Appium on Android and iOS.",
-  excerpt: "Does the app show an old pulse beside a new reading? Does it count the same steps twice? Engineers traced sensor data from a BLE board to Android and iOS in an open lab.",
+  title: "BLE module and SDK testing on evaluation boards",
+  metaTitle: "BLE Module and SDK Testing on Evaluation Boards | Elevro",
+  metaDescription: "In a prior role, Elevro’s engineering leadership built BLE test automation for health and fitness SDK validation across evaluation board farms, Android and iOS.",
+  summary: "In a prior role, Elevro’s engineering leadership tested a health and fitness BLE module and SDK across evaluation board farms, with Android and iOS phones as clients.",
+  excerpt: "Across multiple device farms, engineers traced health and fitness data from BLE evaluation boards to an Android or iOS app. They compared the board’s response, the wireless packet and the result on the phone.",
   readTime: "19 min read",
-  photoAlt: "A sports watch and a blood pressure cuff flank a BLE development board and phone on an open workbench.",
+  photoAlt: "Rows of exposed BLE evaluation boards with individual USB connections on an open lab bench.",
   diagramAlt: "A phone subscribes to indications. A board action triggers a measurement, the phone confirms receipt and the test checks the app separately.",
-  illustrationNote: "A fitness watch and a home monitor share the bench. All four scenes are AI-generated illustrations.",
-  tools: ["BLE", "Python", "Appium", "pytest", "GATT", "BLE module and SDK validation", "Health and fitness", "Raspberry Pi", "GPIO", "BLE sniffer", "AT commands", "Android", "iOS", "SDK unit testing", "Bluetooth interoperability", "BLE test automation"],
+  illustrationNote: "Only BLE evaluation boards served as test targets. The lab scenes are AI-generated illustrations.",
+  tools: ["BLE", "Python", "Appium", "pytest", "GATT", "BLE module and SDK validation", "Health and fitness", "Raspberry Pi", "GPIO", "BLE sniffer", "AT commands", "Android", "iOS", "Linux", "macOS", "iPhone", "BLE evaluation boards", "device farms", "SDK unit testing", "Bluetooth interoperability", "BLE test automation"],
   challenge: [
-    "One BLE module for health monitors and fitness trackers",
-    "Product developers used a Bluetooth Low Energy (BLE) module and software development kit (SDK) to evaluate connected health and fitness features. The evaluation app let them connect a phone to the board and exchange data. The examples below show how the definition of a correct result changes with the product.",
+    "What did the evaluation boards test?",
+    "The boards gave engineers access to the Bluetooth Low Energy (BLE) module’s inputs and serial interface. They could exercise the software development kit (SDK), trigger a board action and inspect the data that the mobile evaluation app received.",
   ],
   implementation: [
     {
@@ -47,7 +47,7 @@ export const bleStudy = {
     },
     {
       title: "Exercise the evaluation app on both platforms",
-      text: "Appium automated connection and data transfer checks on Android and iOS. The team ran automated app tests on 15+ Android devices. For each platform the essential distinction was between reaching a connected state and receiving the reading associated with the current board action.",
+      text: "Appium automated connection and data transfer checks on Android and iOS. The team ran automated app tests on 15+ Android devices. The app check tied a new measurement to the current board action. A connection alone could leave an old value on the screen.",
       note: {
         question: "How do you distinguish a late update from a stale one?",
         answer: "Choose a sample distinguishable from the previous one. Wait for the expected change within the product’s allowed interval, then compare the value and unit. If the app remains unchanged, compare the platform event with the UI transition.",
@@ -59,7 +59,7 @@ export const bleStudy = {
     },
     {
       title: "Make a hardware run repeatable across device farms",
-      text: "The framework supported automated power control across 40+ device farms. That capability gave engineers a way to control power state when preparing equipment for a run. Power control and the GPIO stimulus served different purposes. One prepared equipment for a test. The other triggered behavior during it.",
+      text: "The framework supported automated power control across 40+ device farms. Engineers could prepare the evaluation boards for a test through power control, then trigger behavior during the test through GPIO.",
       note: {
         question: "When should you leave the hardware powered?",
         answer: "A power cycle can restore a predictable starting point but also erase the volatile state behind an intermittent failure. Capture the first failed run before resetting. For a reconnect test, deliberately preserve the state that the scenario requires. Reserve a cold start for a separate check. Otherwise a suite can repeatedly pass startup while missing a defect that appears only after sustained use.",
@@ -75,8 +75,8 @@ export const bleStudy = {
     },
   ],
   example: {
-    title: "Why does the last pulse appear beside a new cuff reading?",
-    setup: "Consider an illustrative blood pressure test using synthetic data. The two runs use the same module build, test input and expected result. Each phone runs separately. The question is where the first difference appears.",
+    title: "Does the app clear an omitted pulse field?",
+    setup: "Configure an evaluation board to send two synthetic Blood Pressure Measurement payloads. Each phone runs separately against the same board build and test vectors. The check is whether the app interprets the fields in the current payload.",
     checks: [
       ["The service is visible", "Check the Client Characteristic Configuration Descriptor (CCCD) for this client.", "Service discovery alone cannot establish that indications are enabled."],
       ["The bench triggers the board", "Compare local activity with the indication on the active connection.", "A missing local event and a missing radio update call for different checks."],
@@ -84,23 +84,23 @@ export const bleStudy = {
     ],
     conclusion: "Before changing the SDK, repeat the failing combination with a known input. Check that the app processed the current event. Preserve the original trace and the repeat result so another engineer can challenge the diagnosis.",
   },
-  outcome: "The framework gave the team a repeatable way to check a module change against both SDK behavior and the experience of a customer evaluating it on a phone. Reviewers could ask for a narrower rerun, examine a specific packet or take a reproducible discrepancy to the team responsible for that interface.",
+  outcome: "The team could evaluate a module or SDK change before integrating it into a finished design. When the phone showed an unexpected result, reviewers could examine the board response and the packet together, then choose the smallest board and phone combination that would reproduce the discrepancy.",
   serviceSlugs: ["intelligent-quality-engineering", "digital-engineering", "embedded-iot-engineering"],
   industrySlugs: ["healthcare-medtech", "consumer-electronics", "smart-home-iot-matter"],
   relatedPostSlugs: ["protocol-automation-for-connected-devices", "building-cicd-quality-gates-for-embedded-sdks", "ai-based-testing-for-modern-product-teams"],
   relatedCase: "matter-iot-test-automation-framework",
   faqs: [
     {
-      question: "How does BLE testing differ for health and fitness devices?",
-      answer: "The acceptance rule depends on the data. For a cuff reading, compare the values, units and optional fields in a single measurement. For a fitness tracker with a cumulative step counter, verify that replaying a total after reconnecting adds no extra steps. Both examples require a check of the app after the transfer.",
+      question: "What hardware did the BLE device farms contain?",
+      answer: "Every device under test was a BLE evaluation board. The boards ran the module and SDK functions under evaluation. Phones acted as clients. Health and fitness describe the data and features being tested. Finished consumer products were outside the scope.",
     },
     {
       question: "Was the BLE test bench isolated from wireless noise?",
       answer: "No. The team used an open lab without wireless noise isolation. Nearby wireless activity could vary. A missing packet in a sniffer trace alone cannot establish interference or quantify a device’s tolerance to it.",
     },
     {
-      question: "What did the BLE test automation framework validate?",
-      answer: "It exercised SDK protocol behavior, simulated board inputs, checked serial communication, compared captured payloads with expected sensor data and tested mobile connections and data transfer on Android and iOS.",
+      question: "How do the Android and iOS stations work with the boards?",
+      answer: "A Linux system controls the Android phones and a Mac controls the iPhones. Appium drives the evaluation app. The selected phone exchanges data with the assigned board over BLE. A separate sniffer observes that wireless exchange.",
     },
     {
       question: "What does a BLE sniffer add to an Appium test?",

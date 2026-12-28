@@ -96,16 +96,62 @@
 .copy a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; font-weight: 550; }
 .copy a:hover { color: var(--ink); }
 .copy figure { margin: 1.75rem 0; }
-.contexts {
+.contexts, .stations {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1.5rem;
-  margin-block: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
-.contexts figure { margin: 0; }
-.contexts figcaption { font-size: 1rem; }
-.contexts strong { display: block; margin-bottom: .3rem; font-size: 1.1rem; color: var(--ink); }
-.contexts a { display: block; margin-top: .5rem; }
+.contexts { margin-block: 1.75rem; }
+.contexts > div { padding-left: 1.1rem; border-left: 3px solid var(--teal); }
+.contexts > div + div { border-color: var(--accent); }
+.contexts h3, .stations h3 { font-size: 1.2rem; margin-top: 0; }
+.contexts a { display: inline-block; margin-top: .55rem; }
+.viewPicker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 26rem);
+  margin: 1.5rem auto 1.1rem;
+  border-radius: 2rem;
+  padding: .25rem;
+  background: var(--color-surface);
+}
+.viewPicker label {
+  position: relative;
+  border-radius: 2rem;
+  padding: .4rem .2rem;
+  min-height: 44px;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  font-size: .94rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.viewPicker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.viewPicker label:has(:checked) { background: var(--ink); color: white; }
+.viewPicker label:has(:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+.stationView { display: grid; gap: 1.35rem; align-items: center; }
+.stationView figure { margin: 0; }
+@media screen {
+  .viewPicker:has([value="android"]:checked) + .stationView { --side: left; }
+  .viewPicker:has([value="ios"]:checked) + .stationView { --side: right; }
+  .viewPicker:has([value="android"]:checked) + .stationView .stations > div:last-child,
+  .viewPicker:has([value="ios"]:checked) + .stationView .stations > div:first-child { display: none; }
+  .viewPicker:has(:checked:not([value="all"])) + .stationView img {
+    aspect-ratio: 8 / 9;
+    object-fit: cover;
+    object-position: var(--side) center;
+  }
+}
+@media screen and (min-width: 680px) {
+  .viewPicker:has(:checked:not([value="all"])) + .stationView { grid-template-columns: 1.25fr 1fr; }
+}
+@media print {
+  .viewPicker { display: none; }
+}
 .copy .kicker { display: block; margin-bottom: .5rem; }
 .article summary {
   display: flex;
