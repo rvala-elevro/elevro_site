@@ -7,9 +7,10 @@ import styles from "./BleValidation.module.css";
 const outline = [
   ["overview", "Executive summary"],
   ["challenge", "Product and scope"],
-  ["architecture", "Test architecture"],
+  ["architecture", "Open test lab"],
   ["implementation", "Implementation"],
-  ["scenario", "Worked example"],
+  ["scenario", "Health · Cuff reading"],
+  ["fitness", "Fitness · Workout sync"],
   ["decisions", "Engineering decisions"],
   ["validation", "Release review"],
   ["reliability", "Reliability and privacy"],
@@ -110,7 +111,7 @@ function BloodPressureExample({ study }: { study: CaseStudyDetail }) {
   const { caption, headers, rows } = study.sections[2];
   return (
     <section id="scenario" tabIndex={-1}>
-      <span className={styles.kicker}>Illustrative failure scenario</span>
+      <span className={styles.kicker}>Health · Illustrative scenario</span>
       <h2>{caption}</h2>
       <p>{study.scenario.setup}</p>
       <ol className={styles.steps}>
@@ -138,6 +139,34 @@ function BloodPressureExample({ study }: { study: CaseStudyDetail }) {
       <p>For an app that displays the current sample, send A and then B. Change the pressure values as well. If the pressure updates but the pulse from A remains beside B, the screen now combines two samples. Check the incoming bytes, the decoded record and the view state separately. A display that intentionally shows historical pulse data needs a different acceptance rule and a clear timestamp.</p>
       <Comparison caption="How to localize the illustrative failure" headers={headers} rows={rows} />
       <p>{study.scenario.conclusion}</p>
+    </section>
+  );
+}
+
+function FitnessExample() {
+  return (
+    <section id="fitness" tabIndex={-1}>
+      <span className={styles.kicker}>Fitness · Illustrative scenario</span>
+      <h2>Did the app count the same steps twice?</h2>
+      <p>A runner leaves a phone on the bench for part of a workout. The watch keeps counting. When the runner returns, the app reconnects and the step total jumps. How much of that jump represents new activity?</p>
+      <p>For this synthetic test, assume the tracker reports a cumulative step count for one session. The counter never resets during the run. The app shows the session total, and a second copy of the same total should leave it unchanged.</p>
+      <ol className={styles.steps}>
+        <li><strong>Save the last shared value.</strong> Start the board and app at 1,240 steps. Record the session and verify that both agree before interrupting the link.</li>
+        <li><strong>Keep the session running.</strong> Disconnect the phone while the simulated counter advances by 20. Leave the board powered. A restart could change the session state.</li>
+        <li><strong>Reconnect and repeat a value.</strong> Check how the client resumes updates. Deliver 1,260 twice, then advance to 1,267. Compare each received value with the app after it processes that update.</li>
+      </ol>
+      <Comparison caption="Synthetic workout totals in one session"
+        headers={["Workout event", "Tracker total", "New steps", "Expected app total"]}
+        rows={[
+          ["Last sync", "1,240", "Baseline", "1,240"],
+          ["Reconnect", "1,260", "+20", "1,260"],
+          ["Same value again", "1,260", "0", "1,260"],
+          ["Next update", "1,267", "+7", "1,267"],
+        ]} />
+      <p>The expected gain is 27 steps. If the app adds 20 twice, compare the radio trace, the mobile callbacks and the saved session total. One callback followed by two writes points to a different investigation than two callbacks for a single update. Preserve the first run before clearing the app’s history. Then repeat on the second platform.</p>
+      <h3>What if the watch also streams heart rate?</h3>
+      <p>The <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/HRS_v1.0/out/en/index-en.html">Bluetooth Heart Rate Service</a> uses notifications for live measurements. Unlike the cuff indication, a notification has no <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/host/attribute-protocol--att-.html">ATT confirmation</a>. Check that the first fresh sample reaches the app after reconnection. A restored step total tells you very little about whether live updates have resumed.</p>
+      <p>For a different product, first establish whether the tracker sends totals or increments. Two equal increments can both be legitimate. Suppressing every repeated number would lose activity in that design.</p>
     </section>
   );
 }
@@ -178,15 +207,28 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
         <div className={styles.copy}>
           <section id="overview" tabIndex={-1}>
             <h2>Executive summary</h2>
-            <p>Product teams evaluating a Bluetooth Low Energy module needed to know whether their mobile app could receive and interpret sensor readings across different phones. A connection test left an important question open. If a reading was missing, had the board failed to produce it, had the wireless exchange failed, or had the app failed to process it?</p>
-            <p>In a prior role, Elevro’s engineering leadership designed the test bench and a Python framework for validating the health and fitness module and its SDK. The team integrated developer tests with pytest, used a Raspberry Pi to trigger board inputs, checked serial communication and compared captured BLE packets with expected data. Appium exercised the evaluation app on Android and iOS.</p>
+            <p>A home monitor may send a single reading. A fitness tracker may keep counting while the phone is out of range. Teams evaluating the same Bluetooth Low Energy module for both applications needed to verify the entire exchange. Could the phone receive the right data and could the app interpret it correctly?</p>
+            <p>In a prior role, Elevro’s engineering leadership designed an open test bench and a Python framework to validate the health and fitness module and its SDK. Testing took place without wireless noise isolation. The team integrated developer tests with pytest, used a Raspberry Pi to trigger board inputs, checked serial communication and compared captured BLE packets with expected data. Appium exercised the evaluation app on Android and iOS.</p>
             <p>Automated checks covered 15+ Android devices. The framework also supported automated power control across 40+ device farms. For engineering managers, the practical benefit was the ability to review an app failure alongside device and packet evidence, decide which layer to investigate and specify what needed another test before accepting the result.</p>
           </section>
           <section id="challenge" tabIndex={-1}>
             <h2>{challenge.title}</h2>
             <p>{challenge.paragraphs[0]}</p>
-            <h3>One module, different product behaviors</h3>
-            <p>Coverage spanned heart rate, blood glucose, step count, blood pressure, pulse oximetry, weight, temperature and hearing aids. Each feature calls for its own expected behavior. A step count may accumulate over time. A weighing scale may send a discrete result. A hearing aid has a different interaction model again. Passing one data exchange tells a product team little about another.</p>
+            <div className={styles.contexts}>
+              <figure>
+                <Image src="/resources/case-studies/ble-module-sdk-validation/health-monitor-at-home.webp"
+                  alt="At home, a woman wearing an upper-arm blood pressure cuff looks at a phone next to the monitor."
+                  width={800} height={600} className="h-auto w-full rounded-2xl" loading="lazy" unoptimized />
+                <figcaption><strong>Health at home</strong> When a new reading arrives without a pulse value, what should the phone show? <a href="#scenario">Trace a cuff reading</a></figcaption>
+              </figure>
+              <figure>
+                <Image src="/resources/case-studies/ble-module-sdk-validation/fitness-watch-and-phone.webp"
+                  alt="A runner on a park path compares the activity display on a sports watch with a phone."
+                  width={800} height={600} className="h-auto w-full rounded-2xl" loading="lazy" unoptimized />
+                <figcaption><strong>Fitness on the move</strong> When a watch reconnects, how should the app account for steps taken offline? <a href="#fitness">Follow a workout sync</a></figcaption>
+              </figure>
+            </div>
+            <p>The team’s coverage included heart rate, step count, blood glucose, blood pressure, pulse oximetry, weight, temperature and hearing aids. A live heart rate stream, an accumulating step count and a single weight measurement can all use the same radio while imposing different requirements on the app.</p>
             <h3>Two platforms, several places to lose the result</h3>
             <p>With the Bluetooth Generic Attribute Profile (GATT), a phone can discover a service before it is ready to receive updates. A board can react to an input while the app still displays a cached measurement. An engineer looking only at the final screen sees the same symptom in both situations. Repeating the entire run without observing the intermediate states can send both firmware and mobile teams back to investigate the wrong component.</p>
             <h3>What the team owned</h3>
@@ -194,11 +236,19 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             <p>For a product team selecting a module, this distinction matters. It can evaluate the compatibility of a particular SDK and phone combination while keeping sensor calibration, clinical performance and the design of the finished wearable on their own verification plans.</p>
           </section>
           <section id="architecture" tabIndex={-1}>
-            <h2>Test architecture from board to app</h2>
+            <h2>Inside the open BLE test lab</h2>
+            <p>The board and phones sat on an open bench without radio-frequency shielding. Engineers could repeat a button press and check how the module responded. The surrounding radio traffic could change between runs. Nearby Bluetooth devices and Wi-Fi networks can share the <a href="https://www.bluetooth.com/learn-about-bluetooth/key-attributes/reliability/">2.4 GHz band</a>.</p>
+            <figure>
+              <Image src="/resources/case-studies/ble-module-sdk-validation/open-ble-test-bench.webp"
+                alt="An engineer works at an open bench with a Raspberry Pi, a BLE board, two phones, a watch and a cuff monitor beside other workstations."
+                width={1200} height={675} className="h-auto w-full rounded-2xl" loading="lazy" unoptimized />
+              <figcaption>Representative open bench with a wired board trigger and a wireless link to the phones. The screens show simulated activity.</figcaption>
+            </figure>
+            <h3>Follow the signal from the board to the app</h3>
             <p>The bench had two distinct paths. On the product path, the module exchanged data with the mobile app over BLE. On the test path, the framework coordinated the stimulus and checks. The team could inspect local communication, capture traffic over the air and observe the app without making the phone the sole source of evidence.</p>
             <Bench />
-            <h3>Where the separation pays off</h3>
-            <p>Consider a board that handles a button press correctly but emits an unexpected payload. An app-only test might report a missing value. A serial check might pass. Comparing both with the over-the-air capture makes the disagreement visible. It also exposes the cost of this architecture. Each observation must refer to the same event, and the test team needs enough context to match it to the right device and run.</p>
+            <h3>What can a missed packet tell you?</h3>
+            <p>Suppose a sniffer trace has a gap, yet the phone logs a fresh result. First check the capture window and the connection being followed. If both the app and the trace lack the update, check local board activity and the client’s subscription. Interference is one possible explanation. Assigning it as the cause would require more evidence than an incomplete capture.</p>
             <p>For a comparable bench, start with a known input that changes between runs. Two consecutive samples with identical values can make an unchanged display look correct. Where timing matters, establish a common time reference or record the uncertainty between instruments before comparing their timestamps.</p>
           </section>
           <section id="implementation" tabIndex={-1}>
@@ -221,6 +271,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             ))}
           </section>
           <BloodPressureExample study={study} />
+          <FitnessExample />
           <section id="decisions" tabIndex={-1}>
             <h2>Engineering challenges and decisions</h2>
             <p>Each layer answers a different question. This comparison connects the implemented controls to the decisions they support.</p>
@@ -237,7 +288,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
           </section>
           <section id="reliability" tabIndex={-1}>
             <h2>Reliability, privacy and test boundaries</h2>
-            <p>For a connected health product, a reconnect deserves its own test. For example, disconnect after the first measurement and reconnect before generating the next. Check the subscription state, distinguish stored data from a new result and verify that the app follows the product’s rule for duplicates. The <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/host/generic-attribute-profile--gatt-.html">Bluetooth GATT specification</a> describes how client configuration persists for bonded devices and resets for non-bonded connections.</p>
+            <p>Health monitors and fitness trackers both need explicit reconnect tests. For example, disconnect after the first measurement and reconnect before generating the next. Check the subscription state, distinguish stored data from a new result and verify that the app follows the product’s rule for duplicates. The <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/host/generic-attribute-profile--gatt-.html">Bluetooth GATT specification</a> describes how client configuration persists for bonded devices and resets for non-bonded connections.</p>
             <p>Comparable labs should use synthetic values wherever possible. Limit access to captures and reports, remove device identifiers from shared examples and apply a retention policy to raw traces. If link protection limits what a sniffer can show, use authorized endpoint observations to check the data and document the remaining blind spots.</p>
             <p>Authentication, access to sensitive characteristics and firmware integrity require separate acceptance criteria. Functional data transfer alone cannot establish security assurance, regulatory approval or clinical validity. The <a href="https://www.bluetooth.com/specifications/interoperability-tools/">Bluetooth SIG also distinguishes interoperability testing from qualification</a>.</p>
           </section>
@@ -250,7 +301,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             <p>{outcome.paragraphs[0]}</p>
             <p>That changes the conversation with a product team evaluating the SDK. Instead of reporting only that a phone failed a test, engineers can describe which interaction succeeded, where the evidence diverged and which combinations still need investigation. The product team can use that information to judge whether a problem affects its intended device range.</p>
             <h3>Where this experience transfers</h3>
-            <p>A team integrating a new wearable can use this approach to decide which work belongs at the SDK level and which tests need real phones. Small tests can exercise field combinations frequently. Bench runs can concentrate on the moments when hardware state and mobile behavior interact, such as the first reading after a reconnect. This division makes better use of scarce lab equipment while protecting the user journey.</p>
+            <p>A wearable team can exercise combinations of optional fields and repeated counters in small SDK tests. Reserve time on real phones for the cases that depend on both hardware and app state, such as the next cuff reading after a device change or the first live heart rate update after a runner returns to the phone.</p>
             <p>For larger labs, see how <Link href="/resources/case-studies/boardfarm-hardware-automation" prefetch={false}>boardfarm hardware automation</Link> separates device control from tests, or how <Link href="/resources/case-studies/embedded-sdk-ci-cd-wifi-ble" prefetch={false}>Wi-Fi and BLE SDK release automation</Link> fits validation into a build pipeline.</p>
           </section>
           <section id="questions" tabIndex={-1} className={styles.faq}>
@@ -264,7 +315,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
           </section>
           <section className={styles.contact}>
             <h2>Which part of your BLE data path is hardest to verify?</h2>
-            <p>Bring a supported profile, a target phone list and one behavior your team struggles to reproduce. Elevro’s engineering leadership can help identify the bench controls, packet checks and mobile tests needed for your next release.</p>
+            <p>Bring a health or fitness use case, a target phone list and one behavior your team struggles to reproduce. Elevro’s engineering leadership can help identify the bench controls, packet checks and mobile tests needed for your next release.</p>
             <Link href="/contact-us" prefetch={false}>Discuss your BLE test strategy <ArrowRight size={18} aria-hidden="true" /></Link>
           </section>
         </div>

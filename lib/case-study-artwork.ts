@@ -1,6 +1,8 @@
 // The 2:1 photo also appears on the homepage and industry cards.
 export function caseStudyImage(slug: string) {
-  return `/resources/case-studies/${slug}/hero.webp`;
+  // Use a distinct URL for the revised BLE cover so optimized cards refresh too.
+  const file = slug === "ble-module-sdk-validation" ? "health-and-fitness.webp" : "hero.webp";
+  return `/resources/case-studies/${slug}/${file}`;
 }
 
 export function caseStudyArtwork(slug: string) {

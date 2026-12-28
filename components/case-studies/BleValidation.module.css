@@ -96,6 +96,16 @@
 .copy a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; font-weight: 550; }
 .copy a:hover { color: var(--ink); }
 .copy figure { margin: 1.75rem 0; }
+.contexts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  margin-block: 1.75rem;
+}
+.contexts figure { margin: 0; }
+.contexts figcaption { font-size: 1rem; }
+.contexts strong { display: block; margin-bottom: .3rem; font-size: 1.1rem; color: var(--ink); }
+.contexts a { display: block; margin-top: .5rem; }
 .copy .kicker { display: block; margin-bottom: .5rem; }
 .article summary {
   display: flex;

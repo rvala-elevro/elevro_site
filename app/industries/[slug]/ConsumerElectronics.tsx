@@ -58,7 +58,7 @@ const summaries = {
   "matter-iot-test-automation-framework": "Tests trace commands from an app or voice assistant to the physical device.",
   "wireless-audio-product-engineering-tool": "A browser tool handles firmware flashing, channel assignment and playback checks.",
   "smart-audio-device-test-automation": "Tests verify playback after input switching and reconnection.",
-  "ble-module-sdk-validation": "Android and iOS tests check how each platform decodes measurements from a connected health device.",
+  "ble-module-sdk-validation": "Open-bench BLE tests trace health and fitness data from the module to Android and iOS.",
 };
 
 const faqs = [

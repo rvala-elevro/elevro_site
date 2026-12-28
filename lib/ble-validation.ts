@@ -4,21 +4,21 @@ export const bleStudy = {
   slug: "ble-module-sdk-validation",
   // Preserve the original listing fragment for inbound links.
   anchor: "fda-approved-ble-module-sdk-validation",
-  topic: "Connected health",
+  topic: "Health & fitness",
   category: "Bluetooth interoperability",
-  title: "BLE test automation from the sensor board to Android and iOS",
-  metaTitle: "BLE Module and SDK Validation for Connected Health | Elevro",
-  metaDescription: "How Elevro’s engineering leadership used BLE test automation in a prior role to verify sensor data on 15+ Android devices and iOS with Appium and packet captures.",
-  summary: "In a prior role, Elevro’s engineering leadership used packet captures and Appium to trace BLE sensor readings from a test board to Android and iOS.",
-  excerpt: "A phone can connect to a sensor and still show an old reading. Engineers used a controlled button press, a packet capture and an app check to trace a fresh measurement.",
-  readTime: "17 min read",
-  photoAlt: "A controller, BLE board and button actuator sit beside a cuff monitor and two phones on a test bench.",
+  title: "BLE test automation for health and fitness devices",
+  metaTitle: "BLE Module and SDK Testing for Health and Fitness | Elevro",
+  metaDescription: "In a prior role, Elevro’s engineering leadership used BLE test automation on an open bench to validate a health and fitness module and SDK on Android and iOS.",
+  summary: "In a prior role, Elevro’s engineering leadership tested a health and fitness BLE module and SDK using an open test bench, packet captures and Appium on Android and iOS.",
+  excerpt: "Does the app show an old pulse beside a new reading? Does it count the same steps twice? Engineers traced sensor data from a BLE board to Android and iOS in an open lab.",
+  readTime: "19 min read",
+  photoAlt: "A sports watch and a blood pressure cuff flank a BLE development board and phone on an open workbench.",
   diagramAlt: "A phone subscribes to indications. A board action triggers a measurement, the phone confirms receipt and the test checks the app separately.",
-  illustrationNote: "AI-generated example of a blood pressure test fixture. The hardware layout is representative.",
+  illustrationNote: "A fitness watch and a home monitor share the bench. All four scenes are AI-generated illustrations.",
   tools: ["BLE", "Python", "Appium", "pytest", "GATT", "BLE module and SDK validation", "Health and fitness", "Raspberry Pi", "GPIO", "BLE sniffer", "AT commands", "Android", "iOS", "SDK unit testing", "Bluetooth interoperability", "BLE test automation"],
   challenge: [
-    "When does a connected phone count as a pass?",
-    "The product was a general-purpose Bluetooth Low Energy (BLE) module and software development kit (SDK). A customer evaluating it for a wearable could use a mobile app to connect and exchange data. The useful test was whether a fresh measurement arrived with the meaning the product developer intended.",
+    "One BLE module for health monitors and fitness trackers",
+    "Product developers used a Bluetooth Low Energy (BLE) module and software development kit (SDK) to evaluate connected health and fitness features. The evaluation app let them connect a phone to the board and exchange data. The examples below show how the definition of a correct result changes with the product.",
   ],
   implementation: [
     {
@@ -75,7 +75,7 @@ export const bleStudy = {
     },
   ],
   example: {
-    title: "Both phones connect. Only one shows the new reading.",
+    title: "Why does the last pulse appear beside a new cuff reading?",
     setup: "Consider an illustrative blood pressure test using synthetic data. The two runs use the same module build, test input and expected result. Each phone runs separately. The question is where the first difference appears.",
     checks: [
       ["The service is visible", "Check the Client Characteristic Configuration Descriptor (CCCD) for this client.", "Service discovery alone cannot establish that indications are enabled."],
@@ -90,6 +90,14 @@ export const bleStudy = {
   relatedPostSlugs: ["protocol-automation-for-connected-devices", "building-cicd-quality-gates-for-embedded-sdks", "ai-based-testing-for-modern-product-teams"],
   relatedCase: "matter-iot-test-automation-framework",
   faqs: [
+    {
+      question: "How does BLE testing differ for health and fitness devices?",
+      answer: "The acceptance rule depends on the data. For a cuff reading, compare the values, units and optional fields in a single measurement. For a fitness tracker with a cumulative step counter, verify that replaying a total after reconnecting adds no extra steps. Both examples require a check of the app after the transfer.",
+    },
+    {
+      question: "Was the BLE test bench isolated from wireless noise?",
+      answer: "No. The team used an open lab without wireless noise isolation. Nearby wireless activity could vary. A missing packet in a sniffer trace alone cannot establish interference or quantify a device’s tolerance to it.",
+    },
     {
       question: "What did the BLE test automation framework validate?",
       answer: "It exercised SDK protocol behavior, simulated board inputs, checked serial communication, compared captured payloads with expected sensor data and tested mobile connections and data transfer on Android and iOS.",
