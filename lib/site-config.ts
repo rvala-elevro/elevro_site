@@ -72,10 +72,10 @@ export const seoPages = {
 
   industries: {
     "consumer-electronics": {
-      metaTitle: "Consumer Electronics Engineering & Testing | Elevro",
+      metaTitle: "Consumer Electronics Product Engineering Services | Elevro",
       metaDescription:
-        "Engineer and test consumer electronics, embedded firmware, mobile apps and wireless devices from prototype and integration through production validation.",
-      h1: "Consumer Electronics Product Engineering",
+        "Firmware, hardware, companion apps and hardware-in-the-loop testing for audio and IoT devices, from prototype to production. Talk to an engineer.",
+      h1: "Consumer Electronics Product Engineering Services",
     },
 
     "healthcare-medtech": {

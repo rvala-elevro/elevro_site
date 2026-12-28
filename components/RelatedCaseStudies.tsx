@@ -5,7 +5,9 @@ import { ArrowRight, ArrowUpRight, FolderOpen } from "lucide-react";
 import { caseStudyDetails, studiesPath, type CaseStudyDetail } from "@/lib/case-studies";
 import type { ServiceSlug } from "@/lib/service-catalog";
 
-function IndustryStudies({ studies }: { studies: CaseStudyDetail[] }) {
+type StudySummaries = Readonly<Record<string, string>>;
+
+function IndustryStudies({ studies, summaries }: { studies: CaseStudyDetail[]; summaries?: StudySummaries }) {
   const single = studies.length === 1;
   return (
     <section className="bg-surface px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14" aria-labelledby="related-case-studies">
@@ -32,7 +34,7 @@ function IndustryStudies({ studies }: { studies: CaseStudyDetail[] }) {
                   <h3 className={`flex items-baseline gap-2 text-balance font-semibold leading-snug tracking-tight text-primary group-hover:text-secondary ${single ? "text-2xl sm:text-3xl" : "text-lg"}`}>
                     {title} <ArrowUpRight className="size-4 shrink-0 text-secondary" aria-hidden="true" />
                   </h3>
-                  <p className="mt-2 leading-snug text-body">{single ? excerpt : summary}</p>
+                  <p className="mt-2 leading-snug text-body">{summaries?.[slug] ?? (single ? excerpt : summary)}</p>
                 </div>
               </Link>
             </li>
@@ -43,13 +45,17 @@ function IndustryStudies({ studies }: { studies: CaseStudyDetail[] }) {
   );
 }
 
-export default function RelatedCaseStudies({ serviceSlug, industrySlug }: { serviceSlug?: ServiceSlug; industrySlug?: string }) {
+export default function RelatedCaseStudies({ serviceSlug, industrySlug, summaries }: {
+  serviceSlug?: ServiceSlug;
+  industrySlug?: string;
+  summaries?: StudySummaries;
+}) {
   const studies = caseStudyDetails.filter((study) =>
     (serviceSlug && study.serviceSlugs.includes(serviceSlug)) ||
     (industrySlug && study.industrySlugs.includes(industrySlug))
   );
   if (!studies.length) return null;
-  if (industrySlug) return <IndustryStudies studies={studies} />;
+  if (industrySlug) return <IndustryStudies studies={studies} summaries={summaries} />;
 
   return (
     <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10" aria-labelledby="related-case-studies">
