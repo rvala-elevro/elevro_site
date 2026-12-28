@@ -6,9 +6,11 @@ import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { PageCTA } from "@/components/PageBlocks";
 import RelatedCaseStudies from "@/components/RelatedCaseStudies";
 import { SectionLink } from "@/components/SectionNavigation";
+import { CapabilityText } from "@/components/ServiceContent";
 import { industries, type IndustryItem } from "@/lib/elevro-data";
 import { serviceLinks } from "@/lib/service-catalog";
 import { seoPages, siteConfig } from "@/lib/site-config";
+import ConsumerElectronics, { EngineerLink } from "./ConsumerElectronics";
 import { profiles } from "./profiles";
 
 export const dynamicParams = false;
@@ -47,7 +49,7 @@ function Hero({ industry }: { industry: IndustryItem }) {
   const { slug, href, title } = industry;
   const { heroAlt, intro } = profiles[slug];
   const { h1 } = seoPages.industries[slug];
-  const [subject, practice] = h1.split(/ ((?:Product |Application )?Engineering)$/);
+  const [subject, practice] = h1.split(/ ((?:Product |Application )?Engineering(?: Services)?)$/);
   const parents = [{ name: "Home", href: "/" }, { name: "Industries", href: "/industries" }];
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -82,6 +84,7 @@ function Hero({ industry }: { industry: IndustryItem }) {
             {subject}{practice && <> <span className="block text-secondary">{practice}</span></>}
           </h1>
           <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-body lg:text-lg">{intro}</p>
+          {slug === "consumer-electronics" && <div className="mt-6"><EngineerLink /></div>}
         </div>
         <Image
           src={`/industries/heroes/${slug}.webp`}
@@ -114,7 +117,7 @@ function ProductFlow({ slug }: Pick<IndustryItem, "slug">) {
               </div>
               <div>
                 <h3 className="text-xl font-semibold leading-snug tracking-tight text-primary sm:mt-4">{title}</h3>
-                <p className="mt-2 leading-relaxed text-body">{text}</p>
+                <p className="mt-2 leading-relaxed text-body"><CapabilityText text={text} /></p>
               </div>
             </li>
           ))}
@@ -124,8 +127,26 @@ function ProductFlow({ slug }: Pick<IndustryItem, "slug">) {
   );
 }
 
+function DisciplineList({ slug }: Pick<IndustryItem, "slug">) {
+  const wide = slug === "consumer-electronics";
+  return (
+    <ul role="list" className={wide
+      ? "mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4"
+      : "mt-3 divide-y divide-primary/10"}>
+      {profiles[slug].disciplines.map(({ service, text }) => (
+        <li key={service} className={wide ? undefined : "pb-4 pt-3 first:pt-0 last:pb-0"}>
+          <Link href={serviceLinks[service].href} prefetch={false} className={textLink}>
+            {serviceLinks[service].label} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+          </Link>
+          <p className="text-body">{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function IndustryPractice({ slug }: Pick<IndustryItem, "slug">) {
-  const { workTitle, examples, disciplines } = profiles[slug];
+  const { workTitle, examples } = profiles[slug];
   return (
     <section className={section} aria-labelledby="industry-capabilities">
       <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-2 lg:gap-16">
@@ -154,16 +175,7 @@ function IndustryPractice({ slug }: Pick<IndustryItem, "slug">) {
         </div>
         <div>
           <h3 className="text-xl font-semibold tracking-tight text-primary sm:text-2xl">Engineering disciplines</h3>
-          <ul role="list" className="mt-3 divide-y divide-primary/10">
-            {disciplines.map(({ service, text }) => (
-              <li key={service} className="pb-4 pt-3 first:pt-0 last:pb-0">
-                <Link href={serviceLinks[service].href} prefetch={false} className={textLink}>
-                  {serviceLinks[service].label} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-                </Link>
-                <p className="text-body">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <DisciplineList slug={slug} />
         </div>
       </div>
     </section>
@@ -172,13 +184,21 @@ function IndustryPractice({ slug }: Pick<IndustryItem, "slug">) {
 
 export default async function IndustryDetailPage({ params }: PageProps) {
   const industry = await getIndustry(params);
+  const { slug } = industry;
+  const designChoices = <ProductFlow slug={slug} />;
   return (
     <main>
       <Hero industry={industry} />
-      <ProductFlow slug={industry.slug} />
-      <IndustryPractice slug={industry.slug} />
-      <RelatedCaseStudies industrySlug={industry.slug} />
-      <PageCTA />
+      {slug === "consumer-electronics" ? (
+        <ConsumerElectronics href={industry.href} designChoices={designChoices} disciplines={<DisciplineList slug={slug} />} />
+      ) : (
+        <>
+          {designChoices}
+          <IndustryPractice slug={slug} />
+          <RelatedCaseStudies industrySlug={slug} />
+          <PageCTA />
+        </>
+      )}
     </main>
   );
 }

@@ -4,10 +4,11 @@ import {
   PackageCheck, Radio, RefreshCw, Repeat2, ShoppingBag, Smartphone, Truck, Wifi,
   type LucideIcon,
 } from "lucide-react";
+import type { InlineText } from "@/components/ServiceContent";
 import type { IndustryItem } from "@/lib/elevro-data";
-import type { serviceLinks } from "@/lib/service-catalog";
+import { serviceLinks } from "@/lib/service-catalog";
 
-type Stage = { icon: LucideIcon; title: string; text: string };
+type Stage = { icon: LucideIcon; title: string; text: InlineText };
 type Profile = {
   intro: string;
   heroAlt: string;
@@ -21,38 +22,42 @@ type Profile = {
 // These longer, route-specific descriptions stay out of the shared navigation and search data.
 export const profiles: Record<IndustryItem["slug"], Profile> = {
   "consumer-electronics": {
-    intro: "Wireless headphones and a fitness tracker can share a chipset and still need different designs. Audio depends on precise timing, while a tracker may spend most of its day conserving power between measurements.",
+    intro: "Elevro provides consumer electronics product engineering services across hardware, firmware, companion apps and testing. We help product teams find faults where radio, power, audio and software meet. Our teams work from Austin, Texas and Ahmedabad, India.",
     heroAlt: "A listener with wireless headphones, a development board and a speaker beside its companion app.",
     flowTitle: "How design choices shape a device’s useful life",
     stages: [
       {
         icon: CircuitBoard, title: "Component selection",
-        text: "Processor speed affects responsiveness. Memory and storage also set limits on the features a later firmware release can add.",
+        text: [
+          { text: "The processor, memory, storage and radio limit what future firmware can do. We plan for later releases when selecting components and carry those requirements into " },
+          { text: "PCB design", href: serviceLinks.hardware.href },
+          { text: "." },
+        ],
       },
       {
         icon: BatteryCharging, title: "Power and performance",
-        text: "Keeping a radio awake can shorten connection times. Letting it sleep between transfers leaves more battery life for listening or tracking activity.",
+        text: "An awake radio responds sooner but drains the battery. We measure power on the board as the radio sleeps, wakes and transfers data under typical use.",
       },
       {
         icon: Smartphone, title: "Companion apps",
-        text: "One app may support several generations of hardware. It can ask each device which features it offers and show the corresponding controls.",
+        text: "One app may need to support several hardware revisions. Our iOS and Android apps check which setup, preference and update controls each device supports.",
       },
       {
         icon: RefreshCw, title: "Updates in the field",
-        text: "An interrupted update can leave a device unable to start. A recovery path gives it a way back to a working version.",
+        text: "A power cut during an over-the-air (OTA) update can prevent a device from starting. We build in a recovery path and test it before rollout.",
       },
     ],
-    workTitle: "From the workbench to the listening room",
+    workTitle: "Wireless audio engineering and test",
     examples: [{
       image: "/industries/consumer-electronics.webp",
       alt: "A wireless soundbar and its mobile controls in a living room.",
-      text: "Elevro’s wireless audio work spans module programming on the production bench and playback in the home. A record of the firmware and settings on each unit helps engineers reproduce problems across hardware revisions.",
+      text: "A soundbar plays TV audio over HDMI eARC. The listener switches to Bluetooth. The app shows a connection, but the soundbar stays silent.",
     }],
     disciplines: [
-      { service: "hardware", text: "Board bring-up, power measurements and production fixtures connect component choices to manufacturing tests." },
-      { service: "embedded", text: "Firmware and SDKs coordinate audio processing, Bluetooth Low Energy (BLE) accessories, Wi-Fi and wired interfaces." },
-      { service: "digital", text: "iOS and Android apps use device capabilities and cloud APIs to manage setup, preferences and updates." },
-      { service: "quality", text: "Hardware-in-the-loop tests use Raspberry Pi GPIO, USB, serial and Ethernet alongside mobile automation to verify each firmware build in CI/CD." },
+      { service: "hardware", text: "Component selection, PCB design, board bring-up, power measurement and production fixtures." },
+      { service: "embedded", text: "Firmware and SDKs for FreeRTOS and embedded Linux, with BLE, Wi-Fi, Zigbee, Thread, LoRaWAN, NFC and Matter." },
+      { service: "digital", text: "iOS and Android companion apps for setup, preferences, cloud API integration and device updates." },
+      { service: "quality", text: "Hardware-in-the-loop testing, mobile automation and CI/CD checks." },
     ],
   },
   "healthcare-medtech": {
