@@ -1,4 +1,5 @@
 import type { Study } from "./case-studies";
+import { founderProfile } from "./founder-profile";
 
 export const bleStudy = {
   slug: "ble-module-sdk-validation",
@@ -8,7 +9,18 @@ export const bleStudy = {
   category: "Embedded CI/CD",
   title: "Health and Fitness BLE Module & SDK Automation",
   metaTitle: "Health and Fitness BLE Module & SDK Automation | Elevro",
-  metaDescription: "Explore prior work by Elevro’s engineering leadership on BLE SDK CI/CD, from pull request checks and Makefile builds to module flashing and automated mobile tests.",
+  metaDescription: "Explore Health and Fitness BLE Module & SDK Automation with end-to-end CI/CD, automated firmware builds, module flashing and Android and iOS interoperability testing.",
+  datePublished: "2026-12-09",
+  dateModified: "2026-12-29",
+  author: {
+    name: founderProfile.name,
+    role: `${founderProfile.role}, Elevro Solutions`,
+    url: "/about-us#founder",
+    linkedinUrl: founderProfile.linkedin,
+    bio: [
+      `Rahul has ${founderProfile.experience} of experience in quality engineering, test automation and CI/CD. He designs test systems that connect embedded software builds to physical hardware and mobile apps, helping teams trace BLE issues from the module to the phone.`,
+    ],
+  },
   summary: "In a prior role, Elevro’s engineering leadership automated SDK pull request checks, Makefile builds, BLE module flashing and tests with Android and iOS clients.",
   excerpt: "Engineers could verify SDK changes on hardware before product integration. The pipeline checked coding conventions on pull requests, built binaries with Makefiles, flashed each binary to its intended BLE module and ran automated tests with Android and iOS phones.",
   readTime: "20 min read",
