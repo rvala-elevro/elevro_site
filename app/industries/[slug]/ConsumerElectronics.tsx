@@ -58,7 +58,7 @@ const summaries = {
   "matter-iot-test-automation-framework": "Tests trace commands from an app or voice assistant to the physical device.",
   "wireless-audio-product-engineering-tool": "A browser tool handles firmware flashing, channel assignment and playback checks.",
   "smart-audio-device-test-automation": "Tests verify playback after input switching and reconnection.",
-  "ble-module-sdk-validation": "BLE tests trace health and fitness data from evaluation boards to Android and iOS clients.",
+  "ble-module-sdk-validation": "Prior work by Elevro’s engineering leadership connected SDK pull requests to BLE module flashing and automated Android and iOS tests.",
 };
 
 const faqs = [

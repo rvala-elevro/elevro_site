@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, CircuitBoard, Radio, Smartphone } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown, CircuitBoard, ClipboardCheck, FileCode2, GitPullRequest, Radio, Smartphone } from "lucide-react";
 import type { CaseStudyDetail } from "@/lib/case-studies";
 import styles from "./BleValidation.module.css";
 
 const outline = [
   ["overview", "Executive summary"],
+  ["pipeline", "End-to-end CI/CD"],
   ["challenge", "Product and scope"],
   ["architecture", "Open board farms"],
   ["mobile-lab", "Android and iOS lab"],
@@ -37,6 +38,8 @@ const bench = [
 ];
 
 const decisions = [
+  ["Review SDK changes", "Source checks and hardware tests answer different questions.", "Check the code early.", "Pull requests ran coding convention checks.", "Developers could address findings during review."],
+  ["Test the right build", "One SDK change can produce different binaries.", "Match each output to its target.", "Makefiles built the binaries. Automation flashed the intended modules.", "Tests exercised the selected builds on hardware."],
   ["Repeat a physical action", "Manual timing varies between runs.", "Control the input.", "The Pi simulated a button press via GPIO.", "Engineers could repeat a board action across mobile runs."],
   ["Verify module behavior", "A trigger alone says little about the response.", "Check local communication.", "Serial checks and AT command observations informed review.", "Engineers had local evidence alongside radio traffic."],
   ["Verify sensor data", "A displayed value can hide a payload error.", "Check the transfer independently.", "The team compared BLE captures with expected profile data.", "Reviewers could inspect what crossed the link."],
@@ -45,6 +48,9 @@ const decisions = [
 ];
 
 const stack = [
+  ["Source review", "Bitbucket and CI checks", "Review SDK changes", "Bitbucket held the source. CI checked coding conventions on pull requests."],
+  ["Build", "Makefiles", "Build target binaries", "Defined build rules for the different module binaries."],
+  ["Hardware delivery", "Automated flashing", "Program each module", "Loaded the intended binary onto the selected board’s BLE module before testing."],
   ["Test execution", "Python and pytest", "Run regression tests", "Integrated developer tests and SDK checks with the wider bench workflow."],
   ["Board control", "Raspberry Pi and GPIO", "Repeat the stimulus", "Simulated a physical button press on the test board."],
   ["Module interface", "Serial communication and AT commands", "Inspect local behavior", "Contributed device-side evidence to the investigation."],
@@ -53,7 +59,6 @@ const stack = [
   ["Mobile automation", "Appium on Linux and macOS", "Drive real phones", "The Linux station controls Android phones. The Mac controls iPhones."],
   ["Lab operations", "Automated power control", "Manage equipment state", "Supported power operations across the device farms."],
   ["Test management", "TestLink and Jira", "Track tests and issues", "Supported coverage review, failure investigation and reporting."],
-  ["Version control", "Bitbucket", "Manage source changes", "Held versioned code for engineering work."],
 ];
 
 function Contents() {
@@ -82,6 +87,48 @@ function Comparison({ caption, headers, rows }: { caption: string; headers: stri
         ))}
       </tbody>
     </table>
+  );
+}
+
+function Pipeline() {
+  return (
+    <section id="pipeline" tabIndex={-1}>
+      <span className={styles.kicker}>End-to-end CI/CD</span>
+      <h2>From SDK pull request to hardware test results</h2>
+      <p>Continuous integration checked the proposed code and built the binaries. Continuous delivery put each binary on its intended test module. Engineers could then compare what the module sent with what the phone received.</p>
+      <figure className={styles.pipeline}>
+        <div className={styles.phase}>
+          <GitPullRequest aria-hidden="true" />
+          <div><strong>SDK pull request</strong>Check the proposed change against coding conventions.</div>
+        </div>
+        <ArrowDown aria-hidden="true" />
+        <div className={styles.phase}>
+          <FileCode2 aria-hidden="true" />
+          <div><strong>Makefile builds</strong>Build the required binaries for the selected targets.</div>
+        </div>
+        <div className={styles.targets}>
+          {["A", "B"].map((target) => (
+            <div key={target}>
+              <strong>Binary {target}</strong>
+              <ArrowDown size={18} aria-hidden="true" />
+              <span>Flash module {target}</span>
+            </div>
+          ))}
+        </div>
+        <div className={styles.phase}>
+          <CircuitBoard aria-hidden="true" />
+          <div><strong>Automated hardware and mobile tests</strong>Exercise the flashed module with pytest and check the Android or iOS app with Appium.</div>
+        </div>
+        <ArrowDown aria-hidden="true" />
+        <div className={styles.phase}>
+          <ClipboardCheck aria-hidden="true" />
+          <div><strong>Engineering review</strong>Use interoperability reports, BLE packets, performance data and AT command responses to decide what to fix, retest or approve.</div>
+        </div>
+        <figcaption>A and B illustrate how binaries map to modules. Each module sits on an evaluation board in an open device farm.</figcaption>
+      </figure>
+      <h3>Which results can a reviewer trust?</h3>
+      <p><strong>Illustrative example.</strong> Suppose the build for A succeeds but the build for B fails. Module B still runs yesterday’s binary and passes a connection test. That pass tells the reviewer nothing about today’s change on B. Mark B as blocked for this revision. Rebuild and flash B before rerunning its tests. If the fix changes shared SDK code, repeat A’s tests on the new revision too.</p>
+    </section>
   );
 }
 
@@ -213,10 +260,11 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
     <article className={styles.article}>
       <header className={styles.hero}>
         <div>
-          <p className={styles.kicker}>Health &amp; fitness · BLE module and SDK<span className="whitespace-nowrap"> · {study.readTime}</span></p>
+          <p className={styles.kicker}>End-to-end CI/CD for embedded software<span className="whitespace-nowrap"> · {study.readTime}</span></p>
           <h1>{study.title}</h1>
           <p className={styles.lead}>{study.excerpt}</p>
           <p className={styles.credit}>Prior experience of Elevro’s engineering leadership</p>
+          <a href="#pipeline" className={styles.pipelineLink}>Explore the CI/CD pipeline <ArrowDown size={17} aria-hidden="true" /></a>
         </div>
         <figure>
           <Image src={study.heroImage} alt={study.heroImageAlt} width={960} height={480} unoptimized
@@ -243,11 +291,12 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
         <div className={styles.copy}>
           <section id="overview" tabIndex={-1}>
             <h2>Executive summary</h2>
-            <p>A Bluetooth Low Energy module for health and fitness applications needed to work across different phones. The engineering team evaluated the module and its software development kit on multiple device farms. Every device under test was an evaluation board. Android phones and iPhones ran the client app.</p>
-            <p>In a prior role, Elevro’s engineering leadership designed the open bench and Python automation framework. The team integrated developer tests with pytest, simulated button presses through Raspberry Pi GPIO and checked serial traffic. BLE sniffer captures provided a second view of what the module sent. Appium drove Android tests from Linux and iOS tests from a Mac.</p>
-            <p>The boards operated without wireless noise isolation. Engineers could repeat a board action and compare the local response, transmitted payload and app result even as nearby radio activity varied.</p>
-            <p>Automated checks covered 15+ Android devices. The framework also supported automated power control across 40+ device farms. For engineering managers, the practical benefit was the ability to review an app failure alongside device and packet evidence, decide which layer to investigate and specify what needed another test before accepting the result.</p>
+            <p>A change to a health and fitness software development kit (SDK) could produce several binaries. To assess the change, engineering leads needed to know which binary ran on each Bluetooth Low Energy (BLE) module and whether Android and iOS clients received the expected data.</p>
+            <p>In a prior role, Elevro’s engineering leadership connected SDK development to automated testing across multiple device farms. The CI/CD pipeline checked coding conventions on pull requests, used Makefiles to build the different binaries and flashed each one onto its target module. Every test target was an evaluation board.</p>
+            <p>Python and pytest coordinated board tests. Appium drove Android phones from Linux and iPhones from a Mac. Automated app tests covered <strong>15+ Android devices</strong> and automated power control spanned <strong>40+ device farms</strong>.</p>
+            <p>Engineers reviewed interoperability results alongside BLE sniffer captures, performance data and AT command responses. That evidence helped them decide where to investigate a discrepancy and which hardware and phone combinations to retest before approval.</p>
           </section>
+          <Pipeline />
           <section id="challenge" tabIndex={-1}>
             <h2>{challenge.title}</h2>
             <p>{challenge.paragraphs[0]}</p>
@@ -267,7 +316,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             <h3>Two platforms, several places to lose the result</h3>
             <p>With the Bluetooth Generic Attribute Profile (GATT), a phone can discover a service before it is ready to receive updates. A board can react to an input while the app still displays a cached value. A screen check alone cannot distinguish these cases.</p>
             <h3>What the team owned</h3>
-            <p>The team designed and set up the benches, integrated developer tests, validated SDK and app behavior, investigated failures and prepared results for engineering approval.</p>
+            <p>The team connected pull request checks and builds to board programming, designed the benches, integrated developer tests and evaluated SDK and app behavior. Engineers investigated failures and prepared results for approval.</p>
           </section>
           <section id="architecture" tabIndex={-1}>
             <h2>Inside the open BLE evaluation board farms</h2>
@@ -287,7 +336,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
           <MobileLab />
           <section id="implementation" tabIndex={-1}>
             <h2>How the team built the automation</h2>
-            <p>The team combined developer tests with physical controls, wireless observations and app automation. Open each question for diagnostic guidance you can apply to a similar lab.</p>
+            <p>Follow the SDK change through the build, the bench and the mobile client. Open each question for diagnostic guidance you can apply to a similar workflow.</p>
             {implementation.items.map(({ title, text, note }) => (
               <div key={title} className={styles.workstream}>
                 <h3>{title}</h3>
@@ -316,7 +365,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             <h2>What belongs in a release review?</h2>
             <p>The team reviewed coverage and execution results, investigated failures and prepared reports for approval. A useful review distinguishes a product failure from an inconclusive run. A missing capture, for example, leaves a gap in the evidence even if the app showed a plausible value.</p>
             <h3>A practical review sequence for a similar SDK</h3>
-            <p><strong>Start with the requirement.</strong> Give each supported combination an expected behavior. Record the SDK revision, board configuration, phone, OS and app version with the run. Track skipped combinations separately from those that passed. A count of phones says little about which features ran on each one.</p>
+            <p><strong>Start with the build.</strong> Record the SDK revision, Makefile target, binary, programmed board, phone, OS and app version. Compare the expected and observed behavior for each combination. Track blocked builds, failed flashes and skipped tests separately from product failures.</p>
             <p><strong>Find the first disagreement.</strong> Compare the expected board response, AT command evidence, packet content and mobile observation in order. If the content agrees but the update is late, examine timing against an agreed limit. If the trace is incomplete, mark that question unresolved and repeat the necessary observation.</p>
             <p><strong>Retest the boundary.</strong> After a change, rerun the smallest case that reproduces the issue, then check neighboring profiles or phone combinations that share the affected code. Give the reviewer the original failure, the corrected run and any coverage gaps. The release owner can then decide whether the remaining exposure is acceptable.</p>
           </section>
@@ -334,7 +383,7 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             <h2>How the evidence guided product decisions</h2>
             <p>{outcome.paragraphs[0]}</p>
             <h3>Where this experience transfers</h3>
-            <p>Teams selecting a BLE module can check optional fields and counter behavior in small SDK tests. Reserve scarce phone and board time for interactions that depend on both endpoints, such as the first update after a reconnect.</p>
+            <p>Teams planning <Link href="/services/product-enablement" prefetch={false}>DevOps and release engineering</Link> for an embedded SDK can check optional fields and counter behavior in small tests. Reserve phone and board time for interactions that depend on both endpoints, such as the first update after a reconnect.</p>
             <p>For larger labs, see how <Link href="/resources/case-studies/boardfarm-hardware-automation" prefetch={false}>boardfarm hardware automation</Link> separates device control from tests, or how <Link href="/resources/case-studies/embedded-sdk-ci-cd-wifi-ble" prefetch={false}>Wi-Fi and BLE SDK release automation</Link> fits validation into a build pipeline.</p>
           </section>
           <section id="questions" tabIndex={-1} className={styles.faq}>
@@ -347,9 +396,9 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             ))}
           </section>
           <section className={styles.contact}>
-            <h2>Which part of your BLE data path is hardest to verify?</h2>
-            <p>Bring a health or fitness use case, a target phone list and one behavior your team struggles to reproduce. Elevro’s engineering leadership can help identify the bench controls, packet checks and mobile tests needed for your next release.</p>
-            <Link href="/contact-us" prefetch={false}>Discuss your BLE test strategy <ArrowRight size={18} aria-hidden="true" /></Link>
+            <h2>How do you verify each SDK build on hardware?</h2>
+            <p>Bring your build targets, phone list and a BLE behavior your team struggles to reproduce. Elevro’s engineering leadership can help map your CI/CD pipeline to the modules, bench controls and interoperability tests your next release needs.</p>
+            <Link href="/contact-us" prefetch={false}>Discuss BLE SDK automation <ArrowRight size={18} aria-hidden="true" /></Link>
           </section>
         </div>
       </div>

@@ -5,22 +5,46 @@ export const bleStudy = {
   // Preserve the original listing fragment for inbound links.
   anchor: "fda-approved-ble-module-sdk-validation",
   topic: "Health & fitness",
-  category: "Bluetooth interoperability",
-  title: "BLE module and SDK testing on evaluation boards",
-  metaTitle: "BLE Module and SDK Testing on Evaluation Boards | Elevro",
-  metaDescription: "In a prior role, Elevro’s engineering leadership built BLE test automation for health and fitness SDK validation across evaluation board farms, Android and iOS.",
-  summary: "In a prior role, Elevro’s engineering leadership tested a health and fitness BLE module and SDK across evaluation board farms, with Android and iOS phones as clients.",
-  excerpt: "Across multiple device farms, engineers traced health and fitness data from BLE evaluation boards to an Android or iOS app. They compared the board’s response, the wireless packet and the result on the phone.",
-  readTime: "19 min read",
+  category: "Embedded CI/CD",
+  title: "Health and Fitness BLE Module & SDK Automation",
+  metaTitle: "Health and Fitness BLE Module & SDK Automation | Elevro",
+  metaDescription: "Explore prior work by Elevro’s engineering leadership on BLE SDK CI/CD, from pull request checks and Makefile builds to module flashing and automated mobile tests.",
+  summary: "In a prior role, Elevro’s engineering leadership automated SDK pull request checks, Makefile builds, BLE module flashing and tests with Android and iOS clients.",
+  excerpt: "Engineers could verify SDK changes on hardware before product integration. The pipeline checked coding conventions on pull requests, built binaries with Makefiles, flashed each binary to its intended BLE module and ran automated tests with Android and iOS phones.",
+  readTime: "20 min read",
   photoAlt: "Rows of exposed BLE evaluation boards with individual USB connections on an open lab bench.",
   diagramAlt: "A phone subscribes to indications. A board action triggers a measurement, the phone confirms receipt and the test checks the app separately.",
   illustrationNote: "Only BLE evaluation boards served as test targets. The lab scenes are AI-generated illustrations.",
-  tools: ["BLE", "Python", "Appium", "pytest", "GATT", "BLE module and SDK validation", "Health and fitness", "Raspberry Pi", "GPIO", "BLE sniffer", "AT commands", "Android", "iOS", "Linux", "macOS", "iPhone", "BLE evaluation boards", "device farms", "SDK unit testing", "Bluetooth interoperability", "BLE test automation"],
+  tools: ["Makefiles", "pytest", "Appium", "BLE", "CI/CD", "SDK pull requests", "Firmware flashing", "Python", "GATT", "BLE module and SDK validation", "Health and fitness", "Raspberry Pi", "GPIO", "BLE sniffer", "AT commands", "Android", "iOS", "Linux", "macOS", "iPhone", "BLE evaluation boards", "device farms", "SDK unit testing", "Bluetooth interoperability", "BLE test automation"],
   challenge: [
-    "What did the evaluation boards test?",
-    "The boards gave engineers access to the Bluetooth Low Energy (BLE) module’s inputs and serial interface. They could exercise the software development kit (SDK), trigger a board action and inspect the data that the mobile evaluation app received.",
+    "What did the SDK need to support?",
+    "A single SDK change could affect how a BLE module delivered data to different phones. Evaluation boards exposed the module’s inputs and serial interface so engineers could trigger an action and compare the local response with the data the mobile app received.",
   ],
   implementation: [
+    {
+      title: "Validate coding conventions on SDK pull requests",
+      text: "The CI workflow checked each proposed SDK change against coding conventions during pull request review. Developers could address a rule violation directly in the source. The build stage answered a separate question about whether the change compiled and linked for each target.",
+      note: {
+        question: "How should a reviewer handle a convention failure?",
+        answer: "Identify the rule and affected line on the revision under review. After a correction, rerun the check on the updated revision. Keep the earlier result with the earlier code so that a later pass cannot be mistaken for evidence about the original submission.",
+      },
+    },
+    {
+      title: "Build distinct binaries with Makefiles",
+      text: "The pipeline used Makefiles to produce different binaries from the SDK. A Makefile target names an output or build action. Its prerequisites identify the inputs and its recipe describes how to produce the result. For example, two binaries can share a library but link different objects for their respective modules.",
+      note: {
+        question: "Why can one build succeed while another fails?",
+        answer: "Consider two configurations that compile a shared source file with different options. Only one may include a call to a missing function. Compare the compile and link commands for the affected configuration, then repeat that build in a clean output directory. Separate output directories also prevent one configuration from reusing the other’s object files.",
+      },
+    },
+    {
+      title: "Flash the intended module before running tests",
+      text: "The pipeline matched each binary to its intended BLE module, programmed that module on an evaluation board and started automated tests. A build target identifies what to produce. In a farm with several similar boards, the flashing step also needs to identify which physical module receives that output.",
+      note: {
+        question: "What if the previous binary is still running?",
+        answer: "For a similar setup, record the SDK revision, build target, binary identifier and assigned board together. After programming, compare the running build identifier with the expected one if the module exposes it. If they differ, save the programming log, correct the mapping and repeat the flash before counting any test result.",
+      },
+    },
     {
       title: "Bring developer tests into the same regression suite",
       text: "The team integrated developer tests into a Python framework using pytest. SDK checks exercised protocol behavior before engineers compared it with the result on a phone. A small test could exercise how the SDK handled a known input. A separate interoperability run exercised the physical board, radio link and app together.",
@@ -84,12 +108,16 @@ export const bleStudy = {
     ],
     conclusion: "Before changing the SDK, repeat the failing combination with a known input. Check that the app processed the current event. Preserve the original trace and the repeat result so another engineer can challenge the diagnosis.",
   },
-  outcome: "The team could evaluate a module or SDK change before integrating it into a finished design. When the phone showed an unexpected result, reviewers could examine the board response and the packet together, then choose the smallest board and phone combination that would reproduce the discrepancy.",
+  outcome: "Engineering leads could assess an SDK change on its intended hardware before product integration. A failed build called for a different response from a module that transmitted the expected packet while one phone displayed an old value. The team could use the evidence to focus the next investigation on a build configuration, a board or a particular mobile client.",
   serviceSlugs: ["intelligent-quality-engineering", "digital-engineering", "embedded-iot-engineering"],
   industrySlugs: ["healthcare-medtech", "consumer-electronics", "smart-home-iot-matter"],
   relatedPostSlugs: ["protocol-automation-for-connected-devices", "building-cicd-quality-gates-for-embedded-sdks", "ai-based-testing-for-modern-product-teams"],
   relatedCase: "matter-iot-test-automation-framework",
   faqs: [
+    {
+      question: "How did CI/CD take an SDK pull request to a BLE hardware test?",
+      answer: "The pipeline checked coding conventions on the pull request, built binaries with Makefiles and flashed each binary to the intended BLE module on an evaluation board. Automated tests exercised the module and mobile clients. Engineers reviewed the results alongside packet captures, performance data and AT command observations.",
+    },
     {
       question: "What hardware did the BLE device farms contain?",
       answer: "Every device under test was a BLE evaluation board. The boards ran the module and SDK functions under evaluation. Phones acted as clients. Health and fitness describe the data and features being tested. Finished consumer products were outside the scope.",
@@ -113,10 +141,6 @@ export const bleStudy = {
     {
       question: "How large was the mobile test environment?",
       answer: "Automated app tests ran on 15+ Android devices and also covered iOS. The framework supported automated power control across 40+ device farms. These figures measure different things and cannot be added to calculate a device total.",
-    },
-    {
-      question: "How should engineers interpret a confirmed GATT indication?",
-      answer: "The receiving Bluetooth stack confirmed the indication at the protocol level. To check the user experience, verify that the app processed the expected update, interpreted its fields and presented the current result.",
     },
     {
       question: "Did these tests establish clinical accuracy or Bluetooth qualification?",
