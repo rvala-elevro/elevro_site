@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 482" width="360" height="482" role="img" aria-labelledby="title desc" font-family="Inter, Arial, sans-serif">
+  <title id="title">A blood pressure indication from board to app</title>
+  <desc id="desc">The phone enables indications. A test bench triggers the board. The module indicates a measurement to the phone, which confirms it. Appium checks the visible result. Illustrative only.</desc>
+  <defs>
+    <marker id="control" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#70334f"/></marker>
+    <marker id="data" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#006560"/></marker>
+  </defs>
+  <rect width="360" height="482" fill="#faf7fa" rx="15"/>
+  <path d="M48 52V426" stroke="#b6a5b6" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <rect x="6" y="14" width="84" height="44" rx="10" fill="#2b1438"/>
+  <text x="48" y="42" text-anchor="middle" font-size="14" fill="white" font-weight="600">Bench</text>
+  <path d="M175 52V426" stroke="#b6a5b6" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <rect x="121" y="14" width="108" height="44" rx="10" fill="#2b1438"/>
+  <text x="175" y="42" text-anchor="middle" font-size="14" fill="white" font-weight="600">BLE module</text>
+  <path d="M309 52V426" stroke="#b6a5b6" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <rect x="267" y="14" width="84" height="44" rx="10" fill="#2b1438"/>
+  <text x="309" y="42" text-anchor="middle" font-size="14" fill="white" font-weight="600">Phone</text>
+  <text x="242" y="90" text-anchor="middle" font-size="14" fill="#70334f" font-weight="600">Enable</text>
+  <text x="242" y="107" text-anchor="middle" font-size="14" fill="#70334f" font-weight="600">indications</text>
+  <path d="M309 117H175" stroke="#70334f" stroke-width="2" marker-end="url(#control)"/>
+  <text x="111" y="158" text-anchor="middle" font-size="14" fill="#70334f" font-weight="600">Trigger via</text>
+  <text x="111" y="175" text-anchor="middle" font-size="14" fill="#70334f" font-weight="600">GPIO</text>
+  <path d="M48 185H175" stroke="#70334f" stroke-width="2" marker-end="url(#control)"/>
+  <text x="242" y="228" text-anchor="middle" font-size="14" fill="#006560" font-weight="600">Measurement</text>
+  <text x="242" y="245" text-anchor="middle" font-size="14" fill="#006560" font-weight="600">indication</text>
+  <path d="M175 255H309" stroke="#006560" stroke-width="2" marker-end="url(#data)"/>
+  <text x="242" y="292" text-anchor="middle" font-size="14" fill="#006560" font-weight="600">ATT</text>
+  <text x="242" y="309" text-anchor="middle" font-size="14" fill="#006560" font-weight="600">confirmation</text>
+  <path d="M309 319H175" stroke="#006560" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#data)"/>
+  <rect x="161" y="359" width="28" height="26" fill="#faf7fa"/>
+  <text x="178" y="379" text-anchor="middle" font-size="14" fill="#70334f" font-weight="600">Appium checks the new display</text>
+  <path d="M48 389H309" stroke="#70334f" stroke-width="2" marker-end="url(#control)"/>
+  <rect y="425" x="8" width="344" height="49" rx="10" fill="#e4f4f0"/>
+  <text x="180" y="446" text-anchor="middle" font-size="14" fill="#10524f" font-weight="600">Passive observation</text>
+  <text x="180" y="464" text-anchor="middle" font-size="14" fill="#10524f" font-weight="500">The sniffer records the BLE exchange.</text>
+</svg>

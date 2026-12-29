@@ -31,7 +31,7 @@ const resourceSeo = {
   "case-studies": {
     title: "Product Engineering Case Studies | Elevro",
     description:
-      "Explore product engineering case studies in cloud IoT, embedded CI/CD, Matter, wireless audio, Android Automotive and connected health.",
+      "Explore product engineering case studies in cloud IoT, embedded CI/CD, Matter, wireless audio, Android Automotive and connected health and fitness devices.",
   },
 } as const;
 
