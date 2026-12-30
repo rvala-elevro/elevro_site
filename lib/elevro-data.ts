@@ -139,6 +139,11 @@ export const resourcePreview = [
 export const resourceGroups = {
   blogs: [
     {
+      title: "“It’s 90% Done.” Can We Launch the MVP on Monday?",
+      summary: "What five common engineering updates mean for your MVP budget, pilot and first customer commitment.",
+      icon: Rocket,
+    },
+    {
       title: "Performance Testing for Cloud-Native Applications: What Really Matters?",
       summary: "Test p95 and p99 latency, autoscaling delays and recovery under uneven tenant and device traffic.",
       icon: CloudCog,

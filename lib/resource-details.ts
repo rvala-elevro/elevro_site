@@ -3,6 +3,7 @@ import { aiOpsVsDevOps } from "./aiops-vs-devops";
 import { ciCdPipelineBestPractices } from "./ci-cd-pipeline-best-practices";
 import { cloudNativePerformanceTesting } from "./cloud-native-performance-testing";
 import { cloudOpsVsDevOps } from "./cloudops-vs-devops";
+import { mvpLaunchReadiness } from "./mvp-launch-readiness";
 import { releaseEngineering } from "./release-engineering";
 
 export type RichTextPart = {
@@ -136,6 +137,7 @@ export type ResourceDetail = {
 };
 export const resourceDetails: ResourceDetail[] = [
   ...caseStudyDetails,
+  mvpLaunchReadiness,
   cloudNativePerformanceTesting,
   cloudOpsVsDevOps,
   releaseEngineering,
