@@ -1,4 +1,5 @@
 import { bleStudy } from "./ble-validation";
+import { formatArticleDate } from "./article-date";
 import type { ResourceDetail, ResourceSection } from "./resource-details";
 import type { ServiceSlug } from "./service-catalog";
 import { caseStudyArtwork } from "./case-study-artwork";
@@ -10,6 +11,9 @@ export const studiesPath = "/resources/case-studies";
 // Examples describe how to exercise a design, never measured customer results.
 export type Study = {
   faqs?: ResourceDetail["faqs"];
+  author?: ResourceDetail["author"];
+  datePublished?: string;
+  dateModified?: string;
   metaDescription?: string;
   readTime?: string;
   slug: string;
@@ -447,7 +451,7 @@ export const caseStudyDetails = studies.map(({
     type: "case-studies" as const,
     metaDescription: study.metaDescription ?? study.summary,
     keywords: [study.topic, study.category, ...study.tools],
-    publishedAt: "Engineering portfolio",
+    publishedAt: study.datePublished ? formatArticleDate(study.datePublished) : "Engineering portfolio",
     readTime: study.readTime ?? `${Math.ceil(text.split(/\s+/).length / 200)} min read`,
     heroImage: artwork.photo,
     heroImageAlt: study.photoAlt,

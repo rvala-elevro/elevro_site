@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ChevronDown, CircuitBoard, ClipboardCheck, FileCode2, GitPullRequest, Radio, Smartphone } from "lucide-react";
+import AuthorBio from "@/components/AuthorBio";
+import { formatArticleDate } from "@/lib/article-date";
 import type { CaseStudyDetail } from "@/lib/case-studies";
 import styles from "./BleValidation.module.css";
 
@@ -19,6 +21,7 @@ const outline = [
   ["tools", "Technology stack"],
   ["outcome", "Business impact"],
   ["questions", "Engineering FAQs"],
+  ["author", "About the author"],
   ["related", "Related work"],
 ];
 
@@ -90,6 +93,15 @@ function Comparison({ caption, headers, rows }: { caption: string; headers: stri
   );
 }
 
+function ConsultationLink({ question, action }: { question: string; action: string }) {
+  return (
+    <div className={styles.consultation}>
+      <p>{question}</p>
+      <Link href="/contact-us" prefetch={false}>{action} <ArrowRight size={17} aria-hidden="true" /></Link>
+    </div>
+  );
+}
+
 function Pipeline() {
   return (
     <section id="pipeline" tabIndex={-1}>
@@ -128,6 +140,10 @@ function Pipeline() {
       </figure>
       <h3>Which results can a reviewer trust?</h3>
       <p><strong>Illustrative example.</strong> Suppose the build for A succeeds but the build for B fails. Module B still runs yesterday’s binary and passes a connection test. That pass tells the reviewer nothing about today’s change on B. Mark B as blocked for this revision. Rebuild and flash B before rerunning its tests. If the fix changes shared SDK code, repeat A’s tests on the new revision too.</p>
+      <ConsultationLink
+        question="Which SDK changes need a hardware test before you merge?"
+        action="Discuss your CI/CD pipeline"
+      />
     </section>
   );
 }
@@ -250,6 +266,10 @@ function FitnessExample() {
       <h3>Does a live notification resume after reconnecting?</h3>
       <p>The <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/HRS_v1.0/out/en/index-en.html">Bluetooth Heart Rate Service</a> uses notifications for live measurements. A notification has no <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/host/attribute-protocol--att-.html">ATT confirmation</a>. Check that the first fresh sample reaches the app after reconnection. A restored step total tells you very little about whether live updates have resumed.</p>
       <p>Check whether the SDK reports totals or increments before reusing this test. Two equal increments can both be legitimate. Suppressing every repeated number would lose activity in that design.</p>
+      <ConsultationLink
+        question="Which phones, OS versions and BLE profiles should you test first?"
+        action="Plan your BLE test coverage"
+      />
     </section>
   );
 }
@@ -262,6 +282,13 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
         <div>
           <p className={styles.kicker}>End-to-end CI/CD for embedded software<span className="whitespace-nowrap"> · {study.readTime}</span></p>
           <h1>{study.title}</h1>
+          <div className={styles.byline}>
+            {study.author && <a href="#author">By {study.author.name}</a>}
+            {study.datePublished && <span>Published <time dateTime={study.datePublished}>{study.publishedAt}</time></span>}
+            {study.dateModified && study.dateModified !== study.datePublished && (
+              <span>Updated <time dateTime={study.dateModified}>{formatArticleDate(study.dateModified)}</time></span>
+            )}
+          </div>
           <p className={styles.lead}>{study.excerpt}</p>
           <p className={styles.credit}>Prior experience of Elevro’s engineering leadership</p>
           <a href="#pipeline" className={styles.pipelineLink}>Explore the CI/CD pipeline <ArrowDown size={17} aria-hidden="true" /></a>
@@ -390,11 +417,14 @@ export default function BleValidation({ study }: { study: CaseStudyDetail }) {
             <h2>Engineering FAQs</h2>
             {study.faqs?.map(({ question, answer }) => (
               <details key={question}>
-                <summary>{question}<ChevronDown size={18} aria-hidden="true" /></summary>
+                <summary>
+                  <h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3>
+                </summary>
                 <p>{answer}</p>
               </details>
             ))}
           </section>
+          <AuthorBio resource={study} />
           <section className={styles.contact}>
             <h2>How do you verify each SDK build on hardware?</h2>
             <p>Bring your build targets, phone list and a BLE behavior your team struggles to reproduce. Elevro’s engineering leadership can help map your CI/CD pipeline to the modules, bench controls and interoperability tests your next release needs.</p>
