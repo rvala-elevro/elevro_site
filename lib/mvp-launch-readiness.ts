@@ -17,7 +17,7 @@ export const mvpLaunchReadiness: ResourceDetail = {
     "It’s Friday afternoon. Your engineer says the MVP is 90% done. You have an email open to your first customer with the subject line “We’re ready for Monday.” Would you hit Send?",
   metaTitle: "“It’s 90% Done.” Is Your MVP Ready to Launch? | Elevro",
   metaDescription:
-    "What do engineers mean by “90% done”? Explore five common updates, the questions to ask before funding an MVP and a fillable launch readiness worksheet.",
+    "What do engineers mean by “90% done”? See how five common updates affect your MVP budget and what to ask before promising a launch date.",
   keywords: [
     "MVP launch readiness",
     "minimum viable product",
@@ -246,11 +246,7 @@ export const mvpLaunchReadiness: ResourceDetail = {
           paragraphs: [
             "Before the next estimate or proposal review, ask everyone to write down the first sentence of the launch email independently. Give them a minute. Then read the sentences aloud.",
             "“We’re ready to invite twenty commuters to a staffed trial” and “You can run the station without attendants” can sit behind exactly the same feature list. You want to find that out while both sentences are still editable.",
-            [
-              { text: "Use the " },
-              { text: "fillable MVP launch worksheet (PDF)", href: `${assets}/mvp-launch-worksheet.pdf` },
-              { text: " to record one decision together. Here’s what a completed version might look like for the bike pilot." },
-            ],
+            "For the bike pilot, here’s what I’d want the founder, engineers and station operator to agree on before anyone sends that email.",
           ],
         },
         {
@@ -292,7 +288,7 @@ export const mvpLaunchReadiness: ResourceDetail = {
           paragraphs: [
             "Agree on the threshold before you see the results. For this example, the operator might want at least 10 of the 20 invited commuters to pay for a second ride before considering another trial. That’s a decision about the next experiment. It would take more evidence to forecast demand across a city.",
             [
-              { text: "If you’re comparing two proposals, send the same worksheet to both teams. One team may have priced the work up to the click of the lock. The other may have included the first disputed receipt. Ask both to mark what’s included, what your staff will do and which assumptions would change the estimate. That’s a useful starting point for " },
+              { text: "If you’re comparing two proposals, ask both teams to walk you through the same interrupted return. One team may have priced the work up to the click of the lock. The other may have included the first disputed receipt. Ask each team what’s included, what your staff will do and which assumptions would change the estimate. That’s a useful starting point for " },
               { text: "MVP scoping and product architecture", href: serviceLinks.strategy.href },
               { text: "." },
             ],

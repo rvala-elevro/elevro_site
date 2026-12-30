@@ -140,7 +140,7 @@ export const resourceGroups = {
   blogs: [
     {
       title: "“It’s 90% Done.” Can We Launch the MVP on Monday?",
-      summary: "What five common engineering updates mean for your MVP budget, pilot and first customer commitment. Includes a fillable launch worksheet.",
+      summary: "What five common engineering updates mean for your MVP budget, pilot and first customer commitment.",
       icon: Rocket,
     },
     {
